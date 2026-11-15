@@ -20,3 +20,10 @@ Audit: 2026-11-15 UTC. This is a review date, not a publication date.
 - No CUA/browser tool currently available in this thread. Sites managed guidance forbids substituting an ad-hoc browser or installing one. No desktop/mobile rendered screenshots, real-browser interaction or download end-to-end tests were run.
 - CSS has mobile breakpoints, but responsive code presence is not visual verification.
 - No real checkout, payment, refund, email or hospital outreach flow exists.
+
+## v3 content and expiry update
+- Official PKUPH FAQ retrieved on 2026-11-15 UTC: expert fee 1,000–4,000 CNY/visit, inpatient ward 1,000–1,500 CNY/day, examination/treatment extra. No effective/publication date asserted. Remote international clinical consultation not available per FAQ.
+- Official Beijing Government Friendship International Medical Center directory retrieved on 2026-11-15 UTC: no emergency service at that center, not an assertion about whole hospital.
+- 8 records total. PUMCH dated fee automatically becomes historical after 2026-11-17 in Asia/Shanghai; this does not claim price changes, merely expiration of the dated example. Returned tabs refresh labels and close stale detail dialogs.
+- Additional tests cover expiry boundary including UTC-to-China-date conversion and the two new records.
+- Shenzhen remains explicitly not independently rechecked by direct retrieval; no new price validation claimed.
