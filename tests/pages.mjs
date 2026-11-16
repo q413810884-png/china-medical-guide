@@ -28,3 +28,7 @@ for (const entry of manifest.guides) {
 }
 assert.equal(manifest.guides.length, 2);
 console.log('PASS: both editorial guides share manifest provenance, render confirmation limits and review dates, and are reachable from the directory.');
+
+const demoPage = await (await handler.fetch(new Request(origin+'/demo.html'),{})).text();
+assert.match(demoPage, /href="\/signin-with-chatgpt\?return_to=%2Fdemo.html" target="_top"/);
+assert.match(demoPage, /id="signInPrompt" hidden/);
