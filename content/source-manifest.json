@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-16T09:12:51.789Z",
+  "generatedAtUTC": "2026-11-16T09:31:30.834Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -8,7 +8,7 @@
     {
       "id": "pumch",
       "name": "Peking Union Medical College Hospital",
-      "sha256": "108aa7a5ba5e4ef8c74b7c2ae5189db7271ca8f712ef03a840b3a83c48d4fcdf",
+      "sha256": "5e5b31c1e24b087a99c6cab27ca9561fc13722803e35ca33081069f78db53593",
       "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "retrieved",
@@ -17,6 +17,20 @@
       "priceEffectiveDate": null,
       "appointmentDate": "2026-11-17",
       "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Rheumatology",
+          "labelZh": "风湿病",
+          "rank": 1,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
       "contactSource": {
         "url": "https://www.pumch.cn/department_ims/detail/45221.html",
         "reviewedUTC": "2026-11-16",
@@ -27,7 +41,7 @@
     {
       "id": "huashan",
       "name": "Huashan Hospital",
-      "sha256": "5e67995ecfd4cc5a79261e2b7487d07f2cc633670abe4f1f370ed68d1f6fe573",
+      "sha256": "f6ef0001781c6dcb32464247e5474d1b01a7ff7afe7010ef05ee16f44dcd5221",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -36,6 +50,20 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Neurology",
+          "labelZh": "神经内科",
+          "rank": 3,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -44,7 +72,7 @@
     {
       "id": "zhongshan",
       "name": "Zhongshan Hospital",
-      "sha256": "c6d62e14323eab2cf7038efb55a342473029ee847773747d9d4ad21a2a2e4f46",
+      "sha256": "dac5d2dae86fc14cd1614ce462892371272c1d88fe5eb5cf29a0c390388c614c",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -53,6 +81,20 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Cardiology",
+          "labelZh": "心血管病",
+          "rank": 2,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -61,7 +103,7 @@
     {
       "id": "ruijin",
       "name": "Ruijin Hospital",
-      "sha256": "bbee11e94a72c31ec061d8df7de502bd09e5540814b94296b5acca36bfed4fb4",
+      "sha256": "1e9161470bc9f6c580d2ced0a6995fd8c98ba21a413ed0d3c60cbe26a48319fc",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -70,6 +112,20 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Endocrinology",
+          "labelZh": "内分泌",
+          "rank": 1,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -78,7 +134,7 @@
     {
       "id": "sysucc",
       "name": "Sun Yat-sen University Cancer Center",
-      "sha256": "887490ff37f66c1936511193f1606fc1d63ed5308dc5494525261aeff0e06b02",
+      "sha256": "4f1111f3e2689ccc7878d66440e4084fbc2b7b0a0da4f44bcc9377f1703a8d33",
       "source": "https://english.sysucc.org.cn/index_24.aspx",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -87,6 +143,20 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Oncology",
+          "labelZh": "肿瘤学",
+          "rank": 2,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -107,6 +177,8 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": "https://www.hku-szh.org/xgdxszyy/ftlstd/sfbz/",
+      "secondaryReview": null,
+      "specialtySources": [],
       "contactSource": null,
       "flags": [
         "latest_review_unresolved",
@@ -117,7 +189,7 @@
     {
       "id": "pkuph",
       "name": "Peking University People's Hospital",
-      "sha256": "c43687771fdce4aad5eb967ea99e8f17afd914671258675f53a2aa911ebfe726",
+      "sha256": "f8800557b46e5d372094bd423dcab41ff179f909eb76e52d276a5769e314f00c",
       "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -126,6 +198,20 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Rheumatology",
+          "labelZh": "风湿病",
+          "rank": 2,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
       "contactSource": null,
       "flags": [
         "price_effective_date_unknown"
@@ -134,7 +220,7 @@
     {
       "id": "friendship",
       "name": "Beijing Friendship Hospital — International Medical Center",
-      "sha256": "c0e7c21a1c543570214f83c713642b447b649a92d425bfc3ad7b47c0e395e7d5",
+      "sha256": "e1fe0b47eb1e27612ad1e140ba0f6c02e0fe40aef8dd5c8bd628168e20f10d64",
       "source": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -143,6 +229,20 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Gastroenterology",
+          "labelZh": "消化病",
+          "rank": 7,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -163,6 +263,8 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": "https://shanghai.ufh.com.cn/?lang=en",
+      "secondaryReview": null,
+      "specialtySources": [],
       "contactSource": null,
       "flags": [
         "latest_review_unresolved",
@@ -181,6 +283,8 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": "https://www.szqhtkyy.com/szqh/176587/index.html",
+      "secondaryReview": null,
+      "specialtySources": [],
       "contactSource": null,
       "flags": [
         "price_effective_date_unknown"
@@ -198,6 +302,8 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -215,6 +321,147 @@
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "tiantan",
+      "name": "Beijing Tiantan Hospital",
+      "sha256": "3975ecafa4c9afd62f4d6e23016630c86542ba1bf8fcd19f1d7b529bd4dc61cb",
+      "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505714.html",
+      "secondaryReview": {
+        "checked": "2026-11-16",
+        "status": "unavailable"
+      },
+      "specialtySources": [
+        {
+          "label": "Neurosurgery",
+          "labelZh": "神经外科",
+          "rank": 1,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
+      "contactSource": null,
+      "flags": [
+        "secondary_source_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "eent",
+      "name": "Eye & ENT Hospital of Fudan University",
+      "sha256": "e15a673a448de2e44a0af24dfdf0b8d30d8751d08af3990809548ec99cf42d03",
+      "source": "https://english.shanghai.gov.cn/en-FindaHospital/20261116/4f5ea57c696046eca791b8186a189128.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "ENT",
+          "labelZh": "耳鼻喉科",
+          "rank": 1,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        },
+        {
+          "label": "Ophthalmology",
+          "labelZh": "眼科",
+          "rank": 3,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "zoc",
+      "name": "Zhongshan Ophthalmic Center, Sun Yat-sen University",
+      "sha256": "edc35c0b714e2182ecd10cda6d2cb6bc51c8626754753726438b43f3ca059e31",
+      "source": "https://www.gzzoc.org.cn/gjylmz",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Ophthalmology",
+          "labelZh": "眼科",
+          "rank": 1,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "szthird",
+      "name": "Shenzhen Third People's Hospital",
+      "sha256": "b519280170aeaf3235dacbac66a8c4ff2561b45355bbb6c488798447e06b71d1",
+      "source": "https://www.szsdsrmyy.com/xxgk/xwzx/xwdt/content/post_1668321.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": "2026-04-03",
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Infectious diseases",
+          "labelZh": "传染感染",
+          "rank": 4,
+          "year": 2023,
+          "region": "South China",
+          "source": "https://fdygs.q-health.cn/news2023-1-41.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -313,6 +560,31 @@
     },
     {
       "id": "pkuih",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "tiantan",
+      "flags": [
+        "secondary_source_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "eent",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "zoc",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "szthird",
       "flags": [
         "no_verified_price"
       ]

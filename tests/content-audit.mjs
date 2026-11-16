@@ -15,11 +15,11 @@ assert(mutate(a=>a[0].contactInfo.checked='2026-11-17').some(e=>e.includes('cont
 const report=auditContent(records,now);assert(report.reviewQueue.find(r=>r.id==='hku').flags.includes('source_retrieval_unresolved'));assert(!report.records[0].flags.includes('dated_price_historical'));
 const later=auditContent(records,new Date('2026-11-24T00:00:00Z'));assert(later.records[0].flags.includes('dated_price_historical'));assert(later.records.every(r=>r.flags.includes('review_overdue')));
 const h=records[0],reordered=Object.fromEntries(Object.entries(h).reverse());assert.equal(recordDigest(h),recordDigest(reordered));assert.notEqual(recordDigest(h),recordDigest({...h,price:'changed'}));assert.notEqual(recordDigest(h),recordDigest({...h,contactInfo:{...h.contactInfo,text:'changed'}}));
-console.log('PASS: 12-record publication gate, URL/credential/date/duplicate/price/deposit/contact negatives, review queues and deterministic recursive snapshot hashes.');
+console.log('PASS: 16-record publication gate, URL/credential/date/duplicate/price/deposit/contact negatives, review queues and deterministic recursive snapshot hashes.');
 const {compareManifests}=await import('../scripts/content-audit.mjs');
 assert.deepEqual(compareManifests(report,report),[]);
 const edited=structuredClone(records);edited[0].scope+=' Example';const changed=auditContent(edited,now);assert.equal(compareManifests(report,changed)[0].change,'record_changed');
-assert.equal(compareManifests(report,auditContent(records.slice(1),now))[0].change,'removed');assert.equal(compareManifests({records:[]},report).length,12);
+assert.equal(compareManifests(report,auditContent(records.slice(1),now))[0].change,'removed');assert.equal(compareManifests({records:[]},report).length,16);
 const guides = JSON.parse(fs.readFileSync('content/guides.json', 'utf8'));
 const guideAudit = auditContent(records, now, guides);
 assert.deepEqual(guideAudit.errors, []);
@@ -49,3 +49,14 @@ const retained = auditContent(records, now).records.find(entry => entry.id === '
 assert.equal(retained.lastReviewAttempt.outcome, 'unavailable');
 assert(retained.flags.includes('latest_review_unresolved'));
 assert(mutate(items => items.find(item => item.id === 'shufh').lastReviewAttempt.date='2026-11-17').some(error=>error.includes('review attempt')));
+
+assert(mutate(a=>a[0].specialties[0].source='javascript:bad').some(e=>e.includes('specialty HTTPS')));
+assert(mutate(a=>a[0].specialties[0].checked='2027-01-01').some(e=>e.includes('specialty review')));
+assert(mutate(a=>a[0].specialties[0].region='Global').some(e=>e.includes('region/rank')));
+assert(mutate(a=>a[0].specialties.push(a[0].specialties[0])).some(e=>e.includes('duplicate specialty')));
+assert(mutate(a=>delete a[0].specialties[0].scope).some(e=>e.includes('specialty evidence fields')));
+assert(later.records.find(h=>h.id==='pumch').flags.includes('specialty_review_overdue'));
+assert(report.records.find(h=>h.id==='tiantan').flags.includes('secondary_source_unresolved'));
+assert.equal(report.records.find(h=>h.id==='szthird').specialtySources[0].region,'South China');
+const altered=structuredClone(records[0]);altered.specialties[0].rank=5;assert.notEqual(recordDigest(altered),recordDigest(records[0]));
+console.log('PASS: independent specialty provenance, regional bounds, overdue queue, unresolved secondary source and snapshot hashing.');

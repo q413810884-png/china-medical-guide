@@ -17,7 +17,20 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.price!==null&&h.price!==undefined){if(typeof h.price!=='string'||!h.price.trim())fail('invalid price');if(h.retrievalStatus!=='retrieved')fail('price needs retrieved source');if(!h.validOn&&!h.priceLabel)fail('price needs dated scope or qualification');}
   if(h.priceType==='deposit'&&!/deposit/i.test(h.priceLabel||''))fail('deposit must be labelled');
   if(h.contactInfo){const c=h.contactInfo;if(!urlOK(c.source)||!dateOK(c.checked)||!dateOK(c.published)||!c.text)fail('invalid separate contact provenance');if(c.checked>day)fail('contact review date is in the future');}
+  if(h.secondaryReview&&(!urlOK(h.extraSource)||!dateOK(h.secondaryReview.checked)||h.secondaryReview.checked>day||h.secondaryReview.status!=='unavailable'))fail('invalid secondary review');
+  const specialtySeen=new Set();
+  if(h.specialties!==undefined&&!Array.isArray(h.specialties))fail('specialties must be an array');
+  for(const x of Array.isArray(h.specialties)?h.specialties:[]){
+   if(![x.label,x.labelZh,x.sourceName,x.scope].every(v=>typeof v==='string'&&v.trim()))fail('missing specialty evidence fields');
+   if(specialtySeen.has(x.label))fail('duplicate specialty'); specialtySeen.add(x.label);
+   if(!urlOK(x.source))fail('invalid specialty HTTPS source');
+   if(!dateOK(x.checked)||x.checked>day)fail('invalid specialty review date');
+   if(!Number.isInteger(x.year)||x.year<2000||x.year>Number(day.slice(0,4)))fail('invalid specialty evidence year');
+   if(!['National','South China'].includes(x.region)||!Number.isInteger(x.rank)||x.rank<1||x.rank>(x.region==='National'?10:5))fail('invalid specialty region/rank');
+  }
   const flags=[];
+  if(h.secondaryReview)flags.push('secondary_source_unresolved');
+  if(h.specialties?.some(x=>(Date.parse(day)-Date.parse(x.checked))/86400000>7))flags.push('specialty_review_overdue');
   if(h.lastReviewAttempt){
    const attempt=h.lastReviewAttempt;
    if(!dateOK(attempt.date)||attempt.date>day||attempt.date<h.checked||attempt.outcome!=='unavailable') fail('invalid unsuccessful review attempt');
@@ -29,7 +42,7 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.price&&!h.effectiveDate&&!h.validOn)flags.push('price_effective_date_unknown');
   if(!h.price)flags.push('no_verified_price');
   if(h.contactInfo && (Date.parse(day)-Date.parse(h.contactInfo.checked))/86400000>7) flags.push('contact_review_overdue');
-  return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,lastReviewAttempt:h.lastReviewAttempt||null,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
+  return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,lastReviewAttempt:h.lastReviewAttempt||null,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,secondaryReview:h.secondaryReview||null,specialtySources:h.specialties||[],contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
  });
  const guideEntries = guides.map(guide => {
   const {id, name, source, scope, checked, publishedDate, pendingConfirmation} = guide;

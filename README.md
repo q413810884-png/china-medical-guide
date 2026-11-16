@@ -5,7 +5,7 @@ Working prototype. Sites access was public when checked on 2026-11-16. Working n
 Edit `public/` for the directory and clearly labeled test UI, `worker/handler.mjs` for the server. Run `node scripts/build-worker.mjs` to embed assets in the Worker. `.openai/hosting.json` preserves the existing project and declares D1 `DB`. `dist/server/index.js` is generated; do not edit it. Do not use the old static dist root as the current app.
 
 ## Implemented
-12 official-source-backed hospital records; search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
+16 official-source-backed hospital records; search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
 The `/demo.html` page has authenticated TEST ONLY orders with a fixed USD 5 fixture, simulated payment/refund, sample report response and D1 persistence. No payment provider is connected. No hospital is contacted. No patient data/free-text fields are accepted. Users may explicitly confirm per-order deletion; sample access expires after 30 days. Minimal pseudonymous deletion receipts have a 90-day expiry target, with automatic physical cleanup still disabled. This is not a PayPal sandbox integration or purchased research delivery.
 
 ## Verification
@@ -28,8 +28,20 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 
 在此 checkout 下使用 Node 22 运行 `node scripts/build-worker.mjs`，运行 `npm test` 执行构建及八套自动测试。预览运行 `npm run dev`，在浏览器打开 `http://127.0.0.1:4173/`。
 
-1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对 12 条医院记录及两条指引。
+1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对 16 条医院记录及两条指引。
 2. 将浏览器调整为约 400 CSS px。选择医院及行政问题，预览并下载请求草稿；确认每条所选问题都有待核实状态、答案、证据、日期及剩余疑问字段。用合成内容填写操作员工作表即可演练人工交付；草稿和工作表均留在本地。
 3. 打开 `/demo.html`，创建合成测试订单，模拟付款、生成并下载样本，刷新检查持久化，模拟退款后检查下载入口撤回。测试数据保存在此 checkout 的 .local-demo 中。
 
 4. 按 DELIVERY-FLOW.md 运行本地操作员 create/render 命令。对照已生成的 .local-demo/acceptance-delivery.txt，检查已答复和无法确认事项、证据及限制。
+
+### 专科目录增量（2026-11-16，本地未部署）
+
+目录现为 16 家，保留原有 12 条，并补充天坛、复旦眼耳鼻喉、中山眼科中心、深圳三院。11 家具有共 12 条已读历史专科证据，覆盖 10 个专科筛选项；其余医院没有专科证据不代表质量较差。可同时选择城市、专科并按中文医院名／专科词搜索；收藏、下载、详情页和测试报告保留证据年份、区域、来源与独立复核日期。
+
+内容组织参考 medicalBridge 的科室入口及 China Patient Support 的城市／专科／院区信息结构，仅作产品参考，不把其营销描述当医疗证据：
+- https://medicalbridgechina.com/zh/hospitals
+- https://chinapatientsupport.com/zh/hospitals
+
+专科事实来自复旦大学医院管理研究所 2023 年专科声誉原表：https://fdygs.q-health.cn/news2023-1.aspx ；深圳三院使用华南区域表：https://fdygs.q-health.cn/news2023-1-41.aspx 。这是有意选取的历史背景，不声称最新榜单；不推断治疗结果或任何院区的实际接诊。行政信息另取医院／政府来源。天坛政府服务页重复取回失败，列入 secondary_source_unresolved；深圳三院开诊公告不当作当前接诊确认。
+
+验收示例：选择 Ophthalmology + Guangzhou，搜索“眼科”，收藏并下载；选择 Infectious diseases + Shenzhen，确认详情标注 South China 而不是全国名次。七天复核队列独立检查专科来源，不改写原价格日期。未实现的专科、医生、院区和当前接诊信息保持待核实，目录覆盖并不完整。

@@ -1,7 +1,7 @@
 # Launch readiness — working prototype, 2026-11-16
 
 ## Implemented and independently executable
-- Twelve source-backed hospital pages, search/filter directory, local shortlist/worksheet, unsent liaison draft.
+- Sixteen source-backed hospital pages, search/filter directory, local shortlist/worksheet, unsent liaison draft.
 - Server-rendered hospital detail pages and direct link index, unique title/description/canonical; noindex/nofollow and robots disallow remain in the application.
 - Source policy and prototype privacy disclosures; price/deposit/date distinctions; historical price and overdue review labels.
 - Test-only backend with platform identity, D1, immutable source snapshots, create idempotency, revision checks, atomic quota, simulated states, recoverable archive and sample report response.
@@ -48,3 +48,10 @@ No patient health or identity documents are requested. Test records retain Site 
 6. 本地验收入口为 npm test 与 npm run dev，人工步骤见 README。完整商业闭环、托管最新版本和用户最终验收为 NOT_PROVEN。
 
 目前跨环境验证需要可用的真实登录会话和允许部署的测试环境。原指令明确要求发布、访问权限、外联和真实收费等待明确授权，后续“直接落实”未指定新的公开范围或经营主体。下一阶段从确认测试环境发布范围、实际主体和支付平台账户开始，再落实后台人工履约和真实平台集成。凭据应通过平台安全配置提供。
+
+
+## 最新用户顺序与本地增量（2026-11-16）
+
+医院目录已本地扩为 16 家，增加城市与专科组合查询、中文搜索以及有年份/区域/来源的专科背景。功能测试证据见 QA，线上仍是此前版本。更多专科、院区和实际国际患者路径仍需逐项核实，不以数量代替信息可用性。
+
+用户指定后续 UI 参考：抖音号 **594427972**。顺序明确为先完善、验证功能，再确认该账号、实际学习可访问的视频并应用于网站。尚未确认账号身份或观看视频，不得声称已学习；当前只做新增筛选控件必要的响应式适配，没有开展视觉改版。最终审美需要用户验收，发布和访问范围仍待授权。登录、支付、人工业务交付等原阻碍不因目录增量而消失。
