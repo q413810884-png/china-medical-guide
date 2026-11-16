@@ -7,3 +7,9 @@ const fake={id:'dated',name:'Test',city:'City',service:'Service',validOn:'2026-1
 console.log('PASS: 12 server-rendered source pages, canonical and unique headings, source dates, noindex headers, robots disallow, CSP, missing record 404, dated-price/freshness boundaries.');
 
 const pkuih=await (await handler.fetch(new Request(origin+'/hospitals/pkuih'),{})).text();assert.match(pkuih,/Appointment Confirmation Letter/);assert.match(pkuih,/not other Peking University hospitals/);assert.match(pkuih,/never to this preview/);
+const guide=await (await handler.fetch(new Request(origin+'/methodology.html'),{})).text();
+for(const term of ['id="shanghai-appointments"','mobile SMS verification code','basic Chinese','does not establish overseas-number support','foreign-passport app eligibility','not tested registration','May 26, 2026','November 16, 2026','does not refresh any hospital price record'])assert(guide.includes(term),term);
+assert.match(guide,/20260805\/d57788398d424f318a5d18610ee035db.html/);
+for(const [,link] of links){const body=await (await handler.fetch(new Request(origin+link),{})).text();assert.equal(body.includes('methodology.html#shanghai-appointments'),body.includes('Shanghai</span>'));}
+assert(html.includes('methodology.html#shanghai-appointments'));
+console.log('PASS: Shanghai guide official citation/date, SMS/language/eligibility caveats and Shanghai-only detail links.');
