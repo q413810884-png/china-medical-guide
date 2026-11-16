@@ -3,7 +3,9 @@ export function createHandler(assets,hospitals,renderInfoPage){
  const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com"};
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...security,'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
  const known=id=>hospitals.find(h=>h.id===id);
- const view=o=>({id:o.id,hospital:o.hospital,payment:o.payment,service:o.service,revision:o.revision,created:o.created,archived:!!o.archived,mode:'TEST ONLY — no money moved',sku:'test-research-sample',amountMinor:500,currency:'USD',testAmountOnly:true});
+ const expired=(o,now=Date.now())=>now>=Date.parse(o.created)+30*86400000;
+ const fingerprint=async(owner,key)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('test-delete-v1|'+owner+'|'+key))),b=>b.toString(16).padStart(2,'0')).join('');
+ const view=o=>({id:o.id,hospital:o.hospital,payment:o.payment,service:o.service,revision:o.revision,created:o.created,archived:!!o.archived,expiresAt:new Date(Date.parse(o.created)+30*86400000).toISOString(),retentionExpired:expired(o),mode:'TEST ONLY — no money moved',sku:'test-research-sample',amountMinor:500,currency:'USD',testAmountOnly:true});
  return {async fetch(req,env){try{
   const url=new URL(req.url),path=url.pathname;
   if(path==='/robots.txt')return new Response('User-agent: *\nDisallow: /\n',{headers:{...security,'Content-Type':'text/plain'}});
@@ -20,15 +22,27 @@ export function createHandler(assets,hospitals,renderInfoPage){
   if(!body||typeof body!=='object'||Array.isArray(body))return json({error:'Invalid request'},400);
   if(path==='/api/demo/orders'){
    if(Object.keys(body).some(k=>!['hospital','requestId'].includes(k))||!known(body.hospital)||typeof body.requestId!=='string'||! /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId))return json({error:'Select a listed hospital; no personal fields accepted'},400);
+   const marker=await fingerprint(owner,body.requestId);const deleted=await env.DB.prepare('SELECT fingerprint FROM deleted_test_requests WHERE fingerprint = ? AND expires_at > ?').bind(marker,new Date().toISOString()).first();if(deleted)return json({error:'This test request was deleted. Use a new request to create another order.'},410);
    const old=await env.DB.prepare('SELECT * FROM demo_orders WHERE owner = ? AND request_key = ?').bind(owner,body.requestId).first();if(old){if(old.hospital!==body.hospital)return json({error:'Retry key belongs to a different hospital selection'},409);return json({order:view(old)},200);}
    const o={id:crypto.randomUUID(),owner,hospital:body.hospital,payment:'unpaid',service:'not_started',revision:0,created:new Date().toISOString()};
-   const inserted=await env.DB.prepare('INSERT INTO demo_orders (id, owner, hospital, payment, service, revision, created, request_key, snapshot) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM demo_orders WHERE owner = ?) < 100 ON CONFLICT(owner, request_key) DO NOTHING').bind(o.id,owner,o.hospital,o.payment,o.service,o.revision,o.created,body.requestId,JSON.stringify(known(o.hospital)),owner).run();
+   const inserted=await env.DB.prepare('INSERT INTO demo_orders (id, owner, hospital, payment, service, revision, created, request_key, snapshot) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM demo_orders WHERE owner = ?) < 100 AND NOT EXISTS (SELECT 1 FROM deleted_test_requests WHERE fingerprint = ? AND expires_at > ?) ON CONFLICT(owner, request_key) DO NOTHING').bind(o.id,owner,o.hospital,o.payment,o.service,o.revision,o.created,body.requestId,JSON.stringify(known(o.hospital)),owner,marker,new Date().toISOString()).run();
    const stored=await env.DB.prepare('SELECT * FROM demo_orders WHERE owner = ? AND request_key = ?').bind(owner,body.requestId).first();if(!stored)return json({error:'Test-order limit reached'},429);if(stored.hospital!==body.hospital)return json({error:'Retry key belongs to a different hospital selection'},409);return json({order:view(stored)},inserted.meta.changes?201:200);
+  }
+  if(path==='/api/demo/delete'){
+   if(Object.keys(body).some(k=>!['id','revision','confirmation'].includes(k))||body.confirmation!=='DELETE_TEST_ORDER'||typeof body.id!=='string'||!Number.isInteger(body.revision))return json({error:'Explicit test-order deletion confirmation required'},400);
+   const o=await env.DB.prepare('SELECT * FROM demo_orders WHERE id = ? AND owner = ?').bind(body.id,owner).first();if(!o)return json({error:'Order not found or already deleted'},404);if(o.revision!==body.revision)return json({error:'Order changed; refresh and confirm deletion again'},409);
+   const marker=await fingerprint(owner,o.request_key||o.id),now=new Date(),expiry=new Date(now.getTime()+90*86400000).toISOString();
+   const result=await env.DB.batch([
+    env.DB.prepare('INSERT INTO deleted_test_requests (fingerprint, deleted_at, expires_at) SELECT ?, ?, ? FROM demo_orders WHERE id = ? AND owner = ? AND revision = ? ON CONFLICT(fingerprint) DO NOTHING').bind(marker,now.toISOString(),expiry,o.id,owner,o.revision),
+    env.DB.prepare('DELETE FROM demo_orders WHERE id = ? AND owner = ? AND revision = ?').bind(o.id,owner,o.revision)
+   ]);if(result[1].meta.changes!==1)return json({error:'Order changed; refresh and confirm deletion again'},409);
+   return json({deleted:true,receiptExpiresAt:expiry,notice:'Test order and source snapshot deleted. A pseudonymous retry-prevention fingerprint remains with a 90-day expiry target. Automatic physical cleanup is not enabled in this private preview. Existing downloads and platform logs are not erased.'});
   }
   if(path!=='/api/demo/transition')return json({error:'Not found'},404);
   if(Object.keys(body).some(k=>!['id','revision','action'].includes(k))||typeof body.id!=='string'||!Number.isInteger(body.revision))return json({error:'Invalid transition'},400);
   const o=await env.DB.prepare('SELECT * FROM demo_orders WHERE id = ? AND owner = ?').bind(body.id,owner).first();if(!o)return json({error:'Order not found'},404);
   if(o.revision!==body.revision)return json({error:'Order changed; refresh before continuing'},409);
+  if(expired(o)&&!['archive','restore'].includes(body.action))return json({error:'The 30-day test period expired. You may archive or permanently delete this test order; sample access has ended.'},410);
   if(body.action==='deliver_sample'&&!o.snapshot)return json({error:'No preserved sample source exists for this test order'},409);
   let payment=o.payment,service=o.service,archived=o.archived||0;
   if(body.action==='archive'&&!archived)archived=1;
