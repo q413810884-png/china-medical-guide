@@ -1,22 +1,15 @@
-# CareAtlas China
-Owner-private working prototype. Working name not trademark/domain cleared.
+# 中国医疗信息与对接 · China Medical Information & Liaison
+Owner-private working prototype; working name is not trademark/domain cleared.
 
-## Run
-Serve dist with any static server. No dependencies. Browser localStorage stores shortlist only; no patient data or accounts.
+## Source and build
+Edit `public/` for the directory and clearly labeled test UI, `worker/handler.mjs` for the server. Run `node scripts/build-worker.mjs` to embed assets in the Worker. `.openai/hosting.json` preserves the existing project and declares D1 `DB`. `dist/server/index.js` is generated; do not edit it. Do not use the old static dist root as the current app.
 
 ## Implemented
-Responsive English directory, city and text filters, six cited records, source detail dialogs, local shortlist, TXT comparison worksheet download, planning guide, proposed product contents. Explicit no-payments state and noindex.
+11 official-source-backed hospital records; search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
+Private `/demo.html` has authenticated TEST ONLY orders with a fixed USD 5 fixture, simulated payment/refund, sample report response and D1 persistence. No payment provider is connected. No hospital is contacted. No patient data/free-text fields are accepted. This is not a PayPal sandbox integration or purchased research delivery.
 
-## Not implemented / launch blockers
-Live checkout, signed webhook processing, server-side entitlements, purchased report storage/delivery, refunds, tax invoices, customer support identity, legal review, public SEO indexing, custom domain, automated weekly updates. Never enable payment for a static client-side content lock.
+## Verification
+Run `node tests/smoke.cjs`, `node tests/order-domain.cjs`, `node tests/server-demo.mjs`. Directory has actual desktop and 400-CSS-pixel browser checks. Local-development server demo has a real-browser full cycle using a clearly labeled synthetic identity and local SQLite, including actual sample download and reload persistence. Hosted D1 schema exists but cloud-browser signed-in test workflow is blocked on owner authentication; no hosted test orders have yet been created. Read QA.md for exact verification boundaries.
 
-## Data governance
-Each record has source URL, check date, scope and unknown-price handling. Current records based on official hospital/government sources checked by research agent on 2026-11-15. A single appointment price is not a hospital-wide or disease-treatment price. Source publication date unknown. Never auto-publish changed fees or visa requirements without review. Full source evidence and line-item price coverage remain a launch review requirement.
-
-## Commercial implementation plan
-1. Owner approves merchant entity, audience, scope, one-time product prices and refunds.
-2. Confirm payment processor explicitly permits this informational product and complete account verification. Keep health data out of checkout metadata.
-3. Implement backend checkout session and signature-verified idempotent webhooks; only successful paid events issue server-held entitlements.
-4. Authenticated report access, transaction email, receipt and refund revocation.
-5. Test duplicate events, failure/cancel, delayed payment, repeat download, refunds, and unauthorized access. Sandbox is not proof of live payments.
-6. Public launch only after content, privacy, medical-information boundaries and payment acceptance are reviewed.
+## Launch blockers
+Real merchant identity/provider approval, payment integration and signed webhooks, legal/privacy review, approved sale scope/prices/refunds, purchased-report quality assurance, receipts/support, public SEO/domain and weekly source-refresh activation. Do not equate the test workflow with live commercial readiness.
