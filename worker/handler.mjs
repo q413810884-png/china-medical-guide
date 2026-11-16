@@ -55,8 +55,37 @@ export function createHandler(assets,hospitals,renderInfoPage){
   else if(body.action==='simulate_refund'&&payment==='simulated_paid'){payment='simulated_refunded';service='access_revoked';}
   else return json({error:'Transition not permitted'},409);
 let report=null;
-  if(body.action==='deliver_sample') {const h=JSON.parse(o.snapshot);report=['TEST SAMPLE — NOT A PURCHASED REPORT','This is an automatically assembled demonstration, not completed paid research or hospital liaison.','No money moved. No hospital contacted. No medical advice.',h.name,h.city,'Source: '+h.source,'Source reviewed: '+h.checked+' (UTC)','Review date is not the price effective date. Reconfirm all fees and availability.',h.scope,h.note,h.reviewStatus||'Official webpage reviewed; no telephone confirmation.','Hospital response / appointment / clinical assessment: NOT obtained.','Remaining work: agree research scope, reconfirm sources and missing prices, human review, then approved delivery.'].join('\n');}
+  if(body.action==='deliver_sample') report=renderSampleReport(JSON.parse(o.snapshot));
   const changed=await env.DB.prepare('UPDATE demo_orders SET payment = ?, service = ?, archived = ?, revision = revision + 1 WHERE id = ? AND owner = ? AND revision = ?').bind(payment,service,archived,o.id,owner,o.revision).run();if(changed.meta.changes!==1)return json({error:'Order changed; refresh before continuing'},409);
   const updated={...o,payment,service,archived,revision:o.revision+1};  return json({order:view(updated),report});
  }catch{return json({error:'Test service unavailable; reload to inspect saved state before retrying.'},503)}}};
+}
+
+// Render from the immutable order snapshot, but evaluate age at download time.
+export function renderSampleReport(h, now=new Date()) {
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ const historical=Boolean(h.validOn&&day>h.validOn);
+ const age=(Date.parse(now.toISOString().slice(0,10)+'T00:00:00Z')-Date.parse(h.checked+'T00:00:00Z'))/86400000;
+ const freshness=Number.isFinite(age)?(age>7?'Review overdue. Reconfirm before use.':'Within the seven-day webpage-review window. This is not live confirmation.'):'Review date unavailable. Reconfirm before use.';
+ const lines=['TEST SAMPLE — NOT A PURCHASED REPORT',
+ 'This is an automatically assembled demonstration, not completed paid research or hospital liaison.',
+ 'No money moved. No hospital contacted. No medical advice.',
+ 'Snapshot contents are preserved from test-order creation; they are not refreshed by downloading.',
+ 'Status evaluated on '+day+' (China time). Recheck status if using this saved file later.',
+ '',h.name,h.city,h.service||'',
+ '', 'COST AND SCOPE',
+ (historical?'Historical example: ':'Published reference: ')+(h.price||'No verified price available'),
+ h.validOn?(historical?'Past appointment date '+h.validOn+'; not a current quote.':'Appointment-specific example for '+h.validOn+'; reconfirm availability.'):(h.priceLabel||'Treatment total not verified'),
+ h.scope,h.note,
+ '', 'SOURCE AND FRESHNESS',
+ 'Source: '+h.source,
+ 'Source reviewed: '+h.checked+' (UTC)',
+ freshness,
+ 'Review date is not the price effective date. Reconfirm all fees and availability.',
+ 'Publication date: '+(h.publishedDate||'not shown or captured')+'. Price effective date: '+(h.effectiveDate||'not established')+'.',
+ h.reviewStatus||'Official webpage reviewed; no telephone confirmation.'];
+ if(h.extraSource)lines.push('Additional source: '+h.extraSource);
+ if(h.contactInfo)lines.push('', 'SEPARATE APPOINTMENT GUIDE',h.contactInfo.text,'Source: '+h.contactInfo.source,'Published: '+h.contactInfo.published+'; reviewed: '+h.contactInfo.checked+' (UTC). This separate review does not refresh the price record above.');
+ lines.push('', 'NOT YET VERIFIED','Hospital response / appointment / clinical assessment: NOT obtained.','Remaining work: agree research scope, reconfirm sources and missing prices, human review, then approved delivery.','This sample cannot assess treatment suitability, guarantee admission, establish a full treatment estimate or determine travel eligibility.');
+ return lines.join('\n');
 }

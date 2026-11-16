@@ -1,7 +1,7 @@
 # Launch readiness — private prototype, 2026-11-16
 
 ## Implemented and independently executable
-- Eleven source-backed hospital pages, search/filter directory, local shortlist/worksheet, unsent liaison draft.
+- Twelve source-backed hospital pages, search/filter directory, local shortlist/worksheet, unsent liaison draft.
 - Server-rendered hospital detail pages and direct link index, unique title/description/canonical; private noindex/nofollow and robots disallow remain intentional.
 - Source policy and prototype privacy disclosures; price/deposit/date distinctions; historical price and overdue review labels.
 - Test-only backend with platform identity, D1, immutable source snapshots, create idempotency, revision checks, atomic quota, simulated states, recoverable archive and sample report response.
