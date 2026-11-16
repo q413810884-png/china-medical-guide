@@ -34,3 +34,7 @@ Audit: 2026-11-15 UTC. This is a review date, not a publication date.
 - Draft builder validates hospital and question allowlists; rejects unknowns and no selection, deduplicates selected question IDs. No free-text medical fields.
 - Added stale source-review label after seven UTC calendar days, explicitly not an auto-refresh claim.
 - Tests passed: existing behavior, source/date boundaries, allowed/rejected draft inputs, form validation, review, generated Blob filename/type, start-over. All are code/DOM-mock tests, not screenshots or real browser E2E.
+
+## 2026-11-16 source expansion
+Independently retrieved Shanghai UFH dental page and Shanghai hospital pricing link, Qianhai Taikang international guide (foreign inpatient section), PUMCH appointment guide and Guangzhou UFH checkup page. Added three hospital records (11 total). Shanghai amounts are undated reference list/average fees, not current offers. Shenzhen amounts are explicitly typed deposits, not treatment costs. Guangzhou bilingual claim is limited to laboratory reports. Contact telephone numbers were not called. PUMCH contact-guide publication/review dates are separate from older schedule price review. HKU Shenzhen timeout disclosure remains unchanged. Exports now retain source uncertainty, effective-date limitations and contact provenance.
+Syntax, DOM-mock smoke suite and pure-local order-domain suite pass. Simulator source remains outside dist and is not a deployed API, payment integration or actual PayPal sandbox. Real browser verification still pending at this source commit.
