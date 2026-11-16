@@ -27,3 +27,10 @@ Audit: 2026-11-15 UTC. This is a review date, not a publication date.
 - 8 records total. PUMCH dated fee automatically becomes historical after 2026-11-17 in Asia/Shanghai; this does not claim price changes, merely expiration of the dated example. Returned tabs refresh labels and close stale detail dialogs.
 - Additional tests cover expiry boundary including UTC-to-China-date conversion and the two new records.
 - Shenzhen remains explicitly not independently rechecked by direct retrieval; no new price validation claimed.
+
+## v4 safe request preparation
+- Browser/CUA discovery repeated: none available; no improvised browser installed.
+- Added explicit review step before local draft download; no backend submission.
+- Draft builder validates hospital and question allowlists; rejects unknowns and no selection, deduplicates selected question IDs. No free-text medical fields.
+- Added stale source-review label after seven UTC calendar days, explicitly not an auto-refresh claim.
+- Tests passed: existing behavior, source/date boundaries, allowed/rejected draft inputs, form validation, review, generated Blob filename/type, start-over. All are code/DOM-mock tests, not screenshots or real browser E2E.
