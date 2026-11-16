@@ -13,3 +13,7 @@ Run `node tests/smoke.cjs`, `node tests/order-domain.cjs`, `node tests/server-de
 
 ## Launch blockers
 Real merchant identity/provider approval, payment integration and signed webhooks, legal/privacy review, approved sale scope/prices/refunds, purchased-report quality assurance, receipts/support, public SEO/domain and weekly source-refresh activation. Do not equate the test workflow with live commercial readiness.
+
+## Editorial publication gate and weekly review preparation
+Every `node scripts/build-worker.mjs` now runs `scripts/content-audit.mjs` before writing build output. Missing provenance, duplicate/unsafe IDs, malformed or future review dates, non-HTTPS/credential-bearing source URLs, unqualified prices, prices on unretrieved sources and unlabelled deposits block the build. This validates structure, not truth: a human must still open and verify the official evidence.
+`node scripts/review-sources.mjs [previous-manifest.json]` prints a fresh offline review queue, and optional added/removed/changed-record comparison without fetching sources or changing dates. The generated `content/source-manifest.json` is tracked with each source commit and served at `/source-manifest.json` under the existing private Site policy. Its recursive deterministic SHA-256 fingerprints cover our hospital record snapshots, not source-page bytes. Recomputing/rebuilding is not source re-verification. Review overdue/unavailable/unknown-effective-date flags remain explicit rather than automatically approved. Run `node tests/content-audit.mjs` with the other six suites.

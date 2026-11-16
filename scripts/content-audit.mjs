@@ -1,0 +1,34 @@
+import {createHash} from 'node:crypto';
+const stable=value=>value&&typeof value==='object'?(Array.isArray(value)?value.map(stable):Object.fromEntries(Object.keys(value).sort().map(k=>[k,stable(value[k])]))):value;
+export const recordDigest=record=>createHash('sha256').update(JSON.stringify(stable(record))).digest('hex');
+const dateOK=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+const urlOK=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&!u.hash}catch{return false}};
+export function auditContent(records,now=new Date()){
+ const errors=[],seen=new Set(),day=now.toISOString().slice(0,10),chinaDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+ if(!Array.isArray(records)||!records.length)throw Error('Hospital records must be a nonempty array');
+ const entries=records.map(h=>{
+  const fail=m=>errors.push((h.id||'unknown')+': '+m);
+  if(!/^[a-z][a-z0-9-]*$/.test(h.id)||seen.has(h.id))fail('missing, unsafe or duplicate ID');seen.add(h.id);
+  for(const key of ['name','city','service','sourceName','scope','note'])if(typeof h[key]!=='string'||!h[key].trim())fail('missing '+key);
+  for(const key of ['source','extraSource'])if((key==='source'||h[key])&&!urlOK(h[key]))fail('invalid HTTPS source: '+key);
+  for(const key of ['checked','validOn','publishedDate','effectiveDate'])if((key==='checked'||h[key])&&!dateOK(h[key]))fail('invalid date: '+key);
+  if(h.checked>day)fail('review date is in the future');
+  if(!['retrieved','unavailable'].includes(h.retrievalStatus))fail('explicit retrieval status required');
+  if(h.price!==null&&h.price!==undefined){if(typeof h.price!=='string'||!h.price.trim())fail('invalid price');if(h.retrievalStatus!=='retrieved')fail('price needs retrieved source');if(!h.validOn&&!h.priceLabel)fail('price needs dated scope or qualification');}
+  if(h.priceType==='deposit'&&!/deposit/i.test(h.priceLabel||''))fail('deposit must be labelled');
+  if(h.contactInfo){const c=h.contactInfo;if(!urlOK(c.source)||!dateOK(c.checked)||!dateOK(c.published)||!c.text)fail('invalid separate contact provenance');if(c.checked>day)fail('contact review date is in the future');}
+  const flags=[];
+  if(h.retrievalStatus==='unavailable')flags.push('source_retrieval_unresolved');
+  if((Date.parse(day)-Date.parse(h.checked))/86400000>7)flags.push('review_overdue');
+  if(h.validOn&&chinaDay>h.validOn)flags.push('dated_price_historical');
+  if(h.price&&!h.effectiveDate&&!h.validOn)flags.push('price_effective_date_unknown');
+  if(!h.price)flags.push('no_verified_price');
+  return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
+ });
+ return {schemaVersion:1,generatedAtUTC:now.toISOString(),scope:'Hospital record snapshots only; not a capture/hash of source webpages. Other editorial guides are outside this manifest.',limitations:'Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.',errors,records:entries,reviewQueue:entries.filter(e=>e.flags.length).map(e=>({id:e.id,flags:e.flags}))};
+}
+export function compareManifests(previous,current){
+ const old=new Map((previous.records||[]).map(r=>[r.id,r]));
+ const changes=current.records.flatMap(r=>{const prior=old.get(r.id);old.delete(r.id);return !prior?[{id:r.id,change:'added'}]:prior.sha256!==r.sha256?[{id:r.id,change:'record_changed',previousSHA256:prior.sha256,currentSHA256:r.sha256}]:[]});
+ return changes.concat([...old.keys()].map(id=>({id,change:'removed'})));
+}

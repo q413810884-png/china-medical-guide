@@ -13,3 +13,5 @@ assert.match(guide,/20260805\/d57788398d424f318a5d18610ee035db.html/);
 for(const [,link] of links){const body=await (await handler.fetch(new Request(origin+link),{})).text();assert.equal(body.includes('methodology.html#shanghai-appointments'),body.includes('Shanghai</span>'));}
 assert(html.includes('methodology.html#shanghai-appointments'));
 console.log('PASS: Shanghai guide official citation/date, SMS/language/eligibility caveats and Shanghai-only detail links.');
+const manifestResponse=await handler.fetch(new Request(origin+'/source-manifest.json'),{});assert.equal(manifestResponse.status,200);assert.equal(manifestResponse.headers.get('X-Robots-Tag'),'noindex, nofollow');const manifest=await manifestResponse.json();assert.equal(manifest.records.length,12);assert.deepEqual(manifest.errors,[]);assert(manifest.records.every(r=>/^[a-f0-9]{64}$/.test(r.sha256)));assert(guide.includes('/source-manifest.json'));assert(manifest.records.find(r=>r.id==='qhtk').secondarySource.includes('/176587/'));
+console.log('PASS: private source-manifest route, 12 fingerprints and source-review queue.');

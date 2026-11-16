@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUTC": "2026-11-16T02:53:32.274Z",
+  "scope": "Hospital record snapshots only; not a capture/hash of source webpages. Other editorial guides are outside this manifest.",
+  "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
+  "errors": [],
+  "records": [
+    {
+      "id": "pumch",
+      "name": "Peking Union Medical College Hospital",
+      "sha256": "108aa7a5ba5e4ef8c74b7c2ae5189db7271ca8f712ef03a840b3a83c48d4fcdf",
+      "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
+      "reviewedUTC": "2026-11-15",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": "2026-11-17",
+      "secondarySource": null,
+      "contactSource": {
+        "url": "https://www.pumch.cn/department_ims/detail/45221.html",
+        "reviewedUTC": "2026-11-16",
+        "published": "2026-04-07"
+      },
+      "flags": []
+    },
+    {
+      "id": "huashan",
+      "name": "Huashan Hospital",
+      "sha256": "6bf9e2b0743204127e9739199296ac7f23d6727da315cd831e512faa59351bbc",
+      "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "reviewedUTC": "2026-11-15",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "zhongshan",
+      "name": "Zhongshan Hospital",
+      "sha256": "164df86a53a4d13c8aa398975bbc77a77beb95e2660e4611ebccbe6a2b7bb1ac",
+      "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "reviewedUTC": "2026-11-15",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "ruijin",
+      "name": "Ruijin Hospital",
+      "sha256": "a0998c00ef7ebf85645fcc61c49310a9c2e7d0d5674871b067b404c1d9172b53",
+      "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "reviewedUTC": "2026-11-15",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "sysucc",
+      "name": "Sun Yat-sen University Cancer Center",
+      "sha256": "887490ff37f66c1936511193f1606fc1d63ed5308dc5494525261aeff0e06b02",
+      "source": "https://english.sysucc.org.cn/index_24.aspx",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "hku",
+      "name": "The University of Hong Kong–Shenzhen Hospital",
+      "sha256": "f9867b4b5994041dd5b58b56fe0cad511d5911dc5d24e74a2fcf1304b0457547",
+      "source": "https://www.hku-szh.org/xgdxszyy/jyzn/ybwj/sfbz/",
+      "reviewedUTC": "2026-11-15",
+      "retrievalStatus": "unavailable",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.hku-szh.org/xgdxszyy/ftlstd/sfbz/",
+      "contactSource": null,
+      "flags": [
+        "source_retrieval_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "pkuph",
+      "name": "Peking University People's Hospital",
+      "sha256": "d695c71d8c3769767a88cfe3d05990139119797fb053ccf072aa37e5e87682f9",
+      "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+      "reviewedUTC": "2026-11-15",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "contactSource": null,
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "friendship",
+      "name": "Beijing Friendship Hospital — International Medical Center",
+      "sha256": "922098f315e2f079fc83c24bcfe23a481997dfc36605da3acaabd29c4e94df8f",
+      "source": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
+      "reviewedUTC": "2026-11-15",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "shufh",
+      "name": "Shanghai United Family Hospital",
+      "sha256": "0606999470f9c505242997dde86bb9b4bb02279a0f82d9a5691af1ac29c407ae",
+      "source": "https://psh.ufh.com.cn/en/dental/",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://shanghai.ufh.com.cn/?lang=en",
+      "contactSource": null,
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "qhtk",
+      "name": "Shenzhen Qianhai Taikang Hospital — International Medical Center",
+      "sha256": "b367b84c916f793f4ed6b6cfa444a2c607fec4facad2f5aa07fcbe93acf87272",
+      "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.szqhtkyy.com/szqh/176587/index.html",
+      "contactSource": null,
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "gzufh",
+      "name": "Guangzhou United Family Hospital",
+      "sha256": "9fd8478e4f25bb9469fd7ef8f8f08b51b9b8c8f67e616f85ad72a4d99b4fd099",
+      "source": "https://guangzhou.ufh.com.cn/department_city/健康体检中心",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "pkuih",
+      "name": "Peking University International Hospital",
+      "sha256": "8fab1658d8d947df11285da61ad9681b7097942cb01a79e6b2a2d189a6cdb3fd",
+      "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    }
+  ],
+  "reviewQueue": [
+    {
+      "id": "huashan",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "zhongshan",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "ruijin",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "sysucc",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "hku",
+      "flags": [
+        "source_retrieval_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "pkuph",
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "friendship",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "shufh",
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "qhtk",
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "gzufh",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "pkuih",
+      "flags": [
+        "no_verified_price"
+      ]
+    }
+  ]
+}
