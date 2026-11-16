@@ -138,3 +138,12 @@ Sites 环境变量只读检查显示 revision=0、配置键列表为空。代码
 - 本地 Chromium，127.0.0.1:4173：1440px 与 400px，组合筛选、中文搜索、保存/刷新、实际下载文件、重置、详情跳转和横向溢出断言完成；截图人工读取。证据 .local-demo/specialty-browser.log 和 .local-demo/qa-specialties/。下载内容实读含年份、区域、官方来源及适用限制。
 - 浏览器仅见 favicon.ico 404；现有站点图标缺失，未影响本轮交互。Node 实验性 SQLite 和生成 Worker 模块类型提示仍在，不是业务成功证据。
 - NOT_RUN：原生 iOS/Android；本轮托管认证和订单写读；抖音 UI 视频学习与视觉改版。NOT_PROVEN：真实医院接诊、收费和付费交付。未部署，未改权限，未对外联系；本轮浏览器未创建订单。
+
+
+## 2026-11-16 儿童医院与预约导航增量
+
+- BEFORE: abf1634，干净工作区；备份 .local-demo/baselines/before-pediatrics-abf1634.tar。保留全部原记录，新增 4 条。未改认证、数据库迁移或支付流程。
+- npm test 八套测试退出 0，.local-demo/children-test.log。新增城市/专科数量、儿童中文查询、官方链接安全及日期校验、失败来源队列、缺失价格和押金分类断言。
+- 本地 Chromium 1440px/400px：四城各 1 条儿科、中文搜索共 4 条、详情导航、窄屏无横向溢出。截图已读。广州妇儿官方按钮确实打开新标签并到达 ihis.gzfezx.com；没有提交表单。证据 .local-demo/children-browser.log 与 .local-demo/qa-children/。
+- NOT_RUN：小程序／APP 唤起、外国护照与监护人注册、真实挂号、签到／排队查询、原生手机。儿童门诊分级费用和治疗费用仍 NOT_PROVEN；没有把旧价或第三方价格补成当前报价。
+- 上海儿科指南取回 HTTP 420；深圳政府儿童医院页两种路径均超时；广州医生列表显示非当前日期，不作为实时号源。这些限制保留在对应记录。当前线上没有部署本轮修改，访问权限不变。

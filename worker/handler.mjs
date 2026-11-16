@@ -85,6 +85,7 @@ export function renderSampleReport(h, now=new Date()) {
  'Publication date: '+(h.publishedDate||'not shown or captured')+'. Price effective date: '+(h.effectiveDate||'not established')+'.',
  h.reviewStatus||'Official webpage reviewed; no telephone confirmation.'];
  for(const x of h.specialties||[])lines.push('', 'HISTORICAL SPECIALTY EVIDENCE', x.label+' / '+x.labelZh+': '+x.year+' '+x.region+' reputation #'+x.rank, x.scope, 'Source: '+x.source, 'Reviewed: '+x.checked+' (UTC). '+((Date.parse(now.toISOString().slice(0,10))-Date.parse(x.checked))/86400000>7?'Specialty review overdue.':'Recheck within seven days.'));
+ if(h.bookingInfo)lines.push('', 'OFFICIAL BOOKING GUIDE — NOT AN INTEGRATION',h.bookingInfo.source,h.bookingInfo.instructions,'Guide reviewed '+h.bookingInfo.checked+' (UTC); '+h.bookingInfo.status+'. No booking or queue tracking tested.');
  if(h.extraSource)lines.push('Additional source: '+h.extraSource);
  if(h.contactInfo)lines.push('', 'SEPARATE APPOINTMENT GUIDE',h.contactInfo.text,'Source: '+h.contactInfo.source,'Published: '+h.contactInfo.published+'; reviewed: '+h.contactInfo.checked+' (UTC). This separate review does not refresh the price record above.');
  lines.push('', 'NOT YET VERIFIED','Hospital response / appointment / clinical assessment: NOT obtained.','Remaining work: agree research scope, reconfirm sources and missing prices, human review, then approved delivery.','This sample cannot assess treatment suitability, guarantee admission, establish a full treatment estimate or determine travel eligibility.');

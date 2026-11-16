@@ -5,7 +5,7 @@ Working prototype. Sites access was public when checked on 2026-11-16. Working n
 Edit `public/` for the directory and clearly labeled test UI, `worker/handler.mjs` for the server. Run `node scripts/build-worker.mjs` to embed assets in the Worker. `.openai/hosting.json` preserves the existing project and declares D1 `DB`. `dist/server/index.js` is generated; do not edit it. Do not use the old static dist root as the current app.
 
 ## Implemented
-16 official-source-backed hospital records; search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
+20 hospital records with official-source references (including unresolved retrievals); search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
 The `/demo.html` page has authenticated TEST ONLY orders with a fixed USD 5 fixture, simulated payment/refund, sample report response and D1 persistence. No payment provider is connected. No hospital is contacted. No patient data/free-text fields are accepted. Users may explicitly confirm per-order deletion; sample access expires after 30 days. Minimal pseudonymous deletion receipts have a 90-day expiry target, with automatic physical cleanup still disabled. This is not a PayPal sandbox integration or purchased research delivery.
 
 ## Verification
@@ -28,7 +28,7 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 
 在此 checkout 下使用 Node 22 运行 `node scripts/build-worker.mjs`，运行 `npm test` 执行构建及八套自动测试。预览运行 `npm run dev`，在浏览器打开 `http://127.0.0.1:4173/`。
 
-1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对 16 条医院记录及两条指引。
+1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对 20 条医院记录及两条指引。
 2. 将浏览器调整为约 400 CSS px。选择医院及行政问题，预览并下载请求草稿；确认每条所选问题都有待核实状态、答案、证据、日期及剩余疑问字段。用合成内容填写操作员工作表即可演练人工交付；草稿和工作表均留在本地。
 3. 打开 `/demo.html`，创建合成测试订单，模拟付款、生成并下载样本，刷新检查持久化，模拟退款后检查下载入口撤回。测试数据保存在此 checkout 的 .local-demo 中。
 
@@ -45,3 +45,14 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 专科事实来自复旦大学医院管理研究所 2023 年专科声誉原表：https://fdygs.q-health.cn/news2023-1.aspx ；深圳三院使用华南区域表：https://fdygs.q-health.cn/news2023-1-41.aspx 。这是有意选取的历史背景，不声称最新榜单；不推断治疗结果或任何院区的实际接诊。行政信息另取医院／政府来源。天坛政府服务页重复取回失败，列入 secondary_source_unresolved；深圳三院开诊公告不当作当前接诊确认。
 
 验收示例：选择 Ophthalmology + Guangzhou，搜索“眼科”，收藏并下载；选择 Infectious diseases + Shenzhen，确认详情标注 South China 而不是全国名次。七天复核队列独立检查专科来源，不改写原价格日期。未实现的专科、医生、院区和当前接诊信息保持待核实，目录覆盖并不完整。
+
+
+### 儿童医院、数量与官方预约入口（2026-11-16，取代上节数量）
+
+当前 20 家：北京 6、上海 6、广州 4、深圳 4；新增北京儿童医院、复旦大学附属儿科医院、广州市妇女儿童医疗中心、深圳市儿童医院。Pediatrics 筛选有 4 条，城市和专科数量均由当前数据计算；专科可重叠，不能相加当医院总数。儿童医院分类不等于专科实力排名；其中 3 家另有 2023 小儿内科声誉证据，深圳儿童医院未填造排名。
+
+8 家详情页有独立官方预约指引入口，其余明确待核实。链接使用已找到的官方 HTTPS 页面，不构造小程序 scheme、appId 或第三方黄牛链接。儿童与监护人信息只在医院验证过的系统处理。广州妇儿预约网页在真实浏览器成功打开，但不证明小程序唤起、海外证件注册、实际挂号、签到或排队成功。北京儿童医院的 APP／服务号名称来自 2023 政府指南；上海儿科与深圳儿童官方指引本次直接取回失败，保留失败标记和官方链接。
+
+费用分开显示门诊参考、项目单价、押金与未核实治疗总额。已有具来源的金额继续使用原记录和核实日期；没有新增编造的儿童专家／主任价格。医生职称、普通/特需/国际门诊、院区及出诊日期必须同时匹配，才能填具体挂号价格。现有价格覆盖 PARTIAL，儿童医院当前分级挂号费和治疗项目费用仍待取得官方证据。预约和费用元数据纳入构建检查、快照指纹及独立过期队列。
+
+本轮验收：筛选 Pediatrics，再逐个选四城，每城应有 1 条；搜“儿童”应有 4 条；打开广州妇儿详情的 Official booking channels，外链应进入 ihis.gzfezx.com。只检查页面和导航，不提交预约或个人信息。

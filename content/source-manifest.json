@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-16T09:31:30.834Z",
+  "generatedAtUTC": "2026-11-16T09:40:12.035Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -8,7 +8,7 @@
     {
       "id": "pumch",
       "name": "Peking Union Medical College Hospital",
-      "sha256": "5e5b31c1e24b087a99c6cab27ca9561fc13722803e35ca33081069f78db53593",
+      "sha256": "07439d81e65034310f273668c412c21b611b245a16a4c702fcf7189447ee31c2",
       "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "retrieved",
@@ -29,6 +29,26 @@
           "sourceName": "Fudan Hospital Management Institute · specialty reputation",
           "checked": "2026-11-16",
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official appointment guide",
+        "source": "https://www.pumch.cn/department_ims/detail/45221.html",
+        "instructions": "Use the hospital’s own channels. Foreign-patient phone line and its hours are documented separately below. This link is a guide, not a reserved slot.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Named specialist visit; doctor title not separately verified",
+          "value": "CNY 900",
+          "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
+          "checked": "2026-11-15",
+          "effectiveDate": "2026-11-17",
+          "scope": "One listed consultation: Dr Zhang Taiping, General Surgery, West Campus International Medical Services, 17 Nov 2026. Not a general hospital fee or treatment total."
         }
       ],
       "contactSource": {
@@ -64,6 +84,9 @@
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
         }
       ],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -95,6 +118,9 @@
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
         }
       ],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -126,6 +152,9 @@
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
         }
       ],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -157,6 +186,9 @@
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
         }
       ],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -179,6 +211,9 @@
       "secondarySource": "https://www.hku-szh.org/xgdxszyy/ftlstd/sfbz/",
       "secondaryReview": null,
       "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "latest_review_unresolved",
@@ -189,7 +224,7 @@
     {
       "id": "pkuph",
       "name": "Peking University People's Hospital",
-      "sha256": "f8800557b46e5d372094bd423dcab41ff179f909eb76e52d276a5769e314f00c",
+      "sha256": "f6a3d2eca7135008866a6e6999e598d7b5f8ed770f51ba42d5370d3147c8abdc",
       "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -210,6 +245,19 @@
           "sourceName": "Fudan Hospital Management Institute · specialty reputation",
           "checked": "2026-11-16",
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
+        }
+      ],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Expert visit range; not a chief-physician tariff",
+          "value": "CNY 1,000–4,000 / expert visit",
+          "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "scope": "Expert consultation: CNY 1,000–4,000 per visit. Inpatient ward: CNY 1,000–1,500 per day. Examination and treatment charges are additional. Published references, not a current-price guarantee or total treatment estimate."
         }
       ],
       "contactSource": null,
@@ -243,6 +291,9 @@
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
         }
       ],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -251,7 +302,7 @@
     {
       "id": "shufh",
       "name": "Shanghai United Family Hospital",
-      "sha256": "6e3b5862abe218c8044ad87270252d96090fa9b457f84b3553279a112a656a02",
+      "sha256": "dcce47ac1912d453b628a92900945c27b14441b0718b1765872253b005174c9b",
       "source": "https://psh.ufh.com.cn/en/dental/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -265,6 +316,19 @@
       "secondarySource": "https://shanghai.ufh.com.cn/?lang=en",
       "secondaryReview": null,
       "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [
+        {
+          "kind": "procedure",
+          "label": "Adult dental cleaning reference; latest retrieval unresolved",
+          "value": "CNY 680–1,155 / adult cleaning",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "scope": "Adult teeth cleaning: CNY 680–1,155; child cleaning: CNY 435. Fluoride: adult CNY 235, child CNY 225. Dental X-ray: CNY 200–900. These are reference average fees/list prices, may change, exclude potential discounts and are not a complete treatment-plan price."
+        }
+      ],
       "contactSource": null,
       "flags": [
         "latest_review_unresolved",
@@ -274,7 +338,7 @@
     {
       "id": "qhtk",
       "name": "Shenzhen Qianhai Taikang Hospital — International Medical Center",
-      "sha256": "b367b84c916f793f4ed6b6cfa444a2c607fec4facad2f5aa07fcbe93acf87272",
+      "sha256": "2ecc87b4494969f86119fe5d5b90cb1cb01a459a6aed1dfda3f3c4126788cc29",
       "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -285,6 +349,19 @@
       "secondarySource": "https://www.szqhtkyy.com/szqh/176587/index.html",
       "secondaryReview": null,
       "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [
+        {
+          "kind": "deposit",
+          "label": "Inpatient deposit, not consultation or treatment price",
+          "value": "Deposit: A17 CNY 15,000 / A18 CNY 50,000",
+          "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "scope": "The foreign-patient inpatient pathway lists a deposit of CNY 15,000 for ward A17 or CNY 50,000 for ward A18. This is an advance deposit, not a daily ward fee or a treatment estimate. Final settlement may require extra payment or return a surplus. Effective date not published; reconfirm current requirements."
+        }
+      ],
       "contactSource": null,
       "flags": [
         "price_effective_date_unknown"
@@ -304,6 +381,9 @@
       "secondarySource": null,
       "secondaryReview": null,
       "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -312,7 +392,7 @@
     {
       "id": "pkuih",
       "name": "Peking University International Hospital",
-      "sha256": "8fab1658d8d947df11285da61ad9681b7097942cb01a79e6b2a2d189a6cdb3fd",
+      "sha256": "df492a9f992a3243ed451830e9ae776534211ce49b4ea01dbc5008361392598b",
       "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -323,6 +403,16 @@
       "secondarySource": null,
       "secondaryReview": null,
       "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official appointment request guide",
+        "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
+        "instructions": "Follow the hospital’s request process. Acknowledgment is not an Appointment Confirmation Letter.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -357,6 +447,9 @@
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
         }
       ],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "secondary_source_unresolved",
@@ -366,7 +459,7 @@
     {
       "id": "eent",
       "name": "Eye & ENT Hospital of Fudan University",
-      "sha256": "e15a673a448de2e44a0af24dfdf0b8d30d8751d08af3990809548ec99cf42d03",
+      "sha256": "08ffc51106047807241b6439dc3a7aecbfb9758179004345e2e665c7ebf56dd1",
       "source": "https://english.shanghai.gov.cn/en-FindaHospital/20261116/4f5ea57c696046eca791b8186a189128.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -400,6 +493,16 @@
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
         }
       ],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Government contact and campus guide",
+        "source": "https://english.shanghai.gov.cn/en-FindaHospital/20261116/4f5ea57c696046eca791b8186a189128.html",
+        "instructions": "Use the listed hospital contact to confirm clinic, campus, channel and language support. No verified one-click mini-program link.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -408,7 +511,7 @@
     {
       "id": "zoc",
       "name": "Zhongshan Ophthalmic Center, Sun Yat-sen University",
-      "sha256": "edc35c0b714e2182ecd10cda6d2cb6bc51c8626754753726438b43f3ca059e31",
+      "sha256": "a203d42e3ce00f1547b10597893de0d9e88420560eb093a02b8df759f76998a8",
       "source": "https://www.gzzoc.org.cn/gjylmz",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -431,6 +534,16 @@
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
         }
       ],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official International Eye Care guide",
+        "source": "https://www.gzzoc.org.cn/gjylmz",
+        "instructions": "The hospital lists phone/email requests. Confirm campus and acceptance directly; this is not an instant web booking.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
       "contactSource": null,
       "flags": [
         "no_verified_price"
@@ -462,8 +575,175 @@
           "scope": "Historical institution-level reputation, not treatment outcomes, current ranking, individual suitability or confirmation of access at any campus."
         }
       ],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
       "contactSource": null,
       "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "bch",
+      "name": "Beijing Children's Hospital",
+      "sha256": "2c0fbe9400b6fbab8be78cf2d056141ac3502ba3ccecbcb0d7a35e936bb068e9",
+      "source": "https://kfqgw.beijing.gov.cn/zwgkkfq/zfxxgk/fdzdgknr/zdmsxx/ylws/202303/t20230330_4219708.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": "2023-03-30",
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Pediatrics",
+          "labelZh": "小儿内科",
+          "rank": 2,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical pediatric-medicine reputation only; not pediatric surgery, current outcomes or campus access."
+        }
+      ],
+      "serviceCategories": [
+        "Pediatrics"
+      ],
+      "bookingSource": {
+        "label": "Official APP / WeChat instructions",
+        "source": "https://kfqgw.beijing.gov.cn/zwgkkfq/zfxxgk/fdzdgknr/zdmsxx/ylws/202303/t20230330_4219708.html",
+        "instructions": "Beijing Children’s Hospital APP / 北京儿童医院; WeChat / 北京儿童医院服务号. Follow the government instructions and verify the account operator. No verified app-launch URL is available here.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "chfu",
+      "name": "Children’s Hospital of Fudan University",
+      "sha256": "b91111c77dd3b11e0509da58506afdbc01322ae51a98253919a63d4e07d01ced",
+      "source": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "unavailable",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Pediatrics",
+          "labelZh": "小儿内科",
+          "rank": 1,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical pediatric-medicine reputation only; not pediatric surgery, current outcomes or campus access."
+        }
+      ],
+      "serviceCategories": [
+        "Pediatrics"
+      ],
+      "bookingSource": {
+        "label": "Official overseas-patient guide",
+        "source": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
+        "instructions": "Hospital guide for overseas appointment requests. Direct retrieval failed; confirm all instructions on the official page before sending anything.",
+        "checked": "2026-11-16",
+        "status": "unavailable",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
+      "contactSource": null,
+      "flags": [
+        "booking_source_unresolved",
+        "source_retrieval_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "gzwch",
+      "name": "Guangzhou Women and Children’s Medical Center",
+      "sha256": "a5ab2617c6b68b14740b45c8a9994e49451eadbd1367bf733fd63dbbf41d5e07",
+      "source": "https://ihis.gzfezx.com/fyfwh-web/public/category_7.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [
+        {
+          "label": "Pediatrics",
+          "labelZh": "小儿内科",
+          "rank": 7,
+          "year": 2023,
+          "region": "National",
+          "source": "https://fdygs.q-health.cn/news2023-1.aspx",
+          "sourceName": "Fudan Hospital Management Institute · specialty reputation",
+          "checked": "2026-11-16",
+          "scope": "Historical pediatric-medicine reputation only; not pediatric surgery, current outcomes or campus access."
+        }
+      ],
+      "serviceCategories": [
+        "Pediatrics"
+      ],
+      "bookingSource": {
+        "label": "Open official appointment portal",
+        "source": "https://ihis.gzfezx.com/fyfwh-web/public/category_7.html",
+        "instructions": "Select the appropriate hospital campus and clinic in the hospital portal. Listing retrieved, but live slots, passport/guardian registration and completion of booking were not tested.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
+      "contactSource": null,
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "szch",
+      "name": "Shenzhen Children’s Hospital",
+      "sha256": "343dd61c6d1a413d7cd7a0708617caafa305a33cd973e6a4fdbcd7b3f555c8af",
+      "source": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "unavailable",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Pediatrics"
+      ],
+      "bookingSource": {
+        "label": "Government WeChat booking instructions",
+        "source": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
+        "instructions": "Indexed account name: 深圳市儿童医院. Indexed menu: 智慧医院 / 就诊服务 → 预约挂号. Current menu unverified because direct retrieval failed.",
+        "checked": "2026-11-16",
+        "status": "unavailable",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
+      "contactSource": null,
+      "flags": [
+        "booking_source_unresolved",
+        "source_retrieval_unresolved",
         "no_verified_price"
       ]
     }
@@ -586,6 +866,34 @@
     {
       "id": "szthird",
       "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "bch",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "chfu",
+      "flags": [
+        "booking_source_unresolved",
+        "source_retrieval_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "gzwch",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "szch",
+      "flags": [
+        "booking_source_unresolved",
+        "source_retrieval_unresolved",
         "no_verified_price"
       ]
     },

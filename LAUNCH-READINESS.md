@@ -1,7 +1,7 @@
 # Launch readiness — working prototype, 2026-11-16
 
 ## Implemented and independently executable
-- Sixteen source-backed hospital pages, search/filter directory, local shortlist/worksheet, unsent liaison draft.
+- Twenty hospital pages with official-source references, search/filter directory, local shortlist/worksheet, unsent liaison draft.
 - Server-rendered hospital detail pages and direct link index, unique title/description/canonical; noindex/nofollow and robots disallow remain in the application.
 - Source policy and prototype privacy disclosures; price/deposit/date distinctions; historical price and overdue review labels.
 - Test-only backend with platform identity, D1, immutable source snapshots, create idempotency, revision checks, atomic quota, simulated states, recoverable archive and sample report response.
@@ -55,3 +55,6 @@ No patient health or identity documents are requested. Test records retain Site 
 医院目录已本地扩为 16 家，增加城市与专科组合查询、中文搜索以及有年份/区域/来源的专科背景。功能测试证据见 QA，线上仍是此前版本。更多专科、院区和实际国际患者路径仍需逐项核实，不以数量代替信息可用性。
 
 用户指定后续 UI 参考：抖音号 **594427972**。顺序明确为先完善、验证功能，再确认该账号、实际学习可访问的视频并应用于网站。尚未确认账号身份或观看视频，不得声称已学习；当前只做新增筛选控件必要的响应式适配，没有开展视觉改版。最终审美需要用户验收，发布和访问范围仍待授权。登录、支付、人工业务交付等原阻碍不因目录增量而消失。
+
+
+最新医院范围已增至 20 家，四城均有儿童医院分类入口；11 个专科分类（含 Pediatrics），并显示收录数量。已实现官方预约网页／指引跳转，尚未实现医院接口集成、APP／小程序可靠唤起或实时号源／排队。价格结构已分清，儿童专家／主任费及治疗费用尚无足够官方证据。继续优先核实逐院收费与适用门诊，不将当前目录发布成完整医疗价格库。UI 学习顺序及抖音号 594427972 保持不变。

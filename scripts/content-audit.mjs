@@ -18,6 +18,10 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.priceType==='deposit'&&!/deposit/i.test(h.priceLabel||''))fail('deposit must be labelled');
   if(h.contactInfo){const c=h.contactInfo;if(!urlOK(c.source)||!dateOK(c.checked)||!dateOK(c.published)||!c.text)fail('invalid separate contact provenance');if(c.checked>day)fail('contact review date is in the future');}
   if(h.secondaryReview&&(!urlOK(h.extraSource)||!dateOK(h.secondaryReview.checked)||h.secondaryReview.checked>day||h.secondaryReview.status!=='unavailable'))fail('invalid secondary review');
+  if(h.categoryTags&&(!Array.isArray(h.categoryTags)||h.categoryTags.some(v=>typeof v!=='string'||!v.trim())))fail('invalid service categories');
+  if(h.bookingInfo){const b=h.bookingInfo;if(!urlOK(b.source)||!dateOK(b.checked)||b.checked>day||!b.label||!b.instructions||!['retrieved','unavailable'].includes(b.status)||b.verification!=='guide_only')fail('invalid booking provenance');}
+  if(h.feeItems&&!Array.isArray(h.feeItems))fail('invalid fee items');
+  for(const f of Array.isArray(h.feeItems)?h.feeItems:[]){if(!['consultation','procedure','deposit'].includes(f.kind)||![f.label,f.value,f.scope].every(v=>typeof v==='string'&&v.trim())||!urlOK(f.source)||!dateOK(f.checked)||f.checked>day||(f.effectiveDate!==null&&!dateOK(f.effectiveDate)))fail('invalid fee provenance');if(h.retrievalStatus!=='retrieved')fail('fee item requires retrieved source');}
   const specialtySeen=new Set();
   if(h.specialties!==undefined&&!Array.isArray(h.specialties))fail('specialties must be an array');
   for(const x of Array.isArray(h.specialties)?h.specialties:[]){
@@ -29,6 +33,9 @@ export function auditContent(records,now=new Date(),guides=[]){
    if(!['National','South China'].includes(x.region)||!Number.isInteger(x.rank)||x.rank<1||x.rank>(x.region==='National'?10:5))fail('invalid specialty region/rank');
   }
   const flags=[];
+  if(h.bookingInfo?.status==='unavailable')flags.push('booking_source_unresolved');
+  if(h.bookingInfo&&(Date.parse(day)-Date.parse(h.bookingInfo.checked))/86400000>7)flags.push('booking_review_overdue');
+  if(h.feeItems?.some(x=>(Date.parse(day)-Date.parse(x.checked))/86400000>7))flags.push('fee_item_review_overdue');
   if(h.secondaryReview)flags.push('secondary_source_unresolved');
   if(h.specialties?.some(x=>(Date.parse(day)-Date.parse(x.checked))/86400000>7))flags.push('specialty_review_overdue');
   if(h.lastReviewAttempt){
@@ -42,7 +49,7 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.price&&!h.effectiveDate&&!h.validOn)flags.push('price_effective_date_unknown');
   if(!h.price)flags.push('no_verified_price');
   if(h.contactInfo && (Date.parse(day)-Date.parse(h.contactInfo.checked))/86400000>7) flags.push('contact_review_overdue');
-  return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,lastReviewAttempt:h.lastReviewAttempt||null,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,secondaryReview:h.secondaryReview||null,specialtySources:h.specialties||[],contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
+  return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,lastReviewAttempt:h.lastReviewAttempt||null,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,secondaryReview:h.secondaryReview||null,specialtySources:h.specialties||[],serviceCategories:h.categoryTags||[],bookingSource:h.bookingInfo||null,feeItems:h.feeItems||[],contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
  });
  const guideEntries = guides.map(guide => {
   const {id, name, source, scope, checked, publishedDate, pendingConfirmation} = guide;
