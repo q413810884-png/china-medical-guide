@@ -20,18 +20,33 @@ const publicURL = value => {
   } catch { return false; }
 };
 function fail(message) { throw new Error(message); }
+let localDatabase;
+async function localOrder(id, requirePayment = false) {
+  const {DatabaseSync} = await import('node:sqlite');
+  localDatabase = new DatabaseSync('.local-demo/test.sqlite', {readOnly:true});
+  localDatabase.exec('BEGIN');
+  // Require the local preview's migration marker before reading synthetic orders.
+  localDatabase.prepare('SELECT name FROM local_migrations LIMIT 1').get();
+  const order = localDatabase.prepare('SELECT * FROM demo_orders WHERE id = ? AND owner = ?').get(id, 'LOCAL-TEST-IDENTITY');
+  if (!order || !order.snapshot || order.archived) fail('Active local test order with preserved snapshot required.');
+  if (Date.now() >= Date.parse(order.created) + 30 * 86400000) fail('Test order expired.');
+  if (order.payment === 'simulated_refunded' || (requirePayment && order.payment !== 'simulated_paid')) fail('Test order has no active simulated payment.');
+  return order;
+}
 
 try {
   if (!output) fail('Usage: node scripts/liaison-review.mjs create HOSPITAL OUTPUT.json QUESTION... | render REVIEW.json OUTPUT.txt');
   let text;
-  if (action === 'create') {
-    const hospital = hospitals.find(item => item.id === input);
+  if (action === 'create' || action === 'from-order') {
+    const order = action === 'from-order' ? await localOrder(input) : null;
+    const hospital = order ? JSON.parse(order.snapshot) : hospitals.find(item => item.id === input);
     if (!hospital || !selected.length || selected.some(id => !Object.hasOwn(questions, id))) fail('Choose a listed hospital and supported administrative questions.');
     const record = JSON.parse(JSON.stringify(hospital));
     text = JSON.stringify({
       schemaVersion: 1,
       mode: 'SYNTHETIC_LOCAL_REVIEW',
       requestId: randomUUID(),
+      localOrderId: order?.id || null,
       createdUTC: today,
       hospital: record,
       snapshotSHA256: recordDigest(record),
@@ -51,12 +66,16 @@ try {
       || recordDigest(review.hospital) !== review.snapshotSHA256) fail('Preserved hospital snapshot changed.');
     if (!nonempty(review.reviewedBy) || !validDate(review.reviewedUTC) || review.reviewedUTC < review.createdUTC) fail('Reviewer alias and valid review date required.');
     if (!Array.isArray(review.items) || !review.items.length) fail('Questions are required.');
+    const order = review.localOrderId ? await localOrder(review.localOrderId, true) : null;
+    if (order && recordDigest(JSON.parse(order.snapshot)) !== review.snapshotSHA256) fail('Review snapshot does not match the linked order.');
     const ids = new Set();
     const lines = [
       'TEST DELIVERY — SYNTHETIC LOCAL REQUEST',
       'Administrative public-information review. No payment or hospital contact occurred.',
       'This file has not been sent to a customer. Human sign-off must assess factual accuracy.',
-      'Request ' + review.requestId, 'Hospital ' + review.hospital.name,
+      'Request ' + review.requestId,
+      'Local order ' + (order ? order.id + ' revision ' + order.revision : 'Unlinked synthetic request'),
+      'Hospital ' + review.hospital.name,
       'Snapshot ' + review.snapshotSHA256,
       'Snapshot source ' + review.hospital.source,
       'Snapshot review date ' + review.hospital.checked,
@@ -87,4 +106,6 @@ try {
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
+} finally {
+  if (localDatabase) localDatabase.close();
 }

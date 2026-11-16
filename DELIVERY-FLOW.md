@@ -50,3 +50,16 @@ node tests/liaison-review.mjs
 ```
 
 输出包含请求编号、医院资料快照指纹、逐项答复与证据、未解决问题、核实日期及后续动作。现有输出文件受到独占创建保护，重试需使用新文件名。此工具只在本地生成带 TEST DELIVERY 标识的演练稿。正式订单的收款、人工分派、审批、客户身份和发送渠道仍待实施。指纹用于识别意外更改，不能验证来源真实性或防止有权编辑文件者同时改写数据与指纹。
+
+### 从本地测试订单生成核实记录
+
+先在本地 /demo.html 创建测试订单，复制其编号，在同一 checkout 执行以下命令。问题 ID 与网站请求表单共用。
+
+```sh
+node scripts/liaison-review.mjs from-order ORDER_ID .local-demo/order-review.json fees availability
+node scripts/liaison-review.mjs render .local-demo/order-review.json .local-demo/order-delivery.txt
+```
+
+中间填写核实记录的步骤与上文一致。from-order 使用该订单保存的医院快照。render 重新读取合成身份所属订单，核对快照，并拒绝未模拟付款、退款、归档、删除或到期的订单。读事务覆盖到输出文件写入，其他 SQLite 写事务在此期间无法提交。输出保留订单编号及读取时的 revision。已生成的文件不会因随后退款而消失。
+
+此入口仅访问本地预览 SQLite，以只读方式连接。操作员有权编辑本地文件，因此这一层服务于演练和防误操作。托管后台的管理员授权、人工稿上传和客户下载仍需要单独实现与验证。生成文件不改变订单 service 状态，不表示文件已送达客户。

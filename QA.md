@@ -117,3 +117,7 @@ Seven suites pass including real temporary SQLite, source-manifest private route
 ### 统一验收入口
 
 新增 npm test，顺序构建后运行八套测试，包含本地人工交付 CLI。最新完整运行输出保存在 .local-demo/acceptance-test.log。Sites 再次读取确认 access_mode=public、latest_version_number=15。修正 README/上线说明里将历史私有状态当成当前事实的表述。未执行部署、权限修改、外部发送或生产数据写入。
+
+### 本地订单关联人工核实
+
+from-order 读取本地预览的合成订单及其原始医院快照，render 在写交付稿前复核订单状态。真实临时 SQLite 测试通过创建订单、生成核实记录、未付款阻止交付、模拟付款后生成含订单编号和 revision 的人工稿、模拟退款后再次生成被拒绝。数据库只读事务覆盖文件生成。现有无订单合成核实流程仍通过。测试文件保存在临时目录并清理，没有写入线上数据库。
