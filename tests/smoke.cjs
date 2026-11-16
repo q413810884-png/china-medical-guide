@@ -18,3 +18,5 @@ click({dataset:{detail:'pumch'}});assert.match(nodes['#modalContent'].innerHTML,
 click({dataset:{detail:'hku'}});assert.match(nodes['#modalContent'].innerHTML,/timed out/);
 const publicFiles=fs.readdirSync(require('path').join(__dirname,'../dist'));assert(!publicFiles.some(f=>/order-domain|payment|paypal/i.test(f)));assert(!fs.readFileSync(require('path').join(__dirname,'../dist/app.js'),'utf8').includes('applyTestPayment'));
 console.log('PASS: new source dates, deposit isolation, language limits, independent contact provenance, unresolved-source status and simulator not in public assets.');
+
+assert.equal(nodes['#modal'].scrollTop,0); console.log('PASS: dialog content resets to top for review.');
