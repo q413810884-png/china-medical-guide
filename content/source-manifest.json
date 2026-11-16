@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-16T09:40:12.035Z",
+  "generatedAtUTC": "2026-11-16T09:53:54.639Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -163,7 +163,7 @@
     {
       "id": "sysucc",
       "name": "Sun Yat-sen University Cancer Center",
-      "sha256": "4f1111f3e2689ccc7878d66440e4084fbc2b7b0a0da4f44bcc9377f1703a8d33",
+      "sha256": "d4c5bf86c8a68207d9f45da6fe240a3c8ce8e7998c717a5bc8e4dd1d314cc525",
       "source": "https://english.sysucc.org.cn/index_24.aspx",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -188,10 +188,77 @@
       ],
       "serviceCategories": [],
       "bookingSource": null,
-      "feeItems": [],
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Special-service associate-senior outpatient consultation",
+          "value": "CNY 200 / visit",
+          "code": "110200002T",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service senior outpatient consultation",
+          "value": "CNY 300 / visit",
+          "code": "110200002T",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient consultation",
+          "value": "CNY 1,500 / day",
+          "code": "110200005T",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "ward",
+          "label": "Special-service beds 01–21",
+          "value": "CNY 1,600 / bed-day",
+          "code": "110900001-1aT",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "ward",
+          "label": "Special-service beds 23–26",
+          "value": "CNY 1,030 / bed-day",
+          "code": "110900001-1aT",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service level-I nursing",
+          "value": "CNY 480 / day",
+          "code": "011301000020000T",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        }
+      ],
       "contactSource": null,
       "flags": [
-        "no_verified_price"
+        "no_total_quote"
       ]
     },
     {
@@ -224,7 +291,7 @@
     {
       "id": "pkuph",
       "name": "Peking University People's Hospital",
-      "sha256": "f6a3d2eca7135008866a6e6999e598d7b5f8ed770f51ba42d5370d3147c8abdc",
+      "sha256": "aabbe62b6a458733e6b583563d1e54b6b63fa5faa1b024a1e886f83e10ead1ed",
       "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -258,6 +325,15 @@
           "checked": "2026-11-16",
           "effectiveDate": null,
           "scope": "Expert consultation: CNY 1,000–4,000 per visit. Inpatient ward: CNY 1,000–1,500 per day. Examination and treatment charges are additional. Published references, not a current-price guarantee or total treatment estimate."
+        },
+        {
+          "kind": "ward",
+          "label": "International-patient ward reference",
+          "value": "CNY 1,000–1,500 / day",
+          "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "scope": "Published ward reference, not the complete daily inpatient bill. Additional examination and treatment costs are separate; current room availability and inclusions need confirmation."
         }
       ],
       "contactSource": null,
@@ -746,6 +822,163 @@
         "source_retrieval_unresolved",
         "no_verified_price"
       ]
+    },
+    {
+      "id": "shchildren",
+      "name": "Shanghai Children’s Hospital",
+      "sha256": "8260b5a30bfadfc9d20ba41fd1df1cfffec983a82a827ec9ba74e065d210c245",
+      "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": "2026-06-30",
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Pediatrics"
+      ],
+      "bookingSource": null,
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Ordinary outpatient base consultation",
+          "value": "CNY 25 / visit",
+          "code": "011102020010000",
+          "scope": "Base consultation item. International pathway applicability unconfirmed.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "consultation",
+          "label": "Associate-chief physician surcharge",
+          "value": "CNY 15 additional / visit",
+          "code": "011102020010001",
+          "scope": "ADD-ON to the applicable base item; not the total appointment fee.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "consultation",
+          "label": "Chief physician surcharge",
+          "value": "CNY 25 additional / visit",
+          "code": "011102020010002",
+          "scope": "ADD-ON to the applicable base item; not a named-doctor quote.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service associate-chief consultation",
+          "value": "CNY 108 / 368 / 568 / 868 / 1,068 per visit",
+          "code": "T40000001",
+          "scope": "Multiple separate tiers in the list. Which tier applies to a doctor or clinic is not explained here; do not select the lowest as a quote.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service chief consultation",
+          "value": "CNY 108 / 468 / 568 / 868 / 1,068 per visit",
+          "code": "T40000001 / T40000002",
+          "scope": "Multiple separate tiers. Exact clinician, campus and tier require hospital confirmation.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Ordinary inpatient consultation",
+          "value": "CNY 50 / day",
+          "code": "011102030010000",
+          "scope": "Consultation only; separate from bed, nursing, tests, procedures and medicines.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "ward",
+          "label": "Three-bed room",
+          "value": "CNY 68 / bed-day",
+          "code": "011105000030000",
+          "scope": "Bed charge only; not a daily hospital total. Admission and room availability unconfirmed.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "ward",
+          "label": "Special-service single room",
+          "value": "CNY 1,200 / day",
+          "code": "T10000002",
+          "scope": "Special-service bed charge only. Other service schedules cannot be assumed interchangeable.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "ward",
+          "label": "Special-service suite",
+          "value": "CNY 2,200 / day",
+          "code": "T10000001",
+          "scope": "Room charge only; does not include all care or accompanying-person costs.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient medical consultation",
+          "value": "CNY 1,000 / day",
+          "code": "T20000001",
+          "scope": "Internal-medicine ward consultation item, separate from bed and nursing.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service level-I nursing",
+          "value": "CNY 700 / day",
+          "code": "T30000001",
+          "scope": "Nursing item only. Level and clinical need are determined by the hospital.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "procedure",
+          "label": "Nebulized inhalation service, excluding nebulizer",
+          "value": "CNY 10 / session",
+          "code": "013106000030000",
+          "scope": "Listed service item; medicines, equipment and other additions must be checked. Not a recommendation or treatment package.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        }
+      ],
+      "contactSource": null,
+      "flags": [
+        "price_effective_date_unknown"
+      ]
     }
   ],
   "guides": [
@@ -796,7 +1029,7 @@
     {
       "id": "sysucc",
       "flags": [
-        "no_verified_price"
+        "no_total_quote"
       ]
     },
     {
@@ -895,6 +1128,12 @@
         "booking_source_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
+      ]
+    },
+    {
+      "id": "shchildren",
+      "flags": [
+        "price_effective_date_unknown"
       ]
     },
     {

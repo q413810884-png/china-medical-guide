@@ -21,7 +21,7 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.categoryTags&&(!Array.isArray(h.categoryTags)||h.categoryTags.some(v=>typeof v!=='string'||!v.trim())))fail('invalid service categories');
   if(h.bookingInfo){const b=h.bookingInfo;if(!urlOK(b.source)||!dateOK(b.checked)||b.checked>day||!b.label||!b.instructions||!['retrieved','unavailable'].includes(b.status)||b.verification!=='guide_only')fail('invalid booking provenance');}
   if(h.feeItems&&!Array.isArray(h.feeItems))fail('invalid fee items');
-  for(const f of Array.isArray(h.feeItems)?h.feeItems:[]){if(!['consultation','procedure','deposit'].includes(f.kind)||![f.label,f.value,f.scope].every(v=>typeof v==='string'&&v.trim())||!urlOK(f.source)||!dateOK(f.checked)||f.checked>day||(f.effectiveDate!==null&&!dateOK(f.effectiveDate)))fail('invalid fee provenance');if(h.retrievalStatus!=='retrieved')fail('fee item requires retrieved source');}
+  for(const f of Array.isArray(h.feeItems)?h.feeItems:[]){if(!['consultation','procedure','deposit','ward','inpatient_care'].includes(f.kind)||![f.label,f.value,f.scope].every(v=>typeof v==='string'&&v.trim())||!urlOK(f.source)||!dateOK(f.checked)||f.checked>day||(f.effectiveDate!==null&&!dateOK(f.effectiveDate)))fail('invalid fee provenance');if(h.retrievalStatus!=='retrieved')fail('fee item requires retrieved source');if(f.publishedDate&&(!dateOK(f.publishedDate)||f.publishedDate>f.checked))fail('invalid fee publication date');}
   const specialtySeen=new Set();
   if(h.specialties!==undefined&&!Array.isArray(h.specialties))fail('specialties must be an array');
   for(const x of Array.isArray(h.specialties)?h.specialties:[]){
@@ -47,7 +47,7 @@ export function auditContent(records,now=new Date(),guides=[]){
   if((Date.parse(day)-Date.parse(h.checked))/86400000>7)flags.push('review_overdue');
   if(h.validOn&&chinaDay>h.validOn)flags.push('dated_price_historical');
   if(h.price&&!h.effectiveDate&&!h.validOn)flags.push('price_effective_date_unknown');
-  if(!h.price)flags.push('no_verified_price');
+  if(!h.price)flags.push(h.feeItems?.length?'no_total_quote':'no_verified_price');
   if(h.contactInfo && (Date.parse(day)-Date.parse(h.contactInfo.checked))/86400000>7) flags.push('contact_review_overdue');
   return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,lastReviewAttempt:h.lastReviewAttempt||null,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,secondaryReview:h.secondaryReview||null,specialtySources:h.specialties||[],serviceCategories:h.categoryTags||[],bookingSource:h.bookingInfo||null,feeItems:h.feeItems||[],contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
  });

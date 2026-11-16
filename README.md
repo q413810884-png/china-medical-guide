@@ -5,7 +5,7 @@ Working prototype. Sites access was public when checked on 2026-11-16. Working n
 Edit `public/` for the directory and clearly labeled test UI, `worker/handler.mjs` for the server. Run `node scripts/build-worker.mjs` to embed assets in the Worker. `.openai/hosting.json` preserves the existing project and declares D1 `DB`. `dist/server/index.js` is generated; do not edit it. Do not use the old static dist root as the current app.
 
 ## Implemented
-20 hospital records with official-source references (including unresolved retrievals); search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
+21 hospital records with official-source references (including unresolved retrievals); search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
 The `/demo.html` page has authenticated TEST ONLY orders with a fixed USD 5 fixture, simulated payment/refund, sample report response and D1 persistence. No payment provider is connected. No hospital is contacted. No patient data/free-text fields are accepted. Users may explicitly confirm per-order deletion; sample access expires after 30 days. Minimal pseudonymous deletion receipts have a 90-day expiry target, with automatic physical cleanup still disabled. This is not a PayPal sandbox integration or purchased research delivery.
 
 ## Verification
@@ -28,7 +28,7 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 
 在此 checkout 下使用 Node 22 运行 `node scripts/build-worker.mjs`，运行 `npm test` 执行构建及八套自动测试。预览运行 `npm run dev`，在浏览器打开 `http://127.0.0.1:4173/`。
 
-1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对 20 条医院记录及两条指引。
+1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对 21 条医院记录及两条指引。
 2. 将浏览器调整为约 400 CSS px。选择医院及行政问题，预览并下载请求草稿；确认每条所选问题都有待核实状态、答案、证据、日期及剩余疑问字段。用合成内容填写操作员工作表即可演练人工交付；草稿和工作表均留在本地。
 3. 打开 `/demo.html`，创建合成测试订单，模拟付款、生成并下载样本，刷新检查持久化，模拟退款后检查下载入口撤回。测试数据保存在此 checkout 的 .local-demo 中。
 
@@ -56,3 +56,12 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 费用分开显示门诊参考、项目单价、押金与未核实治疗总额。已有具来源的金额继续使用原记录和核实日期；没有新增编造的儿童专家／主任价格。医生职称、普通/特需/国际门诊、院区及出诊日期必须同时匹配，才能填具体挂号价格。现有价格覆盖 PARTIAL，儿童医院当前分级挂号费和治疗项目费用仍待取得官方证据。预约和费用元数据纳入构建检查、快照指纹及独立过期队列。
 
 本轮验收：筛选 Pediatrics，再逐个选四城，每城应有 1 条；搜“儿童”应有 4 条；打开广州妇儿详情的 Official booking channels，外链应进入 ihis.gzfezx.com。只检查页面和导航，不提交预约或个人信息。
+
+
+### 需求研究与住院收费增量（2026-11-16，最新状态）
+
+市场核查及产品判断见 MARKET-RESEARCH.md：区分在华居民、旅行中就医、专程入境求医、港澳跨境与医疗旅游体验，不提供全国来源国/城市排名或未经证实的市场规模。网站的信息报告说明已明确医院比较、预约路径、门诊和住院费用构成、未知事项与来源日期。尚未开展付费意愿访谈或销售。
+
+目录 21 家（北京6、上海7、广州4、深圳4），儿科分类5家。新增上海市儿童医院独立条目，不与复旦儿科混用价格。该院6月30日官方公示选录12条费用，包含普通门诊基价、医生加收、特需档次、床位、住院诊查、护理和一项操作单价。补充北大人民国际患者病房参考，以及中山肿瘤官方PDF中的6条特需门诊/床位/住院诊查/护理参考。现在6家医院有23条结构化费用项目，并不代表21家费用齐备或这些项目全部已经确认对某个外国患者适用。
+
+单位、加收语义、服务档次、来源、核实日期和未明确的生效日期保留在详情页、比较下载和测试报告。请求草稿新增门诊费用核实与住院/押金问题。不得按最低价当报价，不把床费/押金当总治疗费，不从医生职称推算实名挂号费用。港大深圳来源仍超时；中山眼科新价格公示链接返回404，不把搜索摘要金额填进目录。

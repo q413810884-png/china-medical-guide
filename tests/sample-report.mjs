@@ -4,8 +4,8 @@ import vm from 'node:vm';
 import {renderSampleReport} from '../worker/handler.mjs';
 const src=fs.readFileSync('public/app.js','utf8');
 const data=vm.runInNewContext(src.slice(0,src.indexOf('function chinaDay'))+';data');
-assert.equal(data.length,20);
-for(const h of data){const snapshot=JSON.stringify(h);const r=renderSampleReport(h,new Date('2026-11-16T02:00:00Z'));assert(r.includes(h.source));assert(r.includes(h.scope));assert(r.includes(h.note));assert(r.includes(h.price||'No verified price available'));assert.match(r,/NOT A PURCHASED REPORT/);assert.match(r,/not refreshed by downloading/);assert.match(r,/Price effective date:/);assert.equal(JSON.stringify(h),snapshot);if(h.extraSource)assert(r.includes(h.extraSource));}
+assert.equal(data.length,21);
+for(const h of data){const snapshot=JSON.stringify(h);const r=renderSampleReport(h,new Date('2026-11-16T02:00:00Z'));assert(r.includes(h.source));assert(r.includes(h.scope));assert(r.includes(h.note));assert(r.includes(h.price||(h.feeItems?.length?'Selected fee items below; no total quote':'No verified price available')));assert.match(r,/NOT A PURCHASED REPORT/);assert.match(r,/not refreshed by downloading/);assert.match(r,/Price effective date:/);assert.equal(JSON.stringify(h),snapshot);if(h.extraSource)assert(r.includes(h.extraSource));}
 const pumch=data.find(h=>h.id==='pumch');
 const before=renderSampleReport(pumch,new Date('2026-11-17T15:59:59Z'));
 const after=renderSampleReport(pumch,new Date('2026-11-17T16:00:00Z'));
@@ -17,9 +17,14 @@ assert.match(renderSampleReport(seven,new Date('2026-11-24T00:00:00Z')),/Review 
 assert.match(renderSampleReport({...seven,checked:undefined}),/Review date unavailable/);
 const deposit=renderSampleReport(data.find(h=>h.id==='qhtk'));
 assert.match(deposit,/deposit only · NOT treatment cost/);assert.match(deposit,/not a daily ward fee/);
-console.log('PASS: all 20 snapshot reports retain price/scope/sources, deposit distinction, China-midnight expiry, 7-day age boundary, separate contact dates and no snapshot mutation.');
+console.log('PASS: all 21 snapshot reports retain price/scope/sources, deposit distinction, China-midnight expiry, 7-day age boundary, separate contact dates and no snapshot mutation.');
 
 for(const h of data.filter(h=>h.specialties?.length))for(const s of h.specialties){const report=renderSampleReport(h,new Date('2026-11-24'));assert(report.includes(s.source));assert(report.includes(s.region+' reputation #'+s.rank));assert(report.includes('Specialty review overdue.'));}
 // Historical snapshots without the new optional evidence still render.
 const old={...data[0]};delete old.specialties;assert.match(renderSampleReport(old),/TEST SAMPLE/);
 console.log('PASS: specialty evidence retained in simulated deliveries and older order snapshots remain compatible.');
+
+const feeHospital=data.find(h=>h.id==='shchildren');const feeReport=renderSampleReport(feeHospital,new Date('2026-11-24'));
+for(const f of feeHospital.feeItems){assert(feeReport.includes(f.value));assert(feeReport.includes(f.source));assert(feeReport.includes(f.scope));assert(feeReport.includes(f.code));}
+assert.match(feeReport,/Fee item review overdue/);
+console.log('PASS: every selected outpatient/inpatient fee item survives simulated report generation with source, code, scope and overdue state.');

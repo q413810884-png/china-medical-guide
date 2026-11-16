@@ -74,7 +74,7 @@ export function renderSampleReport(h, now=new Date()) {
  'Status evaluated on '+day+' (China time). Recheck status if using this saved file later.',
  '',h.name,h.city,h.service||'',
  '', 'COST AND SCOPE',
- (historical?'Historical example: ':'Published reference: ')+(h.price||'No verified price available'),
+ (historical?'Historical example: ':'Published reference: ')+(h.price||(h.feeItems?.length?'Selected fee items below; no total quote':'No verified price available')),
  h.validOn?(historical?'Past appointment date '+h.validOn+'; not a current quote.':'Appointment-specific example for '+h.validOn+'; reconfirm availability.'):(h.priceLabel||'Treatment total not verified'),
  h.scope,h.note,
  '', 'SOURCE AND FRESHNESS',
@@ -84,6 +84,7 @@ export function renderSampleReport(h, now=new Date()) {
  'Review date is not the price effective date. Reconfirm all fees and availability.',
  'Publication date: '+(h.publishedDate||'not shown or captured')+'. Price effective date: '+(h.effectiveDate||'not established')+'.',
  h.reviewStatus||'Official webpage reviewed; no telephone confirmation.'];
+ for(const f of h.feeItems||[])lines.push('', 'SCOPED FEE ITEM: '+f.kind, f.label+': '+f.value, f.scope, 'Code: '+(f.code||'not recorded'), 'Source: '+f.source, 'Reviewed: '+f.checked+' (UTC); publication: '+(f.publishedDate||'not established')+'; effective date: '+(f.effectiveDate||'not established'), ((Date.parse(now.toISOString().slice(0,10))-Date.parse(f.checked))/86400000>7?'Fee item review overdue.':'Recheck within seven days.'),f.effectiveDate&&day>f.effectiveDate?'Historical price example — not current.':'');
  for(const x of h.specialties||[])lines.push('', 'HISTORICAL SPECIALTY EVIDENCE', x.label+' / '+x.labelZh+': '+x.year+' '+x.region+' reputation #'+x.rank, x.scope, 'Source: '+x.source, 'Reviewed: '+x.checked+' (UTC). '+((Date.parse(now.toISOString().slice(0,10))-Date.parse(x.checked))/86400000>7?'Specialty review overdue.':'Recheck within seven days.'));
  if(h.bookingInfo)lines.push('', 'OFFICIAL BOOKING GUIDE — NOT AN INTEGRATION',h.bookingInfo.source,h.bookingInfo.instructions,'Guide reviewed '+h.bookingInfo.checked+' (UTC); '+h.bookingInfo.status+'. No booking or queue tracking tested.');
  if(h.extraSource)lines.push('Additional source: '+h.extraSource);

@@ -1,7 +1,7 @@
 # Launch readiness — working prototype, 2026-11-16
 
 ## Implemented and independently executable
-- Twenty hospital pages with official-source references, search/filter directory, local shortlist/worksheet, unsent liaison draft.
+- Twenty-one hospital pages with official-source references, search/filter directory, local shortlist/worksheet, unsent liaison draft.
 - Server-rendered hospital detail pages and direct link index, unique title/description/canonical; noindex/nofollow and robots disallow remain in the application.
 - Source policy and prototype privacy disclosures; price/deposit/date distinctions; historical price and overdue review labels.
 - Test-only backend with platform identity, D1, immutable source snapshots, create idempotency, revision checks, atomic quota, simulated states, recoverable archive and sample report response.
@@ -58,3 +58,6 @@ No patient health or identity documents are requested. Test records retain Site 
 
 
 最新医院范围已增至 20 家，四城均有儿童医院分类入口；11 个专科分类（含 Pediatrics），并显示收录数量。已实现官方预约网页／指引跳转，尚未实现医院接口集成、APP／小程序可靠唤起或实时号源／排队。价格结构已分清，儿童专家／主任费及治疗费用尚无足够官方证据。继续优先核实逐院收费与适用门诊，不将当前目录发布成完整医疗价格库。UI 学习顺序及抖音号 594427972 保持不变。
+
+
+本轮需求与费用最新状态：MARKET-RESEARCH.md 记录城市/来源国/渠道证据及统计口径限制。目录21家，6家具有23条结构化费用项，门诊/住院范围、附加费/床位/护理和来源均可本地验收；全目录收费证据仍 PARTIAL。已将信息包定位落实到产品文案、草稿核实问题、费用下载和测试报告。市场愿付价格、可售质量、实际医院确认与真实收款未证明。外籍居民量不可直接作专程来华市场规模；未取得的全国原始统计不用于销售预测。
