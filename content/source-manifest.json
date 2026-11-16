@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-16T08:59:47.561Z",
+  "generatedAtUTC": "2026-11-16T09:02:46.149Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -107,9 +107,9 @@
     {
       "id": "pkuph",
       "name": "Peking University People's Hospital",
-      "sha256": "d695c71d8c3769767a88cfe3d05990139119797fb053ccf072aa37e5e87682f9",
+      "sha256": "c43687771fdce4aad5eb967ea99e8f17afd914671258675f53a2aa911ebfe726",
       "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
-      "reviewedUTC": "2026-11-15",
+      "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
       "publicationDate": null,
       "priceEffectiveDate": null,

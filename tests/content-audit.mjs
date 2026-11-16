@@ -36,3 +36,11 @@ const {mkdtempSync,cpSync,mkdirSync,writeFileSync,readFileSync,rmSync}=await imp
 const temp=mkdtempSync(join(tmpdir(),'source-gate-'));
 try{cpSync('public',join(temp,'public'),{recursive:true});mkdirSync(join(temp,'dist/server'),{recursive:true});writeFileSync(join(temp,'dist/server/index.js'),'unchanged previous build');writeFileSync(join(temp,'public/app.js'),src.replace("price:'CNY 900'","price:'CNY 900',retrievalStatus:'unavailable'").replace("record.id==='hku'?'unavailable':'retrieved'","['hku','pumch'].includes(record.id)?'unavailable':'retrieved'"));const run=spawnSync(process.execPath,[join(process.cwd(),'scripts/build-worker.mjs')],{cwd:temp,encoding:'utf8'});assert.notEqual(run.status,0);assert.match(run.stderr,/Content publication blocked/);assert.equal(readFileSync(join(temp,'dist/server/index.js'),'utf8'),'unchanged previous build');}finally{rmSync(temp,{recursive:true,force:true})}
 console.log('PASS: invalid priced/unretrieved record blocks actual build without overwriting prior output.');
+
+// A fresh price review must not hide an expired appointment-source review.
+const separateContact = structuredClone(records);
+separateContact[0].checked = '2026-11-16';
+separateContact[0].contactInfo.checked = '2026-11-01';
+const contactAudit = auditContent(separateContact, now);
+assert(contactAudit.reviewQueue.find(entry => entry.id === 'pumch').flags.includes('contact_review_overdue'));
+assert(!contactAudit.records[0].flags.includes('review_overdue'));

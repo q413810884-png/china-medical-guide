@@ -23,6 +23,7 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.validOn&&chinaDay>h.validOn)flags.push('dated_price_historical');
   if(h.price&&!h.effectiveDate&&!h.validOn)flags.push('price_effective_date_unknown');
   if(!h.price)flags.push('no_verified_price');
+  if(h.contactInfo && (Date.parse(day)-Date.parse(h.contactInfo.checked))/86400000>7) flags.push('contact_review_overdue');
   return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
  });
  const guideEntries = guides.map(guide => {
