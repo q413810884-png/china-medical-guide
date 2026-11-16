@@ -11,7 +11,7 @@ export function createHandler(assets,hospitals,renderInfoPage){
   if(path==='/robots.txt')return new Response('User-agent: *\nDisallow: /\n',{headers:{...security,'Content-Type':'text/plain'}});
   if(path.startsWith('/hospitals/')&&renderInfoPage){const h=known(path.slice('/hospitals/'.length));return h?new Response(renderInfoPage(h),{headers:{...security,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}}):new Response('Record not found',{status:404,headers:security});}
   if(!path.startsWith('/api/demo')){const asset=assets[path==='/'?'/index.html':path];return asset?new Response(asset.body,{headers:{...security,'Content-Type':asset.type,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}):new Response('Not found',{status:404,headers:security});}
-  const owner=req.headers.get('oai-authenticated-user-id');if(!owner)return json({error:'Sign in to this private Site to use the test workflow. No order was created.'},401);
+  const owner=req.headers.get('oai-authenticated-user-id');if(!owner)return json({error:'The test workflow did not receive a signed-in account. Open the site in your signed-in session and reload the page.'},401);
   if(!env.DB)return json({error:'Test persistence is unavailable. No order was created.'},503);
   if(req.method==='POST'&&(req.headers.get('Origin')!==url.origin||req.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json'))return json({error:'Same-origin JSON required'},403);
   if(req.method==='GET'&&path==='/api/demo/orders'){const result=await env.DB.prepare('SELECT * FROM demo_orders WHERE owner = ? ORDER BY created DESC LIMIT 100').bind(owner).all();return json({orders:result.results.map(view),persistence:'server database'});}

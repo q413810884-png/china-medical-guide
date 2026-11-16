@@ -3,7 +3,7 @@ const stable=value=>value&&typeof value==='object'?(Array.isArray(value)?value.m
 export const recordDigest=record=>createHash('sha256').update(JSON.stringify(stable(record))).digest('hex');
 const dateOK=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
 const urlOK=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&!u.hash}catch{return false}};
-export function auditContent(records,now=new Date()){
+export function auditContent(records,now=new Date(),guides=[]){
  const errors=[],seen=new Set(),day=now.toISOString().slice(0,10),chinaDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
  if(!Array.isArray(records)||!records.length)throw Error('Hospital records must be a nonempty array');
  const entries=records.map(h=>{
@@ -25,10 +25,25 @@ export function auditContent(records,now=new Date()){
   if(!h.price)flags.push('no_verified_price');
   return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
  });
- return {schemaVersion:1,generatedAtUTC:now.toISOString(),scope:'Hospital record snapshots only; not a capture/hash of source webpages. Other editorial guides are outside this manifest.',limitations:'Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.',errors,records:entries,reviewQueue:entries.filter(e=>e.flags.length).map(e=>({id:e.id,flags:e.flags}))};
+ const guideEntries = guides.map(guide => {
+  const {id, name, source, scope, checked, publishedDate, pendingConfirmation} = guide;
+  const fail = message => errors.push(id + ': ' + message);
+  if (!/^[a-z][a-z0-9-]*$/.test(id) || seen.has(id)) fail('missing, unsafe or duplicate guide ID');
+  seen.add(id);
+  if (![name, scope].every(value => typeof value === 'string' && value.trim())) fail('missing guide name or scope');
+  if (!urlOK(source)) fail('invalid HTTPS guide source');
+  if (!dateOK(checked) || checked > day) fail('invalid guide review date');
+  if (publishedDate !== null && (!dateOK(publishedDate) || publishedDate > checked)) fail('invalid guide publication date');
+  if (typeof pendingConfirmation !== 'boolean') fail('missing confirmation status');
+  const flags = [];
+  if ((Date.parse(day) - Date.parse(checked)) / 86400000 > 7) flags.push('review_overdue');
+  if (pendingConfirmation) flags.push('applicability_unconfirmed');
+  return {id, name, source, scope, reviewedUTC: checked, publicationDate: publishedDate, sha256: recordDigest(guide), flags};
+ });
+ return {schemaVersion:2,generatedAtUTC:now.toISOString(),scope:'Hospital records and editorial guide provenance; fingerprints do not hash external webpages.',limitations:'Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.',errors,records:entries,guides:guideEntries,reviewQueue:[...entries,...guideEntries].filter(e=>e.flags.length).map(e=>({id:e.id,flags:e.flags}))};
 }
 export function compareManifests(previous,current){
- const old=new Map((previous.records||[]).map(r=>[r.id,r]));
- const changes=current.records.flatMap(r=>{const prior=old.get(r.id);old.delete(r.id);return !prior?[{id:r.id,change:'added'}]:prior.sha256!==r.sha256?[{id:r.id,change:'record_changed',previousSHA256:prior.sha256,currentSHA256:r.sha256}]:[]});
+ const old=new Map([...(previous.records||[]),...(previous.guides||[])].map(r=>[r.id,r]));
+ const changes=[...current.records,...(current.guides||[])].flatMap(r=>{const prior=old.get(r.id);old.delete(r.id);return !prior?[{id:r.id,change:'added'}]:prior.sha256!==r.sha256?[{id:r.id,change:'record_changed',previousSHA256:prior.sha256,currentSHA256:r.sha256}]:[]});
  return changes.concat([...old.keys()].map(id=>({id,change:'removed'})));
 }

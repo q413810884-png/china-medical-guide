@@ -22,3 +22,9 @@ console.log('PASS: new source dates, deposit isolation, language limits, indepen
 assert.equal(nodes['#modal'].scrollTop,0); console.log('PASS: dialog content resets to top for review.');
 
 click({dataset:{detail:'pkuih'}});assert.match(nodes['#modalContent'].innerHTML,/acknowledgment is NOT a confirmed appointment/);assert.match(nodes['#modalContent'].innerHTML,/not other Peking University hospitals/);assert.match(nodes['#modalContent'].innerHTML,/Publication date is not stated/);assert.match(nodes['#modalContent'].innerHTML,/never to this preview/);
+
+const worksheet = vm.runInContext("buildLiaisonDraft('pkuph',['fees','registration','fees'],'2026-11-16')",context);
+assert.match(worksheet, /OPERATOR WORKSHEET — ALL QUESTIONS PENDING/);
+assert.equal((worksheet.match(/Status: Pending/g) || []).length, 2);
+assert.equal((worksheet.match(/Checked date \(UTC\):/g) || []).length, 2);
+assert.doesNotMatch(worksheet, /Appointment availability and required documents/);

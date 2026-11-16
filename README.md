@@ -16,4 +16,18 @@ Real merchant identity/provider approval, payment integration and signed webhook
 
 ## Editorial publication gate and weekly review preparation
 Every `node scripts/build-worker.mjs` now runs `scripts/content-audit.mjs` before writing build output. Missing provenance, duplicate/unsafe IDs, malformed or future review dates, non-HTTPS/credential-bearing source URLs, unqualified prices, prices on unretrieved sources and unlabelled deposits block the build. This validates structure, not truth: a human must still open and verify the official evidence.
-`node scripts/review-sources.mjs [previous-manifest.json]` prints a fresh offline review queue, and optional added/removed/changed-record comparison without fetching sources or changing dates. The generated `content/source-manifest.json` is tracked with each source commit and served at `/source-manifest.json` under the existing private Site policy. Its recursive deterministic SHA-256 fingerprints cover our hospital record snapshots, not source-page bytes. Recomputing/rebuilding is not source re-verification. Review overdue/unavailable/unknown-effective-date flags remain explicit rather than automatically approved. Run `node tests/content-audit.mjs` with the other six suites.
+`node scripts/review-sources.mjs [previous-manifest.json]` prints a fresh offline review queue, and optional added/removed/changed-record comparison without fetching sources or changing dates. The generated `content/source-manifest.json` is tracked with each source commit and served at `/source-manifest.json` with the existing noindex header. Its recursive deterministic SHA-256 fingerprints cover hospital snapshots and editorial guide metadata. External webpages and editorial prose are outside the fingerprint scope. Recomputing/rebuilding is not source re-verification. Review overdue/unavailable/unknown-effective-date flags remain explicit rather than automatically approved. Run `node tests/content-audit.mjs` with the other six suites.
+
+### Operator source review
+
+Run `node scripts/review-sources.mjs` to refresh the offline queue without changing any recorded review dates. Start with unresolved sources, overdue reviews and historical prices. Use the manifest's source and scope to check the official page. Record a new UTC review date only after reading the source and comparing the displayed claim with it. Record missing/conflicting evidence explicitly and leave case-specific appointment or visa eligibility pending. Review the hospital fee and separate appointment source independently.
+
+Edit hospital records in `public/app.js` and guide metadata in `content/guides.json`. Guide prose is in `public/methodology.html`. Run the build and all seven test files before handing over the local result. Compare the queue with the prior manifest using the optional filename argument. A human operator must own recurring review and approve changes. No scheduled refresh runs today.
+
+### 本地验收
+
+在此 checkout 下使用 Node 22 运行 `node scripts/build-worker.mjs`，再逐个运行 `tests/` 下七个文件。预览运行 `npm run dev`，在浏览器打开 `http://127.0.0.1:4173/`。
+
+1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对 12 条医院记录及两条指引。
+2. 将浏览器调整为约 400 CSS px。选择医院及行政问题，预览并下载请求草稿；确认每条所选问题都有待核实状态、答案、证据、日期及剩余疑问字段。用合成内容填写操作员工作表即可演练人工交付；草稿和工作表均留在本地。
+3. 打开 `/demo.html`，创建合成测试订单，模拟付款、生成并下载样本，刷新检查持久化，模拟退款后检查下载入口撤回。测试数据保存在此 checkout 的 .local-demo 中。

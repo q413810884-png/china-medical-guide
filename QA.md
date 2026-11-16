@@ -80,3 +80,10 @@ Generated-page checks verify citation, both dates, caveats, anchor existence and
 Added a build-blocking structured editorial check, public-information-only manifest with stable recursive record hashes, and offline source-review/diff command. All 12 records have explicit retrieval outcome; HKU's unresolved retrieval cannot carry a published price. Negative fixtures cover duplicate IDs, bad HTTPS/credentials, future/invalid dates, missing scope, missing date/price qualification, deposits and independent contact provenance. A subprocess test proves actual invalid build fails before replacing prior output. Change detection covers additions/removals/edits; time fixtures produce overdue/historical queues. This does not prove factual accuracy, fetch sources or perform human review.
 Reopened Qianhai Taikang's English international guide on 2026-11-16, added it as a supplemental official source and clarified specialist/time requests need coordination. International remote-consultation text concerns overseas expert input with treatment in China; it does not establish overseas access to Chinese doctors. Existing deposit source and price dates remain separate.
 Seven suites pass including real temporary SQLite, source-manifest private route and all existing regression tests. No new browser visual QA or hosted authenticated test; no hosted records modified, no payment/outreach/access change.
+
+## 2026-11-16 接手复验
+
+- Sites 按原项目 ID 取回干净源码。基线 `a49117331d129b13e5233301cc16a8758145e024` 对应已保存且无部署记录的 v15。v14 的部署查询返回 succeeded，当前 Sites 访问模式为 public。没有推送、保存版本、部署或改变访问设置。
+- 无登录普通 Chrome 的线上首页和测试页均返回 200，测试订单 GET 返回 401，响应说明缺少登录身份。命令行根路径请求收到 Cloudflare 403，浏览器正常打开。用户界面所报「错误请求」的具体请求仍待定位。浏览器另见 inline CSP 拒绝和 favicon 404，未证实与用户所见报错相关。Hosted signed-in GET/POST 和跨会话读取为 NOT_RUN。
+- 本地 Worker 使用 Node 22，SQLite 使用合成身份和测试数据。Chrome 1280px 打开目录及签证指引，400px 指引无水平溢出。400px 实测选择费用问题、预览人工核实字段并下载草稿。既有测试订单实测创建、模拟付款、准备样本、完成下载、刷新后保留交付状态、模拟退款后撤回下载入口。未使用供应商沙盒、真实账号订单或真实收费。
+- 新增的上海预约和签证条目引用已打开的官方来源。未逐条重核 12 家医院的全部来源。签证/免签、接诊与费用适用性按个案确认。新构建和七套回归测试通过，详见 README 中的本地验收命令。

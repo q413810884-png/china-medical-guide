@@ -15,3 +15,16 @@ assert(html.includes('methodology.html#shanghai-appointments'));
 console.log('PASS: Shanghai guide official citation/date, SMS/language/eligibility caveats and Shanghai-only detail links.');
 const manifestResponse=await handler.fetch(new Request(origin+'/source-manifest.json'),{});assert.equal(manifestResponse.status,200);assert.equal(manifestResponse.headers.get('X-Robots-Tag'),'noindex, nofollow');const manifest=await manifestResponse.json();assert.equal(manifest.records.length,12);assert.deepEqual(manifest.errors,[]);assert(manifest.records.every(r=>/^[a-f0-9]{64}$/.test(r.sha256)));assert(guide.includes('/source-manifest.json'));assert(manifest.records.find(r=>r.id==='qhtk').secondarySource.includes('/176587/'));
 console.log('PASS: private source-manifest route, 12 fingerprints and source-review queue.');
+
+assert.match(html, /methodology.html#visa-confirmation/);
+assert.match(guide, /id="visa-confirmation"/);
+assert.match(guide, /Visa or visa-free eligibility for an individual trip remains unconfirmed/);
+assert.match(guide, /Recheck by November 23, 2026/);
+assert.doesNotMatch(guide, /<!--GUIDE:/);
+for (const entry of manifest.guides) {
+ assert(guide.includes('id="' + entry.id + '"'));
+ assert(guide.includes('href="' + entry.source + '"'));
+ assert(guide.includes(entry.scope));
+}
+assert.equal(manifest.guides.length, 2);
+console.log('PASS: both editorial guides share manifest provenance, render confirmation limits and review dates, and are reachable from the directory.');

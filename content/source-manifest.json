@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
-  "generatedAtUTC": "2026-11-16T02:53:32.274Z",
-  "scope": "Hospital record snapshots only; not a capture/hash of source webpages. Other editorial guides are outside this manifest.",
+  "schemaVersion": 2,
+  "generatedAtUTC": "2026-11-16T08:59:47.561Z",
+  "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
   "records": [
@@ -201,6 +201,32 @@
       ]
     }
   ],
+  "guides": [
+    {
+      "id": "shanghai-appointments",
+      "name": "Shanghai Government: local-hospital visit guide",
+      "source": "https://english.shanghai.gov.cn/en-Individuals-Healthcare-Medicalservices/20260805/d57788398d424f318a5d18610ee035db.html",
+      "scope": "General Shanghai registration and Suishenban steps. Hospital-specific eligibility, overseas SMS and English availability require confirmation.",
+      "reviewedUTC": "2026-11-16",
+      "publicationDate": "2026-05-26",
+      "sha256": "7b374bd2043a1ad7d6c8af477f8947f033d4161e5d7330120c51cd7021a8ea69",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-confirmation",
+      "name": "Chinese Consular Service: visa application instructions",
+      "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/qzxz/202608/t20260806_11999100.html",
+      "scope": "General application guidance. The relevant Chinese embassy or consulate must confirm the route for an individual medical or companion trip.",
+      "reviewedUTC": "2026-11-16",
+      "publicationDate": null,
+      "sha256": "28057b4e489e90a7fa3d9c762a3168a51c08b19376fc62666465498fa284d9b6",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    }
+  ],
   "reviewQueue": [
     {
       "id": "huashan",
@@ -267,6 +293,18 @@
       "id": "pkuih",
       "flags": [
         "no_verified_price"
+      ]
+    },
+    {
+      "id": "shanghai-appointments",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-confirmation",
+      "flags": [
+        "applicability_unconfirmed"
       ]
     }
   ]
