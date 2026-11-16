@@ -33,3 +33,20 @@ Test orders retain a source snapshot and owner-scoped request key. Retries canno
 ## Explicit test-data deletion and retention targets
 The user may select a single test order and then explicitly confirm permanent deletion. Owner and revision are rechecked. D1 atomically inserts a minimal deletion receipt and deletes the order; the receipt contains only a SHA-256 pseudonymous owner/request fingerprint and deletion/expiry timestamps, not hospital, amount, order snapshot or plaintext owner ID. It is not anonymous data or a full financial audit trail. Receipt matching prevents creation retries from resurrecting deleted requests during its 90-day validity window. No real payments exist, and deletion is not a payment refund.
 Sample access expires 30 days after creation; expired orders remain available for owner-reviewed deletion. Automatic order deletion is NOT enabled. Receipts have a 90-day expiry target. A source-only, dry-run-by-default maintenance helper is tested locally; it is not bundled into the hosted Worker or scheduled, so physical scheduled receipt cleanup is NOT promised as active. Existing downloads and platform logs are outside this action. Permanent account erasure and legally reviewed retention remain launch work.
+
+## 本地人工核实与交付演练
+
+操作员可使用已有医院和问题清单创建结构化核实记录。脚本读取与网站相同的医院资料和问题定义，并将当时医院资料存入请求。适用于合成请求和公开行政信息，输入中仅填写操作员别名，避免个人或病历资料。
+
+```sh
+node scripts/liaison-review.mjs create pkuph .local-demo/review.json fees availability
+```
+
+操作员在 JSON 中填写 reviewedBy、reviewedUTC，以及每项的 response、limitations、nextStep。查到官方证据的项目标为 answered，附 evidenceURL 和 evidenceCheckedUTC。无法确认的项目标为 unavailable，明确原因和下一动作。仍为 pending 的项目会阻止生成交付稿。
+
+```sh
+node scripts/liaison-review.mjs render .local-demo/review.json .local-demo/delivery.txt
+node tests/liaison-review.mjs
+```
+
+输出包含请求编号、医院资料快照指纹、逐项答复与证据、未解决问题、核实日期及后续动作。现有输出文件受到独占创建保护，重试需使用新文件名。此工具只在本地生成带 TEST DELIVERY 标识的演练稿。正式订单的收款、人工分派、审批、客户身份和发送渠道仍待实施。指纹用于识别意外更改，不能验证来源真实性或防止有权编辑文件者同时改写数据与指纹。

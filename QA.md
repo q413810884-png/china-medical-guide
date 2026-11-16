@@ -107,3 +107,9 @@ Seven suites pass including real temporary SQLite, source-manifest private route
 港大深圳普通和国际价目目录、上海和睦家牙科页本轮读取超时。记录 lastReviewAttempt 并进入 latest_review_unresolved 队列，历史成功核实日期保留。上海和睦家历史参考金额附带再次读取失败说明。失败尝试日期接受构建校验，未来日期会被拒绝。
 
 证据位置为现有记录的官方 source/extraSource/contactInfo.source URL。采用页面检索工具读取与逐项对照，没有电话、注册或预约验证。更新后七套本地测试通过，失败尝试字段也进入快照指纹。
+
+### 本地人工交付完整路径
+
+新增 scripts/liaison-review.mjs，复用网站医院资料与行政问题定义。用北大人民医院的费用及预约问题创建合成请求，填写已核对的 FAQ 费用答复与来源，并明确预约空位无法确认，成功生成 .local-demo/acceptance-delivery.txt。此文件可供所有者审阅，未对外发送。当前范围为本地操作员演练。
+
+子进程测试验证创建、pending 阻止交付、answered/unavailable 混合结果输出、重复输出保护、未来证据日期拒绝、医院快照意外更改拒绝。首次测试因中文目录 URL 编码未解码失败，改用 fileURLToPath 后通过。新脚本无部署入口、无网络请求、无新增依赖。
