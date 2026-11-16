@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-16T09:03:58.073Z",
+  "generatedAtUTC": "2026-11-16T09:06:44.282Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -12,6 +12,7 @@
       "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": "2026-11-17",
@@ -26,10 +27,11 @@
     {
       "id": "huashan",
       "name": "Huashan Hospital",
-      "sha256": "6bf9e2b0743204127e9739199296ac7f23d6727da315cd831e512faa59351bbc",
+      "sha256": "5e67995ecfd4cc5a79261e2b7487d07f2cc633670abe4f1f370ed68d1f6fe573",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
-      "reviewedUTC": "2026-11-15",
+      "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -42,10 +44,11 @@
     {
       "id": "zhongshan",
       "name": "Zhongshan Hospital",
-      "sha256": "164df86a53a4d13c8aa398975bbc77a77beb95e2660e4611ebccbe6a2b7bb1ac",
+      "sha256": "c6d62e14323eab2cf7038efb55a342473029ee847773747d9d4ad21a2a2e4f46",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
-      "reviewedUTC": "2026-11-15",
+      "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -58,10 +61,11 @@
     {
       "id": "ruijin",
       "name": "Ruijin Hospital",
-      "sha256": "a0998c00ef7ebf85645fcc61c49310a9c2e7d0d5674871b067b404c1d9172b53",
+      "sha256": "bbee11e94a72c31ec061d8df7de502bd09e5540814b94296b5acca36bfed4fb4",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
-      "reviewedUTC": "2026-11-15",
+      "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -78,6 +82,7 @@
       "source": "https://english.sysucc.org.cn/index_24.aspx",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -90,16 +95,21 @@
     {
       "id": "hku",
       "name": "The University of Hong Kong–Shenzhen Hospital",
-      "sha256": "f9867b4b5994041dd5b58b56fe0cad511d5911dc5d24e74a2fcf1304b0457547",
+      "sha256": "477b07a2a3bf71df2b5102169fec77fd883e59d77f270b9c0f1f862fb1fc27bf",
       "source": "https://www.hku-szh.org/xgdxszyy/jyzn/ybwj/sfbz/",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "unavailable",
+      "lastReviewAttempt": {
+        "date": "2026-11-16",
+        "outcome": "unavailable"
+      },
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": "https://www.hku-szh.org/xgdxszyy/ftlstd/sfbz/",
       "contactSource": null,
       "flags": [
+        "latest_review_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
       ]
@@ -111,6 +121,7 @@
       "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -123,10 +134,11 @@
     {
       "id": "friendship",
       "name": "Beijing Friendship Hospital — International Medical Center",
-      "sha256": "922098f315e2f079fc83c24bcfe23a481997dfc36605da3acaabd29c4e94df8f",
+      "sha256": "c0e7c21a1c543570214f83c713642b447b649a92d425bfc3ad7b47c0e395e7d5",
       "source": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
-      "reviewedUTC": "2026-11-15",
+      "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -139,16 +151,21 @@
     {
       "id": "shufh",
       "name": "Shanghai United Family Hospital",
-      "sha256": "0606999470f9c505242997dde86bb9b4bb02279a0f82d9a5691af1ac29c407ae",
+      "sha256": "6e3b5862abe218c8044ad87270252d96090fa9b457f84b3553279a112a656a02",
       "source": "https://psh.ufh.com.cn/en/dental/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": {
+        "date": "2026-11-16",
+        "outcome": "unavailable"
+      },
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": "https://shanghai.ufh.com.cn/?lang=en",
       "contactSource": null,
       "flags": [
+        "latest_review_unresolved",
         "price_effective_date_unknown"
       ]
     },
@@ -159,6 +176,7 @@
       "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -175,6 +193,7 @@
       "source": "https://guangzhou.ufh.com.cn/department_city/健康体检中心",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -191,6 +210,7 @@
       "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -255,6 +275,7 @@
     {
       "id": "hku",
       "flags": [
+        "latest_review_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
       ]
@@ -274,6 +295,7 @@
     {
       "id": "shufh",
       "flags": [
+        "latest_review_unresolved",
         "price_effective_date_unknown"
       ]
     },

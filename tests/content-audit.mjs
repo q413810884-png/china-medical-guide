@@ -44,3 +44,8 @@ separateContact[0].contactInfo.checked = '2026-11-01';
 const contactAudit = auditContent(separateContact, now);
 assert(contactAudit.reviewQueue.find(entry => entry.id === 'pumch').flags.includes('contact_review_overdue'));
 assert(!contactAudit.records[0].flags.includes('review_overdue'));
+
+const retained = auditContent(records, now).records.find(entry => entry.id === 'shufh');
+assert.equal(retained.lastReviewAttempt.outcome, 'unavailable');
+assert(retained.flags.includes('latest_review_unresolved'));
+assert(mutate(items => items.find(item => item.id === 'shufh').lastReviewAttempt.date='2026-11-17').some(error=>error.includes('review attempt')));
