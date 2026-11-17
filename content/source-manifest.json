@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-16T09:53:54.639Z",
+  "generatedAtUTC": "2026-11-17T07:06:32.906Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -291,7 +291,7 @@
     {
       "id": "pkuph",
       "name": "Peking University People's Hospital",
-      "sha256": "aabbe62b6a458733e6b583563d1e54b6b63fa5faa1b024a1e886f83e10ead1ed",
+      "sha256": "2d98949f3e4ccede215b10b1a0886f426b7c56563d4c20a86f2b9072635a9afe",
       "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -336,7 +336,11 @@
           "scope": "Published ward reference, not the complete daily inpatient bill. Additional examination and treatment costs are separate; current room availability and inclusions need confirmation."
         }
       ],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+        "reviewedUTC": "2026-11-16",
+        "published": null
+      },
       "flags": [
         "price_effective_date_unknown"
       ]
@@ -587,7 +591,7 @@
     {
       "id": "zoc",
       "name": "Zhongshan Ophthalmic Center, Sun Yat-sen University",
-      "sha256": "a203d42e3ce00f1547b10597893de0d9e88420560eb093a02b8df759f76998a8",
+      "sha256": "71be59665d585f827a8547268e6d0ae7383d17d63d216b26bfbf5a3b6f7390e3",
       "source": "https://www.gzzoc.org.cn/gjylmz",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -620,7 +624,11 @@
         "verification": "guide_only"
       },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://www.gzzoc.org.cn/gjylmz",
+        "reviewedUTC": "2026-11-16",
+        "published": null
+      },
       "flags": [
         "no_verified_price"
       ]

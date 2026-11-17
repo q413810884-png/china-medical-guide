@@ -1,0 +1,49 @@
+# 收款准备：7 天全站查询
+
+核实日期：2026-11-16。状态：PARTIAL；未接入真实收款，未发布。
+
+## 已确认的产品决定
+
+- 用户确认：一次购买可查询网站全部信息，一周时间；不再按此前 24 小时假设开发。
+- 用户确认主体：中国大陆个人。最终价格未定，USD 3 仅为此前测试提议，不是获批售价。
+- 医院及科室的官方联系电话属于待补齐的信息范围。未公布的科室直线不得用总机冒充；分别记录号码用途、科室/院区、官方来源、核实日期和待核实状态。
+- 建议实现口径：支付经服务端核验成功起连续 168 小时，不自动续费；重复通知不能延期，退款后撤销权限。此口径尚未实现，也不改变现有 30 天测试报告机制。
+
+## DUO 可复用的事实与边界
+
+只读检查了相邻 duostage 项目的 cloud/dodo.mjs、tests/dodo.test.mjs、PAYMENTS.md 和 HANDOFF-ClaudeCode.md。DUO 工作区已有大量未提交修改，本次未修改任何 DUO 文件或配置。
+
+PAYMENTS.md 的早期“没有密钥/回调”记录已被交接文档后续记录覆盖：2026-11-15 11:05 的记录称已在 Sites 配置测试密钥并发布，测试配置 enabled=true；示例事件返回 503。该历史记录不证明完整付款成功，也不证明商户获批或提现。
+
+本次请求 https://duostagevideo.com/api/config 得到 Cloudflare 拦截页，未读到当前配置。当前后台、审核和结算状态 NOT_PROVEN。没有读取、复制或输出密钥。
+
+本次实际执行 `node --test tests/dodo.test.mjs`：4 项通过。覆盖默认关闭/正式开关、签名与时效、目录价格/结账请求、订单匹配与退款争议判断；使用 fixture 和假 fetch，是本地契约测试，不是 Dodo 沙箱付款。
+
+可复用服务端验签、订单匹配和支付状态复核逻辑，但 DUO 的 job_id/视频下载授权不能直接当作本站的用户访问权限。需独立商品、订单命名空间和回调路由，不复用视频商品或覆盖 DUO 回调。是否可沿用同一商户账户须由 Dodo 确认新网站和新业务范围。
+
+## 官方规则核查
+
+1. [商户国家名单](https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories)：列出 China，个人以本人政府身份证明核验；支持地区不等于具体账户、商品及提现方式获批。
+2. [商户业务政策](https://docs.dodopayments.com/miscellaneous/merchant-acceptance)：医疗及其他专业服务、以人工劳动为主的数字服务被列入不支持范围；数字指南/出版物等也可能需要审查。政策还关注简单包装免费内容的价值。本项目可以申请解释“来源可追溯的数字信息查询”是否合适，但不能自行认定豁免。人工医院对接不能未经确认并入商品，不能通过改名掩盖真实交付。
+3. [公开费率](https://dodopayments.com/pricing)：美国境内卡/钱包为 4% + USD 0.40；美国以外卡/APM 加 1.5%；退款处理 USD 1、争议 USD 30。一次性购买不是自动续费订阅。按国际卡计算，USD 3 的处理费约 USD 0.565、USD 5 约 USD 0.675，均未含税务、换汇、退款、争议及维护成本，实际以账户报价为准。页面 payout 表写普通结算免费，但 FAQ 写低于 USD 1000 收 USD 5；存在表述差异，结算费和大陆个人实际收款渠道需另行确认。
+
+## 待批准发送的准入询问信息（仅本地草稿，未发送）
+
+Subject: Eligibility review — seven-day access to a China hospital information directory
+
+I am an individual merchant in mainland China and have an existing Dodo account used for the DuoStage project. I would like to confirm eligibility for a separate website before creating a product or accepting payments.
+
+The proposed product is a one-time purchase of seven days of access to a searchable directory of Chinese hospitals. It organizes official hospital sources, specialties, published contact and appointment channels, and scoped outpatient/inpatient fee information, with review dates and uncertainty labels. The price is not yet finalized. We do not own the underlying official facts; the intended value is organization, comparison, provenance and maintenance, whose quality we still need to validate.
+
+The access product does not provide diagnosis, treatment advice, guaranteed appointments, or collection/forwarding of hospital fees. A broader project idea includes human administrative liaison; that service is not included in this proposed access product and would require separate eligibility confirmation before sale.
+
+Given your medical/professional-services and manual-services restrictions, is this specific digital information-access product eligible? Can it be reviewed under my existing account with a separate website/product? What evidence and policies are required? What payout routes, minimums, fees and reserves apply to a mainland China individual, and what are the current refund charges? Please confirm rather than relying on the prior video's product classification.
+
+## 开通前验证关卡
+
+- 平台书面确认新业务、网站及个人主体适用性；用户授权后才能发送上述询问、创建平台商品或提交审核。
+- 价格、交付范围、开始计时规则、退款与客服政策确认；正式支付开关保持关闭。
+- 当前完整医院数据在 public/app.js 及公开页面中，不能只加按钮收费。须在隔离环境建立服务端访问校验，并检查静态包、来源清单、详情页与下载接口绕过路径。不能承诺收回已公开或已保存的数据。
+- 测试商品和安全注入的测试密钥；不索要聊天中的密钥，不使用 DUO 商品作本站收费。
+- 沙箱实际验证创建、支付、取消、重试、重复/乱序事件、退款、到期、跨用户访问和服务重启。回跳页面不授予权限；只有已核验的服务端订单状态可授予。
+- 托管登录、支付回调送达和订单持久化仍须分别证明。真实收费、提现及用户最终验收均 NOT_RUN。

@@ -1,6 +1,8 @@
 # 中国医疗信息与对接 · China Medical Information & Liaison
 Working prototype. Sites access was public when checked on 2026-11-16. Working name is not trademark/domain cleared.
 
+Latest owner decision (2026-11-16): one purchase should unlock all website information for seven days; merchant is a mainland China individual. Price remains undecided. This supersedes the proposed 24-hour access scope, but is not yet implemented. Dodo reuse assessment, current evidence and an unsent eligibility inquiry are in [PAYMENTS.md](PAYMENTS.md). Existing USD 5 / 30-day sample-report tests do not implement the new product.
+
 ## Source and build
 Edit `public/` for the directory and clearly labeled test UI, `worker/handler.mjs` for the server. Run `node scripts/build-worker.mjs` to embed assets in the Worker. `.openai/hosting.json` preserves the existing project and declares D1 `DB`. `dist/server/index.js` is generated; do not edit it. Do not use the old static dist root as the current app.
 

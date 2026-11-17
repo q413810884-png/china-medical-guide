@@ -16,7 +16,7 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(!['retrieved','unavailable'].includes(h.retrievalStatus))fail('explicit retrieval status required');
   if(h.price!==null&&h.price!==undefined){if(typeof h.price!=='string'||!h.price.trim())fail('invalid price');if(h.retrievalStatus!=='retrieved')fail('price needs retrieved source');if(!h.validOn&&!h.priceLabel)fail('price needs dated scope or qualification');}
   if(h.priceType==='deposit'&&!/deposit/i.test(h.priceLabel||''))fail('deposit must be labelled');
-  if(h.contactInfo){const c=h.contactInfo;if(!urlOK(c.source)||!dateOK(c.checked)||!dateOK(c.published)||!c.text)fail('invalid separate contact provenance');if(c.checked>day)fail('contact review date is in the future');}
+  if(h.contactInfo){const c=h.contactInfo;if(!urlOK(c.source)||!dateOK(c.checked)||(c.published!==null&&!dateOK(c.published))||!c.text)fail('invalid separate contact provenance');if(c.checked>day)fail('contact review date is in the future');}
   if(h.secondaryReview&&(!urlOK(h.extraSource)||!dateOK(h.secondaryReview.checked)||h.secondaryReview.checked>day||h.secondaryReview.status!=='unavailable'))fail('invalid secondary review');
   if(h.categoryTags&&(!Array.isArray(h.categoryTags)||h.categoryTags.some(v=>typeof v!=='string'||!v.trim())))fail('invalid service categories');
   if(h.bookingInfo){const b=h.bookingInfo;if(!urlOK(b.source)||!dateOK(b.checked)||b.checked>day||!b.label||!b.instructions||!['retrieved','unavailable'].includes(b.status)||b.verification!=='guide_only')fail('invalid booking provenance');}
