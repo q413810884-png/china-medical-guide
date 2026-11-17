@@ -1,5 +1,5 @@
 import fs from 'node:fs';import vm from 'node:vm';import {auditContent} from './content-audit.mjs';
-const assets={};for(const file of ['index.html','app.js','style.css','demo.html','demo.js','methodology.html','journey.html','journey.js'])assets['/'+file]={body:fs.readFileSync('public/'+file,'utf8'),type:file.endsWith('.html')?'text/html;charset=utf-8':file.endsWith('.js')?'text/javascript;charset=utf-8':'text/css;charset=utf-8'};
+const assets={};for(const file of ['index.html','app.js','style.css','demo.html','demo.js','methodology.html','journey.html','journey.js','googlea904a654921ce9e6.html'])assets['/'+file]={body:fs.readFileSync('public/'+file,'utf8'),type:file.endsWith('.html')?'text/html;charset=utf-8':file.endsWith('.js')?'text/javascript;charset=utf-8':'text/css;charset=utf-8'};
 const source=assets['/app.js'].body;const hospitals=vm.runInNewContext(source.slice(0,source.indexOf('function chinaDay'))+';data');
 const guides = JSON.parse(fs.readFileSync(new URL("../content/guides.json", import.meta.url), "utf8"));
 const audit=auditContent(hospitals,new Date(),guides);if(audit.errors.length)throw Error('Content publication blocked:\n'+audit.errors.join('\n'));

@@ -87,3 +87,11 @@ No patient health or identity documents are requested. Test records retain Site 
 5. 整体验收与运营：既有本地测试可运行，完整新商品未通过；移动端、恢复、维护责任与最终用户验收待执行。
 
 电话增量测试：npm test 退出 0，证据 .local-demo/contact-test.log。复用可选 contactInfo，允许 published=null；未修改数据库或身份系统。资料日期未知的渲染统一显示 not stated。没有部署或联系任何外部人员。
+
+## 2026-11-17 搜索公开发布实际结果
+
+用户已授权发布并开放搜索。Sites v16 已成功部署，源提交 fe3b813c773fc966fb3cea494486d510b1547e4e；部署 appgdep_6afbfd49ab48819196d032ec51e00397。普通 Chrome 实际访问首页、robots.txt、sitemap.xml、journey.html、demo.html 均200；首页/指引为 index,follow，测试页 noindex，匿名订单API401。400px准备指引无水平溢出。24条站点地图不含测试页。发布内容仍为免费预览，不具备真实收费和七天授权。
+
+十项执行状态：1版本/公开状态检查完成；2内容页索引开放完成；3测试页/API隔离完成；4站点地图及robots完成；5规范URL/基础描述完成（更丰富SEO内容待完善）；6医院/旅行/政策公开内容已发布，关键词需求验证未完成；7普通Chrome线上访问/窄屏已测，原生手机和海外网络未测；8发布成功；9Google/Bing站长验证及账号提交待用户可用账号，未执行；10已记录证据，实际抓取/收录/排名NOT_PROVEN。没有独立应用商店APP，不能承诺应用收录。
+
+已知问题：托管注入的内联脚本触发CSP拒绝，favicon404；未放宽安全策略以掩盖问题。来源内容与用户路径仍可读取，完整登录流程另行验证。命令行访问历史403不能代表普通浏览器不可用，也不能证明搜索爬虫可用。需通过站长工具的实时URL检查核验Google抓取。
