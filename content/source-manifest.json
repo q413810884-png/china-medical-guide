@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T22:50:31.034Z",
+  "generatedAtUTC": "2026-11-19T22:56:03.293Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -2110,6 +2110,59 @@
         "no_total_quote"
       ],
       "insuranceSource": null
+    },
+    {
+      "id": "xian-gaoxin",
+      "name": "Xi'an Gaoxin Hospital",
+      "sha256": "4a1e365c3b316d5c33a9b20e2cf14008c981fc4cf304f1690476d07799759c5c",
+      "source": "https://www.gxyy.cn/single-150.aspx",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.gxyy.cn/single-41.aspx",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Cardiology"
+      ],
+      "bookingSource": {
+        "label": "Officially linked Gaoxin hospital general appointment portal",
+        "source": "https://wechat.imc-xa.cn/gxhtml/",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital website links this portal, which identifies itself as Xi’an Gaoxin Hospital’s appointment platform. Its general notice describes patient-information matching, visit-card balance and advance arrival for check-in. Confirm the selected hospital, international clinic, passport or guardian registration, phone/SMS, languages and current rules directly. Do not assume every hospital on the shared domain uses this pathway. No registration, app launch, live slot, queue, payment or booking tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.gxyy.cn/single-150.aspx",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862988330088",
+            "label": "Hospital-listed international outpatient contact"
+          },
+          {
+            "type": "phone",
+            "value": "+862988335088",
+            "label": "General outpatient queries"
+          },
+          {
+            "type": "phone",
+            "value": "+862988330239",
+            "label": "Cardiology outpatient queries; international access unconfirmed"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
     }
   ],
   "guides": [
@@ -2493,6 +2546,12 @@
       "id": "nantong-ahnmc",
       "flags": [
         "no_total_quote"
+      ]
+    },
+    {
+      "id": "xian-gaoxin",
+      "flags": [
+        "no_verified_price"
       ]
     },
     {

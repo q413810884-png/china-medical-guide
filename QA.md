@@ -404,3 +404,9 @@ commit0ea185817060f714a41bbbb4773e8e97e416c7f2，saved appgprj_6afa3f1f58648191b
 
 ### 单方面免签查询补充（待部署）
 实际读取NIA英文50国名单（2026-02-17）与MFA领事FAQ当前中英内容，另核对驻希腊/瑞士使馆更新FAQ及旧驻英FAQ差异：旧俄罗斯2026-09-14已被当前MFA及较新FAQ列明2027-12-31替代。仅采用当前MFA期限，文莱未设固定截止、其余48国2026-12-31；FAQ无已确定发布时间故null，不用URL年份代替。journey.js增加独立50国名单及China入境日期比较，不改变原57国过境/65口岸查询；other country不推导必须签证、其他证件不套普通护照、非法/历史日期不判当前适用。就医和陪护目的仍须负责机关确认，绝不建议伪装旅游目的。新增2条独立来源及7日复核metadata，总17指南。新增unilateral测试覆盖截止日含当天/次日、2027俄/文莱、非法日期、空选/不在名单/其他证件及不得批准就医入境。npm test退出0（/tmp/careatlas-unilateral-final-tests.log）。本地真实Chromium1200px实际填写Canada/2027-01-01=>超期限，改Russia清旧结果并重查=>未超，均保留医疗目的未确认；400px文档385/form346.5无横溢出，两个官方来源链接存在。未上传旅行信息/身份、未申请签证或入境。来源回执v58新增2pending，184项183pending/1历史match；此一致性记录不代替来源事实核对。
+
+### v58部署与线上单方面免签路径
+commitbab96bd013e109b3bfcea7f91688622cf5291ea7，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_41c5fbd1cabc8191b14dd77c636aac35，deployment appgdep_6aff7dadda748191bf094b6e2ff1ad98 succeeded，env revision0/public保持。实际Chromium进入线上/journey.html#unilateral，50国+空选+other共52选项，填写Canada/2027-01-01后显示超出已核实期限及医疗/陪护未确认。400px文档385无横溢出，原57国过境表未改变。仅验证公开查询交互，无入境资格批准/出行提交。4184本轮本地预览进程SIGINT已退出130，未保留额外服务。
+
+### 西安高新医院来源补充（待部署）
+新增xian-gaoxin，第30院/第12城。实际读取官网single-150.aspx心内一科介绍（未标日期，含国际专家诊室、门诊88330239及国际门诊88330088/普通门诊88335088）、single-41.aspx联系/团结南路16号、官网实际链接的wechat.imc-xa.cn/gxhtml/预约平台。Web提取平台timeout后普通SSL curl成功6095字节，确有西安高新医院平台名及一般预约须知，不等于完成注册。官网2012-01-13国际部介绍虽列19专科/时段，但未当作2026完整开诊表。高校汇总将88330088归为西交一附院，官网归为高新；不采用高校汇总号码归属或二手JCI/最强英语/价格断言。无排名或新费用，心内科分类仅指官方科室介绍，不是强弱排名。号码用途区分且均未拨打，护照/海外SMS/语言/当前号源未知；不把整个imc-xa.cn共享域认为同一医院。npm test退出0（/tmp/careatlas-xian-tests.log）；精确更新数量断言并保留既有28区号。维护v59回执188项187pending/1历史match，新4项均pending，未假造人工核实完成。
