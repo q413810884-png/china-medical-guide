@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:58:14.210Z",
+  "generatedAtUTC": "2026-11-19T21:01:40.037Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1013,7 +1013,7 @@
     {
       "id": "chfu",
       "name": "Children’s Hospital of Fudan University",
-      "sha256": "b91111c77dd3b11e0509da58506afdbc01322ae51a98253919a63d4e07d01ced",
+      "sha256": "ad40788c66e05e3d426d8f101bebf2349a0e2dc849ac7744a6aa51dc874a32c4",
       "source": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "unavailable",
@@ -1040,17 +1040,37 @@
         "Pediatrics"
       ],
       "bookingSource": {
-        "label": "Official overseas-patient guide",
+        "label": "Official overseas-patient email appointment guide",
         "source": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
-        "instructions": "Hospital guide for overseas appointment requests. Direct retrieval failed; confirm all instructions on the official page before sending anything.",
-        "checked": "2026-11-16",
-        "status": "unavailable",
+        "instructions": "The retrieved hospital page requests its Chinese/English 2025 overseas-patient appointment form and attachments by the appropriate first-consultation or follow-up email shown below. Rare complex cases have a separate consultation-hall email. The hospital says it will reply by email, but response time, acceptance, fees and appointments have not been verified. Read its submission/privacy requirements directly; do not upload records here.",
+        "checked": "2026-11-19",
+        "status": "retrieved",
         "verification": "guide_only"
       },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "email",
+            "value": "appointment_chfu@fudan.edu.cn",
+            "label": "Overseas first consultation"
+          },
+          {
+            "type": "email",
+            "value": "texu64931121@163.com",
+            "label": "Follow-up appointment"
+          },
+          {
+            "type": "email",
+            "value": "SHICHvip@163.com",
+            "label": "Rare complex case consultation inquiries"
+          }
+        ]
+      },
       "flags": [
-        "booking_source_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
       ],
@@ -1059,7 +1079,7 @@
     {
       "id": "gzwch",
       "name": "Guangzhou Women and Children’s Medical Center",
-      "sha256": "a5ab2617c6b68b14740b45c8a9994e49451eadbd1367bf733fd63dbbf41d5e07",
+      "sha256": "35bbc7ff8b17fe5a59c61d9abdcad19847b76af17ab4bea25c0693a6dabd3049",
       "source": "https://ihis.gzfezx.com/fyfwh-web/public/category_7.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1086,15 +1106,26 @@
         "Pediatrics"
       ],
       "bookingSource": {
-        "label": "Open official appointment portal",
+        "label": "Official appointment portal — live availability unverified",
         "source": "https://ihis.gzfezx.com/fyfwh-web/public/category_7.html",
-        "instructions": "Select the appropriate hospital campus and clinic in the hospital portal. Listing retrieved, but live slots, passport/guardian registration and completion of booking were not tested.",
-        "checked": "2026-11-16",
+        "instructions": "The portal lists international clinics, campus selection and a release schedule of 20:00 fourteen days ahead. Its international-clinic link retrieved a doctor-list shell with August date labels inconsistent with the review date and a no-doctor-data message. This does not establish current availability or an available doctor. Confirm the intended campus, clinic, current schedule, fees and foreign-passport/guardian pathway directly. No live session, registration or completed booking tested.",
+        "checked": "2026-11-19",
         "status": "retrieved",
         "verification": "guide_only"
       },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://ihis.gzfezx.com/fyfwh-web/public/category_7.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862081886332",
+            "label": "General switchboard; not a verified international booking line"
+          }
+        ]
+      },
       "flags": [
         "no_verified_price"
       ],
@@ -1863,7 +1894,6 @@
     {
       "id": "chfu",
       "flags": [
-        "booking_source_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
       ]
