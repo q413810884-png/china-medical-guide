@@ -26,7 +26,7 @@ assert(mutate(a=>a[0].retrievalStatus='unavailable').some(e=>e.includes('price n
 assert(mutate(a=>{delete a[0].validOn;delete a[0].priceLabel}).some(e=>e.includes('qualification')));
 assert(mutate(a=>a.find(h=>h.id==='qhtk').priceLabel='Treatment price').some(e=>e.includes('deposit')));
 assert(mutate(a=>a[0].contactInfo.checked='2026-11-17').some(e=>e.includes('contact review')));
-const report=auditContent(records,now);assert(report.reviewQueue.find(r=>r.id==='hku').flags.includes('source_retrieval_unresolved'));assert(!report.records[0].flags.includes('dated_price_historical'));
+const report=auditContent(records,now);assert(report.reviewQueue.find(r=>r.id==='chfu').flags.includes('source_retrieval_unresolved'));assert(!report.records[0].flags.includes('dated_price_historical'));
 const later=auditContent(records,new Date('2026-11-24T00:00:00Z'));assert(later.records[0].flags.includes('dated_price_historical'));assert(later.records.every(r=>r.flags.includes('review_overdue')));
 const h=records[0],reordered=Object.fromEntries(Object.entries(h).reverse());assert.equal(recordDigest(h),recordDigest(reordered));assert.notEqual(recordDigest(h),recordDigest({...h,price:'changed'}));assert.notEqual(recordDigest(h),recordDigest({...h,contactInfo:{...h.contactInfo,text:'changed'}}));
 console.log('PASS: 25-record publication gate, URL/credential/date/duplicate/price/deposit/contact negatives, review queues and deterministic recursive snapshot hashes.');

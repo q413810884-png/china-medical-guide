@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T21:09:34.707Z",
+  "generatedAtUTC": "2026-11-19T21:17:07.024Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -349,14 +349,11 @@
     {
       "id": "hku",
       "name": "The University of Hong Kong–Shenzhen Hospital",
-      "sha256": "464fcdd7af775b611a01c0e20b499010956ea384ee08f45d14e6e98ceccb726d",
+      "sha256": "44c4a1ba726c62840782392bbb3b81b228f7fe250bdbd1ff055ec75116de8367",
       "source": "https://www.hku-szh.org/xgdxszyy/jyzn/ybwj/sfbz/",
-      "reviewedUTC": "2026-11-15",
-      "retrievalStatus": "unavailable",
-      "lastReviewAttempt": {
-        "date": "2026-11-16",
-        "outcome": "unavailable"
-      },
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -372,7 +369,78 @@
         "verification": "guide_only",
         "instructions": "Official page dated 2026-03-11 lists hospital WeChat hkuszh, 深圳健康云 and 腾讯健康 mini programs, Alipay hospital search, the hospital appointment website and 160. Online scope is ordinary outpatient initial/follow-up appointments; some specialties are unavailable online. International Medical Center uses separate Shenzhen and Hong Kong telephone contacts shown below. On-site booking does not guarantee same-day consultation. Foreign-passport registration, overseas phone access, mini-program launch, live slots and completed bookings have not been tested."
       },
-      "feeItems": [],
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Special-service renowned-expert outpatient consultation — tier 1",
+          "value": "CNY 1,000 / visit",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only these seven rows were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service renowned-expert outpatient consultation — tier 2",
+          "value": "CNY 600 / visit",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only these seven rows were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service renowned-expert outpatient consultation — tier 3",
+          "value": "CNY 400 / visit",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only these seven rows were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service renowned-expert outpatient consultation — senior consultant",
+          "value": "CNY 2,000 / visit",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only these seven rows were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient consultation — infant",
+          "value": "CNY 500 / day",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only these seven rows were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient consultation — tier 2",
+          "value": "CNY 1,000 / day",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only these seven rows were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient consultation — tier 1",
+          "value": "CNY 1,500 / day",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only these seven rows were transcribed; not the full 13-page tariff."
+        }
+      ],
       "contactSource": {
         "url": "https://www.hku-szh.org/xgdxszyy/jyzn/yygh/yyghylb/content/post_776789.html",
         "reviewedUTC": "2026-11-19",
@@ -396,9 +464,7 @@
         ]
       },
       "flags": [
-        "latest_review_unresolved",
-        "source_retrieval_unresolved",
-        "no_verified_price"
+        "no_total_quote"
       ],
       "insuranceSource": null
     },
@@ -1829,9 +1895,7 @@
     {
       "id": "hku",
       "flags": [
-        "latest_review_unresolved",
-        "source_retrieval_unresolved",
-        "no_verified_price"
+        "no_total_quote"
       ]
     },
     {

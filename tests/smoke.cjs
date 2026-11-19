@@ -15,7 +15,7 @@ click({dataset:{detail:'qhtk'}});assert.match(nodes['#modalContent'].innerHTML,/
 click({dataset:{detail:'shufh'}});assert.match(nodes['#modalContent'].innerHTML,/exclude potential discounts/);
 click({dataset:{detail:'gzufh'}});assert.match(nodes['#modalContent'].innerHTML,/does not establish that every medical record/);
 click({dataset:{detail:'pumch'}});assert.match(nodes['#modalContent'].innerHTML,/2026-04-07/);assert.match(nodes['#modalContent'].innerHTML,/does not refresh/);assert.equal(vm.runInContext("data[0].checked",context),'2026-11-15');
-click({dataset:{detail:'hku'}});assert.match(nodes['#modalContent'].innerHTML,/timed out/);
+click({dataset:{detail:'hku'}});assert.match(nodes['#modalContent'].innerHTML,/Seven selected special-service/);
 const publicFiles=fs.readdirSync(require('path').join(__dirname,'../public'));assert(!publicFiles.some(f=>/order-domain|payment|paypal/i.test(f)));assert(!fs.readFileSync(require('path').join(__dirname,'../public/app.js'),'utf8').includes('applyTestPayment'));
 console.log('PASS: new source dates, deposit isolation, language limits, independent contact provenance, unresolved-source status and simulator not in public assets.');
 

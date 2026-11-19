@@ -303,3 +303,11 @@ v39已发布：commit 8bc473828e760fbad13575d0b8a13117a0736ef4，deployment appg
 
 ### 南京鼓楼覆盖核查与首页旧文案
 官网https://www.njglyy.com/index.aspx经正常HTTPS完整读取，链接国际部开诊公告https://mp.weixin.qq.com/s/AnvxqVTSED1fDU1lpZnkyQ；公告返回环境异常/去验证，非正文。官网科室目录https://www.njglyy.com/ksdh/ksdh.aspx返回HTTP500。未录入清单中68182820及九科室等未核实细节、未新增医院记录。待官方正文可读后核查，不以第三方目录替代。首页装饰图旧Four cities文案与实际七城冲突，改为不依赖城市数量的Official sources，避免下次扩城再次过时。
+
+v42发布commit 0c8ac4b8f8a925d7445cbd79c081c27ab0ed1f9e；deployment appgdep_6aff65bae2a08191bc22cbc62c8f0866 succeeded，env revision0。本次统一默认访问/支付测试入口、收款文档和首页数量无关文案；完整npm test退出0。
+
+### v42线上免费路径实际验收
+真实Chromium本站public页面：400x860中文复旦搜索显示华山/中山/眼耳鼻喉/复旦儿科四院，实际点击收藏儿科与眼耳鼻喉，打开shortlist并下载china-medical-research-worksheet-1.txt；读取文件确认两院来源、独立联系及新邮箱。选择chfu及住院押金退款、语言翻译两问题→Review unsent request→Download this draft，实际文件hospital-liaison-request.txt逐项断言医院、两问题、官方链接、UNSENT DRAFT与ALL QUESTIONS PENDING。400视口文档385，dialog client/scroll均330；1200x900文档1185，dialog均633，无横向溢出。无文件上传input，无外部发送，下载不等于人工核实/交付。刷新页面后收藏仍2；仅同一浏览器storage恢复，非跨设备账号恢复。下载保存在ignored .playwright-cli；不含患者数据。
+
+### 港大深圳特需诊查价目核查
+普通及港澳通道两个目录均正常HTTPS读取；特需第二版公告post_1560208.html发布2025-06-04，附件https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf共13页。只将第1页渲染1800px图片逐行看过：门诊一档1000、二档600、三档400、高级顾问2000元/次；住院婴儿500、二档1000、一档1500元/日。其余12页未声称读完。未录印章遮挡编码；档次非职称，住院诊查非床位、当前适用及生效日期未确认。七项分别记录PDF、网页发布日期、独立checked及范围。清除旧两个目录读取失败状态，但不更新其他医院价格。完整npm test退出0。
