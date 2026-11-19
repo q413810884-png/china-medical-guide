@@ -67,16 +67,11 @@ assert.equal(retained.lastReviewAttempt.outcome, 'unavailable');
 assert(retained.flags.includes('latest_review_unresolved'));
 const futureAttempt=structuredClone(failedReviewFixture);futureAttempt.find(h=>h.id==='shufh').lastReviewAttempt.date='2026-11-17';assert(auditContent(futureAttempt,now).errors.some(error=>error.includes('review attempt')));
 
-assert(mutate(a=>a[0].specialties[0].source='javascript:bad').some(e=>e.includes('specialty HTTPS')));
-assert(mutate(a=>a[0].specialties[0].checked='2027-01-01').some(e=>e.includes('specialty review')));
-assert(mutate(a=>a[0].specialties[0].region='Global').some(e=>e.includes('region/rank')));
-assert(mutate(a=>a[0].specialties.push(a[0].specialties[0])).some(e=>e.includes('duplicate specialty')));
-assert(mutate(a=>delete a[0].specialties[0].scope).some(e=>e.includes('specialty evidence fields')));
-assert(later.records.find(h=>h.id==='pumch').flags.includes('specialty_review_overdue'));
+assert(mutate(a=>a[0].specialties=[{rank:99,label:'Synthetic forbidden ranking'}]).some(e=>e.includes('ranking data must not be published')));
+assert(mutate(a=>a[0].rank=99).some(e=>e.includes('ranking data must not be published')));
+assert(report.records.every(h=>h.specialtySources.length===0));
 assert(report.records.find(h=>h.id==='tiantan').flags.includes('secondary_source_unresolved'));
-assert.equal(report.records.find(h=>h.id==='szthird').specialtySources[0].region,'South China');
-const altered=structuredClone(records[0]);altered.specialties[0].rank=5;assert.notEqual(recordDigest(altered),recordDigest(records[0]));
-console.log('PASS: independent specialty provenance, regional bounds, overdue queue, unresolved secondary source and snapshot hashing.');
+console.log('PASS: ranking fields rejected by the publication gate; independent categories and unresolved sources remain explicit.');
 
 assert(mutate(a=>a.find(h=>h.id==='bch').bookingInfo.source='javascript:alert(1)').some(e=>e.includes('booking provenance')));
 assert(mutate(a=>a.find(h=>h.id==='bch').bookingInfo.checked='2027-01-01').some(e=>e.includes('booking provenance')));

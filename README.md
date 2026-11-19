@@ -4,6 +4,8 @@
 
 当前原项目公开免费预览，30院12城、30条独立联系来源、22条预约指南、9院58条选定费用证据。费用筛选已上线；资料数不代表已确认接诊/现价。最新逐项验收以 [LAUNCH-READINESS.md](LAUNCH-READINESS.md) 的逐项审计（含历史版本标注）为准，实际测试证据见 [QA.md](QA.md)。下方标注2026-11-16的扩充日志均为历史，不应照其旧数量验收。
 
+2026-11-20 用户确认没有榜单授权，采用官方外链查询。当前源码已移除全部复旦名次字段及其展示/导出，只保留独立来源的服务类别。旧版本日志中的榜单说明为历史记录，不代表当前产品；新生成的旧订单报告也省略名次，不修改存储快照，不召回已下载文件。
+
 七天权限已有服务端规则、独立事件表、数据库读取适配器和 `/access.html` 页面；可按医院/城市/专科关键词查询，阅读官方联系来源及 `/preparation.html` 资料准备指引。生产权限写入和支付商回调尚未连接，不能收费。较早章节中的“七天权限未实现”指原版本，完整商业闭环仍未完成。
 
 运行 `npm test` 和 `npm run test:access`。普通本地预览 `npm run dev`；隔离付费模式用 `LOCAL_INFORMATION_PAYWALL=1 PORT=4176 npm run dev`，匿名检查另加 `LOCAL_ACCESS_ANONYMOUS=1`。这些变量只由本地脚本使用，不会配置线上站点。
@@ -39,11 +41,11 @@ Run `node scripts/review-sources.mjs` to refresh the offline queue without chang
 
 Edit hospital records in `public/app.js` and guide metadata in `content/guides.json`. Guide prose is in `public/methodology.html`, `public/journey.html`, `public/preparation.html` and `public/hainan.html`; keep each source marker aligned with its metadata entry. Run `npm test` before handing over the local result. Compare the queue with the prior manifest using the optional filename argument. A human operator must own recurring review and approve changes. No scheduled refresh runs today.
 
-### 线上公开预览验收（v60）
+### 线上公开预览验收（v61）
 
 以下是可复核步骤，不表示支付、预约或交付已经打通。实际执行回执见QA.md及本地evidence。
 
-1. 打开原站，确认目录30院/12城；选择Xi’an仅出现高新，切换Nantong仅出现通大附院，再重置筛选。分类是来源描述，不是国际部开诊或质量认证。
+1. 打开原站，确认目录30院/12城；中文搜索上海应为8条、儿科5条、耳鼻喉/英文ENT各3条，组合上海 儿科为2条；选择Xi’an仅出现高新，切换Nantong仅出现通大附院，再重置筛选。分类是来源描述，不是国际部开诊或质量认证。
 2. 打开医院详情，核对号码用途、来源、日期、价格类别及未知项。南通影像费用为元/部位，不是国际报价或完整检查账。电话链接存在不等于已拨通。
 3. 收藏医院、打开对比并下载研究表；从Prepare a request选择医院及陪护/回国复查/协助问题，预览后下载。检查UNSENT、每项Pending、联系来源、预约指引及不填病历提示；不提交或发送。
 4. 打开journey.html#unilateral，选Canada/2027-01-01应提示超出已核实期限，改Russia应清旧结果并可重查；始终保留就医/陪护未确认。与57国过境和61国海南查询分别使用。

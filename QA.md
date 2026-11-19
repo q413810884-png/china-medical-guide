@@ -425,3 +425,12 @@ commit9f17c42ab79c858b61fe5a4acd23257953d04f0b，saved appgprj_6afa3f1f58648191b
 
 ### 中文/组合检索修复（待部署）
 BEFORE直接执行现有matchesHospital：上海4（实际Shanghai8），儿科1（Pediatrics5），耳鼻喉1（ENT3），ENT24（误匹配patient/center），Shanghai ENT0，上海 儿科0。根因是仅拼接部分原字段并用整串includes，没有中文城市/分类别名及英文词起始边界。新增12城/13个既有专科标签的检索词，不增加医院服务事实、不做症状到科室诊断；空格分词AND匹配、英文按词起始前缀、NFKC及弯引号归一。中文上海8、儿科5、ENT/耳鼻喉各3、Shanghai ENT1、上海 儿科2、Xi’an1，保持城市/专科筛选交集及reset。占位提示组合检索方式。npm test退出0（/tmp/careatlas-search-final-tests.log），新增实际逻辑/DOM回归涵盖全角ENT、排除patient误中、未知组合、过滤及重置。来源记录未变，v59核实回执仍valid；不刷新核实日期。
+
+### v61部署与真实中英文搜索验收
+commit4aef308a9275a611b3995d28e295c7729d4a11a3，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_e3fb6eb343f48191a4991fdfac31e6f6，deployment appgdep_6aff82ac8c588191af1a316a04690c59 succeeded，env revision0/public保持。线上实际Chromium用搜索框输入上海=>8、儿科=>5、耳鼻喉=>3、ENT=>3、Shanghai ENT=>1、上海 儿科=>2、Xi’an=>1；儿科+Beijing交集1，Reset返回30。400px文档385无横溢出，证据.local-demo/evidence/search-browser-v61.json。桌面1200px重查上海 儿科=>2，文档1185，无横溢出。此为真实公开检索交互，非医疗分诊/接诊或质量证明；未改任何医院来源/价格/核实日期，未绕过登录、联系医院或开启收费。
+
+### 托管登录替代入口排查及完整路径阻断
+本轮只读AppleScript枚举Google Chrome中匹配Search Console/本站的标签，不读取其他标签内容或Cookie/密码；匹配窗口仍是现有受控窗口，Search Console只有介绍页，未找到可沿用管理会话。9222无监听；工具目录亦无Search Console管理API。受控浏览器重新GET demo/orders与access/information均401/no-store，未尝试任何写入、伪造身份、读取Cookie或改变权限。重新从原站/signin-with-chatgpt?return_to=%2Fdemo.html导航至官方auth.openai.com/log-in，最新快照page-2026-11-19T23-17-57-946Z.yml，待用户本人登录。会话阻断在v60整体审计、v61执行期间及本轮持续存在；真实订单/权限/支付验收不能由继续增加公开记录替代。Dodo对外准入询问与榜单处理选择仍待原先请求的答复，未默认授权。网站保持v61，本轮无发布/生产数据或凭据变更；公开信息仍PARTIAL，完整用户路径处于等待必要登录/决策的阻断状态。
+
+### 用户批准榜单外链替代：变更与本地证据
+用户明确无授权并选择官方外链。先将既有dirty文档diff及变更前30院运行数据备份到ignored .local-demo/backups/ranking-link-20261120，不覆盖旧成果。物理移除public/app.js中的14院15条名次数据及所有rank-only科室映射，保留医院中文名称；天坛主来源改用已核对的普通预约指南，采用该指南原核对日期，不伪造新核查。Sysucc/EENT/ZOC/深圳三院分类用其独立官方服务来源，其他既有独立分类保留；无法由独立来源支持的榜单分类撤下。首页、详情、对比、研究表和测试样本改官方首页外链，不自动抓取榜单。旧订单报告生成不再读取specialties，旧天坛榜单主来源输出改外链说明；原数据库/本地快照/旧下载不写改、不回收。新增构建门禁拒绝specialties/rank，完整npm test退出0（/tmp/careatlas-rank-removal-final-tests.log），新增测试扫描公开脚本/manifest/30院页以及旧快照新报告无名次。独立对照备份：30院名称、城市、价格、feeItems、contactInfo、bookingInfo、insuranceInfo全部相同。来源维护回执rebase移除15项、重置天坛main1项，其余172保留，共173项172pending/1历史match；旧回执只在ignored本地保存。仅此项授权落实，支付/登录/Google收录仍未打通。

@@ -47,9 +47,9 @@ assert.match(demoPage, /href="\/signin-with-chatgpt\?return_to=%2Fdemo.html" tar
 assert.match(demoPage, /id="signInPrompt" hidden/);
 
 const regional=await (await handler.fetch(new Request(origin+'/hospitals/szthird'),{})).text();
-assert.match(regional,/2023 South China specialty reputation #4/);assert.match(regional,/does not prove the outpatient service/);assert.match(regional,/news2023-1-41.aspx/);
-const eyes=await (await handler.fetch(new Request(origin+'/hospitals/zoc'),{})).text();assert.match(eyes,/2023 National specialty reputation #1/);assert.match(eyes,/premiercare@gzzoc.com/);
-assert.match(html,/id="specialty"/);assert.match(html,/National and regional lists are separate/);
+assert.doesNotMatch(regional,/reputation #|news2023/);assert.match(regional,/does not prove the outpatient service/);assert.match(regional,/https:\/\/fdygs.q-health.cn\//);
+const eyes=await (await handler.fetch(new Request(origin+'/hospitals/zoc'),{})).text();assert.doesNotMatch(eyes,/reputation #/);assert.match(eyes,/Ranking data is not reproduced/);assert.match(eyes,/premiercare@gzzoc.com/);
+assert.match(html,/id="specialty"/);assert.match(html,/Filters use independently sourced service categories/);
 console.log('PASS: specialty evidence and practical access limits appear in actual generated Worker responses.');
 
 for (const id of ['bch','chfu','gzwch','szch']) {

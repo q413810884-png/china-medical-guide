@@ -93,6 +93,8 @@ let report=null;
 
 // Render from the immutable order snapshot, but evaluate age at download time.
 export function renderSampleReport(h, now=new Date()) {
+ // Suppress the retired ranking-only primary reference in legacy snapshots without altering stored records.
+ if(/^https:\/\/fdygs\.q-health\.cn\//.test(h.source||''))h={...h,source:'https://fdygs.q-health.cn/',service:'Hospital information — independent specialty classification pending',note:'Ranking data is omitted. Query the official publisher directly; confirm hospital services using independent hospital sources.'};
  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
  const historical=Boolean(h.validOn&&day>h.validOn);
  const age=(Date.parse(now.toISOString().slice(0,10)+'T00:00:00Z')-Date.parse(h.checked+'T00:00:00Z'))/86400000;
@@ -100,7 +102,7 @@ export function renderSampleReport(h, now=new Date()) {
  const lines=['TEST SAMPLE — NOT A PURCHASED REPORT',
  'This is an automatically assembled demonstration, not completed paid research or hospital liaison.',
  'No money moved. No hospital contacted. No medical advice.',
- 'Snapshot contents are preserved from test-order creation; they are not refreshed by downloading.',
+ 'Snapshot contents are preserved from test-order creation; they are not refreshed by downloading. Ranking data is omitted under the current publication policy.',
  'Status evaluated on '+day+' (China time). Recheck status if using this saved file later.',
  '',h.name,h.city,h.service||'',
  '', 'COST AND SCOPE',
@@ -115,7 +117,6 @@ export function renderSampleReport(h, now=new Date()) {
  'Publication date: '+(h.publishedDate||'not shown or captured')+'. Price effective date: '+(h.effectiveDate||'not established')+'.',
  h.reviewStatus||'Official webpage reviewed; no telephone confirmation.'];
  for(const f of h.feeItems||[])lines.push('', 'SCOPED FEE ITEM: '+f.kind, f.label+': '+f.value, f.scope, 'Code: '+(f.code||'not recorded'), 'Source: '+f.source, 'Reviewed: '+f.checked+' (UTC); publication: '+(f.publishedDate||'not established')+'; effective date: '+(f.effectiveDate||'not established'), ((Date.parse(now.toISOString().slice(0,10))-Date.parse(f.checked))/86400000>7?'Fee item review overdue.':'Recheck within seven days.'),f.effectiveDate&&day>f.effectiveDate?'Historical price example — not current.':'');
- for(const x of h.specialties||[])lines.push('', 'HISTORICAL SPECIALTY EVIDENCE', x.label+' / '+x.labelZh+': '+x.year+' '+x.region+' reputation #'+x.rank, x.scope, 'Source: '+x.source, 'Reviewed: '+x.checked+' (UTC). '+((Date.parse(now.toISOString().slice(0,10))-Date.parse(x.checked))/86400000>7?'Specialty review overdue.':'Recheck within seven days.'));
  if(h.bookingInfo)lines.push('', 'OFFICIAL BOOKING GUIDE — NOT AN INTEGRATION',h.bookingInfo.source,h.bookingInfo.instructions,'Guide reviewed '+h.bookingInfo.checked+' (UTC); '+h.bookingInfo.status+'. No booking or queue tracking tested.');
  if(h.extraSource)lines.push('Additional source: '+h.extraSource);
  if(h.contactInfo)lines.push('', 'SEPARATE APPOINTMENT GUIDE',h.contactInfo.text,'Source: '+h.contactInfo.source,'Published: '+(h.contactInfo.published||'not stated')+'; reviewed: '+h.contactInfo.checked+' (UTC). This separate review does not refresh the price record above.');
@@ -123,6 +124,7 @@ export function renderSampleReport(h, now=new Date()) {
   const insuranceAge=(Date.parse(now.toISOString().slice(0,10))-Date.parse(h.insuranceInfo.checked))/86400000;
   lines.push('','HOSPITAL PAYMENT AND INSURANCE',h.insuranceInfo.text,'Source: '+h.insuranceInfo.source,'Reviewed: '+h.insuranceInfo.checked+' (UTC); publication: '+(h.insuranceInfo.published||'not stated')+'.',insuranceAge>7?'Insurance review overdue. Reconfirm the hospital agreement and individual policy.':'Recorded insurance webpage review does not establish individual coverage.');
  }
+ lines.push('', 'EXTERNAL RANKING INQUIRY', 'Ranking data is not reproduced. Query the official publisher: https://fdygs.q-health.cn/');
  lines.push('', 'NOT YET VERIFIED','Hospital response / appointment / clinical assessment: NOT obtained.','Remaining work: agree research scope, reconfirm sources and missing prices, human review, then approved delivery.','This sample cannot assess treatment suitability, guarantee admission, establish a full treatment estimate or determine travel eligibility.');
  return lines.join('\n');
 }

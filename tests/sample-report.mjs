@@ -25,10 +25,13 @@ const deposit=renderSampleReport(data.find(h=>h.id==='qhtk'));
 assert.match(deposit,/deposit only · NOT treatment cost/);assert.match(deposit,/not a daily ward fee/);
 console.log('PASS: all 30 snapshot reports retain price/scope/sources, deposit distinction, China-midnight expiry, 7-day age boundary, separate contact dates and no snapshot mutation.');
 
-for(const h of data.filter(h=>h.specialties?.length))for(const s of h.specialties){const report=renderSampleReport(h,new Date('2026-11-24'));assert(report.includes(s.source));assert(report.includes(s.region+' reputation #'+s.rank));assert(report.includes('Specialty review overdue.'));}
-// Historical snapshots without the new optional evidence still render.
-const old={...data[0]};delete old.specialties;assert.match(renderSampleReport(old),/TEST SAMPLE/);
-console.log('PASS: specialty evidence retained in simulated deliveries and older order snapshots remain compatible.');
+const legacy={...data[0],specialties:[{rank:99,label:'Legacy fixture',year:2099,region:'Synthetic'}]};
+const preserved=JSON.stringify(legacy),legacyReport=renderSampleReport(legacy);
+assert.doesNotMatch(legacyReport,/reputation #|Legacy fixture|2099/);
+assert.match(legacyReport,/official publisher: https:\/\/fdygs.q-health.cn\//);
+assert.equal(JSON.stringify(legacy),preserved);
+assert(!data.some(h=>Object.hasOwn(h,'specialties')));
+console.log('PASS: legacy snapshot ranking fields omitted from new reports without mutating stored snapshots.');
 
 const feeHospital=data.find(h=>h.id==='shchildren');const feeReport=renderSampleReport(feeHospital,new Date('2026-11-24'));
 for(const f of feeHospital.feeItems){assert(feeReport.includes(f.value));assert(feeReport.includes(f.source));assert(feeReport.includes(f.scope));assert(feeReport.includes(f.code));}

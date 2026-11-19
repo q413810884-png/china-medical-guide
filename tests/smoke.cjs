@@ -35,12 +35,11 @@ nodes['#city'].value='Guangzhou';nodes['#city'].listeners.change();assert.match(
 nodes['#search'].value='眼科';nodes['#search'].listeners.input();assert.match(nodes['#results'].textContent,/1 source/);
 nodes['#city'].value='Beijing';nodes['#city'].listeners.change();assert.match(nodes['#results'].textContent,/0 source/);assert.match(nodes['#cards'].innerHTML,/not that care is unavailable/);
 nodes['#reset'].onclick();assert.equal(nodes['#specialty'].value,'');assert.match(nodes['#results'].textContent,/30 source/);
-click({dataset:{detail:'szthird'}});assert.match(nodes['#modalContent'].innerHTML,/2023 South China reputation #4/);assert.match(nodes['#modalContent'].innerHTML,/does not prove the outpatient service/);
-assert.match(vm.runInContext("specialtyText(data[0],'2026-11-24')",context),/Specialty review overdue/);
-assert.doesNotMatch(vm.runInContext("specialtyText(data[0],'2026-11-23')",context),/Specialty review overdue/);
-click({dataset:{save:'zoc'}});nodes['#openSaved'].onclick();assert.match(nodes['#modalContent'].innerHTML,/2023 National specialty reputation #1/);click({dataset:{},id:'download'});
-blobs.at(-1).text().then(text=>{assert.match(text,/fdygs.q-health.cn/);assert.match(text,/not treatment outcomes/)});
-console.log('PASS: specialty/city/bilingual filters, empty coverage, reset, regional evidence isolation and worksheet source preservation; DOM mock.');
+click({dataset:{detail:'szthird'}});assert.doesNotMatch(nodes['#modalContent'].innerHTML,/reputation #|news2023/);assert.match(nodes['#modalContent'].innerHTML,/does not prove the outpatient service/);
+assert.match(vm.runInContext("specialtyText(data[0])",context),/Ranking data is not reproduced/);
+click({dataset:{save:'zoc'}});nodes['#openSaved'].onclick();assert.doesNotMatch(nodes['#modalContent'].innerHTML,/reputation #/);click({dataset:{},id:'download'});
+blobs.at(-1).text().then(text=>{assert.match(text,/https:\/\/fdygs.q-health.cn\//);assert.doesNotMatch(text,/reputation #|news2023/)});
+console.log('PASS: independently sourced filters, external ranking inquiry and rank-free comparison/worksheet. DOM mock.');
 
 nodes['#reset'].onclick();assert.match(nodes['#coverage'].textContent,/30 hospitals · Beijing 6 · Shanghai 8 · Guangzhou 4 · Shenzhen 4 · Chengdu 1 · Wuhan 1 · Tianjin 1 · Changsha 1 · Chongqing 1 · Nanjing 1 · Nantong 1 · Xi'an 1/);
 assert.match(nodes['#specialty'].innerHTML,/value="Pediatrics">Pediatrics \(5\)/);

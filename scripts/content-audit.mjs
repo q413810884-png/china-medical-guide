@@ -30,16 +30,7 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.bookingInfo){const b=h.bookingInfo;if(!urlOK(b.source)||!dateOK(b.checked)||b.checked>day||!b.label||!b.instructions||!['retrieved','unavailable'].includes(b.status)||b.verification!=='guide_only')fail('invalid booking provenance');}
   if(h.feeItems&&!Array.isArray(h.feeItems))fail('invalid fee items');
   for(const f of Array.isArray(h.feeItems)?h.feeItems:[]){if(!['consultation','procedure','deposit','ward','inpatient_care'].includes(f.kind)||![f.label,f.value,f.scope].every(v=>typeof v==='string'&&v.trim())||!urlOK(f.source)||!dateOK(f.checked)||f.checked>day||(f.effectiveDate!==null&&!dateOK(f.effectiveDate)))fail('invalid fee provenance');if(h.retrievalStatus!=='retrieved')fail('fee item requires retrieved source');if(f.publishedDate&&(!dateOK(f.publishedDate)||f.publishedDate>f.checked))fail('invalid fee publication date');}
-  const specialtySeen=new Set();
-  if(h.specialties!==undefined&&!Array.isArray(h.specialties))fail('specialties must be an array');
-  for(const x of Array.isArray(h.specialties)?h.specialties:[]){
-   if(![x.label,x.labelZh,x.sourceName,x.scope].every(v=>typeof v==='string'&&v.trim()))fail('missing specialty evidence fields');
-   if(specialtySeen.has(x.label))fail('duplicate specialty'); specialtySeen.add(x.label);
-   if(!urlOK(x.source))fail('invalid specialty HTTPS source');
-   if(!dateOK(x.checked)||x.checked>day)fail('invalid specialty review date');
-   if(!Number.isInteger(x.year)||x.year<2000||x.year>Number(day.slice(0,4)))fail('invalid specialty evidence year');
-   if(!['National','South China'].includes(x.region)||!Number.isInteger(x.rank)||x.rank<1||x.rank>(x.region==='National'?10:5))fail('invalid specialty region/rank');
-  }
+  if(Object.hasOwn(h,'specialties')||Object.hasOwn(h,'rank'))fail('ranking data must not be published; use the official external inquiry');
   const flags=[];
   if(h.insuranceInfo){
    const i=h.insuranceInfo;
@@ -50,7 +41,6 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.bookingInfo&&(Date.parse(day)-Date.parse(h.bookingInfo.checked))/86400000>7)flags.push('booking_review_overdue');
   if(h.feeItems?.some(x=>(Date.parse(day)-Date.parse(x.checked))/86400000>7))flags.push('fee_item_review_overdue');
   if(h.secondaryReview)flags.push('secondary_source_unresolved');
-  if(h.specialties?.some(x=>(Date.parse(day)-Date.parse(x.checked))/86400000>7))flags.push('specialty_review_overdue');
   if(h.lastReviewAttempt){
    const attempt=h.lastReviewAttempt;
    if(!dateOK(attempt.date)||attempt.date>day||attempt.date<h.checked||attempt.outcome!=='unavailable') fail('invalid unsuccessful review attempt');
