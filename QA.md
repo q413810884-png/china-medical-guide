@@ -193,3 +193,8 @@ v18线上普通Chromium fetch：/、/preparation.html、/hainan.html、两个txt
 
 ### v22：前海泰康联系与保险证据（2026-11-20）
 官方服务流程页面重新读取后增加独立contactInfo/insuranceInfo，未刷新原费用日期。npm test退出0。源码f120df1a6404e8bde8b648dede5e84b389eebe06，部署appgdep_6aff51445d68819197cc249cec519b50 succeeded，env revision0。首次导航读到旧内容，后续相同规范URL实际fetch返回200/no-store且含新内容，重新加载页面后另行核查；首次旧响应原因未定位，不能直接归因缓存。无电话、保险确认或预约交易。
+
+
+### v23：成都华西与城市筛选（2026-11-20）
+官网国际医疗目录、支持页与图片预约指引已读取；新增westchina记录，22院5城。城市菜单与数量由数据生成；保留儿童医院5院，小儿外科不推断为综合儿科接诊。预约页图片内容未转录/实测、费用及排名未补造，支持电话用途明确为签证支持咨询。npm test退出0；新增成都/中文筛选及页面范围断言通过。
+源码f8e7b648617508c34110a8c44c506493069b3e2c，部署appgdep_6aff521e9824819180ca149d274cd262 succeeded，env revision0。线上Chromium实际选择Chengdu得到1条，点击医院信息进入/hospitals/westchina；快照page-2026-11-19T19-47-09-431Z.yml与page-2026-11-19T19-47-23-807Z.yml。无电话、注册、预约或支付。

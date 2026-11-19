@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T19:45:44.646Z",
+  "generatedAtUTC": "2026-11-19T19:48:53.510Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1062,7 +1062,7 @@
     {
       "id": "westchina",
       "name": "West China Hospital, Sichuan University",
-      "sha256": "b6bcd34d5071bab6da38aaa354308c42ea0466c0bf6058a76552d1d4587b26c9",
+      "sha256": "a0f80465d5199f30dced8b6301ebdc539b46e757242a3d01bb9487b2071f2822",
       "source": "https://www.wchscu.cn/en/interna_heal.html",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1081,11 +1081,11 @@
       ],
       "bookingSource": {
         "source": "https://www.wchscu.cn/en/singlePages/96243.html",
-        "label": "Official appointment instructions — image-based guide",
+        "label": "Official Huayitong and international-center appointment guide",
         "checked": "2026-11-19",
         "status": "retrieved",
         "verification": "guide_only",
-        "instructions": "The appointment page is image-based; its detailed registration instructions have not been transcribed or independently tested. Confirm the current passport, phone, guardian and campus requirements with the hospital. This is an official guide link, not a booking integration or live queue."
+        "instructions": "Four official guide images describe: set phone language to English, obtain Huayitong (华医通) from an official domestic app store, register by email/code, apply for an electronic health card using a valid passport, then retain the registration number. For International Medical Center outpatient requests, the guide lists +86 28 85422408 or wchscuimc@163.com. Confirm the secure channel before sharing personal information. The images describe Google Play availability as future; current overseas availability, app registration, guardian rules and appointment completion remain untested. Follow the hospital’s current instructions; this website does not collect passports or reserve slots."
       },
       "feeItems": [],
       "contactSource": {

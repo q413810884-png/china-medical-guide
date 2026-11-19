@@ -70,4 +70,4 @@ console.log('PASS: ordinary add-ons, special tiers, bed/care separation, publica
 const cancer=await (await handler.fetch(new Request(origin+'/hospitals/sysucc'),{})).text();assert.match(cancer,/CNY 200 \/ visit/);assert.match(cancer,/CNY 300 \/ visit/);assert.match(cancer,/CNY 1,030 \/ bed-day/);assert.match(cancer,/Selected fee items above; no total quote/);
 
 const westchina=await (await handler.fetch(new Request(origin+'/hospitals/westchina'),{})).text();
-for(const term of ['Chengdu','四川大学华西医院','+86 28 85422788','visa-support inquiries','not a verified direct specialty booking line','image-based','not evidence of a comprehensive children','No verified price available'])assert(westchina.includes(term),term);
+for(const term of ['Chengdu','四川大学华西医院','+86 28 85422788','visa-support inquiries','not a verified direct specialty booking line','Four official guide images','+86 28 85422408','register by email/code','Google Play availability as future','These sources differ','not evidence of a comprehensive children','No verified price available'])assert(westchina.includes(term),term);
