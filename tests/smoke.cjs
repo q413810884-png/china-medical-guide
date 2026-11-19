@@ -50,6 +50,11 @@ nodes['#reset'].onclick();nodes['#search'].value='儿童';nodes['#search'].liste
 click({dataset:{detail:'bch'}});assert.match(nodes['#modalContent'].innerHTML,/href="\/hospitals\/bch#booking"/);
 assert.match(vm.runInContext("bookingText(data.find(h=>h.id==='szch'))",context),/unavailable/);
 console.log('PASS: city/department coverage counts, four pediatric filters, Chinese search and official-guide navigation. DOM mock only.');
+for(const [name,id] of [['北京大学国际医院','pkuih'],['香港大学深圳医院','hku'],['上海和睦家医院','shufh'],['广州和睦家医院','gzufh'],['深圳前海泰康医院','qhtk']]){
+ nodes['#reset'].onclick();nodes['#search'].value=name;nodes['#search'].listeners.input();
+ assert.match(nodes['#results'].textContent,/1 source/);assert(nodes['#cards'].innerHTML.includes('data-detail="'+id+'"'),name);
+}
+nodes['#reset'].onclick();
 
 const hospitalFees=vm.runInContext("feeItemsText(data.find(h=>h.id==='shchildren'))",context);assert.match(hospitalFees,/CNY 15 additional/);assert.match(hospitalFees,/CNY 1,200/);assert.match(hospitalFees,/2026-06-30/);
 const admissionDraft=vm.runInContext("buildLiaisonDraft('shchildren',['outpatient','inpatient'],'2026-11-16')",context);assert.match(admissionDraft,/ward\/nursing/);assert.match(admissionDraft,/physician grade/);assert.equal((admissionDraft.match(/Status: Pending/g)||[]).length,2);

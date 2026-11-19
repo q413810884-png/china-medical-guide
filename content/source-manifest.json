@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T19:16:59.725Z",
+  "generatedAtUTC": "2026-11-19T19:26:09.288Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -271,7 +271,7 @@
     {
       "id": "hku",
       "name": "The University of Hong Kong–Shenzhen Hospital",
-      "sha256": "47df5d61e8735e8e15cccac5010badce46d33945e5721d80e5cc264c8ea2399a",
+      "sha256": "e8fbfdb1a6c34c46d134bab0f8170e964cf1f8cdb85c1d32019e517090639b58",
       "source": "https://www.hku-szh.org/xgdxszyy/jyzn/ybwj/sfbz/",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "unavailable",
@@ -400,7 +400,7 @@
     {
       "id": "shufh",
       "name": "Shanghai United Family Hospital",
-      "sha256": "7a498748860b6a396e6e57e20be6b5ac98fdbfa3c55888b532fb38d255bd40d5",
+      "sha256": "2972fb15bbdfca135b28a41228c6fe42e1040e3661d591381229fea1fef0432f",
       "source": "https://psh.ufh.com.cn/en/dental/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -448,7 +448,7 @@
     {
       "id": "qhtk",
       "name": "Shenzhen Qianhai Taikang Hospital — International Medical Center",
-      "sha256": "2ecc87b4494969f86119fe5d5b90cb1cb01a459a6aed1dfda3f3c4126788cc29",
+      "sha256": "df6d252f877b55b10fbf8981f7722a3f59ecac396670a50dd9392346e620b7ac",
       "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -481,7 +481,7 @@
     {
       "id": "gzufh",
       "name": "Guangzhou United Family Hospital",
-      "sha256": "80a674c3ea947a4d3058e42a9b30d28012a9cd37cc6a53d8db0b0bf2d93b5009",
+      "sha256": "8ac942664e6d69fa187351dd72297a8e9c53f0153565ec6770e5a0d615396566",
       "source": "https://guangzhou.ufh.com.cn/department_city/健康体检中心",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -520,7 +520,7 @@
     {
       "id": "pkuih",
       "name": "Peking University International Hospital",
-      "sha256": "fcc487d90cd7b12a9acb47046c83978be40e15b667cf362a9649745cc47f4cd5",
+      "sha256": "c80088c92e4a7ea211885c0fdc9d255056754d7ea8edb3ef78f4944185dc4455",
       "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
