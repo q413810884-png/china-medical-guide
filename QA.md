@@ -380,3 +380,9 @@ Sites read_database_table_rows以overview返回的精确DB/表名只读请求；
 
 ### 金山院区联系电话与流程源补证
 正常SSL curl读取官方预约页及门诊流程页；页脚确有工作日8:00–17:00的023-88955500与非工作时间023-88955777，预约指引新增这两条带范围的院区号码，不称国际部/急救专线，不称拨打成功。视觉读取门诊流程图，仅证明图示存在；未据其推定护照/海外手机号可注册。npm test最新退出0，日志/tmp/careatlas-jinshan-campus-tests.log。受控浏览器tab-list仍显示OpenAI登录页及Search Console介绍页，尚不能做已登录订单验证。
+
+### v54已部署与线上验证
+原项目commit c0bf28298d468960665ae21e0788bfd16efc88c4，saved version appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_941a9f3d0ef08191a1b43a6a7eb6f2ba，deployment appgdep_6aff79c36a048191962b0a5205362176 succeeded，env revision0，保持public。真实Chromium加载/hospitals/cqmu-jinshan：院区两个电话、1977页全院参考价范围说明、公示链接、原政府双语热线来源均存在；400px视口文档385无横向溢出。仅证明页面实际显示，不证明拨号、医院接诊、实时费用或预约成功。维护回执再同步为.local-demo/source-review-v54-rebased.json，预约文字改动1条reset，172条合计171pending/1历史match，valid=true，核实日期未自动变更。
+
+### v54全站浏览器抓取与元数据修复
+当前公开搜索两条域名/站内查询均未返回结果，仅证明该查询工具本次无结果，不代表Google索引全局结论。普通curl读取/sitemap.xml得到Cloudflare Attention Required 403；未伪造爬虫、修改访问权限或绕过验证。现有未登录Chromium同路径200，实际逐一fetch站点地图34页均200，34个不同title；methodology.html有两个相同canonical。证据.local-demo/evidence/public-crawl-v54.json。核查源码亦发现重复description，删除各一；新增全站每页单一self-canonical/description/h1与唯一title检查，实际暴露preparation/hainan缺description，补齐后npm test退出0，日志/tmp/careatlas-seo-metadata-tests.log。测试证明本地Worker文档，不证明Google收录/真实爬虫可达。
