@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:17:17.808Z",
+  "generatedAtUTC": "2026-11-19T20:20:15.353Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1192,6 +1192,45 @@
         "checked": "2026-11-19",
         "text": "The hospital publishes direct-billing partner information. A listed insurer does not establish coverage for a particular policy, service or campus. Confirm authorization, exclusions and patient cost-sharing with hospital and insurer. Social-insurance statements do not establish eligibility for an overseas visitor. No insurer contacted; no insured/self-pay price difference verified."
       }
+    },
+    {
+      "id": "whtongji",
+      "name": "Tongji Hospital, Tongji Medical College, HUST — Wuhan",
+      "sha256": "876c3a17803f38be4687bc43f17601449dda7b227620465550bc84572f659c9c",
+      "source": "https://www.tjh.com.cn/contents/1423/50696.html",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "source": "https://www.tjh.com.cn/contents/1423/50696.html",
+        "label": "Official campus-specific international department inquiries",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Choose the receiving campus before inquiry. Confirm secure document transfer, passport/guardian registration, language, clinician, fees and written appointment acceptance directly. No live slot or verified app launch provided."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.tjh.com.cn/contents/1423/50696.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": {
+        "source": "https://www.tjh.com.cn/contents/1423/50696.html",
+        "published": null,
+        "checked": "2026-11-19",
+        "text": "The department describes international payment and insurance direct billing, without establishing eligibility for a specific policy or service. Confirm insurer, authorization, exclusions, patient cost-sharing and deposits. No particular overseas card, coverage or insured/self-pay price difference verified."
+      }
     }
   ],
   "guides": [
@@ -1460,6 +1499,12 @@
       "id": "jiahui",
       "flags": [
         "no_total_quote"
+      ]
+    },
+    {
+      "id": "whtongji",
+      "flags": [
+        "no_verified_price"
       ]
     },
     {

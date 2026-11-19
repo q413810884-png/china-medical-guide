@@ -29,11 +29,11 @@ assert(mutate(a=>a[0].contactInfo.checked='2026-11-17').some(e=>e.includes('cont
 const report=auditContent(records,now);assert(report.reviewQueue.find(r=>r.id==='hku').flags.includes('source_retrieval_unresolved'));assert(!report.records[0].flags.includes('dated_price_historical'));
 const later=auditContent(records,new Date('2026-11-24T00:00:00Z'));assert(later.records[0].flags.includes('dated_price_historical'));assert(later.records.every(r=>r.flags.includes('review_overdue')));
 const h=records[0],reordered=Object.fromEntries(Object.entries(h).reverse());assert.equal(recordDigest(h),recordDigest(reordered));assert.notEqual(recordDigest(h),recordDigest({...h,price:'changed'}));assert.notEqual(recordDigest(h),recordDigest({...h,contactInfo:{...h.contactInfo,text:'changed'}}));
-console.log('PASS: 23-record publication gate, URL/credential/date/duplicate/price/deposit/contact negatives, review queues and deterministic recursive snapshot hashes.');
+console.log('PASS: 24-record publication gate, URL/credential/date/duplicate/price/deposit/contact negatives, review queues and deterministic recursive snapshot hashes.');
 const {compareManifests}=await import('../scripts/content-audit.mjs');
 assert.deepEqual(compareManifests(report,report),[]);
 const edited=structuredClone(records);edited[0].scope+=' Example';const changed=auditContent(edited,now);assert.equal(compareManifests(report,changed)[0].change,'record_changed');
-assert.equal(compareManifests(report,auditContent(records.slice(1),now))[0].change,'removed');assert.equal(compareManifests({records:[]},report).length,23);
+assert.equal(compareManifests(report,auditContent(records.slice(1),now))[0].change,'removed');assert.equal(compareManifests({records:[]},report).length,24);
 const liveGuides = JSON.parse(fs.readFileSync('content/guides.json', 'utf8'));
 assert.deepEqual(auditContent(liveRecords,new Date(),liveGuides).errors,[]);
 const guides=historicalFixture(liveGuides);
