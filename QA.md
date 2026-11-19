@@ -410,3 +410,9 @@ commitbab96bd013e109b3bfcea7f91688622cf5291ea7，saved appgprj_6afa3f1f58648191b
 
 ### 西安高新医院来源补充（待部署）
 新增xian-gaoxin，第30院/第12城。实际读取官网single-150.aspx心内一科介绍（未标日期，含国际专家诊室、门诊88330239及国际门诊88330088/普通门诊88335088）、single-41.aspx联系/团结南路16号、官网实际链接的wechat.imc-xa.cn/gxhtml/预约平台。Web提取平台timeout后普通SSL curl成功6095字节，确有西安高新医院平台名及一般预约须知，不等于完成注册。官网2012-01-13国际部介绍虽列19专科/时段，但未当作2026完整开诊表。高校汇总将88330088归为西交一附院，官网归为高新；不采用高校汇总号码归属或二手JCI/最强英语/价格断言。无排名或新费用，心内科分类仅指官方科室介绍，不是强弱排名。号码用途区分且均未拨打，护照/海外SMS/语言/当前号源未知；不把整个imc-xa.cn共享域认为同一医院。npm test退出0（/tmp/careatlas-xian-tests.log）；精确更新数量断言并保留既有28区号。维护v59回执188项187pending/1历史match，新4项均pending，未假造人工核实完成。
+
+### v59部署与线上西安路径
+commit eccf0a7268a3a647e5f862565902524afd5e7652，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_eded39ddaa3481918f32a9236511df4d，deployment appgdep_6aff7edba8cc8191a0a1d77b2c17a718 succeeded，env revision0/public保持。真实Chromium400px实际选择Xi’an城市=>1条高新卡片；详情三个正确tel、官网所链预约入口、现价未知及当前国际号源未确认说明均存在。文档宽385无横溢出。未拨打/注册/挂号或作出医院承诺。本轮未重新全站抓取，不将旧34页记录充作当前36页验收。
+
+### 行政草稿补齐陪护与回国复查（待部署）
+原6个问题ID及文字保持，新增companion/followup/accessibility（监护陪护住宿/收费、跨境随访渠道与费用及交接、行动/语言协助收费）。buildLiaisonDraft复用既有contactText/bookingText导出独立联系来源/核对日期和预约范围，不加入患者自由文本或诊断，不自动外发，不复制榜单。原商品弹窗“七天控制未实现”改成准确的未启用付费访问/托管购买与账号权限未验证，保留not for sale。npm test退出0（/tmp/careatlas-followup-tests.log），新草稿断言核对3项pending/完整官方电话及来源/预约入口/UNSENT与无病历提示。真实运行本地operator create产出.local-demo/followup-intake-v60.json，模式SYNTHETIC_LOCAL_REVIEW，3项pending；不是真实订单/人工答复/交付，未改旧问题契约或医院资料日期。
