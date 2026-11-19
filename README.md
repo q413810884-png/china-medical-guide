@@ -2,7 +2,7 @@
 
 ## 当前状态（2026-11-20，v53）
 
-当前原项目公开免费预览，28院10城、28条独立联系来源、21条预约指南、8院52条选定费用证据。费用筛选已上线；资料数不代表已确认接诊/现价。最新逐项验收以 [LAUNCH-READINESS.md](LAUNCH-READINESS.md) 的逐项审计（含历史版本标注）为准，实际测试证据见 [QA.md](QA.md)。下方标注2026-11-16的扩充日志均为历史，不应照其旧数量验收。
+当前原项目公开免费预览，29院11城、29条独立联系来源、22条预约指南、8院52条选定费用证据。费用筛选已上线；资料数不代表已确认接诊/现价。最新逐项验收以 [LAUNCH-READINESS.md](LAUNCH-READINESS.md) 的逐项审计（含历史版本标注）为准，实际测试证据见 [QA.md](QA.md)。下方标注2026-11-16的扩充日志均为历史，不应照其旧数量验收。
 
 七天权限已有服务端规则、独立事件表、数据库读取适配器和 `/access.html` 页面；可按医院/城市/专科关键词查询，阅读官方联系来源及 `/preparation.html` 资料准备指引。生产权限写入和支付商回调尚未连接，不能收费。较早章节中的“七天权限未实现”指原版本，完整商业闭环仍未完成。
 
@@ -20,7 +20,7 @@ Latest owner decision (2026-11-16): one purchase should unlock all website infor
 Edit `public/` for the directory and clearly labeled test UI, `worker/handler.mjs` for the server. Run `node scripts/build-worker.mjs` to embed assets in the Worker. `.openai/hosting.json` preserves the existing project and declares D1 `DB`. `dist/server/index.js` is generated; do not edit it. Do not use the old static dist root as the current app.
 
 ## Implemented
-28 hospital records across ten cities with official-source references (including unresolved retrievals); search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
+29 hospital records across eleven cities with official-source references (including unresolved retrievals); search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
 The `/demo.html` page has authenticated TEST ONLY orders with a fixed USD 5 fixture, simulated payment/refund, sample report response and D1 persistence. No payment provider is connected. No hospital is contacted. No patient data/free-text fields are accepted. Users may explicitly confirm per-order deletion; sample access expires after 30 days. Minimal pseudonymous deletion receipts have a 90-day expiry target, with automatic physical cleanup still disabled. This is not a PayPal sandbox integration or purchased research delivery.
 
 ## Verification

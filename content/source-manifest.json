@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T22:38:26.097Z",
+  "generatedAtUTC": "2026-11-19T22:42:14.158Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1995,6 +1995,54 @@
         "no_verified_price"
       ],
       "insuranceSource": null
+    },
+    {
+      "id": "nantong-ahnmc",
+      "name": "Affiliated Hospital of Nantong University",
+      "sha256": "d58b3f4316bd0cdb06d41983ee1ac2e74e00f581e5cf5ea452cdbd76186df62f",
+      "source": "https://www.ahnmc.com/shownews.asp?id=21859",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": "2026-09-21",
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.ahnmc.com/ksebyhk.asp",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "ENT"
+      ],
+      "bookingSource": {
+        "label": "Official general hospital appointment channels",
+        "source": "https://www.ahnmc.com/jyzn1.asp",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The general guide links hospital WeChat accounts, Jiangsu Yibaoyun mini programs, on-site channels and https://wechat.ahnmc.com/#/pc/index. It requires real-name booking and describes a 30-day window. Its ID/insurance-card collection instructions do not establish passport, overseas SMS or foreign-child registration eligibility. Confirm international appointment arrangements separately. No app launch, registration, live slot, queue or booking tested; do not enter identity documents here."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.ahnmc.com/jyzn1.asp",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8651359985006",
+            "label": "East campus general outpatient one-stop queries"
+          },
+          {
+            "type": "phone",
+            "value": "+8651385052213",
+            "label": "West campus general outpatient one-stop queries"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
     }
   ],
   "guides": [
@@ -2346,6 +2394,12 @@
     },
     {
       "id": "njgulou",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "nantong-ahnmc",
       "flags": [
         "no_verified_price"
       ]

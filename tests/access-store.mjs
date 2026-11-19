@@ -21,7 +21,7 @@ try {
  assert.equal((await builtHandler.fetch(request(),{})).status,503);
  const allowed=await builtHandler.fetch(request(),environment);
  assert.equal(allowed.status,200);
- assert.equal((await allowed.json()).hospitals.length,28);
+ assert.equal((await allowed.json()).hospitals.length,29);
  const protectedEnv={...environment,INFORMATION_PAYWALL:'enabled'};
  const landing=await builtHandler.fetch(new Request('https://test.site/'),protectedEnv);
  assert.equal(landing.status,200);const landingBody=await landing.text();

@@ -386,3 +386,9 @@ Sites read_database_table_rows以overview返回的精确DB/表名只读请求；
 
 ### v54全站浏览器抓取与元数据修复
 当前公开搜索两条域名/站内查询均未返回结果，仅证明该查询工具本次无结果，不代表Google索引全局结论。普通curl读取/sitemap.xml得到Cloudflare Attention Required 403；未伪造爬虫、修改访问权限或绕过验证。现有未登录Chromium同路径200，实际逐一fetch站点地图34页均200，34个不同title；methodology.html有两个相同canonical。证据.local-demo/evidence/public-crawl-v54.json。核查源码亦发现重复description，删除各一；新增全站每页单一self-canonical/description/h1与唯一title检查，实际暴露preparation/hainan缺description，补齐后npm test退出0，日志/tmp/careatlas-seo-metadata-tests.log。测试证明本地Worker文档，不证明Google收录/真实爬虫可达。
+
+### v55搜索入口修复部署与全站检查
+commit08c7d1247056631ee7eeb46339cffea723bf5935，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_e9bd69eb2fc48191a47bfad9b5d49b8b，deployment appgdep_6aff7a96c8ec819191b4a496ddba5d84 succeeded，env revision0，原项目public不变。发布后普通未登录Chromium逐页读取sitemap34页，34个200、唯一标题，各单一self-canonical/description/h1，无noindex；证据.local-demo/evidence/public-crawl-v55.json。没有扩大成Google收录或爬虫可达结论；本轮curl Cloudflare403仍为独立未解决现象。未改医院证据日期、真实付款或访问门禁。
+
+### 南通大学附属医院来源补充（待部署）
+新增nantong-ahnmc，第29院/第11城。实际正常SSL读取官方2026-09-21国际医疗试点公告shownews.asp?id=21859（GB18030正确解码）、jyzn1.asp一般预约/页脚、ksebyhk.asp普通ENT科室。东西院一站式门诊咨询59985006/85052213、地址与普通微信/PC预约入口按用途区分。不能把普通科室或30天预约窗口解释为国际部30余开诊专科；未获完整国际科室表、国际直接电话/地点/护照注册/海外SMS/现价，均保留待确认。未采用搜索摘要中的旧400电话，也未发布普通病历本1元为医疗费。无Fudan新数据、无feeItems。完整npm test退出0（/tmp/careatlas-nantong-tests.log）；更新目录数量测试时误改华西区号的测试断言被回归发现，已恢复原28并重跑通过；正式医院号码未被改动。维护回执同步.local-demo/source-review-v56-rebased.json，新增4项均pending，共176项175pending/1历史match，未自动提升为核实完成。
