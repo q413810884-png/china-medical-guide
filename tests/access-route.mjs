@@ -22,7 +22,7 @@ records=[{...paid,paidAt:new Date(Date.now()-8*86400000).toISOString()}];assert.
 assert.equal((await call('a',env,'POST')).status,405);
 records=[paid];
 const gatedEnv={...env,INFORMATION_PAYWALL:'enabled'};
-for(const path of ['/app.js','/methodology.html','/journey.html','/preparation.html','/hainan.html','/records-outline.txt','/journey.js','/source-manifest.json','/hospitals/test','/api/demo/orders']){
+for(const path of ['/app.js','/methodology.html','/journey.html','/preparation.html','/hainan.html','/records-outline.txt','/journey.js','/budget.html','/budget.js','/hainan.js','/source-manifest.json','/hospitals/test','/api/demo/orders']){
  const denied=await handler.fetch(new Request('https://test.site'+path),gatedEnv);assert.equal(denied.status,401,path);
  const wrong=await handler.fetch(new Request('https://test.site'+path,{headers:{'oai-authenticated-user-id':'b'}}),gatedEnv);assert.equal(wrong.status,403,path);
 }

@@ -252,3 +252,8 @@ v30发布：源码9fc7b28168e9f3216cd05dba7d466da02342b00e，部署appgdep_6aff5
 ### v32：武汉同济国际医疗部
 读取官网contents/1423/50696.html及两张联系二维码图片（仅读取文字，未扫码/添加联系）。新增汉口与光谷预约邮箱、院址和联系时段；不把fax转为电话、不把全院专科直接当已确认国际接诊；未核得数字价格、具体保险资格或卡支付。24院6城。npm test退出0。
 源码0e93b78a1ec30d84fd43f9eab3a7f540404fdc3c；部署appgdep_6aff5a3c56fc81918146606768f50f53 succeeded，env revision0。线上真实Chromium选Wuhan得1条，点击详情进入/hospitals/whtongji，核查双院区邮箱与未核费用；快照page-2026-11-19T20-21-50-383Z.yml、page-2026-11-19T20-22-04-162Z.yml。没有发送邮件/订号。
+
+
+### v33：明确用途的电话/邮箱入口
+11院contactInfo.channels仅由已有独立联系文字转录，不刷新来源日期。页面、详情弹窗和收藏对比渲染tel/mailto，原文字与来源保留。构建拒绝不在所引文字中的值、非法协议/邮箱头注入、非字符串；电话分机仍由说明提供，国内400号码标明海外未测。武汉同济只加邮箱，不把传真变成拨号入口。
+完整npm test通过。源码788bbc3cda8f00f43c57257d49caeb431f1fdb56；部署appgdep_6aff5b53fa888191a5da442f836936fc succeeded，env revision0。线上真实Chromium重载后读四院响应，检查href与用途/传真排除。未点击外拨或邮件链接，因此不证明设备应用唤起、电话接通或邮件送达。

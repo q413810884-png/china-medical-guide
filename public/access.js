@@ -9,7 +9,7 @@ accessSearch.setAttribute('aria-label','Search hospitals, cities or departments'
 const accessCount=document.createElement('p');accessCount.setAttribute('role','status');
 accessInformation.before(accessSearch,accessCount);accessSearch.hidden=true;
 const guideNavigation=document.createElement('nav');guideNavigation.setAttribute('aria-label','Information guides');
-for(const [label,url] of [['Appointment and visa sources','/methodology.html'],['Contact hospitals, travel and follow-up','/journey.html'],['Prepare documents for the hospital','/preparation.html']]){
+for(const [label,url] of [['Appointment and visa sources','/methodology.html'],['Contact hospitals, travel and follow-up','/journey.html'],['Prepare documents for the hospital','/preparation.html'],['Check your entered budget','/budget.html']]){
  const a=document.createElement('a');a.href=url;a.textContent=label;guideNavigation.append(a,document.createElement('br'));
 }
 accessInformation.before(guideNavigation);

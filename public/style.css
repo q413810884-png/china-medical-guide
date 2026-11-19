@@ -10,3 +10,5 @@
 .filters{flex-wrap:wrap}.filters label{min-width:0}.filters select{max-width:100%}.card,.info-page{overflow-wrap:anywhere}
 
 .comparison-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}.comparison-hospital{min-width:0;border:1px solid var(--line);border-radius:8px;padding:16px;overflow-wrap:anywhere}.comparison-hospital h3{font-size:20px;line-height:1.35}.comparison-hospital dl{margin:0}.comparison-hospital dt{font-weight:700;border-top:1px solid var(--line);padding-top:16px;margin-top:18px}.comparison-hospital dd{margin:8px 0 0}.comparison-hospital p{margin:8px 0}.comparison-hospital ul{padding-left:20px}.comparison-hospital li{margin-bottom:16px}
+
+.budget-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:24px 0}.budget-fields label,#budgetForm>label{display:block}#budgetForm input,#budgetForm select{display:block;max-width:100%;width:100%;padding:10px}#budgetResult{white-space:pre-line;overflow-wrap:anywhere}
