@@ -110,3 +110,5 @@ const tianjinPage=await (await handler.fetch(new Request(origin+'/hospitals/tjmu
 
 const lecheng=await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text();for(const phrase of ['entry permission does not approve','not general retail access','not a patient checkout','have not verified an individual product','not establish permission to export','old fixed photo/video-upload schedule','issued 25 March 2023'])assert(lecheng.includes(phrase),phrase);
 assert.doesNotMatch(lecheng,/P020250708424197526730/);
+
+for(const [id,number] of [['huashan','+862162483986'],['zhongshan','4006260121'],['ruijin','+862164678970'],['eent','+862164377134'],['shchildren','+862152976370']]){const page=await (await handler.fetch(new Request(origin+'/hospitals/'+id),{})).text();assert(page.includes('href="tel:'+number+'"'));assert(page.includes('not a verified direct line or schedule for every specialty'));assert(page.includes('Reviewed 2026-11-16')||id==='eent');}

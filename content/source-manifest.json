@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:39:05.392Z",
+  "generatedAtUTC": "2026-11-19T20:42:37.906Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -71,7 +71,7 @@
     {
       "id": "huashan",
       "name": "Huashan Hospital",
-      "sha256": "f6ef0001781c6dcb32464247e5474d1b01a7ff7afe7010ef05ee16f44dcd5221",
+      "sha256": "247f2f4fe37c0f7d96e0b81d305e7e1b7431c136490bded082fdd685c13e8d6b",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -97,7 +97,23 @@
       "serviceCategories": [],
       "bookingSource": null,
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862162483986",
+            "label": "Government-listed contact"
+          },
+          {
+            "type": "phone",
+            "value": "+862152889998",
+            "label": "Government-listed contact"
+          }
+        ]
+      },
       "flags": [
         "no_verified_price"
       ],
@@ -106,7 +122,7 @@
     {
       "id": "zhongshan",
       "name": "Zhongshan Hospital",
-      "sha256": "dac5d2dae86fc14cd1614ce462892371272c1d88fe5eb5cf29a0c390388c614c",
+      "sha256": "9b1eaeee248dcf263a6cee33842987e44edf7bd512c79a8721f70455b925e16a",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -132,7 +148,18 @@
       "serviceCategories": [],
       "bookingSource": null,
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "4006260121",
+            "label": "Domestic directory contact; overseas reachability untested"
+          }
+        ]
+      },
       "flags": [
         "no_verified_price"
       ],
@@ -141,7 +168,7 @@
     {
       "id": "ruijin",
       "name": "Ruijin Hospital",
-      "sha256": "1e9161470bc9f6c580d2ced0a6995fd8c98ba21a413ed0d3c60cbe26a48319fc",
+      "sha256": "98d4d495af44449de581ff03e40022b63203095613d50f4bda2fa6b2fbb8023e",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -167,7 +194,18 @@
       "serviceCategories": [],
       "bookingSource": null,
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862164678970",
+            "label": "Government-listed contact; check phone hours"
+          }
+        ]
+      },
       "flags": [
         "no_verified_price"
       ],
@@ -659,7 +697,7 @@
     {
       "id": "eent",
       "name": "Eye & ENT Hospital of Fudan University",
-      "sha256": "08ffc51106047807241b6439dc3a7aecbfb9758179004345e2e665c7ebf56dd1",
+      "sha256": "aa9b5deea6c26ddf950b1fcee07927b4303ee8015c3c400d1f2e49d6b8e08805",
       "source": "https://english.shanghai.gov.cn/en-FindaHospital/20261116/4f5ea57c696046eca791b8186a189128.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -703,7 +741,18 @@
         "verification": "guide_only"
       },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862164377134",
+            "label": "Fenyang Road directory contact"
+          }
+        ]
+      },
       "flags": [
         "no_verified_price"
       ],
@@ -987,7 +1036,7 @@
     {
       "id": "shchildren",
       "name": "Shanghai Children’s Hospital",
-      "sha256": "6d69a8d4dd62b386837459a960e0a05b593db01618b3ffd2ee32902fc7b90574",
+      "sha256": "f91a23f2d5ca27f00db2f5dcaa36fa5aeff1f510cc1cb6e5e5462cbf25d0f8b7",
       "source": "https://www.shchildren.com.cn/contents/94/4224.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1136,7 +1185,23 @@
           "publishedDate": "2026-06-30"
         }
       ],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862152976370",
+            "label": "Shanghai Children’s Hospital directory contact"
+          },
+          {
+            "type": "phone",
+            "value": "+862152976369",
+            "label": "Shanghai Children’s Hospital directory contact"
+          }
+        ]
+      },
       "flags": [
         "price_effective_date_unknown"
       ],
