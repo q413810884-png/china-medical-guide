@@ -61,10 +61,11 @@ const contactAudit = auditContent(separateContact, now);
 assert(contactAudit.reviewQueue.find(entry => entry.id === 'pumch').flags.includes('contact_review_overdue'));
 assert(!contactAudit.records[0].flags.includes('review_overdue'));
 
-const retained = auditContent(records, now).records.find(entry => entry.id === 'shufh');
+const failedReviewFixture=structuredClone(records);failedReviewFixture.find(h=>h.id==='shufh').lastReviewAttempt={date:'2026-11-16',outcome:'unavailable'};
+const retained = auditContent(failedReviewFixture, now).records.find(entry => entry.id === 'shufh');
 assert.equal(retained.lastReviewAttempt.outcome, 'unavailable');
 assert(retained.flags.includes('latest_review_unresolved'));
-assert(mutate(items => items.find(item => item.id === 'shufh').lastReviewAttempt.date='2026-11-17').some(error=>error.includes('review attempt')));
+const futureAttempt=structuredClone(failedReviewFixture);futureAttempt.find(h=>h.id==='shufh').lastReviewAttempt.date='2026-11-17';assert(auditContent(futureAttempt,now).errors.some(error=>error.includes('review attempt')));
 
 assert(mutate(a=>a[0].specialties[0].source='javascript:bad').some(e=>e.includes('specialty HTTPS')));
 assert(mutate(a=>a[0].specialties[0].checked='2027-01-01').some(e=>e.includes('specialty review')));

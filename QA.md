@@ -341,3 +341,12 @@ v46：commit1ccf9361850c8729bade1971a9b94c22a68190ac，deployment appgdep_6aff69
 
 ### v49嘉会前后衔接指南
 重读医院international service/36完整页，新增独立bookingInfo：院方公布赴华前二诊、估计、语言、资料、交通住宿及随访，要求确认具体服务/费用/跨境资格/取消及本地医生衔接；未执行临床或行政服务。未据新闻个案推导全国国籍排名/疗效。npm test退出0。commit9ba4dbdf6c0f508c8b32b7eddc229a655094f4a7，deployment appgdep_6aff6e8714ac8191bef7efed8b4d433d succeeded，env revision0。线上Chromium嘉会200，核对prearrival/返国随访问题/费用/未执行说明。旧2024费用日期未刷新。
+
+### v50重庆金山院区
+完整读取医院fahcqmu.cn/js国际部、预约和联系页，以及正常SSL curl取回重庆卫健委2024-11-14双语热线全文。新增cqmu-jinshan，国际服务、金渝大道50号、预约指导与一般不接14岁以下儿童/特殊病种需科室确认边界分列。联系号码18623389261是卫健委医院级双语咨询，不冒充金山国际专科预约。无费项/保单直付结论。npm test退出0，27条路由/报告/访问测试通过。commit b144724b38583ddabbc6501b79a37a7880e5349d，deployment appgdep_6aff6f4a90988191898befe1e0630e9d succeeded，env revision0。线上Chromium新页200，核对tel/年龄/院址/2024来源/院区确认提示及首页链接。无电话/注册/预约。
+
+### v50本地维护工具简化
+新建ignored source-review-v50.json，164项全pending（仅新回执初始状态，不否定历史核查）。实际CLI验证结构一致、0完成、0秒。新增--source-groups按exact URL分组，当前164目标/68URL，保留每个targetId，不自动判真；--validate-review ... --summary保留errors/counts/actions/工时和失败退出码，避免完整836行结果反复输出。node tests/source-review-workflow.mjs退出0：目标无丢失/重复/错源、summary与详细计数一致、缺项仍exit1、源文件不改/回执拒绝覆盖。仅本地工具/文档修改，不需要网站运行时发布，未联网外联或更新checked。
+
+### 一项真实来源复核回执（非fixture）
+2026-11-19T21:58:26Z开始，正常HTTPS重新下载重庆卫健委双语公告，读取中英介绍、2024-11-14发布/成文日期及第1院行，21:58:59Z完成内容比对。cqmu-jinshan/contact与有限网页声明匹配；未核实金山专线、号码权属/接通/语言实际响应。证据HTML SHA256 20cba83e2aec64cf437da8f2eb3f82befa6929a201a8b99b4c709d0ed8c7bb64，ignored .local-demo/evidence/chongqing-bilingual-contact-review.html。新回执source-review-v50-contact-completed.json保留原baseline，实际CLI summary valid=true、matches_claim1/pending163、33秒。33秒仅这次复核区间，不含前期研究及回执录入，不推算全站维护总工时。校验仍要求编辑复审，app.js哈希前后相同；未自动改日期/发布/拨号。与先前合成fixture测试分开记录。

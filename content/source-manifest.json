@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T21:50:17.817Z",
+  "generatedAtUTC": "2026-11-19T22:02:23.957Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -747,14 +747,11 @@
     {
       "id": "shufh",
       "name": "Shanghai United Family Hospital",
-      "sha256": "9d077c2926dcf1583fd0ff651b228e8137dba5ee57da55037f497c9bcbb1f25c",
+      "sha256": "cbe5292620a5c71addf049252b69ab3af93ad8d44fe843b91792eb3ef8a933e9",
       "source": "https://psh.ufh.com.cn/en/dental/",
-      "reviewedUTC": "2026-11-16",
+      "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
-      "lastReviewAttempt": {
-        "date": "2026-11-16",
-        "outcome": "unavailable"
-      },
+      "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -773,12 +770,53 @@
       "feeItems": [
         {
           "kind": "procedure",
-          "label": "Adult dental cleaning reference; latest retrieval unresolved",
+          "label": "Adult dental cleaning reference",
           "value": "CNY 680–1,155 / adult cleaning",
           "source": "https://psh.ufh.com.cn/en/dental/",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
-          "scope": "Adult teeth cleaning: CNY 680–1,155; child cleaning: CNY 435. Fluoride: adult CNY 235, child CNY 225. Dental X-ray: CNY 200–900. These are reference average fees/list prices, may change, exclude potential discounts and are not a complete treatment-plan price."
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
+        },
+        {
+          "kind": "procedure",
+          "label": "Child dental cleaning reference",
+          "value": "CNY 435 / child cleaning",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
+        },
+        {
+          "kind": "procedure",
+          "label": "Adult dental fluoride reference",
+          "value": "CNY 235 / procedure",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
+        },
+        {
+          "kind": "procedure",
+          "label": "Child dental fluoride reference",
+          "value": "CNY 225 / procedure",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
+        },
+        {
+          "kind": "procedure",
+          "label": "Dental X-ray reference",
+          "value": "CNY 200–900 / procedure",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
         }
       ],
       "contactSource": {
@@ -794,7 +832,6 @@
         ]
       },
       "flags": [
-        "latest_review_unresolved",
         "price_effective_date_unknown"
       ],
       "insuranceSource": null
@@ -2151,7 +2188,6 @@
     {
       "id": "shufh",
       "flags": [
-        "latest_review_unresolved",
         "price_effective_date_unknown"
       ]
     },

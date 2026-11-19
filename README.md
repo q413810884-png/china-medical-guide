@@ -89,3 +89,9 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 逐项打开原始官方来源后填写review：outcome为matches_claim/change_needed/unavailable，reviewedAtUTC为实际UTC时间，method保持webpage_only，finalURL为实际页面最终HTTPS地址（无法取得可为null），evidence记录证据文件位置或公开页面定位，notes记录对照与未核实范围，secondsSpent记录实际耗时。没有检查的条目保持全部默认值，不因HTTP200或构建成功标记matches_claim。
 
 `node scripts/review-sources.mjs --validate-review .local-demo/source-review-receipt.json` 校验完整性、来源及声明指纹、时间和证据。valid仅指回执结构与当前资料一致，不证明内容真实或审批通过；pending计数仍是未完成工作。源资料变化后旧回执拒绝使用，需重新对照。校验绝不修改checked日期、源代码或线上站点。change_needed需人工比对证据后编辑原始资料并测试；unavailable不能刷新成功复核日。运营负责人仍未指定，本工具不启动定时核实。
+
+### 减少复核重复操作
+
+`node scripts/review-sources.mjs --source-groups` 按完全相同的来源URL列出对应targetId，可打开一次PDF后逐条核对关联声明；不合并不同查询参数，也不批量通过。v50当前164个独立项对应68个URL；这不是维护工时估算。
+
+`node scripts/review-sources.mjs --validate-review <receipt.json> --summary` 只输出一致性、错误、各状态数量、已记工时及下一动作汇总，保留非零失败退出码。省略--summary可查看逐项结果。新建回执所有项pending表示本次回执尚未填写，不抹除代码中已有来源核查历史。工具不联网，不更新来源日期或发布。
