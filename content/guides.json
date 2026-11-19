@@ -79,5 +79,14 @@
     "scope": "Conditional residence application route; local exit-entry authority must confirm current eligibility, documentation, duration and timing. Not automatic S2 conversion.",
     "checked": "2026-11-19",
     "pendingConfirmation": true
+  },
+  {
+    "id": "hospital-payment",
+    "name": "State Council: payment service guide for overseas visitors",
+    "source": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+    "scope": "General visitor-payment background published in 2024, not proof of current provider terms, individual limits or any hospital acceptance. Confirm with the hospital cashier and payment issuer.",
+    "checked": "2026-11-19",
+    "publishedDate": "2024-04-11",
+    "pendingConfirmation": true
   }
 ]

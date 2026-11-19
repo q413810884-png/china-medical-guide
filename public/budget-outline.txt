@@ -42,6 +42,17 @@ Applied against final bill? Confirm how double counting is avoided:
 Extra deposit possible / conditions:
 Surplus return / cancellation process, timing and charges:
 
+HOSPITAL PAYMENT METHOD — CONFIRM BEFORE TRAVEL
+Cashier / official contact / confirmation date:
+Accepted method for this campus, service and deposit (not just app availability):
+Currency / official recipient / invoice recipient:
+Issuer or wallet verification, per-transaction and daily limits:
+Provider fees / issuer fees / conversion rate source and date:
+Hospital-confirmed backup method:
+If a payment fails: reconcile prior attempts before retrying:
+Refund initiator / original payment channel / documents / expected timing:
+No payment credentials, account numbers or identity documents belong here.
+
 TRAVEL AND DAILY LIVING (patient and companions separately)
 International return / onward travel and change/cancellation terms:
 Local transfers and accessibility needs:

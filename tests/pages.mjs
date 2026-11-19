@@ -22,12 +22,12 @@ assert.match(guide, /Visa or visa-free eligibility for an individual trip remain
 assert.match(guide, /Recheck by November 23, 2026/);
 assert.doesNotMatch(guide, /<!--GUIDE:/);
 for (const entry of manifest.guides) {
- const rendered=(entry.id==='transit-country-list'||entry.id.startsWith('visa-care-'))?await (await handler.fetch(new Request(origin+'/journey.html'),{})).text():entry.id.startsWith('hainan-')?await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text():entry.id==='records-preparation'?await (await handler.fetch(new Request(origin+'/preparation.html'),{})).text():guide;
+ const rendered=(entry.id==='hospital-payment'||entry.id==='transit-country-list'||entry.id.startsWith('visa-care-'))?await (await handler.fetch(new Request(origin+'/journey.html'),{})).text():entry.id.startsWith('hainan-')?await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text():entry.id==='records-preparation'?await (await handler.fetch(new Request(origin+'/preparation.html'),{})).text():guide;
  assert(rendered.includes('id="' + entry.id + '"'));
  assert(rendered.includes('href="' + entry.source + '"'));
  assert(rendered.includes(entry.scope));
 }
-assert.equal(manifest.guides.length, 9);
+assert.equal(manifest.guides.length, 10);
 const sitemap=await (await handler.fetch(new Request(origin+'/sitemap.xml'),{})).text();
 for(const path of ['/preparation.html','/hainan.html']){
  const response=await handler.fetch(new Request(origin+path),{}),body=await response.text();
@@ -94,3 +94,5 @@ assert.match(portData.check('48'),/West Kowloon/);assert.match(portData.check('6
 
 const medicalEntry=await (await handler.fetch(new Request(origin+'/journey.html'),{})).text();
 for(const phrase of ['mission-specific','not a universal minimum budget','not automatic S2 conversion','more than six months','companion needs a separate determination','published in 2019'])assert(medicalEntry.includes(phrase),phrase);
+
+for(const phrase of ['Our checkout is not enabled','A linked card does not prove','Direct billing does not establish a lower treatment price','A promised refund is not money received','hospital-payment'])assert(medicalEntry.includes(phrase),phrase);

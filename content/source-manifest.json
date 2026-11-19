@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T19:58:01.810Z",
+  "generatedAtUTC": "2026-11-19T20:00:23.435Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1207,6 +1207,18 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    },
+    {
+      "id": "hospital-payment",
+      "name": "State Council: payment service guide for overseas visitors",
+      "source": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+      "scope": "General visitor-payment background published in 2024, not proof of current provider terms, individual limits or any hospital acceptance. Confirm with the hospital cashier and payment issuer.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2024-04-11",
+      "sha256": "3f88aed534aa96da34e8d815a6c04bfbab54d322494fddbe3e5f514e90d19d63",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
     }
   ],
   "reviewQueue": [
@@ -1401,6 +1413,12 @@
     },
     {
       "id": "visa-care-residence",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hospital-payment",
       "flags": [
         "applicability_unconfirmed"
       ]
