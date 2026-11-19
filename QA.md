@@ -356,3 +356,6 @@ v46：commit1ccf9361850c8729bade1971a9b94c22a68190ac，deployment appgdep_6aff69
 
 ### 离线复核回执随资料更新迁移
 实际旧v50已复核回执对v51校验失败：shufh main/fee0变化、fee1–4新增。新增rebaseWorksheet及CLI --rebase-review，要求旧回执内部指纹/复核时间/证据字段有效；按targetId+source+claim+SHA完全相同才复制review。原generatedAtUTC与review时间不变，新增迁移时间/父回执指纹；变化/新增pending、删除计数、输出wx拒绝覆盖，不改源资料。单元覆盖变化重置/新增/删除/篡改拒绝/未来拒绝/不变时间保留，CLI覆盖原文不动与拒绝覆盖。实际迁移v50到v51得到168项、167pending/1matches_claim，162未变目标含原pending，2reset、4added；重庆contact整项与原始回执完全相等，保留33秒，不声称新增复核。node tests/source-review-workflow.mjs通过。仅本地工具，线上v51业务不变。
+
+### v52南京鼓楼一般预约起点
+官网带id=1科室页实际200（无参数路径500不能推断全站失效），原始一般预约页yygh/yygh.aspx完整读取：护照号实名/有效身份凭证、微信小程序/电话/现场路线。新增njgulou仅一般预约及风湿科资料，contact为总机02583106666，非未核实国际专线68182820；国际部公告微信仍验证限制，不填媒体价格或当前国际科室/院区。npm test退出0（含回执迁移专项）。commit17e11f1e845c870f4d10e490cbbbc3a1a054b185，deployment appgdep_6aff7392d224819188f075df171be7a9 succeeded，env revision0。线上Chromium新详情200、护照/总机/国际路径待确认/无报价及首页链接验证。无注册/预约/外联。
