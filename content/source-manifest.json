@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T19:40:01.762Z",
+  "generatedAtUTC": "2026-11-19T19:42:08.684Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -448,7 +448,7 @@
     {
       "id": "qhtk",
       "name": "Shenzhen Qianhai Taikang Hospital — International Medical Center",
-      "sha256": "df6d252f877b55b10fbf8981f7722a3f59ecac396670a50dd9392346e620b7ac",
+      "sha256": "7fd115f7ce697ef3d757f9b8b72520db95c4d3f4c4c5a511c6534316ea6ebf87",
       "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -472,11 +472,20 @@
           "scope": "The foreign-patient inpatient pathway lists a deposit of CNY 15,000 for ward A17 or CNY 50,000 for ward A18. This is an advance deposit, not a daily ward fee or a treatment estimate. Final settlement may require extra payment or return a surplus. Effective date not published; reconfirm current requirements."
         }
       ],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null
+      },
       "flags": [
         "price_effective_date_unknown"
       ],
-      "insuranceSource": null
+      "insuranceSource": {
+        "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+        "published": null,
+        "checked": "2026-11-19",
+        "text": "The hospital describes inpatient insurance preauthorization taking 3–7 days, except emergencies. Eligibility and patient cost-sharing depend on the policy and authorization. Foreign self-pay admission lists deposits of CNY 15,000 (A17) or CNY 50,000 (A18); deposits are adjusted against the final bill, not treatment estimates. Ask hospital and insurer about exclusions, guarantees and reimbursement documents. No insurer contacted; no individual coverage, payment acceptance or refund timing verified."
+      }
     },
     {
       "id": "gzufh",

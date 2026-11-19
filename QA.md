@@ -183,3 +183,9 @@ v20线上真实Chromium：主页输入“北京大学国际医院”得到1条�
 v18线上普通Chromium fetch：/、/preparation.html、/hainan.html、两个txt模板及/hospitals/gzufh均200；gzufh详情含保险说明；/api/access/information及/api/demo/orders匿名均401。新指引和txt为noindex，首页/医院页index。发现首页未链接新指引后已本地补入口并通过npm test，尚未再次部署该入口修复。
 
 4178 本地付费模式、合成身份与有效 browser-second 合成购买。真实 Chromium 点击预算及病历整理下载链接，生成 `.playwright-cli/visit-budget-outline.txt` 与 `.playwright-cli/records-organization-outline.txt`。逐个 cmp 与 public 原文比较均退出0，文件非空。海南选择器另在4177实测 Vietnam命中、Other不误判禁止入境，400px下文档宽385px。线上支付/托管身份/真实医疗交付不在本次证据范围，未部署。
+
+
+### v21：公开指南索引配置（2026-11-20 Asia/Shanghai）
+源码 `69b214f97cec2fbc5424a6a289051125ee862567`；保存版本21，部署 `appgdep_6aff50acd53c8191a4d7cecb9df6e97f` succeeded，env revision0。发布前重新运行 npm test 与 npm run test:access 均退出0；合成付款、临时SQLite与DOM模拟的证据等级保持原限制。
+线上Chromium同源实际请求：/preparation.html、/hainan.html 均200，X-Robots-Tag=index, follow，meta=index,follow，各自canonical正确；/sitemap.xml 200，26个loc且含两页；robots.txt允许内容并声明地图、禁止/api/；匿名/api/access/information仍401。未改访问权限、数据库绑定或启用真实支付。
+用户最新截图为2026-11-19 22:27实际版本测试“网址可编入Google索引”，不证明已收录。当前自动化浏览器Search Console标签位于/about，无法代为再次提交；未声称请求成功、Google收录或关键词排名。
