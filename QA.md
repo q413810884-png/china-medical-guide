@@ -392,3 +392,9 @@ commit08c7d1247056631ee7eeb46339cffea723bf5935，saved appgprj_6afa3f1f58648191b
 
 ### 南通大学附属医院来源补充（待部署）
 新增nantong-ahnmc，第29院/第11城。实际正常SSL读取官方2026-09-21国际医疗试点公告shownews.asp?id=21859（GB18030正确解码）、jyzn1.asp一般预约/页脚、ksebyhk.asp普通ENT科室。东西院一站式门诊咨询59985006/85052213、地址与普通微信/PC预约入口按用途区分。不能把普通科室或30天预约窗口解释为国际部30余开诊专科；未获完整国际科室表、国际直接电话/地点/护照注册/海外SMS/现价，均保留待确认。未采用搜索摘要中的旧400电话，也未发布普通病历本1元为医疗费。无Fudan新数据、无feeItems。完整npm test退出0（/tmp/careatlas-nantong-tests.log）；更新目录数量测试时误改华西区号的测试断言被回归发现，已恢复原28并重跑通过；正式医院号码未被改动。维护回执同步.local-demo/source-review-v56-rebased.json，新增4项均pending，共176项175pending/1历史match，未自动提升为核实完成。
+
+### v56部署与实际浏览器验收
+commit eb8a197c2c2bb19fb3c9a56cbfe5d9731eb23456，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_4118c52aacc48191b85296670adb14f7，deployment appgdep_6aff7b8a43f48191b783f39bc4f9e6ef succeeded，env revision0/public保持。线上Chromium400px：目录29院11城，真实选择Nantong得到1条卡片；新详情页两个正确tel链接、未知报价/国际科室表边界和自canonical均存在，文档宽385无横向溢出。未实际拨号/注册/挂号。新增医院页元数据已通过本地全sitemap测试；线上完整35页重抓本轮未跑，不将v55旧34页回执称最新全量结果。
+
+### 南通影像单价证据补充（待部署）
+正常SSL下载官方jyzn2-3.asp，正确GB18030解析HTML表格，逐行核对6个编码/名称/单位/金额：012301020010000 CT平扫190、012301020020000 CT增强255、012301030010000 MR平扫440、012301030020000 MR增强495、012303030010000 PET/CT局部2455、012303030020000 PET/CT躯干4000，均元/部位。仅选定6行，未人工逐项核全表；未推断任何项目实际可预约或应检查。全院价目非国际报价、非检查总账，药品/造影及加收范围需确认，published/effective均null。官方预交金页jyzn2-4.asp为2025-05-19院内规则，多退少补且按病种/患者类型；本轮未解析附件、未录入押金金额或当治疗总价。原HTML SHA256 af29306badff1be21b38ce659fbf46efbcf3d94bdca364a87305a1a6aac69af3，存ignored本地evidence。npm test退出0，/tmp/careatlas-nantong-imaging-tests.log。维护回执v57新增6、主记录改动reset1，其余保留；182项181pending/1历史match，不伪造新核实时长。
