@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T19:54:40.667Z",
+  "generatedAtUTC": "2026-11-19T19:58:01.810Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1171,6 +1171,42 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    },
+    {
+      "id": "visa-care-capetown",
+      "name": "Chinese Consulate in Cape Town: medical/companion S2 documents",
+      "source": "https://capetown.china-consulate.gov.cn/lsfw_0/lszj_138484/cpt/202611/t20261109_12056341.htm",
+      "scope": "Cape Town application instructions only; not a complete application checklist or worldwide rule. Confirm with the mission responsible for the applicant.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2026-11-09",
+      "sha256": "2681ad30fcd39375b98e136234748f99edc8a62aa5c7a2c1e83e5d838e48ba65",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-iran",
+      "name": "Chinese Embassy in Iran: medical-purpose S2 requirements",
+      "source": "https://ir.china-embassy.gov.cn/lsfw_1/LSZJ/LHQZ/202506/t20250612_11647077.htm",
+      "scope": "Iran mission example only. Financial evidence and companion limits are not generalized to other locations or individual approval.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2025-06-12",
+      "sha256": "614e5da8b5d98898d4e90de12cd8a73fb06ef60245e85dcc5f8d86fe099d41fc",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-residence",
+      "name": "NIA: private-affairs residence documents for medical services",
+      "source": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792630/content.html",
+      "scope": "Conditional residence application route; local exit-entry authority must confirm current eligibility, documentation, duration and timing. Not automatic S2 conversion.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2019-03-19",
+      "sha256": "b0b1bc73e3ad5570852a0555f548b3acd6857204c644c475f0cb6e7adf4e7b6d",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
     }
   ],
   "reviewQueue": [
@@ -1347,6 +1383,24 @@
     },
     {
       "id": "transit-country-list",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-capetown",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-iran",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-residence",
       "flags": [
         "applicability_unconfirmed"
       ]

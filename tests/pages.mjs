@@ -22,12 +22,12 @@ assert.match(guide, /Visa or visa-free eligibility for an individual trip remain
 assert.match(guide, /Recheck by November 23, 2026/);
 assert.doesNotMatch(guide, /<!--GUIDE:/);
 for (const entry of manifest.guides) {
- const rendered=entry.id==='transit-country-list'?await (await handler.fetch(new Request(origin+'/journey.html'),{})).text():entry.id.startsWith('hainan-')?await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text():entry.id==='records-preparation'?await (await handler.fetch(new Request(origin+'/preparation.html'),{})).text():guide;
+ const rendered=(entry.id==='transit-country-list'||entry.id.startsWith('visa-care-'))?await (await handler.fetch(new Request(origin+'/journey.html'),{})).text():entry.id.startsWith('hainan-')?await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text():entry.id==='records-preparation'?await (await handler.fetch(new Request(origin+'/preparation.html'),{})).text():guide;
  assert(rendered.includes('id="' + entry.id + '"'));
  assert(rendered.includes('href="' + entry.source + '"'));
  assert(rendered.includes(entry.scope));
 }
-assert.equal(manifest.guides.length, 6);
+assert.equal(manifest.guides.length, 9);
 const sitemap=await (await handler.fetch(new Request(origin+'/sitemap.xml'),{})).text();
 for(const path of ['/preparation.html','/hainan.html']){
  const response=await handler.fetch(new Request(origin+path),{}),body=await response.text();
@@ -91,3 +91,6 @@ assert.equal(portData.ports.length,65);assert.equal(new Set(portData.ports.map(p
 assert.match(portData.check('62'),/Chengdu Tianfu/);assert.match(portData.check('62'),/11 cities/);assert.match(portData.check('62'),/not permission to visit anywhere/);
 assert.match(portData.check('54'),/Taiyuan City and Datong City/);assert.doesNotMatch(portData.check('54'),/area for this row: Shanxi Province/);
 assert.match(portData.check('48'),/West Kowloon/);assert.match(portData.check('65'),/Mohan Railway/);assert.match(portData.check('other'),/not matched/);
+
+const medicalEntry=await (await handler.fetch(new Request(origin+'/journey.html'),{})).text();
+for(const phrase of ['mission-specific','not a universal minimum budget','not automatic S2 conversion','more than six months','companion needs a separate determination','published in 2019'])assert(medicalEntry.includes(phrase),phrase);

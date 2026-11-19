@@ -52,5 +52,32 @@
     "checked": "2026-11-19",
     "publishedDate": "2026-08-20",
     "pendingConfirmation": true
+  },
+  {
+    "id": "visa-care-capetown",
+    "name": "Chinese Consulate in Cape Town: medical/companion S2 documents",
+    "source": "https://capetown.china-consulate.gov.cn/lsfw_0/lszj_138484/cpt/202611/t20261109_12056341.htm",
+    "publishedDate": "2026-11-09",
+    "scope": "Cape Town application instructions only; not a complete application checklist or worldwide rule. Confirm with the mission responsible for the applicant.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "visa-care-iran",
+    "name": "Chinese Embassy in Iran: medical-purpose S2 requirements",
+    "source": "https://ir.china-embassy.gov.cn/lsfw_1/LSZJ/LHQZ/202506/t20250612_11647077.htm",
+    "publishedDate": "2025-06-12",
+    "scope": "Iran mission example only. Financial evidence and companion limits are not generalized to other locations or individual approval.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "visa-care-residence",
+    "name": "NIA: private-affairs residence documents for medical services",
+    "source": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792630/content.html",
+    "publishedDate": "2019-03-19",
+    "scope": "Conditional residence application route; local exit-entry authority must confirm current eligibility, documentation, duration and timing. Not automatic S2 conversion.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
   }
 ]
