@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:20:15.353Z",
+  "generatedAtUTC": "2026-11-19T20:24:51.428Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -8,7 +8,7 @@
     {
       "id": "pumch",
       "name": "Peking Union Medical College Hospital",
-      "sha256": "07439d81e65034310f273668c412c21b611b245a16a4c702fcf7189447ee31c2",
+      "sha256": "4296f0f9c9f98f8d3d909db8241cf1cc27e0613da87fc62da25763a6df0ee963",
       "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "retrieved",
@@ -54,7 +54,14 @@
       "contactSource": {
         "url": "https://www.pumch.cn/department_ims/detail/45221.html",
         "reviewedUTC": "2026-11-16",
-        "published": "2026-04-07"
+        "published": "2026-04-07",
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861069156699",
+            "label": "Foreign-patient appointment line; follow voice menu"
+          }
+        ]
       },
       "flags": [
         "dated_price_historical"
@@ -307,7 +314,7 @@
     {
       "id": "pkuph",
       "name": "Peking University People's Hospital",
-      "sha256": "2d98949f3e4ccede215b10b1a0886f426b7c56563d4c20a86f2b9072635a9afe",
+      "sha256": "70c158fc7c762b0e42e9e29f06e1924221e8aee5e486daf45f68d7f0c127df06",
       "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -355,7 +362,19 @@
       "contactSource": {
         "url": "https://english.pkuph.cn/care/overview_g7yU_57.html",
         "reviewedUTC": "2026-11-16",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861088324190",
+            "label": "International Medical Services"
+          },
+          {
+            "type": "email",
+            "value": "pkuphims@163.com",
+            "label": "International Medical Services email"
+          }
+        ]
       },
       "flags": [
         "price_effective_date_unknown"
@@ -400,7 +419,7 @@
     {
       "id": "shufh",
       "name": "Shanghai United Family Hospital",
-      "sha256": "2972fb15bbdfca135b28a41228c6fe42e1040e3661d591381229fea1fef0432f",
+      "sha256": "9d077c2926dcf1583fd0ff651b228e8137dba5ee57da55037f497c9bcbb1f25c",
       "source": "https://psh.ufh.com.cn/en/dental/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -437,7 +456,14 @@
       "contactSource": {
         "url": "https://shanghai.ufh.com.cn/department_city/ent-clinic-ear-nose-throat?lang=en",
         "reviewedUTC": "2026-11-19",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "4006393900",
+            "label": "Domestic appointment center; overseas reachability untested"
+          }
+        ]
       },
       "flags": [
         "latest_review_unresolved",
@@ -448,7 +474,7 @@
     {
       "id": "qhtk",
       "name": "Shenzhen Qianhai Taikang Hospital — International Medical Center",
-      "sha256": "7fd115f7ce697ef3d757f9b8b72520db95c4d3f4c4c5a511c6534316ea6ebf87",
+      "sha256": "ccbff6fb08c23a355221b26158e0a56a88def6016596e563f1cd584f5cd213b9",
       "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -475,7 +501,19 @@
       "contactSource": {
         "url": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
         "reviewedUTC": "2026-11-19",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8675532899122",
+            "label": "International outpatient inquiries"
+          },
+          {
+            "type": "phone",
+            "value": "+8675532899199",
+            "label": "Commercial insurance; extension 9371"
+          }
+        ]
       },
       "flags": [
         "price_effective_date_unknown"
@@ -490,7 +528,7 @@
     {
       "id": "gzufh",
       "name": "Guangzhou United Family Hospital",
-      "sha256": "8ac942664e6d69fa187351dd72297a8e9c53f0153565ec6770e5a0d615396566",
+      "sha256": "56c3bbc69f866e7a1cccca0743b06f7bbd7ef0e04e98309d6e4f5bba6c49bee4",
       "source": "https://guangzhou.ufh.com.cn/department_city/健康体检中心",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -514,7 +552,14 @@
       "contactSource": {
         "url": "https://guangzhou.ufh.com.cn/make-an-appointment",
         "reviewedUTC": "2026-11-19",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "4008919191",
+            "label": "Domestic service center; overseas reachability untested"
+          }
+        ]
       },
       "flags": [
         "no_verified_price"
@@ -529,7 +574,7 @@
     {
       "id": "pkuih",
       "name": "Peking University International Hospital",
-      "sha256": "c80088c92e4a7ea211885c0fdc9d255056754d7ea8edb3ef78f4944185dc4455",
+      "sha256": "5940a9abf9baec33d85ce91d75ed66bb08ea63ba17af385b5d23a9d4f23efffe",
       "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -553,7 +598,19 @@
       "contactSource": {
         "url": "https://www.pkuih.edu.cn/en/care/appointments.html",
         "reviewedUTC": "2026-11-19",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861069006999",
+            "label": "International patient appointment inquiries"
+          },
+          {
+            "type": "email",
+            "value": "pub-gjyygjylzx-gw@pkucare.com",
+            "label": "International patient appointment email"
+          }
+        ]
       },
       "flags": [
         "no_verified_price"
@@ -655,7 +712,7 @@
     {
       "id": "zoc",
       "name": "Zhongshan Ophthalmic Center, Sun Yat-sen University",
-      "sha256": "71be59665d585f827a8547268e6d0ae7383d17d63d216b26bfbf5a3b6f7390e3",
+      "sha256": "9d4e43506d71708b695141b01913e951e479bd7a7bf6fcb4ba9a4af5605e4b82",
       "source": "https://www.gzzoc.org.cn/gjylmz",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -691,7 +748,24 @@
       "contactSource": {
         "url": "https://www.gzzoc.org.cn/gjylmz",
         "reviewedUTC": "2026-11-16",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8618922106862",
+            "label": "International Eye Care inquiries"
+          },
+          {
+            "type": "phone",
+            "value": "+8618922102338",
+            "label": "International Eye Care inquiries"
+          },
+          {
+            "type": "email",
+            "value": "premiercare@gzzoc.com",
+            "label": "International Eye Care email"
+          }
+        ]
       },
       "flags": [
         "no_verified_price"
@@ -870,7 +944,7 @@
     {
       "id": "szch",
       "name": "Shenzhen Children’s Hospital",
-      "sha256": "6288a0f8bf6b88212e28467e89ed6255af283804593c56426c7dc0449bcb0c46",
+      "sha256": "0e7331dc8c2e57a744f4911b0bee109b26f22b7947a6e71c4c9fff6cb9273bd7",
       "source": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -896,7 +970,14 @@
       "contactSource": {
         "url": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
         "reviewedUTC": "2026-11-19",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8675583936101",
+            "label": "Hospital switchboard / booking; not an international specialty line"
+          }
+        ]
       },
       "flags": [
         "no_verified_price"
@@ -1064,7 +1145,7 @@
     {
       "id": "westchina",
       "name": "West China Hospital, Sichuan University",
-      "sha256": "a0f80465d5199f30dced8b6301ebdc539b46e757242a3d01bb9487b2071f2822",
+      "sha256": "f3df9305bdb55311cab069c729d54167c79a84fc53e2ad3038ea2c6f8cc99398",
       "source": "https://www.wchscu.cn/en/interna_heal.html",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1093,7 +1174,19 @@
       "contactSource": {
         "url": "https://www.wchscu.cn/en/singlePages/91373.html",
         "reviewedUTC": "2026-11-19",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862885422788",
+            "label": "International center visa-support inquiries"
+          },
+          {
+            "type": "email",
+            "value": "wchscuimc@163.com",
+            "label": "International center support email"
+          }
+        ]
       },
       "flags": [
         "no_verified_price"
@@ -1103,7 +1196,7 @@
     {
       "id": "jiahui",
       "name": "Shanghai Jiahui International Hospital",
-      "sha256": "46973e2f48ae0c10bfb11fc43c9ea4619fb716829cd76976aa08eaf4ac5097ab",
+      "sha256": "796dd81a714cd9f2b95702409ac053d7411f555f88c6416446df47e0d7fb3a1b",
       "source": "https://www.jiahui.com/en/service/36",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1181,7 +1274,19 @@
       "contactSource": {
         "url": "https://www.jiahui.com/en/service/36",
         "reviewedUTC": "2026-11-19",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862153393393",
+            "label": "International patient office page contact"
+          },
+          {
+            "type": "email",
+            "value": "Internationaloffice@jiahui.com",
+            "label": "International patient office email"
+          }
+        ]
       },
       "flags": [
         "no_total_quote"
@@ -1196,7 +1301,7 @@
     {
       "id": "whtongji",
       "name": "Tongji Hospital, Tongji Medical College, HUST — Wuhan",
-      "sha256": "876c3a17803f38be4687bc43f17601449dda7b227620465550bc84572f659c9c",
+      "sha256": "521d396b584d56d7d7410339d7a92043cff4c6700f77d60cc041d980641ca749",
       "source": "https://www.tjh.com.cn/contents/1423/50696.html",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1220,7 +1325,19 @@
       "contactSource": {
         "url": "https://www.tjh.com.cn/contents/1423/50696.html",
         "reviewedUTC": "2026-11-19",
-        "published": null
+        "published": null,
+        "channels": [
+          {
+            "type": "email",
+            "value": "ims@tjh.tjmu.edu.cn",
+            "label": "Hankou international department"
+          },
+          {
+            "type": "email",
+            "value": "ggims@tjh.tjmu.edu.cn",
+            "label": "Optical Valley international department"
+          }
+        ]
       },
       "flags": [
         "no_verified_price"

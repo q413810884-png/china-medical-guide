@@ -17,6 +17,14 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.price!==null&&h.price!==undefined){if(typeof h.price!=='string'||!h.price.trim())fail('invalid price');if(h.retrievalStatus!=='retrieved')fail('price needs retrieved source');if(!h.validOn&&!h.priceLabel)fail('price needs dated scope or qualification');}
   if(h.priceType==='deposit'&&!/deposit/i.test(h.priceLabel||''))fail('deposit must be labelled');
   if(h.contactInfo){const c=h.contactInfo;if(!urlOK(c.source)||!dateOK(c.checked)||(c.published!==null&&!dateOK(c.published))||!c.text)fail('invalid separate contact provenance');if(c.checked>day)fail('contact review date is in the future');}
+  if(h.contactInfo?.channels){
+   const normalize=value=>String(value).replace(/[^a-zA-Z0-9@+.]/g,'').toLowerCase();
+   if(!Array.isArray(h.contactInfo.channels))fail('invalid contact channels');
+   else for(const c of h.contactInfo.channels){
+    const valid=typeof c?.value!=='string'?false:c?.type==='phone'?/^\+?[0-9]{7,15}$/.test(c.value):c?.type==='email'?/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(c.value):false;
+    if(!valid||typeof c.label!=='string'||!c.label.trim()||!normalize(h.contactInfo.text).includes(normalize(c.value)))fail('contact action requires a safe value present in its cited contact text');
+   }
+  }
   if(h.secondaryReview&&(!urlOK(h.extraSource)||!dateOK(h.secondaryReview.checked)||h.secondaryReview.checked>day||h.secondaryReview.status!=='unavailable'))fail('invalid secondary review');
   if(h.categoryTags&&(!Array.isArray(h.categoryTags)||h.categoryTags.some(v=>typeof v!=='string'||!v.trim())))fail('invalid service categories');
   if(h.bookingInfo){const b=h.bookingInfo;if(!urlOK(b.source)||!dateOK(b.checked)||b.checked>day||!b.label||!b.instructions||!['retrieved','unavailable'].includes(b.status)||b.verification!=='guide_only')fail('invalid booking provenance');}
@@ -54,7 +62,7 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.price&&!h.effectiveDate&&!h.validOn)flags.push('price_effective_date_unknown');
   if(!h.price)flags.push(h.feeItems?.length?'no_total_quote':'no_verified_price');
   if(h.contactInfo && (Date.parse(day)-Date.parse(h.contactInfo.checked))/86400000>7) flags.push('contact_review_overdue');
-  return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,lastReviewAttempt:h.lastReviewAttempt||null,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,secondaryReview:h.secondaryReview||null,specialtySources:h.specialties||[],serviceCategories:h.categoryTags||[],bookingSource:h.bookingInfo||null,feeItems:h.feeItems||[],contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
+  return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,lastReviewAttempt:h.lastReviewAttempt||null,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,secondaryReview:h.secondaryReview||null,specialtySources:h.specialties||[],serviceCategories:h.categoryTags||[],bookingSource:h.bookingInfo||null,feeItems:h.feeItems||[],contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published,channels:h.contactInfo.channels||[]}:null,flags};
  });
  for(let index=0;index<entries.length;index++)entries[index].insuranceSource=records[index].insuranceInfo||null;
  const guideEntries = guides.map(guide => {

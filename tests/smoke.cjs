@@ -67,3 +67,7 @@ const noEvidence=vm.runInContext("comparisonHTML(data.find(h=>h.id==='westchina'
 assert.match(vm.runInContext("separateReview('2026-11-16','2026-11-24')",context),/overdue/);assert.doesNotMatch(vm.runInContext("separateReview('2026-11-16','2026-11-23')",context),/overdue/);
 
 nodes['#reset'].onclick();nodes['#city'].value='Wuhan';nodes['#city'].listeners.change();assert.match(nodes['#results'].textContent,/1 source/);assert.match(nodes['#cards'].innerHTML,/华中科技大学同济医学院附属同济医院/);nodes['#search'].value='上海同济';nodes['#search'].listeners.input();assert.match(nodes['#results'].textContent,/0 source/);nodes['#reset'].onclick();
+
+assert.equal(vm.runInContext("contactChannelHref({type:'phone',value:'+861069006999'})",context),'tel:+861069006999');assert.equal(vm.runInContext("contactChannelHref({type:'email',value:'ims@tjh.tjmu.edu.cn'})",context),'mailto:ims@tjh.tjmu.edu.cn');
+for(const value of ['javascript:bad','test@example.com?body=bad','test@example.com\nBcc:bad'])assert.equal(vm.runInContext('contactChannelHref('+JSON.stringify({type:'email',value})+')',context),null);
+assert.match(vm.runInContext("comparisonHTML(data.find(h=>h.id==='pkuih'))",context),/href="tel:\+861069006999"/);

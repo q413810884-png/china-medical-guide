@@ -88,3 +88,5 @@ console.log('PASS: booking/fee provenance safety, retrieval gating and independe
 assert(mutate(a=>a.find(h=>h.id==='shchildren').feeItems[0].publishedDate='2027-01-01').some(e=>e.includes('fee publication')));
 assert.equal(records.find(h=>h.id==='shchildren').feeItems.filter(f=>f.kind==='ward').length,3);
 console.log('PASS: selected inpatient fee categories and future publication-date rejection.');
+
+for(const channel of [{type:'phone',value:'javascript:bad',label:'bad'},{type:'email',value:'test@example.com?subject=unsafe',label:'bad'},{type:'phone',value:'+861012345678',label:'not in source'},{type:'phone',value:['+861069006999'],label:'wrong type'}])assert(mutate(a=>a.find(h=>h.id==='pkuih').contactInfo.channels=[channel]).some(e=>e.includes('contact action')));

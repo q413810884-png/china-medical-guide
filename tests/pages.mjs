@@ -102,3 +102,6 @@ const szchPage=await (await handler.fetch(new Request(origin+'/hospitals/szch'),
 const jiahuiPage=await (await handler.fetch(new Request(origin+'/hospitals/jiahui'),{})).text();for(const phrase of ['2024 outpatient','CNY 500–1,500','CNY 1,800 / scan','brain-stem MRI','confirm the intended body region','CNY 4,000 / day','not a current-price guarantee','not all CT examinations','not itemized','no insured/self-pay price difference verified'])assert(jiahuiPage.toLowerCase().includes(phrase.toLowerCase()),phrase);
 
 const tongjiPage=await (await handler.fetch(new Request(origin+'/hospitals/whtongji'),{})).text();for(const phrase of ['ims@tjh.tjmu.edu.cn','ggims@tjh.tjmu.edu.cn','1095 Jiefang Avenue','501 Gaoxin Avenue','not Shanghai Tongji','footer number is fax','No verified price available'])assert(tongjiPage.includes(phrase),phrase);
+
+assert.match(await (await handler.fetch(new Request(origin+'/hospitals/pkuih'),{})).text(),/href="tel:\+861069006999"/);
+assert.match(tongjiPage,/href="mailto:ims@tjh.tjmu.edu.cn"/);assert.doesNotMatch(tongjiPage,/href="tel:.*83662640/);
