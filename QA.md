@@ -311,3 +311,5 @@ v42发布commit 0c8ac4b8f8a925d7445cbd79c081c27ab0ed1f9e；deployment appgdep_6a
 
 ### 港大深圳特需诊查价目核查
 普通及港澳通道两个目录均正常HTTPS读取；特需第二版公告post_1560208.html发布2025-06-04，附件https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf共13页。只将第1页渲染1800px图片逐行看过：门诊一档1000、二档600、三档400、高级顾问2000元/次；住院婴儿500、二档1000、一档1500元/日。其余12页未声称读完。未录印章遮挡编码；档次非职称，住院诊查非床位、当前适用及生效日期未确认。七项分别记录PDF、网页发布日期、独立checked及范围。清除旧两个目录读取失败状态，但不更新其他医院价格。完整npm test退出0。
+
+v43部署commit 842443cfbefe49c0effccdbb5e0175ab0a78f58e；deployment appgdep_6aff6792e3608191bf37fa9b3fb737e0 succeeded，env revision0。线上真实浏览器同源读取/hospitals/hku为200，检查PDF来源、门诊2000/次、住院1500/日、非床位及生效日未知标识。未进行预约/收费。

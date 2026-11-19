@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T21:17:07.024Z",
+  "generatedAtUTC": "2026-11-19T21:19:37.678Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1090,10 +1090,10 @@
     {
       "id": "chfu",
       "name": "Children’s Hospital of Fudan University",
-      "sha256": "ad40788c66e05e3d426d8f101bebf2349a0e2dc849ac7744a6aa51dc874a32c4",
+      "sha256": "c64b53556bf9f4f3bf2d3c281e213a45e20058d89bd630832ee07276a50da967",
       "source": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
-      "reviewedUTC": "2026-11-16",
-      "retrievalStatus": "unavailable",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
       "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
@@ -1148,7 +1148,6 @@
         ]
       },
       "flags": [
-        "source_retrieval_unresolved",
         "no_verified_price"
       ],
       "insuranceSource": null
@@ -1969,7 +1968,6 @@
     {
       "id": "chfu",
       "flags": [
-        "source_retrieval_unresolved",
         "no_verified_price"
       ]
     },

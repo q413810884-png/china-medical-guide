@@ -55,7 +55,7 @@ console.log('PASS: specialty evidence and practical access limits appear in actu
 for (const id of ['bch','chfu','gzwch','szch']) {
  const body=await (await handler.fetch(new Request(origin+'/hospitals/'+id),{})).text();
  assert.match(body,/id="booking"/);assert.match(body,/Consultation and treatment fee breakdown/);assert.match(body,/chief-physician clinic tariffs have not been individually verified/);assert.match(body,/completed booking have NOT been tested/);assert.match(body,/rel="noopener noreferrer"/);
- if(id==='chfu'){assert.match(body,/mailto:appointment_chfu@fudan.edu.cn/);assert.match(body,/mailto:texu64931121@163.com/);assert.match(body,/No email sent/);}
+ if(id==='chfu'){assert.match(body,/mailto:appointment_chfu@fudan.edu.cn/);assert.match(body,/mailto:texu64931121@163.com/);assert.match(body,/No email sent/);assert.doesNotMatch(body,/Direct retrieval returned HTTP 420|retrieval unresolved/);assert.match(body,/Official contact information — separately reviewed/);}
 }
 const gz=await (await handler.fetch(new Request(origin+'/hospitals/gzwch'),{})).text();assert.match(gz,/href="https:\/\/ihis.gzfezx.com\/fyfwh-web\/public\/category_7.html"/);assert.match(gz,/dates inconsistent/);
 const deposit=await (await handler.fetch(new Request(origin+'/hospitals/qhtk'),{})).text();assert.match(deposit,/Inpatient deposit, not consultation or treatment price/);
