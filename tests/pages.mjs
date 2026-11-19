@@ -27,7 +27,7 @@ for (const entry of manifest.guides) {
  assert(rendered.includes('href="' + entry.source + '"'));
  assert(rendered.includes(entry.scope));
 }
-assert.equal(manifest.guides.length, 10);
+assert.equal(manifest.guides.length, 14);
 const sitemap=await (await handler.fetch(new Request(origin+'/sitemap.xml'),{})).text();
 for(const path of ['/preparation.html','/hainan.html']){
  const response=await handler.fetch(new Request(origin+path),{}),body=await response.text();
@@ -107,3 +107,6 @@ assert.match(await (await handler.fetch(new Request(origin+'/hospitals/pkuih'),{
 assert.match(tongjiPage,/href="mailto:ims@tjh.tjmu.edu.cn"/);assert.doesNotMatch(tongjiPage,/href="tel:.*83662640/);
 
 const tianjinPage=await (await handler.fetch(new Request(origin+'/hospitals/tjmuch'),{})).text();for(const phrase of ['18 August 2025','Building D','Building C','extension 6699','extension 3240','overseas-card payment by mobile POS','does not verify acceptance of every foreign card','No verified price available'])assert(tianjinPage.includes(phrase),phrase);assert.match(tianjinPage,/href="tel:\+862223359010"/);
+
+const lecheng=await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text();for(const phrase of ['entry permission does not approve','not general retail access','not a patient checkout','have not verified an individual product','not establish permission to export','old fixed photo/video-upload schedule','issued 25 March 2023'])assert(lecheng.includes(phrase),phrase);
+assert.doesNotMatch(lecheng,/P020250708424197526730/);

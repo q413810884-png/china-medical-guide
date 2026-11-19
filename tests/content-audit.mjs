@@ -40,13 +40,13 @@ const guides=historicalFixture(liveGuides);
 const guideAudit = auditContent(records, now, guides);
 assert.deepEqual(guideAudit.errors, []);
 assert.equal(guideAudit.schemaVersion, 2);
-assert.equal(guideAudit.guides.length, 10);
+assert.equal(guideAudit.guides.length, 14);
 assert.deepEqual(guideAudit.guides[1].flags, ['applicability_unconfirmed']);
 assert(guideAudit.reviewQueue.some(entry => entry.id === 'visa-confirmation'));
 assert(auditContent(records, new Date('2026-11-24T00:00:00Z'), guides).guides.every(entry => entry.flags.includes('review_overdue')));
 assert(auditContent(records, now, [{...guides[0], source:'javascript:alert(1)'}]).errors.some(error => error.includes('guide source')));
 assert(auditContent(records, now, [{...guides[0], checked:'2026-11-17'}]).errors.some(error => error.includes('guide review date')));
-assert.equal(compareManifests(report, guideAudit).filter(change => change.change === 'added').length, 10);
+assert.equal(compareManifests(report, guideAudit).filter(change => change.change === 'added').length, 14);
 // Prove the real build aborts before replacing deployed assets when content is invalid.
 const {mkdtempSync,cpSync,mkdirSync,writeFileSync,readFileSync,rmSync}=await import('node:fs');const {tmpdir}=await import('node:os');const {join}=await import('node:path');const {spawnSync}=await import('node:child_process');
 const temp=mkdtempSync(join(tmpdir(),'source-gate-'));

@@ -88,5 +88,41 @@
     "checked": "2026-11-19",
     "publishedDate": "2024-04-11",
     "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-lecheng-framework",
+    "name": "Hainan government: Lecheng clinically needed import framework",
+    "source": "https://jdxq.haikou.gov.cn/xinwen/2025/show-9634.html",
+    "publishedDate": "2025-08-26",
+    "scope": "Government repost dated 2025 of rules issued 25 March 2023; designated-institution clinical-access framework, not individual eligibility or current product availability.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-lecheng-applications",
+    "name": "Hainan review center: first-application FAQ",
+    "source": "https://amr.hainan.gov.cn/himpa/HICDME/xwdt/202606/t20260618_4095466.html",
+    "publishedDate": "2026-06-18",
+    "scope": "Institution and product application background only; no individual clinical suitability, application approval, stock or price verified.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-lecheng-carryout",
+    "name": "Hainan regulators: 2023 conditional carry-out rules",
+    "source": "https://amr.hainan.gov.cn/himpa/xxgk/zfwj/bmwj/202311/t20231129_3537640.html",
+    "publishedDate": "2023-10-09",
+    "scope": "Conditional personal-use carry-out framework; read with the 2025 monitoring adjustment. Does not establish international export/import permission.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-lecheng-monitoring",
+    "name": "Hainan regulators: July 2025 carry-out monitoring adjustment",
+    "source": "https://amr.hainan.gov.cn/himpa/xxgk/0200/0202/202507/t20250715_3896841.html",
+    "publishedDate": "2025-07-11",
+    "scope": "Institution-specific graded monitoring requirements; current individual filing and follow-up arrangements require confirmation.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
   }
 ]

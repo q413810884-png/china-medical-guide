@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:34:55.322Z",
+  "generatedAtUTC": "2026-11-19T20:39:05.392Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1528,6 +1528,54 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    },
+    {
+      "id": "hainan-lecheng-framework",
+      "name": "Hainan government: Lecheng clinically needed import framework",
+      "source": "https://jdxq.haikou.gov.cn/xinwen/2025/show-9634.html",
+      "scope": "Government repost dated 2025 of rules issued 25 March 2023; designated-institution clinical-access framework, not individual eligibility or current product availability.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2025-08-26",
+      "sha256": "a41d8817fd8b2bba480581a8c1674b2c69d1bd380e8d9fd62b6d6411d6e7a6d1",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-applications",
+      "name": "Hainan review center: first-application FAQ",
+      "source": "https://amr.hainan.gov.cn/himpa/HICDME/xwdt/202606/t20260618_4095466.html",
+      "scope": "Institution and product application background only; no individual clinical suitability, application approval, stock or price verified.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2026-06-18",
+      "sha256": "723c5f91fd48fd780f598259816da3cb50fe8fb2e973e544c91c81bc5d619c0e",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-carryout",
+      "name": "Hainan regulators: 2023 conditional carry-out rules",
+      "source": "https://amr.hainan.gov.cn/himpa/xxgk/zfwj/bmwj/202311/t20231129_3537640.html",
+      "scope": "Conditional personal-use carry-out framework; read with the 2025 monitoring adjustment. Does not establish international export/import permission.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2023-10-09",
+      "sha256": "2572bb0d119e805cd58fdd8923f9a8269b8c433e1a27fcf440e9b66d36ee58f8",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-monitoring",
+      "name": "Hainan regulators: July 2025 carry-out monitoring adjustment",
+      "source": "https://amr.hainan.gov.cn/himpa/xxgk/0200/0202/202507/t20250715_3896841.html",
+      "scope": "Institution-specific graded monitoring requirements; current individual filing and follow-up arrangements require confirmation.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2025-07-11",
+      "sha256": "b077ab1ff70d967d41cffd2f72cce73d14afc24e531be71fcf4d9ec92262719c",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
     }
   ],
   "reviewQueue": [
@@ -1744,6 +1792,30 @@
     },
     {
       "id": "hospital-payment",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-framework",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-applications",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-carryout",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-monitoring",
       "flags": [
         "applicability_unconfirmed"
       ]
