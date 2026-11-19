@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:42:37.906Z",
+  "generatedAtUTC": "2026-11-19T20:46:23.469Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -422,7 +422,7 @@
     {
       "id": "friendship",
       "name": "Beijing Friendship Hospital — International Medical Center",
-      "sha256": "e1fe0b47eb1e27612ad1e140ba0f6c02e0fe40aef8dd5c8bd628168e20f10d64",
+      "sha256": "d3f4feda98bc707340e46247c425b3ab3bf00b06eb198e0ae0cb168b9e2cf733",
       "source": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -446,9 +446,37 @@
         }
       ],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "source": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
+        "label": "Government international-center appointment guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Choose Xicheng, Tongzhou or Shunyi and confirm its phone, official WeChat or front-desk pathway. No live slot, passport registration, language availability or completed booking tested."
+      },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861063137608",
+            "label": "Xicheng international-center appointments"
+          },
+          {
+            "type": "phone",
+            "value": "+861080838436",
+            "label": "Tongzhou international-center appointments"
+          },
+          {
+            "type": "phone",
+            "value": "+861081608592",
+            "label": "Shunyi international-center appointments"
+          }
+        ]
+      },
       "flags": [
         "no_verified_price"
       ],
@@ -658,7 +686,7 @@
     {
       "id": "tiantan",
       "name": "Beijing Tiantan Hospital",
-      "sha256": "3975ecafa4c9afd62f4d6e23016630c86542ba1bf8fcd19f1d7b529bd4dc61cb",
+      "sha256": "4337e4d83ac91aa9398583c5cbcbfbd1e5975340b27f80b74880a95c83e57909",
       "source": "https://fdygs.q-health.cn/news2023-1.aspx",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -685,9 +713,27 @@
         }
       ],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "source": "https://www.bjtth.cn/Html/News/Articles/210480.html",
+        "label": "Official general hospital appointment guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital describes 北京天坛医院服务号 WeChat, (010)114, on-site/self-service and clinician-arranged follow-up routes. This is a general guide, not proof of an international-clinic or foreign-passport pathway. Confirm the correct clinic, documents and language. No app, phone booking or live queue tested."
+      },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://www.bjtth.cn/Html/News/Articles/210480.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861059976611",
+            "label": "General hospital contact; request the appropriate department"
+          }
+        ]
+      },
       "flags": [
         "secondary_source_unresolved",
         "no_verified_price"
@@ -859,7 +905,7 @@
     {
       "id": "bch",
       "name": "Beijing Children's Hospital",
-      "sha256": "2c0fbe9400b6fbab8be78cf2d056141ac3502ba3ccecbcb0d7a35e936bb068e9",
+      "sha256": "fae030f1dd0c41c8cc65e5c13d14138c235229e51e4a32e6951c92eefae47f34",
       "source": "https://kfqgw.beijing.gov.cn/zwgkkfq/zfxxgk/fdzdgknr/zdmsxx/ylws/202303/t20230330_4219708.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -894,7 +940,18 @@
         "verification": "guide_only"
       },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://map.beijing.gov.cn/place?categoryId=ekzlfwjg&placeId=695b66903161b24f3946b2a3",
+        "reviewedUTC": "2026-11-19",
+        "published": "2026-01-05",
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861059616161",
+            "label": "General hospital contact; not an international specialty line"
+          }
+        ]
+      },
       "flags": [
         "no_verified_price"
       ],
