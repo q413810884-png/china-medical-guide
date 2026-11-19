@@ -27,7 +27,7 @@ for (const entry of manifest.guides) {
  assert(rendered.includes('href="' + entry.source + '"'));
  assert(rendered.includes(entry.scope));
 }
-assert.equal(manifest.guides.length, 15);
+assert.equal(manifest.guides.length, 17);
 const sitemap=await (await handler.fetch(new Request(origin+'/sitemap.xml'),{})).text();
 for(const path of ['/preparation.html','/hainan.html']){
  const response=await handler.fetch(new Request(origin+path),{}),body=await response.text();

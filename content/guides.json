@@ -133,5 +133,23 @@
     "checked": "2026-11-19",
     "pendingConfirmation": true,
     "publishedDate": null
+  },
+  {
+    "id": "visa-care-unilateral-list",
+    "name": "NIA: unilateral visa-exemption country list",
+    "source": "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
+    "publishedDate": "2026-02-17",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true,
+    "scope": "50-country ordinary-passport list snapshot; membership alone does not establish medical-purpose eligibility, current policy or admission."
+  },
+  {
+    "id": "visa-care-unilateral-faq",
+    "name": "MFA consular service: unilateral visa-free entry FAQ",
+    "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
+    "publishedDate": null,
+    "checked": "2026-11-19",
+    "pendingConfirmation": true,
+    "scope": "Separately checked policy end dates: Russia 31 December 2027, other 48 countries 31 December 2026, Brunei no fixed end date stated. Confirm purpose and current rules; no individual entry decision."
   }
 ]

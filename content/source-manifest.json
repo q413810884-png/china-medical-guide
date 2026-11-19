@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T22:45:56.756Z",
+  "generatedAtUTC": "2026-11-19T22:50:31.034Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -2292,6 +2292,30 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    },
+    {
+      "id": "visa-care-unilateral-list",
+      "name": "NIA: unilateral visa-exemption country list",
+      "source": "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
+      "scope": "50-country ordinary-passport list snapshot; membership alone does not establish medical-purpose eligibility, current policy or admission.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2026-02-17",
+      "sha256": "b9d4c8a0c85e77fb6c5ecb3303dd41082847c232d43e1191ceaa1b4c35564827",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-unilateral-faq",
+      "name": "MFA consular service: unilateral visa-free entry FAQ",
+      "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
+      "scope": "Separately checked policy end dates: Russia 31 December 2027, other 48 countries 31 December 2026, Brunei no fixed end date stated. Confirm purpose and current rules; no individual entry decision.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": null,
+      "sha256": "9ed354a05ea42caea6738eb112b50c466ce2dad84c5f2b48a569d3cdb3def487",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
     }
   ],
   "reviewQueue": [
@@ -2557,6 +2581,18 @@
     },
     {
       "id": "hospital-insurance",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-unilateral-list",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-unilateral-faq",
       "flags": [
         "applicability_unconfirmed"
       ]

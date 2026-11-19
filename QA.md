@@ -398,3 +398,9 @@ commit eb8a197c2c2bb19fb3c9a56cbfe5d9731eb23456，saved appgprj_6afa3f1f58648191
 
 ### 南通影像单价证据补充（待部署）
 正常SSL下载官方jyzn2-3.asp，正确GB18030解析HTML表格，逐行核对6个编码/名称/单位/金额：012301020010000 CT平扫190、012301020020000 CT增强255、012301030010000 MR平扫440、012301030020000 MR增强495、012303030010000 PET/CT局部2455、012303030020000 PET/CT躯干4000，均元/部位。仅选定6行，未人工逐项核全表；未推断任何项目实际可预约或应检查。全院价目非国际报价、非检查总账，药品/造影及加收范围需确认，published/effective均null。官方预交金页jyzn2-4.asp为2025-05-19院内规则，多退少补且按病种/患者类型；本轮未解析附件、未录入押金金额或当治疗总价。原HTML SHA256 af29306badff1be21b38ce659fbf46efbcf3d94bdca364a87305a1a6aac69af3，存ignored本地evidence。npm test退出0，/tmp/careatlas-nantong-imaging-tests.log。维护回执v57新增6、主记录改动reset1，其余保留；182项181pending/1历史match，不伪造新核实时长。
+
+### v57部署及真实页面核对
+commit0ea185817060f714a41bbbb4773e8e97e416c7f2，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_9341732647b48191941fdff506851ecb，deployment appgdep_6aff7c658d2c81918d97513132530caa succeeded，env revision0/public保持。真实Chromium重载南通详情页后6条编码费用存在，190/region及4000/region、非国际报价/非完整检查账、生效日期未确立、2条tel均保留。400px文档385无横向溢出；无医院检查预约/电话/真实账单或支付测试。现9院58条selected费用证据，仍不是实时全量价格库。
+
+### 单方面免签查询补充（待部署）
+实际读取NIA英文50国名单（2026-02-17）与MFA领事FAQ当前中英内容，另核对驻希腊/瑞士使馆更新FAQ及旧驻英FAQ差异：旧俄罗斯2026-09-14已被当前MFA及较新FAQ列明2027-12-31替代。仅采用当前MFA期限，文莱未设固定截止、其余48国2026-12-31；FAQ无已确定发布时间故null，不用URL年份代替。journey.js增加独立50国名单及China入境日期比较，不改变原57国过境/65口岸查询；other country不推导必须签证、其他证件不套普通护照、非法/历史日期不判当前适用。就医和陪护目的仍须负责机关确认，绝不建议伪装旅游目的。新增2条独立来源及7日复核metadata，总17指南。新增unilateral测试覆盖截止日含当天/次日、2027俄/文莱、非法日期、空选/不在名单/其他证件及不得批准就医入境。npm test退出0（/tmp/careatlas-unilateral-final-tests.log）。本地真实Chromium1200px实际填写Canada/2027-01-01=>超期限，改Russia清旧结果并重查=>未超，均保留医疗目的未确认；400px文档385/form346.5无横溢出，两个官方来源链接存在。未上传旅行信息/身份、未申请签证或入境。来源回执v58新增2pending，184项183pending/1历史match；此一致性记录不代替来源事实核对。

@@ -11,6 +11,22 @@ function transitPortResult(id){
  const port=transitPorts.find(p=>p.id===id);
  return !port?'Arrival port not matched in this 65-port table. This does not rule out other entry policies; confirm the exact port with immigration.':port.name+' is listed under '+port.region+'. The table’s permitted-stay area for this row: '+port.area+'. It also permits cross-province visits within the designated areas of the 24 listed regions; this is not permission to visit anywhere in China. Confirm every destination and the exit port. A listed port does not establish an operating service, ticket, individual entry permission or medical-purpose eligibility.';
 }
+// NIA list snapshot 17 February 2026; expiry terms separately read from MFA FAQ.
+const unilateralCountries=["Andorra", "Argentina", "Australia", "Austria", "Bahrain", "Belgium", "Brazil", "Brunei", "Bulgaria", "Canada", "Chile", "Croatia", "Cyprus", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Japan", "Kuwait", "Latvia", "Liechtenstein", "Luxembourg", "Malta", "Monaco", "Montenegro", "Netherlands", "New Zealand", "North Macedonia", "Norway", "Oman", "Peru", "Poland", "Portugal", "Romania", "Russia", "Saudi Arabia", "Slovakia", "Slovenia", "South Korea", "Spain", "Sweden", "Switzerland", "United Kingdom", "Uruguay"];
+function unilateralListResult(country,passport,entryDate){
+ const caveat=' Medical-care and patient-companion purposes require separate confirmation with the responsible authority. This lookup gives no entry approval; bilateral, transit and Hainan policies are separate.';
+ if(!country)return 'Choose a passport-issuing country for this unilateral policy.'+caveat;
+ if(!unilateralCountries.includes(country))return country+' is not matched in this 50-country unilateral list. That does not establish a visa requirement; other policies may apply.'+caveat;
+ const deadline=country==='Brunei'?null:country==='Russia'?'2027-12-31':'2026-12-31';
+ let result=country+' appears in the sourced unilateral list for ordinary passports, for stays up to 30 days subject to the stated purposes and other conditions. '+(deadline?'The reviewed FAQ states a policy end date of '+deadline+'.':'The reviewed FAQ states no fixed policy end date for Brunei; this is not a permanent guarantee.');
+ if(passport!=='ordinary')result+=' This ordinary-passport policy does not establish eligibility for your other or unconfirmed document.';
+ const dateOK=typeof entryDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(entryDate)&&Number.isFinite(Date.parse(entryDate))&&new Date(entryDate).toISOString().slice(0,10)===entryDate;
+ if(!dateOK)result+=' Choose a valid intended entry date in China; date applicability is unconfirmed.';
+ else if(entryDate<'2026-02-17')result+=' Your date precedes the list snapshot; historical applicability has not been checked.';
+ else if(deadline&&entryDate>deadline)result+=' Your intended entry date is after that reviewed policy end date. No extension is established here; recheck official notices.';
+ else result+=' Your intended entry date is not beyond the reviewed policy end date (where stated); this does not confirm current policy or individual eligibility.';
+ return result+caveat;
+}
 const transitCountrySelect=document.querySelector('#nationality');
 for(const country of ['',...transitCountries,'Other / not listed']){const option=document.createElement('option');option.value=country;option.textContent=country||'Choose a country';transitCountrySelect.append(option);}
 
@@ -25,3 +41,11 @@ document.querySelector('#entryForm').addEventListener('submit',event=>{
  const questions=[transitListResult(transitCountrySelect.value,passport,route),transitPortResult(transitPortSelect.value),"Status: eligibility NOT CONFIRMED. Ask the relevant Chinese embassy or consulate to confirm the route for your passport, travel dates, intended stay and "+(purpose==='care'?'medical-care purpose.':'patient-companion purpose.'),passport==='ordinary'?'An ordinary passport alone does not establish exemption; check country, purpose and current policy conditions.':'Do not apply an ordinary-passport exemption list to another travel document.',route==='onward'?'Ask whether your actual onward itinerary, port, stay and destinations satisfy transit conditions; onward travel alone is insufficient.':route==='return'?'A return to the departure country/region is not an onward journey to a third country/region. Do not assume the transit exemption fits this route.':'Decide the actual route before checking transit eligibility.','Ask whether hospital or companion documentation is required. Confirm any extension route before relying on a longer stay. Check transit and return-entry rules with those countries separately.'];
  document.querySelector('#entryResult').textContent=questions.join('\n\n');
 });
+
+const unilateralCountrySelect=document.querySelector('#unilateralCountry');
+if(unilateralCountrySelect){
+ for(const country of ['',...unilateralCountries,'Other / not listed']){const option=document.createElement('option');option.value=country;option.textContent=country||'Choose a country';unilateralCountrySelect.append(option);}
+ const form=document.querySelector('#unilateralForm'),result=document.querySelector('#unilateralResult');
+ form.addEventListener('change',()=>{result.textContent='Selections changed. Check the current choices again.';});
+ form.addEventListener('submit',event=>{event.preventDefault();result.textContent=unilateralListResult(unilateralCountrySelect.value,document.querySelector('#unilateralPassport').value,document.querySelector('#unilateralDate').value);});
+}
