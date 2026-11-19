@@ -178,4 +178,6 @@ npm test 八套回归退出 0，输出 .local-demo/journey-test.log。生成 Wor
 用户明确授权发布和搜索收录。首页、21家医院及两项指引页允许索引，生成24条规范URL的sitemap.xml；robots允许内容抓取，测试页和来源清单保留noindex，API仍认证且禁止抓取。八套回归退出0，.local-demo/search-launch-test.log；补充检查24条地图、页面索引分层、404不索引及匿名订单401通过。未改变支付、数据库或已有订单。公开的是不收费的信息预览，七天权限未完成。搜索引擎实际抓取/收录和海外手机访问未证明。
 # 2026-11-20 本地付费资料下载补验
 
+v18线上普通Chromium fetch：/、/preparation.html、/hainan.html、两个txt模板及/hospitals/gzufh均200；gzufh详情含保险说明；/api/access/information及/api/demo/orders匿名均401。新指引和txt为noindex，首页/医院页index。发现首页未链接新指引后已本地补入口并通过npm test，尚未再次部署该入口修复。
+
 4178 本地付费模式、合成身份与有效 browser-second 合成购买。真实 Chromium 点击预算及病历整理下载链接，生成 `.playwright-cli/visit-budget-outline.txt` 与 `.playwright-cli/records-organization-outline.txt`。逐个 cmp 与 public 原文比较均退出0，文件非空。海南选择器另在4177实测 Vietnam命中、Other不误判禁止入境，400px下文档宽385px。线上支付/托管身份/真实医疗交付不在本次证据范围，未部署。

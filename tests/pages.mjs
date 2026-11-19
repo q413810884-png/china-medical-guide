@@ -28,6 +28,7 @@ for (const entry of manifest.guides) {
  assert(rendered.includes(entry.scope));
 }
 assert.equal(manifest.guides.length, 5);
+for(const path of ['/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt'])assert(html.includes('href="'+path+'"'),path+' must be reachable from the homepage');
 const insurancePage=await (await handler.fetch(new Request(origin+'/hospitals/gzufh'),{})).text();
 assert.match(insurancePage,/id="insurance"/);assert.match(insurancePage,/insurance-direct-billing/);assert.match(insurancePage,/individual policy/);
 const overdueInsurance=renderInfoPage({id:'fixture',name:'Fixture',insuranceInfo:{text:'Unconfirmed policy',checked:'2026-11-01',published:null,source:'https://example.com/insurance'}},new Date('2026-11-20T00:00:00Z'));
