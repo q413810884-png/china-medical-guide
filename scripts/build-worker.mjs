@@ -1,11 +1,17 @@
 import fs from 'node:fs';import vm from 'node:vm';import {auditContent} from './content-audit.mjs';
-const assets={};for(const file of ['index.html','app.js','style.css','demo.html','demo.js','methodology.html','journey.html','journey.js','googlea904a654921ce9e6.html'])assets['/'+file]={body:fs.readFileSync('public/'+file,'utf8'),type:file.endsWith('.html')?'text/html;charset=utf-8':file.endsWith('.js')?'text/javascript;charset=utf-8':'text/css;charset=utf-8'};
+const assets={};for(const file of ['index.html','app.js','style.css','demo.html','demo.js','access.html','access.js','methodology.html','journey.html','journey.js','googlea904a654921ce9e6.html'])assets['/'+file]={body:fs.readFileSync('public/'+file,'utf8'),type:file.endsWith('.html')?'text/html;charset=utf-8':file.endsWith('.js')?'text/javascript;charset=utf-8':'text/css;charset=utf-8'};
 const source=assets['/app.js'].body;const hospitals=vm.runInNewContext(source.slice(0,source.indexOf('function chinaDay'))+';data');
+assets['/hainan.js']={body:fs.readFileSync('public/hainan.js','utf8'),type:'text/javascript;charset=utf-8'};
+assets['/records-outline.txt']={body:fs.readFileSync('public/records-outline.txt','utf8'),type:'text/plain;charset=utf-8'};
+assets['/budget-outline.txt']={body:fs.readFileSync('public/budget-outline.txt','utf8'),type:'text/plain;charset=utf-8'};
+assets['/hainan.html']={body:fs.readFileSync('public/hainan.html','utf8').replace('</main>','<section id="hainan-purpose"><!--GUIDE:hainan-purpose--></section><section id="hainan-expansion"><!--GUIDE:hainan-expansion--></section></main>'),type:'text/html;charset=utf-8'};
+assets['/preparation.html']={body:fs.readFileSync('public/preparation.html','utf8').replace('</main>','<section id="records-preparation"><!--GUIDE:records-preparation--></section></main>'),type:'text/html;charset=utf-8'};
 const guides = JSON.parse(fs.readFileSync(new URL("../content/guides.json", import.meta.url), "utf8"));
+assets['/hainan.html'].body=assets['/hainan.html'].body.replace('This page has not implemented a complete passport-country lookup.','Use the country selector to check the sourced list; other entry conditions still require confirmation.').replace('</body>','<script src="/hainan.js"></script></body>');
 const audit=auditContent(hospitals,new Date(),guides);if(audit.errors.length)throw Error('Content publication blocked:\n'+audit.errors.join('\n'));
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 for (const guide of audit.guides) {
- const page = assets['/methodology.html'];
+ const page = assets[guide.id.startsWith('hainan-')?'/hainan.html':guide.id==='records-preparation'?'/preparation.html':'/methodology.html'];
  const marker = '<!--GUIDE:' + guide.id + '-->';
  if (page.body.split(marker).length !== 2) throw Error('Expected one source citation for ' + guide.id);
  const dateLabel = new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'});
@@ -24,5 +30,6 @@ assets['/sitemap.xml']={type:'application/xml;charset=utf-8',body:'<?xml version
 assets['/source-manifest.json']={body:JSON.stringify(audit,null,2),type:'application/json;charset=utf-8'};
 fs.mkdirSync('content',{recursive:true});fs.writeFileSync('content/source-manifest.json',JSON.stringify(audit,null,2)+'\n');
 assets['/index.html'].body=assets['/index.html'].body.replace('<!--SERVER_HOSPITAL_LINKS-->','<ul>'+hospitals.map(h=>'<li><a href="/hospitals/'+h.id+'">'+h.name.replaceAll('&','&amp;').replaceAll('<','&lt;')+' — '+h.city+'</a></li>').join('')+'</ul>');
-fs.mkdirSync('dist/server',{recursive:true});const handler=fs.readFileSync('worker/handler.mjs','utf8').replaceAll('export function ','function ');const pages=fs.readFileSync('worker/pages.mjs','utf8').replace('export function renderInfoPage','function renderInfoPage');fs.writeFileSync('dist/server/index.js',pages+'\n'+handler+'\nexport default createHandler('+JSON.stringify(assets)+','+JSON.stringify(hospitals)+',renderInfoPage);\n');
+const accessCode=['worker/access.mjs','worker/access-store.mjs'].map(file=>fs.readFileSync(file,'utf8').replaceAll('export function ','function ').replaceAll('export const ','const ')).join('\n');
+fs.mkdirSync('dist/server',{recursive:true});const handler=fs.readFileSync('worker/handler.mjs','utf8').replaceAll('export function ','function ');const pages=fs.readFileSync('worker/pages.mjs','utf8').replace('export function renderInfoPage','function renderInfoPage');fs.writeFileSync('dist/server/index.js',accessCode+'\n'+pages+'\n'+handler+'\nexport default createHandler('+JSON.stringify(assets)+','+JSON.stringify(hospitals)+',renderInfoPage,evaluateAccess,createAccessStore);\n');
 fs.mkdirSync('dist/.openai',{recursive:true});fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');

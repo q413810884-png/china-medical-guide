@@ -1,0 +1,48 @@
+RECORDS ORGANIZATION OUTLINE — COMPLETE OFFLINE WITH YOUR CLINICIAN
+
+This blank outline is an editorial organization aid, not a medical assessment,
+certified translation, universal hospital requirement or accepted referral form.
+Ask the receiving hospital which documents, languages and formats it accepts.
+Do not upload completed copies to China Medical Guide.
+
+1. Purpose of the request
+Receiving hospital / department (confirm directly):
+Questions you want the receiving clinical team to assess:
+Referring clinician and their official contact (if applicable):
+
+2. Timeline, using original records
+Date | Event / consultation | Original document reference
+Do not infer diagnoses, causes or treatment suitability.
+
+3. Diagnoses as written by treating clinicians
+Exact wording | Date | Author / source document
+Clearly distinguish confirmed diagnoses from suspected conditions.
+
+4. Prior procedures and treatment
+Date | Procedure / treatment as documented | Source
+Do not omit unsuccessful treatments or known adverse reactions.
+
+5. Current medicines and allergies
+Ask your clinician to confirm medicine names, dose, schedule and allergies.
+Do not change medicines based on this outline.
+
+6. Examination and imaging index
+Date | Test | Report language | File name / original hospital reference
+Ask whether original DICOM images, pathology material or other formats are needed.
+
+7. Documents requiring clarification
+Missing record | Conflicting wording | Question for the treating clinician
+Do not fill gaps with guesses or automated medical conclusions.
+
+8. Translation and submission checks
+Receiving hospital's language requirements:
+Certified translation required? Confirm directly; do not assume either way.
+Keep original documents with translations; label translator, date and corrections.
+Confirm the hospital's secure delivery channel before transmitting health data.
+
+9. After care
+Ask for discharge records, medication instructions, follow-up arrangements,
+responsible clinician and the receiving clinician's handover requirements at home.
+
+Length and structure should follow the receiving hospital's instructions.
+This website does not prescribe a universal one- or two-page clinical summary.

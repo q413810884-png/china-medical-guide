@@ -5,6 +5,12 @@ import {renderSampleReport} from '../worker/handler.mjs';
 const src=fs.readFileSync('public/app.js','utf8');
 const data=vm.runInNewContext(src.slice(0,src.indexOf('function chinaDay'))+';data');
 assert.equal(data.length,21);
+const insured=data.find(h=>h.id==='gzufh');
+const insuranceSnapshot=JSON.stringify(insured);
+const insuranceReport=renderSampleReport(insured,new Date('2026-11-30T00:00:00Z'));
+assert(insuranceReport.includes(insured.insuranceInfo.source));assert(insuranceReport.includes(insured.insuranceInfo.text));
+assert.match(insuranceReport,/Insurance review overdue/);assert.equal(JSON.stringify(insured),insuranceSnapshot);
+assert.doesNotThrow(()=>renderSampleReport({...insured,insuranceInfo:undefined}));
 for(const h of data){const snapshot=JSON.stringify(h);const r=renderSampleReport(h,new Date('2026-11-16T02:00:00Z'));assert(r.includes(h.source));assert(r.includes(h.scope));assert(r.includes(h.note));assert(r.includes(h.price||(h.feeItems?.length?'Selected fee items below; no total quote':'No verified price available')));assert.match(r,/NOT A PURCHASED REPORT/);assert.match(r,/not refreshed by downloading/);assert.match(r,/Price effective date:/);assert.equal(JSON.stringify(h),snapshot);if(h.extraSource)assert(r.includes(h.extraSource));}
 const pumch=data.find(h=>h.id==='pumch');
 const before=renderSampleReport(pumch,new Date('2026-11-17T15:59:59Z'));

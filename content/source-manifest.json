@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-17T07:56:50.243Z",
+  "generatedAtUTC": "2026-11-19T19:10:49.765Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -56,7 +56,10 @@
         "reviewedUTC": "2026-11-16",
         "published": "2026-04-07"
       },
-      "flags": []
+      "flags": [
+        "dated_price_historical"
+      ],
+      "insuranceSource": null
     },
     {
       "id": "huashan",
@@ -90,7 +93,8 @@
       "contactSource": null,
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "zhongshan",
@@ -124,7 +128,8 @@
       "contactSource": null,
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "ruijin",
@@ -158,7 +163,8 @@
       "contactSource": null,
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "sysucc",
@@ -259,12 +265,13 @@
       "contactSource": null,
       "flags": [
         "no_total_quote"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "hku",
       "name": "The University of Hong Kong–Shenzhen Hospital",
-      "sha256": "477b07a2a3bf71df2b5102169fec77fd883e59d77f270b9c0f1f862fb1fc27bf",
+      "sha256": "47df5d61e8735e8e15cccac5010badce46d33945e5721d80e5cc264c8ea2399a",
       "source": "https://www.hku-szh.org/xgdxszyy/jyzn/ybwj/sfbz/",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "unavailable",
@@ -279,14 +286,23 @@
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "label": "Official appointment-channel overview — retrieval unresolved",
+        "source": "https://www.hku-szh.org/xgdxszyy/jyzn/yygh/yyghylb/content/post_776789.html",
+        "checked": "2026-11-19",
+        "status": "unavailable",
+        "verification": "guide_only",
+        "instructions": "Official search-index text distinguishes ordinary outpatient appointments and a separate International Medical Center channel. Both Chinese and English appointment pages timed out during direct retrieval. Open the official page to confirm the intended service, current IMC number, passport eligibility and campus. No registration, overseas calling, WeChat launch or booking has been tested. Do not use an older nucleic-acid-testing announcement as evidence of a current general appointment pathway."
+      },
       "feeItems": [],
       "contactSource": null,
       "flags": [
+        "booking_source_unresolved",
         "latest_review_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "pkuph",
@@ -343,7 +359,8 @@
       },
       "flags": [
         "price_effective_date_unknown"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "friendship",
@@ -377,12 +394,13 @@
       "contactSource": null,
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "shufh",
       "name": "Shanghai United Family Hospital",
-      "sha256": "dcce47ac1912d453b628a92900945c27b14441b0718b1765872253b005174c9b",
+      "sha256": "7a498748860b6a396e6e57e20be6b5ac98fdbfa3c55888b532fb38d255bd40d5",
       "source": "https://psh.ufh.com.cn/en/dental/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -397,7 +415,14 @@
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "label": "Official Shanghai United Family ENT appointment guidance",
+        "source": "https://shanghai.ufh.com.cn/department_city/ent-clinic-ear-nose-throat?lang=en",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital ENT page directs appointment requests to its appointment center 400 639 3900. This is not a direct ENT line. Confirm the correct campus and clinician, adult/child acceptance, service language, appointment fee and current slot with the hospital. This link describes the service; it does not show live slots or reserve an appointment. Overseas calling and booking have not been tested."
+      },
       "feeItems": [
         {
           "kind": "procedure",
@@ -409,11 +434,16 @@
           "scope": "Adult teeth cleaning: CNY 680–1,155; child cleaning: CNY 435. Fluoride: adult CNY 235, child CNY 225. Dental X-ray: CNY 200–900. These are reference average fees/list prices, may change, exclude potential discounts and are not a complete treatment-plan price."
         }
       ],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://shanghai.ufh.com.cn/department_city/ent-clinic-ear-nose-throat?lang=en",
+        "reviewedUTC": "2026-11-19",
+        "published": null
+      },
       "flags": [
         "latest_review_unresolved",
         "price_effective_date_unknown"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "qhtk",
@@ -445,12 +475,13 @@
       "contactSource": null,
       "flags": [
         "price_effective_date_unknown"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "gzufh",
       "name": "Guangzhou United Family Hospital",
-      "sha256": "9fd8478e4f25bb9469fd7ef8f8f08b51b9b8c8f67e616f85ad72a4d99b4fd099",
+      "sha256": "80a674c3ea947a4d3058e42a9b30d28012a9cd37cc6a53d8db0b0bf2d93b5009",
       "source": "https://guangzhou.ufh.com.cn/department_city/健康体检中心",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -462,17 +493,34 @@
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "label": "Official Guangzhou United Family appointment page",
+        "source": "https://guangzhou.ufh.com.cn/make-an-appointment",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The official page offers a telephone appointment through the 24-hour service center 4008-919191 and a link to an appointment email form. Confirm the requested department, campus, language and passport requirements before submitting documents. A form request is not a confirmed appointment; form submission, email delivery and overseas calling have not been tested."
+      },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://guangzhou.ufh.com.cn/make-an-appointment",
+        "reviewedUTC": "2026-11-19",
+        "published": null
+      },
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": {
+        "source": "https://guangzhou.ufh.com.cn/patient-visitor-info/insurance-direct-billing",
+        "checked": "2026-11-19",
+        "published": null,
+        "text": "The hospital describes direct billing, with patient cost-sharing determined by the individual insurance plan, and states it provides direct settlement with one insurer per patient. Confirm your exact policy, planned service, exclusions, authorization and any deposit directly with the insurer and hospital before treatment. The page lists cheque, debit card and credit card payment; acceptance of any particular foreign card is not verified. No current insurer-by-insurer eligibility, price discount or self-pay/insured price difference was verified. Publication date unstated; webpage read, no insurer or hospital contacted."
+      }
     },
     {
       "id": "pkuih",
       "name": "Peking University International Hospital",
-      "sha256": "df492a9f992a3243ed451830e9ae776534211ce49b4ea01dbc5008361392598b",
+      "sha256": "fcc487d90cd7b12a9acb47046c83978be40e15b667cf362a9649745cc47f4cd5",
       "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -493,10 +541,15 @@
         "verification": "guide_only"
       },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://www.pkuih.edu.cn/en/care/appointments.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null
+      },
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "tiantan",
@@ -534,7 +587,8 @@
       "flags": [
         "secondary_source_unresolved",
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "eent",
@@ -586,7 +640,8 @@
       "contactSource": null,
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "zoc",
@@ -631,7 +686,8 @@
       },
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "szthird",
@@ -665,7 +721,8 @@
       "contactSource": null,
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "bch",
@@ -708,7 +765,8 @@
       "contactSource": null,
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "chfu",
@@ -753,7 +811,8 @@
         "booking_source_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "gzwch",
@@ -796,7 +855,8 @@
       "contactSource": null,
       "flags": [
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "szch",
@@ -829,12 +889,13 @@
         "booking_source_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
-      ]
+      ],
+      "insuranceSource": null
     },
     {
       "id": "shchildren",
       "name": "Shanghai Children’s Hospital",
-      "sha256": "8260b5a30bfadfc9d20ba41fd1df1cfffec983a82a827ec9ba74e065d210c245",
+      "sha256": "6d69a8d4dd62b386837459a960e0a05b593db01618b3ffd2ee32902fc7b90574",
       "source": "https://www.shchildren.com.cn/contents/94/4224.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -857,7 +918,7 @@
           "code": "011102020010000",
           "scope": "Base consultation item. International pathway applicability unconfirmed.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -868,7 +929,7 @@
           "code": "011102020010001",
           "scope": "ADD-ON to the applicable base item; not the total appointment fee.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -879,7 +940,7 @@
           "code": "011102020010002",
           "scope": "ADD-ON to the applicable base item; not a named-doctor quote.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -890,7 +951,7 @@
           "code": "T40000001",
           "scope": "Multiple separate tiers in the list. Which tier applies to a doctor or clinic is not explained here; do not select the lowest as a quote.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -901,7 +962,7 @@
           "code": "T40000001 / T40000002",
           "scope": "Multiple separate tiers. Exact clinician, campus and tier require hospital confirmation.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -912,7 +973,7 @@
           "code": "011102030010000",
           "scope": "Consultation only; separate from bed, nursing, tests, procedures and medicines.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -923,7 +984,7 @@
           "code": "011105000030000",
           "scope": "Bed charge only; not a daily hospital total. Admission and room availability unconfirmed.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -934,7 +995,7 @@
           "code": "T10000002",
           "scope": "Special-service bed charge only. Other service schedules cannot be assumed interchangeable.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -945,7 +1006,7 @@
           "code": "T10000001",
           "scope": "Room charge only; does not include all care or accompanying-person costs.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -956,7 +1017,7 @@
           "code": "T20000001",
           "scope": "Internal-medicine ward consultation item, separate from bed and nursing.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -967,7 +1028,7 @@
           "code": "T30000001",
           "scope": "Nursing item only. Level and clinical need are determined by the hospital.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-19",
           "effectiveDate": null,
           "publishedDate": "2026-06-30"
         },
@@ -986,7 +1047,8 @@
       "contactSource": null,
       "flags": [
         "price_effective_date_unknown"
-      ]
+      ],
+      "insuranceSource": null
     }
   ],
   "guides": [
@@ -1013,9 +1075,51 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    },
+    {
+      "id": "hainan-purpose",
+      "name": "NIA: Hainan permitted purposes and regional limits",
+      "source": "https://en.nia.gov.cn/n147418/n147468/c158012/content.html",
+      "scope": "Hainan regional exemption only; nationality, purpose, port and individual admission require confirmation.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2024-02-09",
+      "sha256": "ffdb5694a8f9a8f9fc5e799888a1bb910c9da9562ab46ffa51c0b1ff3906b3cb",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-expansion",
+      "name": "NIA: 2026 nationality expansion",
+      "source": "https://www.nia.gov.cn/n794014/n794021/c1796264/content.html",
+      "scope": "Kyrgyzstan and Vietnam added from 20 August 2026. Does not establish all other conditions of either exemption route.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": null,
+      "sha256": "c4edb3c0076afab8a863c3cc1f8ba33aa47fb2f3e4c0a7bcc0685fc4f3946251",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "records-preparation",
+      "name": "Peking University International Hospital: referral preparation",
+      "source": "https://www.pkuih.edu.cn/en/care/referral.html",
+      "scope": "Hospital-specific clinician referral and document preparation. Required records, translation, secure transfer and individual acceptance must be confirmed with the receiving hospital.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": null,
+      "sha256": "0fbfaaa4a43364b28e0933e0e3eac742e6eb5274f717c5841e7c7889fb6f3e5c",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
     }
   ],
   "reviewQueue": [
+    {
+      "id": "pumch",
+      "flags": [
+        "dated_price_historical"
+      ]
+    },
     {
       "id": "huashan",
       "flags": [
@@ -1043,6 +1147,7 @@
     {
       "id": "hku",
       "flags": [
+        "booking_source_unresolved",
         "latest_review_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
@@ -1152,6 +1257,24 @@
     },
     {
       "id": "visa-confirmation",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-purpose",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-expansion",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "records-preparation",
       "flags": [
         "applicability_unconfirmed"
       ]

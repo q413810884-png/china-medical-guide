@@ -1,5 +1,5 @@
 // Private, authenticated TEST ONLY workflow. No provider SDKs, payment credentials or external calls.
-export function createHandler(assets,hospitals,renderInfoPage){
+export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory){
  const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com"};
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...security,'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
  const known=id=>hospitals.find(h=>h.id===id);
@@ -8,9 +8,37 @@ export function createHandler(assets,hospitals,renderInfoPage){
  const view=o=>({id:o.id,hospital:o.hospital,payment:o.payment,service:o.service,revision:o.revision,created:o.created,archived:!!o.archived,expiresAt:new Date(Date.parse(o.created)+30*86400000).toISOString(),retentionExpired:expired(o),mode:'TEST ONLY — no money moved',sku:'test-research-sample',amountMinor:500,currency:'USD',testAmountOnly:true});
  return {async fetch(req,env){try{
   const url=new URL(req.url),path=url.pathname;
+  if(env.INFORMATION_PAYWALL==='enabled'&&['/','/index.html'].includes(path)){
+   const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+   const items=hospitals.map(h=>'<li>'+escape(h.name)+' — '+escape(h.city)+'</li>').join('');
+   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>China Medical Guide · Hospital information</title><meta name="description" content="Explore Chinese hospital information, official sources and practical administrative preparation."><link rel="canonical" href="https://careatlas-china-liyue.exquisitegem1.chatgpt.site/"><link rel="stylesheet" href="/style.css"></head><body><main><h1>China Medical Guide</h1><p>Find hospital departments, published fees, official contacts and appointment guidance. Sources and review dates accompany the information; current availability requires hospital confirmation.</p><h2>Seven-day information access</h2><p>One purchase is intended to unlock all site information for seven days from payment. Sales are not open yet. Price and payment are unavailable.</p><p><a href="/access.html">Check your information access</a></p><h2>Hospital coverage</h2><ul>'+items+'</ul><p>Information and administrative preparation only. No diagnosis, treatment recommendation, appointment guarantee or hospital liaison has been provided.</p></main></body></html>',{headers:{...security,'X-Robots-Tag':'index, follow','Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
+  }
+  const gatedInformation=env.INFORMATION_PAYWALL==='enabled'&&(
+   ['/app.js','/methodology.html','/journey.html','/journey.js','/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt','/source-manifest.json'].includes(path)||path.startsWith('/hospitals/')||path.startsWith('/api/demo'));
+  if(gatedInformation){
+   const denied=(message,status)=>{
+    if(path.startsWith('/hospitals/')||path.endsWith('.html'))return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Information access</title><main><h1>Information access</h1><p>'+message+'</p><p><a href="/access.html">Check your seven-day access</a></p><p>Sales are not open yet.</p></main></html>',{status,headers:{...security,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
+    return json({error:message},status);
+   };
+   const owner=req.headers.get('oai-authenticated-user-id');
+   if(!owner)return denied('Sign in to access information',401);
+   const store=env.ACCESS_STORE||(env.INFORMATION_ACCESS_DB&&accessStoreFactory?accessStoreFactory(env.INFORMATION_ACCESS_DB):null);
+   if(!store||!accessPolicy)return denied('Information access is not configured',503);
+   if(!accessPolicy(await store.forOwner(owner),owner).active)return denied('Seven-day information access required',403);
+  }
+  if(path==='/api/access/information'){
+   if(req.method!=='GET')return json({error:'Method not allowed'},405);
+   const owner=req.headers.get('oai-authenticated-user-id');
+   if(!owner)return json({error:'Sign in to check access'},401);
+   const store=env.ACCESS_STORE||(env.INFORMATION_ACCESS_DB&&accessStoreFactory?accessStoreFactory(env.INFORMATION_ACCESS_DB):null);
+   if(!accessPolicy||!store)return json({error:'Information access is not configured'},503);
+   const entitlement=accessPolicy(await store.forOwner(owner),owner);
+   if(!entitlement.active)return json({error:'No active seven-day access'},403);
+   return json({entitlement,hospitals});
+  }
   if(path==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml\n',{headers:{...security,'Content-Type':'text/plain'}});
   const publicPage=['/','/index.html','/journey.html','/methodology.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
-  const pageSecurity={...security,'X-Robots-Tag':publicPage?'index, follow':'noindex, nofollow'};
+  const pageSecurity={...security,'X-Robots-Tag':publicPage&&!gatedInformation?'index, follow':'noindex, nofollow',...(gatedInformation?{'Cache-Control':'no-store'}:{})};
   if(path.startsWith('/hospitals/')&&renderInfoPage){const h=known(path.slice('/hospitals/'.length));return h?new Response(renderInfoPage(h),{headers:{...pageSecurity,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}}):new Response('Record not found',{status:404,headers:security});}
   if(!path.startsWith('/api/demo')){const asset=assets[path==='/'?'/index.html':path];return asset?new Response(asset.body,{headers:{...pageSecurity,'Content-Type':asset.type,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}):new Response('Not found',{status:404,headers:security});}
   const owner=req.headers.get('oai-authenticated-user-id');if(!owner)return json({error:'The test workflow did not receive a signed-in account. Open the site in your signed-in session and reload the page.'},401);
@@ -91,6 +119,10 @@ export function renderSampleReport(h, now=new Date()) {
  if(h.bookingInfo)lines.push('', 'OFFICIAL BOOKING GUIDE — NOT AN INTEGRATION',h.bookingInfo.source,h.bookingInfo.instructions,'Guide reviewed '+h.bookingInfo.checked+' (UTC); '+h.bookingInfo.status+'. No booking or queue tracking tested.');
  if(h.extraSource)lines.push('Additional source: '+h.extraSource);
  if(h.contactInfo)lines.push('', 'SEPARATE APPOINTMENT GUIDE',h.contactInfo.text,'Source: '+h.contactInfo.source,'Published: '+(h.contactInfo.published||'not stated')+'; reviewed: '+h.contactInfo.checked+' (UTC). This separate review does not refresh the price record above.');
+ if(h.insuranceInfo){
+  const insuranceAge=(Date.parse(now.toISOString().slice(0,10))-Date.parse(h.insuranceInfo.checked))/86400000;
+  lines.push('','HOSPITAL PAYMENT AND INSURANCE',h.insuranceInfo.text,'Source: '+h.insuranceInfo.source,'Reviewed: '+h.insuranceInfo.checked+' (UTC); publication: '+(h.insuranceInfo.published||'not stated')+'.',insuranceAge>7?'Insurance review overdue. Reconfirm the hospital agreement and individual policy.':'Recorded insurance webpage review does not establish individual coverage.');
+ }
  lines.push('', 'NOT YET VERIFIED','Hospital response / appointment / clinical assessment: NOT obtained.','Remaining work: agree research scope, reconfirm sources and missing prices, human review, then approved delivery.','This sample cannot assess treatment suitability, guarantee admission, establish a full treatment estimate or determine travel eligibility.');
  return lines.join('\n');
 }

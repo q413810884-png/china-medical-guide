@@ -22,11 +22,16 @@ assert.match(guide, /Visa or visa-free eligibility for an individual trip remain
 assert.match(guide, /Recheck by November 23, 2026/);
 assert.doesNotMatch(guide, /<!--GUIDE:/);
 for (const entry of manifest.guides) {
- assert(guide.includes('id="' + entry.id + '"'));
- assert(guide.includes('href="' + entry.source + '"'));
- assert(guide.includes(entry.scope));
+ const rendered=entry.id.startsWith('hainan-')?await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text():entry.id==='records-preparation'?await (await handler.fetch(new Request(origin+'/preparation.html'),{})).text():guide;
+ assert(rendered.includes('id="' + entry.id + '"'));
+ assert(rendered.includes('href="' + entry.source + '"'));
+ assert(rendered.includes(entry.scope));
 }
-assert.equal(manifest.guides.length, 2);
+assert.equal(manifest.guides.length, 5);
+const insurancePage=await (await handler.fetch(new Request(origin+'/hospitals/gzufh'),{})).text();
+assert.match(insurancePage,/id="insurance"/);assert.match(insurancePage,/insurance-direct-billing/);assert.match(insurancePage,/individual policy/);
+const overdueInsurance=renderInfoPage({id:'fixture',name:'Fixture',insuranceInfo:{text:'Unconfirmed policy',checked:'2026-11-01',published:null,source:'https://example.com/insurance'}},new Date('2026-11-20T00:00:00Z'));
+assert.match(overdueInsurance,/Insurance review overdue/);
 console.log('PASS: both editorial guides share manifest provenance, render confirmation limits and review dates, and are reachable from the directory.');
 
 const demoPage = await (await handler.fetch(new Request(origin+'/demo.html'),{})).text();

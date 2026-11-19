@@ -33,6 +33,11 @@ export function auditContent(records,now=new Date(),guides=[]){
    if(!['National','South China'].includes(x.region)||!Number.isInteger(x.rank)||x.rank<1||x.rank>(x.region==='National'?10:5))fail('invalid specialty region/rank');
   }
   const flags=[];
+  if(h.insuranceInfo){
+   const i=h.insuranceInfo;
+   if(!urlOK(i.source)||!dateOK(i.checked)||i.checked>day||typeof i.text!=='string'||!i.text.trim()||(i.published!==null&&(!dateOK(i.published)||i.published>i.checked)))fail('invalid insurance provenance');
+   if((Date.parse(day)-Date.parse(i.checked))/86400000>7)flags.push('insurance_review_overdue');
+  }
   if(h.bookingInfo?.status==='unavailable')flags.push('booking_source_unresolved');
   if(h.bookingInfo&&(Date.parse(day)-Date.parse(h.bookingInfo.checked))/86400000>7)flags.push('booking_review_overdue');
   if(h.feeItems?.some(x=>(Date.parse(day)-Date.parse(x.checked))/86400000>7))flags.push('fee_item_review_overdue');
@@ -51,6 +56,7 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.contactInfo && (Date.parse(day)-Date.parse(h.contactInfo.checked))/86400000>7) flags.push('contact_review_overdue');
   return {id:h.id,name:h.name,sha256:recordDigest(h),source:h.source,reviewedUTC:h.checked,retrievalStatus:h.retrievalStatus,lastReviewAttempt:h.lastReviewAttempt||null,publicationDate:h.publishedDate||null,priceEffectiveDate:h.effectiveDate||null,appointmentDate:h.validOn||null,secondarySource:h.extraSource||null,secondaryReview:h.secondaryReview||null,specialtySources:h.specialties||[],serviceCategories:h.categoryTags||[],bookingSource:h.bookingInfo||null,feeItems:h.feeItems||[],contactSource:h.contactInfo?{url:h.contactInfo.source,reviewedUTC:h.contactInfo.checked,published:h.contactInfo.published}:null,flags};
  });
+ for(let index=0;index<entries.length;index++)entries[index].insuranceSource=records[index].insuranceInfo||null;
  const guideEntries = guides.map(guide => {
   const {id, name, source, scope, checked, publishedDate, pendingConfirmation} = guide;
   const fail = message => errors.push(id + ': ' + message);

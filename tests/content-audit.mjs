@@ -1,5 +1,19 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {auditContent,recordDigest} from '../scripts/content-audit.mjs';
-const src=fs.readFileSync('public/app.js','utf8'),records=JSON.parse(JSON.stringify(vm.runInNewContext(src.slice(0,src.indexOf('function chinaDay'))+';data'))),now=new Date('2026-11-16T02:00:00Z');
+const src=fs.readFileSync('public/app.js','utf8'),liveRecords=JSON.parse(JSON.stringify(vm.runInNewContext(src.slice(0,src.indexOf('function chinaDay'))+';data'))),now=new Date('2026-11-16T02:00:00Z');
+// Audit maintained content against the real clock. Historical boundary tests use
+// a separate copy with review timestamps capped to their fixed fixture date.
+assert.deepEqual(auditContent(liveRecords,new Date()).errors,[]);
+function historicalFixture(value){
+ if(Array.isArray(value))return value.map(historicalFixture);
+ if(!value||typeof value!=='object')return value;
+ return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,key==='checked'&&typeof item==='string'&&item>'2026-11-16'?'2026-11-16':historicalFixture(item)]));
+}
+const records=historicalFixture(liveRecords);
+assert(mutateInsurance('source','javascript:bad').some(e=>e.includes('insurance provenance')));
+assert(mutateInsurance('checked','2999-01-01').some(e=>e.includes('insurance provenance')));
+function mutateInsurance(key,value){const copy=structuredClone(records);copy.find(h=>h.id==='gzufh').insuranceInfo[key]=value;return auditContent(copy,now).errors;}
+const insuranceReview=auditContent(records,new Date('2026-11-30T00:00:00Z')).records.find(h=>h.id==='gzufh');
+assert(insuranceReview.flags.includes('insurance_review_overdue'));assert(insuranceReview.insuranceSource.source.startsWith('https://guangzhou.ufh.com.cn/'));
 assert.deepEqual(auditContent(records,now).errors,[]);
 const mutate=(fn)=>{const copy=structuredClone(records);fn(copy);return auditContent(copy,now).errors};
 assert(mutate(a=>a.push(a[0])).some(e=>e.includes('duplicate')));
@@ -20,17 +34,19 @@ const {compareManifests}=await import('../scripts/content-audit.mjs');
 assert.deepEqual(compareManifests(report,report),[]);
 const edited=structuredClone(records);edited[0].scope+=' Example';const changed=auditContent(edited,now);assert.equal(compareManifests(report,changed)[0].change,'record_changed');
 assert.equal(compareManifests(report,auditContent(records.slice(1),now))[0].change,'removed');assert.equal(compareManifests({records:[]},report).length,21);
-const guides = JSON.parse(fs.readFileSync('content/guides.json', 'utf8'));
+const liveGuides = JSON.parse(fs.readFileSync('content/guides.json', 'utf8'));
+assert.deepEqual(auditContent(liveRecords,new Date(),liveGuides).errors,[]);
+const guides=historicalFixture(liveGuides);
 const guideAudit = auditContent(records, now, guides);
 assert.deepEqual(guideAudit.errors, []);
 assert.equal(guideAudit.schemaVersion, 2);
-assert.equal(guideAudit.guides.length, 2);
+assert.equal(guideAudit.guides.length, 5);
 assert.deepEqual(guideAudit.guides[1].flags, ['applicability_unconfirmed']);
 assert(guideAudit.reviewQueue.some(entry => entry.id === 'visa-confirmation'));
 assert(auditContent(records, new Date('2026-11-24T00:00:00Z'), guides).guides.every(entry => entry.flags.includes('review_overdue')));
 assert(auditContent(records, now, [{...guides[0], source:'javascript:alert(1)'}]).errors.some(error => error.includes('guide source')));
 assert(auditContent(records, now, [{...guides[0], checked:'2026-11-17'}]).errors.some(error => error.includes('guide review date')));
-assert.equal(compareManifests(report, guideAudit).filter(change => change.change === 'added').length, 2);
+assert.equal(compareManifests(report, guideAudit).filter(change => change.change === 'added').length, 5);
 // Prove the real build aborts before replacing deployed assets when content is invalid.
 const {mkdtempSync,cpSync,mkdirSync,writeFileSync,readFileSync,rmSync}=await import('node:fs');const {tmpdir}=await import('node:os');const {join}=await import('node:path');const {spawnSync}=await import('node:child_process');
 const temp=mkdtempSync(join(tmpdir(),'source-gate-'));

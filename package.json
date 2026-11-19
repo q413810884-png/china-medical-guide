@@ -4,7 +4,8 @@
   "scripts": {
     "db:generate": "drizzle-kit generate",
     "dev": "node scripts/preview.mjs",
-    "test": "node scripts/build-worker.mjs && node tests/content-audit.mjs && node tests/smoke.cjs && node tests/order-domain.cjs && node tests/server-demo.mjs && node tests/sample-report.mjs && node tests/demo-ui.cjs && node tests/pages.mjs && node tests/liaison-review.mjs"
+    "test:access": "node scripts/build-worker.mjs && node tests/payment-match.mjs && node tests/access-migration.mjs && node tests/access-events.mjs && node tests/access.mjs && node tests/access-route.mjs && node tests/access-store.mjs && node tests/access-ui.mjs",
+    "test": "node scripts/build-worker.mjs && node tests/access.mjs && node tests/access-route.mjs && node tests/access-store.mjs && node tests/content-audit.mjs && node tests/smoke.cjs && node tests/order-domain.cjs && node tests/server-demo.mjs && node tests/sample-report.mjs && node tests/demo-ui.cjs && node tests/pages.mjs && node tests/liaison-review.mjs"
   },
   "devDependencies": {
     "drizzle-kit": "0.31.10",

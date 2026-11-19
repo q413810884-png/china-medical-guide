@@ -16,5 +16,32 @@
     "checked": "2026-11-16",
     "publishedDate": null,
     "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-purpose",
+    "name": "NIA: Hainan permitted purposes and regional limits",
+    "source": "https://en.nia.gov.cn/n147418/n147468/c158012/content.html",
+    "scope": "Hainan regional exemption only; nationality, purpose, port and individual admission require confirmation.",
+    "checked": "2026-11-19",
+    "publishedDate": "2024-02-09",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-expansion",
+    "name": "NIA: 2026 nationality expansion",
+    "source": "https://www.nia.gov.cn/n794014/n794021/c1796264/content.html",
+    "scope": "Kyrgyzstan and Vietnam added from 20 August 2026. Does not establish all other conditions of either exemption route.",
+    "checked": "2026-11-19",
+    "publishedDate": null,
+    "pendingConfirmation": true
+  },
+  {
+    "id": "records-preparation",
+    "name": "Peking University International Hospital: referral preparation",
+    "source": "https://www.pkuih.edu.cn/en/care/referral.html",
+    "scope": "Hospital-specific clinician referral and document preparation. Required records, translation, secure transfer and individual acceptance must be confirmed with the receiving hospital.",
+    "checked": "2026-11-19",
+    "publishedDate": null,
+    "pendingConfirmation": true
   }
 ]

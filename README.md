@@ -1,4 +1,15 @@
 # 中国医疗信息与对接 · China Medical Information & Liaison
+
+## 当前本地增量（2026-11-20，尚未部署）
+
+七天权限已有服务端规则、独立事件表、数据库读取适配器和 `/access.html` 页面；可按医院/城市/专科关键词查询，阅读官方联系来源及 `/preparation.html` 资料准备指引。生产权限写入和支付商回调尚未连接，不能收费。较早章节中的“七天权限未实现”指原版本，完整商业闭环仍未完成。
+
+运行 `npm test` 和 `npm run test:access`。普通本地预览 `npm run dev`；隔离付费模式用 `LOCAL_INFORMATION_PAYWALL=1 PORT=4176 npm run dev`，匿名检查另加 `LOCAL_ACCESS_ANONYMOUS=1`。这些变量只由本地脚本使用，不会配置线上站点。
+
+仅本地合成事件演练：`node scripts/access-fixture.mjs paid unique-test-name`，随后同名 `refunded`。脚本固定使用 `.local-demo/test.sqlite` 和合成身份，不接受客户身份或数据库路径，不联系支付平台；同笔交易不会重置续期。测试记录保留，不当作真实付款证据。线上需单独配置 `INFORMATION_ACCESS_DB` 并完成授权迁移及托管身份验证；`INFORMATION_PAYWALL=enabled` 尚未在线启用。默认仍为公开预览。
+
+已实测本地 Chromium 的授权查询、中文筛选、详情、行程导航和退款清空；原生手机、海外网络、真实购买/退款及 Google 实际收录仍未证明。Dodo 准入询问草稿见 PAYMENTS.md，尚待外联授权，不能借用 DUO 商品替本站收费。
+
 Working prototype. Sites access was public when checked on 2026-11-16. Working name is not trademark/domain cleared.
 
 Latest owner decision (2026-11-16): one purchase should unlock all website information for seven days; merchant is a mainland China individual. Price remains undecided. This supersedes the proposed 24-hour access scope, but is not yet implemented. Dodo reuse assessment, current evidence and an unsent eligibility inquiry are in [PAYMENTS.md](PAYMENTS.md). Existing USD 5 / 30-day sample-report tests do not implement the new product.
