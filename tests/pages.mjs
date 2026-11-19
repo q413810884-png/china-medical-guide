@@ -22,12 +22,12 @@ assert.match(guide, /Visa or visa-free eligibility for an individual trip remain
 assert.match(guide, /Recheck by November 23, 2026/);
 assert.doesNotMatch(guide, /<!--GUIDE:/);
 for (const entry of manifest.guides) {
- const rendered=entry.id.startsWith('hainan-')?await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text():entry.id==='records-preparation'?await (await handler.fetch(new Request(origin+'/preparation.html'),{})).text():guide;
+ const rendered=entry.id==='transit-country-list'?await (await handler.fetch(new Request(origin+'/journey.html'),{})).text():entry.id.startsWith('hainan-')?await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text():entry.id==='records-preparation'?await (await handler.fetch(new Request(origin+'/preparation.html'),{})).text():guide;
  assert(rendered.includes('id="' + entry.id + '"'));
  assert(rendered.includes('href="' + entry.source + '"'));
  assert(rendered.includes(entry.scope));
 }
-assert.equal(manifest.guides.length, 5);
+assert.equal(manifest.guides.length, 6);
 const sitemap=await (await handler.fetch(new Request(origin+'/sitemap.xml'),{})).text();
 for(const path of ['/preparation.html','/hainan.html']){
  const response=await handler.fetch(new Request(origin+path),{}),body=await response.text();
@@ -71,3 +71,17 @@ const cancer=await (await handler.fetch(new Request(origin+'/hospitals/sysucc'),
 
 const westchina=await (await handler.fetch(new Request(origin+'/hospitals/westchina'),{})).text();
 for(const term of ['Chengdu','四川大学华西医院','+86 28 85422788','visa-support inquiries','not a verified direct specialty booking line','Four official guide images','+86 28 85422408','register by email/code','Google Play availability as future','These sources differ','not evidence of a comprehensive children','No verified price available'])assert(westchina.includes(term),term);
+
+const {readFileSync:readJourneyFile}=await import('node:fs');
+const {runInNewContext:runJourney}=await import('node:vm');
+const journeySource=readJourneyFile('public/journey.js','utf8');
+const transit=runJourney(journeySource.slice(0,journeySource.indexOf('const transitCountrySelect'))+';({countries:transitCountries,check:transitListResult})');
+assert.equal(transit.countries.length,57);assert.equal(new Set(transit.countries).size,57);
+for(const country of ['United States','Vietnam','Kyrgyzstan'])assert.match(transit.check(country,'ordinary','onward'),/appears in the sourced/);
+assert.match(transit.check('Other / not listed','ordinary','onward'),/not matched/);
+assert.match(transit.check('Canada','ordinary','return'),/does not meet/);
+assert.match(transit.check('Canada','other','onward'),/requires an ordinary passport/);
+assert.match(transit.check('Canada','ordinary','unknown'),/actual onward route first/);
+assert.match(transit.check('','ordinary','onward'),/Choose a passport/);
+assert.match(transit.check('Canada','ordinary','onward'),/Medical care and companion eligibility are not established/);
+console.log('PASS: sourced transit-country lookup boundaries; no immigration approval or external submission.');

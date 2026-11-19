@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T19:48:53.510Z",
+  "generatedAtUTC": "2026-11-19T19:51:40.457Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1159,6 +1159,18 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    },
+    {
+      "id": "transit-country-list",
+      "name": "NIA: 240-hour transit policy and 57-country list",
+      "source": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+      "scope": "Country-list lookup only. Ordinary passport, onward ticket, designated ports, areas, purpose and individual admission require separate confirmation.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2026-08-20",
+      "sha256": "89035cc97e1996c0c9688ce0fc80ee58cae8939587a8259eeae5e6d127298c25",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
     }
   ],
   "reviewQueue": [
@@ -1329,6 +1341,12 @@
     },
     {
       "id": "records-preparation",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "transit-country-list",
       "flags": [
         "applicability_unconfirmed"
       ]

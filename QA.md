@@ -198,3 +198,7 @@ v18线上普通Chromium fetch：/、/preparation.html、/hainan.html、两个txt
 ### v23：成都华西与城市筛选（2026-11-20）
 官网国际医疗目录、支持页与图片预约指引已读取；新增westchina记录，22院5城。城市菜单与数量由数据生成；保留儿童医院5院，小儿外科不推断为综合儿科接诊。预约页图片内容未转录/实测、费用及排名未补造，支持电话用途明确为签证支持咨询。npm test退出0；新增成都/中文筛选及页面范围断言通过。
 源码f8e7b648617508c34110a8c44c506493069b3e2c，部署appgdep_6aff521e9824819180ca149d274cd262 succeeded，env revision0。线上Chromium实际选择Chengdu得到1条，点击医院信息进入/hospitals/westchina；快照page-2026-11-19T19-47-09-431Z.yml与page-2026-11-19T19-47-23-807Z.yml。无电话、注册、预约或支付。
+
+
+### v24：华西官方图片预约流程
+四张官方图片已逐张视觉读取，补入华医通邮箱/护照建卡、登记号及国际中心预约电话，保留与支持FAQ的差异及未实测范围。npm test退出0；源码fdb68a82cbf90376c94b22a884044b5b0adde76e；部署appgdep_6aff52cdc0788191902316111a5e7646 succeeded，env revision0。图片仅在/tmp/careatlas-wch-evidence用于本地核查，不转载图、不安装App、不上传身份数据。
