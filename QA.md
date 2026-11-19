@@ -324,3 +324,5 @@ v45：commit252f92a09b3e437a15d16afacc76e343440e53b6；deployment appgdep_6aff68
 
 ### 长沙湘雅政府目录起点：待发布
 医院官网正常HTTPS返回412，不尝试绕过。取得香港政府驻湘联络处practical_guide_changsha_sc.pdf（166页扫描件，约65MB，仅/tmp），文字抽取无文本；按目录定位后将PDF第110页放大逐行读表：中南大学湘雅医院，开福区湘雅路87号，总机+8673184328888、国际部预约+8673189752088，与二/三院分开。该页明确参考其他网页并建议查院网，发布日期未确认，不以搜索引擎抓取时间当出版日期。不声称全书读完。新记录标政府目录、院网secondary unavailable、无专科/价格/时段/护照或接诊验证，未加bookingInfo。npm test退出0，覆盖26资料路由及新数量，不发生外拨/真实预约。
+
+v46：commit1ccf9361850c8729bade1971a9b94c22a68190ac，deployment appgdep_6aff69c9d320819191034a37129ad0c5 succeeded，env revision0。线上真实Chromium湘雅200、国际部tel、政府来源/出版日期未知/院网412说明及首页直接链接确认。无电话/预约测试。
