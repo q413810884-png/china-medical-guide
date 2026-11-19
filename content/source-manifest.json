@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T21:22:10.592Z",
+  "generatedAtUTC": "2026-11-19T21:26:36.720Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1831,6 +1831,49 @@
         "checked": "2026-11-19",
         "text": "The department describes self-pay settlement and outpatient/inpatient direct billing for contracted commercial insurers. Published payment methods include RMB cash, bank/credit cards, designated WeChat/Alipay channels and overseas-card payment by mobile POS. This does not verify acceptance of every foreign card, transaction limits or fees. Confirm policy-specific authorization, cost-sharing, deposits and refunds; no transaction or insurer contact made."
       }
+    },
+    {
+      "id": "xiangya",
+      "name": "Xiangya Hospital, Central South University",
+      "sha256": "a8583d6eaf630cf24a0c7d420cbe1d8e40679af277075a424303bb2370016048",
+      "source": "https://www.wheto.gov.hk/filemanager/content/pdf/practical_guide_changsha_sc.pdf",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.xiangya.com.cn/",
+      "secondaryReview": {
+        "checked": "2026-11-19",
+        "status": "unavailable"
+      },
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.wheto.gov.hk/filemanager/content/pdf/practical_guide_changsha_sc.pdf",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8673189752088",
+            "label": "Government-listed international department; reconfirm before use"
+          },
+          {
+            "type": "phone",
+            "value": "+8673184328888",
+            "label": "Government-listed general hospital telephone"
+          }
+        ]
+      },
+      "flags": [
+        "secondary_source_unresolved",
+        "no_verified_price"
+      ],
+      "insuranceSource": null
     }
   ],
   "guides": [
@@ -2153,6 +2196,13 @@
     {
       "id": "tjmuch",
       "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "xiangya",
+      "flags": [
+        "secondary_source_unresolved",
         "no_verified_price"
       ]
     },
