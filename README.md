@@ -1,6 +1,8 @@
 # 中国医疗信息与对接 · China Medical Information & Liaison
 
-## 当前本地增量（2026-11-20，尚未部署）
+## 当前状态（2026-11-20，v47）
+
+当前原项目公开免费预览，26院8城、26条独立联系来源、18条预约指南、8院48条选定费用证据。费用筛选已上线；资料数不代表已确认接诊/现价。最新逐项验收以 [LAUNCH-READINESS.md](LAUNCH-READINESS.md) 的v47审计为准，实际测试证据见 [QA.md](QA.md)。下方标注2026-11-16的扩充日志均为历史，不应照其旧数量验收。
 
 七天权限已有服务端规则、独立事件表、数据库读取适配器和 `/access.html` 页面；可按医院/城市/专科关键词查询，阅读官方联系来源及 `/preparation.html` 资料准备指引。生产权限写入和支付商回调尚未连接，不能收费。较早章节中的“七天权限未实现”指原版本，完整商业闭环仍未完成。
 
@@ -12,13 +14,13 @@
 
 Working prototype. Sites access was public when checked on 2026-11-16. Working name is not trademark/domain cleared.
 
-Latest owner decision (2026-11-16): one purchase should unlock all website information for seven days; merchant is a mainland China individual. Price remains undecided. This supersedes the proposed 24-hour access scope, but is not yet implemented. Dodo reuse assessment, current evidence and an unsent eligibility inquiry are in [PAYMENTS.md](PAYMENTS.md). Existing USD 5 / 30-day sample-report tests do not implement the new product.
+Latest owner decision (2026-11-16): one purchase should unlock all website information for seven days; merchant is a mainland China individual. Price remains undecided. This supersedes the proposed 24-hour access scope; seven-day policy and local tests exist, while real payment and hosted access activation are unverified. Dodo reuse assessment, current evidence and an unsent eligibility inquiry are in [PAYMENTS.md](PAYMENTS.md). Existing USD 5 / 30-day sample-report tests do not implement the new product.
 
 ## Source and build
 Edit `public/` for the directory and clearly labeled test UI, `worker/handler.mjs` for the server. Run `node scripts/build-worker.mjs` to embed assets in the Worker. `.openai/hosting.json` preserves the existing project and declares D1 `DB`. `dist/server/index.js` is generated; do not edit it. Do not use the old static dist root as the current app.
 
 ## Implemented
-25 hospital records across seven cities with official-source references (including unresolved retrievals); search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
+26 hospital records across eight cities with official-source references (including unresolved retrievals); search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
 The `/demo.html` page has authenticated TEST ONLY orders with a fixed USD 5 fixture, simulated payment/refund, sample report response and D1 persistence. No payment provider is connected. No hospital is contacted. No patient data/free-text fields are accepted. Users may explicitly confirm per-order deletion; sample access expires after 30 days. Minimal pseudonymous deletion receipts have a 90-day expiry target, with automatic physical cleanup still disabled. This is not a PayPal sandbox integration or purchased research delivery.
 
 ## Verification
@@ -29,17 +31,17 @@ Real merchant identity/provider approval, payment integration and signed webhook
 
 ## Editorial publication gate and weekly review preparation
 Every `node scripts/build-worker.mjs` now runs `scripts/content-audit.mjs` before writing build output. Missing provenance, duplicate/unsafe IDs, malformed or future review dates, non-HTTPS/credential-bearing source URLs, unqualified prices, prices on unretrieved sources and unlabelled deposits block the build. This validates structure, not truth: a human must still open and verify the official evidence.
-`node scripts/review-sources.mjs [previous-manifest.json]` prints a fresh offline review queue, and optional added/removed/changed-record comparison without fetching sources or changing dates. The generated `content/source-manifest.json` is tracked with each source commit and served at `/source-manifest.json` with the existing noindex header. Its recursive deterministic SHA-256 fingerprints cover hospital snapshots and editorial guide metadata. External webpages and editorial prose are outside the fingerprint scope. Recomputing/rebuilding is not source re-verification. Review overdue/unavailable/unknown-effective-date flags remain explicit rather than automatically approved. Run `node tests/content-audit.mjs` with the other six suites.
+`node scripts/review-sources.mjs [previous-manifest.json]` prints a fresh offline review queue, and optional added/removed/changed-record comparison without fetching sources or changing dates. The generated `content/source-manifest.json` is tracked with each source commit and served at `/source-manifest.json` with the existing noindex header. Its recursive deterministic SHA-256 fingerprints cover hospital snapshots and editorial guide metadata. External webpages and editorial prose are outside the fingerprint scope. Recomputing/rebuilding is not source re-verification. Review overdue/unavailable/unknown-effective-date flags remain explicit rather than automatically approved. Run `npm test` for the maintained complete local regression command.
 
 ### Operator source review
 
 Run `node scripts/review-sources.mjs` to refresh the offline queue without changing any recorded review dates. Start with unresolved sources, overdue reviews and historical prices. Use the manifest's source and scope to check the official page. Record a new UTC review date only after reading the source and comparing the displayed claim with it. Record missing/conflicting evidence explicitly and leave case-specific appointment or visa eligibility pending. Review the hospital fee and separate appointment source independently.
 
-Edit hospital records in `public/app.js` and guide metadata in `content/guides.json`. Guide prose is in `public/methodology.html`. Run the build and all eight test files before handing over the local result. Compare the queue with the prior manifest using the optional filename argument. A human operator must own recurring review and approve changes. No scheduled refresh runs today.
+Edit hospital records in `public/app.js` and guide metadata in `content/guides.json`. Guide prose is in `public/methodology.html`. Run `npm test` before handing over the local result. Compare the queue with the prior manifest using the optional filename argument. A human operator must own recurring review and approve changes. No scheduled refresh runs today.
 
 ### 本地验收
 
-在此 checkout 下使用 Node 22 运行 `node scripts/build-worker.mjs`，运行 `npm test` 执行构建及八套自动测试。预览运行 `npm run dev`，在浏览器打开 `http://127.0.0.1:4173/`。
+在此 checkout 下使用 Node 22 运行 `node scripts/build-worker.mjs`，运行 `npm test` 执行构建及当前全部自动测试。预览运行 `npm run dev`，在浏览器打开 `http://127.0.0.1:4173/`。
 
 1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对当前医院记录及指引清单。
 2. 将浏览器调整为约 400 CSS px。选择医院及行政问题，预览并下载请求草稿；确认每条所选问题都有待核实状态、答案、证据、日期及剩余疑问字段。用合成内容填写操作员工作表即可演练人工交付；草稿和工作表均留在本地。

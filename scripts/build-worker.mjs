@@ -11,7 +11,7 @@ assets['/hainan.html'].body=assets['/hainan.html'].body.replace('This page has n
 const audit=auditContent(hospitals,new Date(),guides);if(audit.errors.length)throw Error('Content publication blocked:\n'+audit.errors.join('\n'));
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 for (const guide of audit.guides) {
- const page = assets[(guide.id==='hospital-payment'||guide.id==='transit-country-list'||guide.id.startsWith('visa-care-'))?'/journey.html':guide.id.startsWith('hainan-')?'/hainan.html':guide.id==='records-preparation'?'/preparation.html':'/methodology.html'];
+ const page = assets[(guide.id.startsWith('hospital-')||guide.id==='transit-country-list'||guide.id.startsWith('visa-care-'))?'/journey.html':guide.id.startsWith('hainan-')?'/hainan.html':guide.id==='records-preparation'?'/preparation.html':'/methodology.html'];
  const marker = '<!--GUIDE:' + guide.id + '-->';
  if (page.body.split(marker).length !== 2) throw Error('Expected one source citation for ' + guide.id);
  const dateLabel = new Intl.DateTimeFormat('en-US', {dateStyle: 'long', timeZone: 'UTC'});

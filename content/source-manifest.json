@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T21:30:13.359Z",
+  "generatedAtUTC": "2026-11-19T21:41:21.973Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -2044,6 +2044,18 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    },
+    {
+      "id": "hospital-insurance",
+      "name": "Cigna & CMB: direct-billing and plan-specific provider lists",
+      "source": "https://www.cignacmb.com/service/network.html",
+      "scope": "One insurer’s public directory and list definitions only. Inclusion is not individual coverage, an active clinic, prior authorization, lower prices or a guarantee of cashless settlement. Check the relevant plan, effective policy date and exclusions.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": null,
+      "sha256": "0581e13198d930af26d63666256e03d04ad313dc597efbfce5063883e77b3f2b",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
     }
   ],
   "reviewQueue": [
@@ -2286,6 +2298,12 @@
     },
     {
       "id": "hainan-lecheng-monitoring",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hospital-insurance",
       "flags": [
         "applicability_unconfirmed"
       ]
