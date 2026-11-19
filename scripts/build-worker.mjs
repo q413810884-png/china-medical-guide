@@ -26,7 +26,8 @@ for (const guide of audit.guides) {
 }
 if (assets['/methodology.html'].body.includes('<!--GUIDE:')) throw Error('Editorial guide is missing source metadata');
 const origin='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
-assets['/sitemap.xml']={type:'application/xml;charset=utf-8',body:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/methodology.html','/journey.html',...hospitals.map(h=>'/hospitals/'+h.id)].map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>'};
+for(const path of ['/preparation.html','/hainan.html'])assets[path].body=assets[path].body.replace('content="noindex,nofollow"','content="index,follow"').replace('</head>','<link rel="canonical" href="'+origin+path+'"></head>');
+assets['/sitemap.xml']={type:'application/xml;charset=utf-8',body:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/methodology.html','/journey.html','/preparation.html','/hainan.html',...hospitals.map(h=>'/hospitals/'+h.id)].map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>'};
 assets['/source-manifest.json']={body:JSON.stringify(audit,null,2),type:'application/json;charset=utf-8'};
 fs.mkdirSync('content',{recursive:true});fs.writeFileSync('content/source-manifest.json',JSON.stringify(audit,null,2)+'\n');
 assets['/index.html'].body=assets['/index.html'].body.replace('<!--SERVER_HOSPITAL_LINKS-->','<nav aria-label="Preparation resources"><p><a href="/preparation.html">Prepare documents for the hospital</a></p><p><a href="/hainan.html">Hainan entry policy and country list</a></p><p><a href="/records-outline.txt" download>Download blank records outline</a> · <a href="/budget-outline.txt" download>Download blank budget worksheet</a></p></nav><!--SERVER_HOSPITAL_LINKS-->');

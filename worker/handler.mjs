@@ -37,7 +37,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    return json({entitlement,hospitals});
   }
   if(path==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml\n',{headers:{...security,'Content-Type':'text/plain'}});
-  const publicPage=['/','/index.html','/journey.html','/methodology.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
+  const publicPage=['/','/index.html','/journey.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
   const pageSecurity={...security,'X-Robots-Tag':publicPage&&!gatedInformation?'index, follow':'noindex, nofollow',...(gatedInformation?{'Cache-Control':'no-store'}:{})};
   if(path.startsWith('/hospitals/')&&renderInfoPage){const h=known(path.slice('/hospitals/'.length));return h?new Response(renderInfoPage(h),{headers:{...pageSecurity,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}}):new Response('Record not found',{status:404,headers:security});}
   if(!path.startsWith('/api/demo')){const asset=assets[path==='/'?'/index.html':path];return asset?new Response(asset.body,{headers:{...pageSecurity,'Content-Type':asset.type,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}):new Response('Not found',{status:404,headers:security});}

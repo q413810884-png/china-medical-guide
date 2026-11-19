@@ -28,6 +28,13 @@ for (const entry of manifest.guides) {
  assert(rendered.includes(entry.scope));
 }
 assert.equal(manifest.guides.length, 5);
+const sitemap=await (await handler.fetch(new Request(origin+'/sitemap.xml'),{})).text();
+for(const path of ['/preparation.html','/hainan.html']){
+ const response=await handler.fetch(new Request(origin+path),{}),body=await response.text();
+ assert.equal(response.headers.get('X-Robots-Tag'),'index, follow');assert.match(body,/content="index,follow"/);
+ assert(body.includes('rel="canonical" href="'+origin+path+'"'));assert(sitemap.includes('<loc>'+origin+path+'</loc>'));
+}
+assert(!sitemap.includes('/access.html'));assert(!sitemap.includes('/demo.html'));
 for(const path of ['/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt'])assert(html.includes('href="'+path+'"'),path+' must be reachable from the homepage');
 const insurancePage=await (await handler.fetch(new Request(origin+'/hospitals/gzufh'),{})).text();
 assert.match(insurancePage,/id="insurance"/);assert.match(insurancePage,/insurance-direct-billing/);assert.match(insurancePage,/individual policy/);

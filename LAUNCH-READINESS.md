@@ -110,6 +110,8 @@ Google站点地图后续状态已实读：成功，24个网页，读取日2026-1
 
 ## 2026-11-20 v18 已发布
 
+v20后Google复核：当前可操作Chromium打开本站Search Console资源地址后跳转/search-console/about，未取得已登录管理会话。没有再次提交索引；此前Google搜索429不能证明是否收录。当前Google验收需要恢复该资源的实际登录会话，不能用Sites身份、所有者服务令牌或普通浏览器打开本站来替代。
+
 Sites 保存版本18，源码123ce68a6a4c92a3d96742a608a3e3ee6d648e94，部署appgdep_6aff4a25fc5881919b717e8b585d349e返回succeeded。保留public权限及env_set_revision=0，未开付费开关或迁移权限库。真实Chromium打开线上/hainan.html成功，快照page-2026-11-19T19-13-49-274Z.yml。发布前npm test与test:access通过。本次发布不证明Google收录、托管登录付款、真实支付或医院业务闭环。
 
 ## 2026-11-20 对完整35项需求的覆盖审计
