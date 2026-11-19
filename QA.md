@@ -359,3 +359,24 @@ v46：commit1ccf9361850c8729bade1971a9b94c22a68190ac，deployment appgdep_6aff69
 
 ### v52南京鼓楼一般预约起点
 官网带id=1科室页实际200（无参数路径500不能推断全站失效），原始一般预约页yygh/yygh.aspx完整读取：护照号实名/有效身份凭证、微信小程序/电话/现场路线。新增njgulou仅一般预约及风湿科资料，contact为总机02583106666，非未核实国际专线68182820；国际部公告微信仍验证限制，不填媒体价格或当前国际科室/院区。npm test退出0（含回执迁移专项）。commit17e11f1e845c870f4d10e490cbbbc3a1a054b185，deployment appgdep_6aff7392d224819188f075df171be7a9 succeeded，env revision0。线上Chromium新详情200、护照/总机/国际路径待确认/无报价及首页链接验证。无注册/预约/外联。
+
+### v53费用分类概览
+卡片保留原参考价/费用存在提示，新增各kind计数，不合计价格，不混押金、床位与inpatient_care；未记录费用的不显示伪0元。新增文字14px及换行。npm test退出0。本地400px选择深圳+床位仅港大，4门诊/13床位/3住院服务，文档385无溢出。commit193f73a01f446bf7ef8763a1b898f3298b6d11b6，deployment appgdep_6aff758c62cc81918425ba8db36df40c succeeded，env revision0。线上实际加载8张费用概览、港大分类及押金预付款标签；4183本轮预览已停。未改资料价格/checked/收费开关。
+
+### 榜单来源权利声明与影响盘点
+实际读取官方首页及homePage.aspx，明确版权声明。源码实计14院15条Fudan specialties，天坛main亦引用；尚无项目授权记录。已准备本地外链替代文案预览，不改运行时代码/数据、不部署，不以网站声明自行作法律结论。等待用户的重要产品语义/授权决定；核实新版本时未继续复制榜单。
+
+### v53托管数据库存在性只读验证
+通过Sites read_database_overview(project_id原项目,binding_name=DB)实际返回bindings=[DB]、tables=[deleted_test_requests,demo_orders]，projection未截断/未省略。只证明当前绑定和这两张表存在，不证明列结构、账号隔离、事务、写入/重启恢复或交付。未读任何订单行、未执行SQL/迁移。概览未见information_access_events，不据本地SQL文件宣称线上七天权限已配置。Worker现有未登录401、无DB503和查询异常通用503处理已检查，未发现必须修改的异常泄露；不为修改而加诊断端点。真实浏览器重查两个GET仍401/no-store，未创建订单。当前阻碍是受控窗口登录，需用户本人完成；未伪造header或读浏览器凭据。
+
+### 托管列名补证与既有测试记录边界
+Sites read_database_table_rows以overview返回的精确DB/表名只读请求；limit0未成功，使用最小limit1页。仅输出/保留columns与model_projection，不显示或保存单元格。demo_orders列为id,owner,hospital,payment,service,revision,created,archived,request_key,snapshot（10列），deleted_test_requests为fingerprint,deleted_at,expires_at（3列），与源码迁移列名一致。两结果无截断/省略，next_offset=null，未继续分页。订单表返回1条既有测试行，删除回执0条；这不是本轮写入，未判明owner/创建者/业务结果。旧“线上尚无测试订单”全局表述证据不足，改为“本轮未创建、真实会话路径未验证”。列名不证明类型/约束/唯一索引、业务正确或收付款；没有执行任何写入/迁移。
+
+### 金山院区收费公示入口补充（本地，未发布）
+官方价格公示页 https://www.fahcqmu.cn/js/hzfw/jggs.htm 的附件经正常SSL下载，PDF共1977页。实际视觉核对首页标题“截止2026.10.15”和“价格仅供参考，以实时价格为准”；仅核对首页及所选上下文，没有逐页人工阅读。截止日期不是发布日期或生效日期，未证明国际部适用；未新增任何金额或feeItems。extraSource改为该价格公示入口，政府双语热线来源仍保留于contactInfo。最新npm test实际退出0（/tmp/careatlas-final-tariff-tests.log），属于本地自动回归，不证明线上预约、支付或医院接通。生成产物随构建更新；尚未发布此项修改，线上仍为v53。
+
+### 当前来源维护队列同步（离线）
+用已保留的v51回执对当前28院源码执行rebase，输出.local-demo/source-review-v53-tariff-rebased.json（非发布资料）。实际结果：166条保留原状态，2条修改后重置、4条新增，共172条；171待核对、1条历史matches_claim，保留原33秒而不伪造本次核实时长。validate --summary返回valid=true仅证明一致性，不证明来源当前真实。review-sources新增--help/-h支持及未知选项错误，避免将--help当文件读取；未改变核实或日期规则。
+
+### 金山院区联系电话与流程源补证
+正常SSL curl读取官方预约页及门诊流程页；页脚确有工作日8:00–17:00的023-88955500与非工作时间023-88955777，预约指引新增这两条带范围的院区号码，不称国际部/急救专线，不称拨打成功。视觉读取门诊流程图，仅证明图示存在；未据其推定护照/海外手机号可注册。npm test最新退出0，日志/tmp/careatlas-jinshan-campus-tests.log。受控浏览器tab-list仍显示OpenAI登录页及Search Console介绍页，尚不能做已登录订单验证。

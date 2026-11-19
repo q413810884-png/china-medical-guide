@@ -2,6 +2,9 @@
 import {reviewTargets,createWorksheet,validateWorksheet,rebaseWorksheet} from './source-review-workflow.mjs';
 import fs from 'node:fs';import vm from 'node:vm';import {auditContent,compareManifests} from './content-audit.mjs';
 const args=process.argv.slice(2);
+const usage='Usage: node scripts/review-sources.mjs [previous-manifest.json] | --worksheet new-file.json | --validate-review receipt.json [--summary] | --source-groups | --rebase-review previous.json new-file.json';
+if(args.length===1&&['--help','-h'].includes(args[0])){console.log(usage);process.exit(0);}
+if(args[0]?.startsWith('-')&&!['--worksheet','--validate-review','--source-groups','--rebase-review'].includes(args[0]))throw Error(usage);
 const summary=args[0]==='--validate-review'&&args[2]==='--summary';
 const rebase=args[0]==='--rebase-review'&&args.length===3;
 if(args.length>3||(args.length===3&&!summary&&!rebase)||(args.length===2&&!['--worksheet','--validate-review'].includes(args[0]))||(args[0]==='--source-groups'&&args.length!==1))throw Error('Usage: node scripts/review-sources.mjs [previous-manifest.json] | --worksheet new-file.json | --validate-review receipt.json [--summary] | --source-groups | --rebase-review previous.json new-file.json');

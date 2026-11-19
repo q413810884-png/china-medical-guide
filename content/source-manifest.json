@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T22:16:13.219Z",
+  "generatedAtUTC": "2026-11-19T22:34:45.057Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1915,7 +1915,7 @@
     {
       "id": "cqmu-jinshan",
       "name": "First Affiliated Hospital of Chongqing Medical University — Jinshan Campus",
-      "sha256": "00f61b34554305792f0ea2f6665d570da1938e83ba1b8b3a152a254186515be0",
+      "sha256": "ae8ce7c80541cf5082ec7f73801002b5627d726a0ea3fba36dba03d38f798f20",
       "source": "https://www.fahcqmu.cn/js/yygk/ksjj1/nkxt1/gjylb.htm",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1923,7 +1923,7 @@
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
-      "secondarySource": "https://wsjkw.cq.gov.cn/zwgk_242/zxgk/202411/t20241114_13796451_wap.html",
+      "secondarySource": "https://www.fahcqmu.cn/js/hzfw/jggs.htm",
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [],
@@ -1933,7 +1933,7 @@
         "checked": "2026-11-19",
         "status": "retrieved",
         "verification": "guide_only",
-        "instructions": "The campus guide lists 重医一院 WeChat/mini program, 医事通, 重庆12320, self-service machines and domestic telephone appointment channels. These are general campus routes, not a verified foreign-passport or international-department pathway. It generally excludes patients under 14 unless the relevant department confirms an exception. Confirm identity documents, child age/guardian requirements, service type, clinician and current appointment rules with the hospital. Do not assume same-day care or international slots. No phone booking, mini-program launch, registration, queue or completed appointment tested."
+        "instructions": "The campus guide lists 重医一院 WeChat/mini program, 医事通, 重庆12320, self-service machines and domestic telephone appointment channels. These are general campus routes, not a verified foreign-passport or international-department pathway. It generally excludes patients under 14 unless the relevant department confirms an exception. Confirm identity documents, child age/guardian requirements, service type, clinician and current appointment rules with the hospital. Do not assume same-day care or international slots. No phone booking, mini-program launch, registration, queue or completed appointment tested. The official booking-page footer also lists Jinshan campus contact +86 23 88955500 for working days 08:00–17:00 and +86 23 88955777 outside working hours. These are campus contact numbers, not verified international-department booking or emergency lines. No call, language availability, passport registration or appointment was tested."
       },
       "feeItems": [],
       "contactSource": {
