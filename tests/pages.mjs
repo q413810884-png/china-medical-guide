@@ -55,7 +55,7 @@ console.log('PASS: specialty evidence and practical access limits appear in actu
 for (const id of ['bch','chfu','gzwch','szch']) {
  const body=await (await handler.fetch(new Request(origin+'/hospitals/'+id),{})).text();
  assert.match(body,/id="booking"/);assert.match(body,/Consultation and treatment fee breakdown/);assert.match(body,/chief-physician clinic tariffs have not been individually verified/);assert.match(body,/completed booking have NOT been tested/);assert.match(body,/rel="noopener noreferrer"/);
- if(['chfu','szch'].includes(id))assert.match(body,/Retrieval unresolved/);
+ if(id==='chfu')assert.match(body,/Retrieval unresolved/);
 }
 const gz=await (await handler.fetch(new Request(origin+'/hospitals/gzwch'),{})).text();assert.match(gz,/href="https:\/\/ihis.gzfezx.com\/fyfwh-web\/public\/category_7.html"/);assert.match(gz,/dates inconsistent/);
 const deposit=await (await handler.fetch(new Request(origin+'/hospitals/qhtk'),{})).text();assert.match(deposit,/Inpatient deposit, not consultation or treatment price/);
@@ -96,3 +96,5 @@ const medicalEntry=await (await handler.fetch(new Request(origin+'/journey.html'
 for(const phrase of ['mission-specific','not a universal minimum budget','not automatic S2 conversion','more than six months','companion needs a separate determination','published in 2019'])assert(medicalEntry.includes(phrase),phrase);
 
 for(const phrase of ['Our checkout is not enabled','A linked card does not prove','Direct billing does not establish a lower treatment price','A promised refund is not money received','hospital-payment'])assert(medicalEntry.includes(phrase),phrase);
+
+const szchPage=await (await handler.fetch(new Request(origin+'/hospitals/szch'),{})).text();for(const phrase of ['+86 755 83936101','not a dedicated international-patient','TLS certificate verification','Published route','foreign-passport requirements','No verified price available'])assert(szchPage.includes(phrase),phrase);

@@ -18,7 +18,7 @@ Latest owner decision (2026-11-16): one purchase should unlock all website infor
 Edit `public/` for the directory and clearly labeled test UI, `worker/handler.mjs` for the server. Run `node scripts/build-worker.mjs` to embed assets in the Worker. `.openai/hosting.json` preserves the existing project and declares D1 `DB`. `dist/server/index.js` is generated; do not edit it. Do not use the old static dist root as the current app.
 
 ## Implemented
-21 hospital records with official-source references (including unresolved retrievals); search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
+22 hospital records across five cities with official-source references (including unresolved retrievals); search/city filters; source dialogs; local shortlist and worksheet download; unsent administrative liaison draft. Dated fees become historical after service date; old reviews are marked overdue, not automatically refreshed.
 The `/demo.html` page has authenticated TEST ONLY orders with a fixed USD 5 fixture, simulated payment/refund, sample report response and D1 persistence. No payment provider is connected. No hospital is contacted. No patient data/free-text fields are accepted. Users may explicitly confirm per-order deletion; sample access expires after 30 days. Minimal pseudonymous deletion receipts have a 90-day expiry target, with automatic physical cleanup still disabled. This is not a PayPal sandbox integration or purchased research delivery.
 
 ## Verification
@@ -41,7 +41,7 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 
 在此 checkout 下使用 Node 22 运行 `node scripts/build-worker.mjs`，运行 `npm test` 执行构建及八套自动测试。预览运行 `npm run dev`，在浏览器打开 `http://127.0.0.1:4173/`。
 
-1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对 21 条医院记录及两条指引。
+1. 从目录打开上海预约和签证指引，对照官方链接、核实日期、复核期限和适用限制；打开 `/source-manifest.json`，核对当前医院记录及指引清单。
 2. 将浏览器调整为约 400 CSS px。选择医院及行政问题，预览并下载请求草稿；确认每条所选问题都有待核实状态、答案、证据、日期及剩余疑问字段。用合成内容填写操作员工作表即可演练人工交付；草稿和工作表均留在本地。
 3. 打开 `/demo.html`，创建合成测试订单，模拟付款、生成并下载样本，刷新检查持久化，模拟退款后检查下载入口撤回。测试数据保存在此 checkout 的 .local-demo 中。
 
@@ -78,3 +78,12 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 目录 21 家（北京6、上海7、广州4、深圳4），儿科分类5家。新增上海市儿童医院独立条目，不与复旦儿科混用价格。该院6月30日官方公示选录12条费用，包含普通门诊基价、医生加收、特需档次、床位、住院诊查、护理和一项操作单价。补充北大人民国际患者病房参考，以及中山肿瘤官方PDF中的6条特需门诊/床位/住院诊查/护理参考。现在6家医院有23条结构化费用项目，并不代表21家费用齐备或这些项目全部已经确认对某个外国患者适用。
 
 单位、加收语义、服务档次、来源、核实日期和未明确的生效日期保留在详情页、比较下载和测试报告。请求草稿新增门诊费用核实与住院/押金问题。不得按最低价当报价，不把床费/押金当总治疗费，不从医生职称推算实名挂号费用。港大深圳来源仍超时；中山眼科新价格公示链接返回404，不把搜索摘要金额填进目录。
+
+
+### 逐来源复核回执（离线工具）
+
+`node scripts/review-sources.mjs --worksheet .local-demo/source-review-receipt.json` 创建新回执，已有文件拒绝覆盖。每个医院主来源、联系、预约、保险、费用项、专科和指南独立列项，初始全部pending。只填写公开来源证据，不填写患者资料。
+
+逐项打开原始官方来源后填写review：outcome为matches_claim/change_needed/unavailable，reviewedAtUTC为实际UTC时间，method保持webpage_only，finalURL为实际页面最终HTTPS地址（无法取得可为null），evidence记录证据文件位置或公开页面定位，notes记录对照与未核实范围，secondsSpent记录实际耗时。没有检查的条目保持全部默认值，不因HTTP200或构建成功标记matches_claim。
+
+`node scripts/review-sources.mjs --validate-review .local-demo/source-review-receipt.json` 校验完整性、来源及声明指纹、时间和证据。valid仅指回执结构与当前资料一致，不证明内容真实或审批通过；pending计数仍是未完成工作。源资料变化后旧回执拒绝使用，需重新对照。校验绝不修改checked日期、源代码或线上站点。change_needed需人工比对证据后编辑原始资料并测试；unavailable不能刷新成功复核日。运营负责人仍未指定，本工具不启动定时核实。

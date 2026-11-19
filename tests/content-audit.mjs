@@ -81,7 +81,7 @@ assert(mutate(a=>a.find(h=>h.id==='bch').bookingInfo.source='javascript:alert(1)
 assert(mutate(a=>a.find(h=>h.id==='bch').bookingInfo.checked='2027-01-01').some(e=>e.includes('booking provenance')));
 assert(mutate(a=>a.find(h=>h.id==='pumch').feeItems[0].checked='2027-01-01').some(e=>e.includes('fee provenance')));
 assert(mutate(a=>a.find(h=>h.id==='chfu').feeItems=[records[0].feeItems[0]]).some(e=>e.includes('retrieved source')));
-assert(report.records.find(h=>h.id==='szch').flags.includes('booking_source_unresolved'));
+assert(report.records.find(h=>h.id==='hku').flags.includes('booking_source_unresolved'));
 assert(later.records.find(h=>h.id==='bch').flags.includes('booking_review_overdue'));
 console.log('PASS: booking/fee provenance safety, retrieval gating and independent review queues.');
 

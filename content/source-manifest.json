@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:04:07.786Z",
+  "generatedAtUTC": "2026-11-19T20:12:47.684Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -870,10 +870,10 @@
     {
       "id": "szch",
       "name": "Shenzhen Children’s Hospital",
-      "sha256": "343dd61c6d1a413d7cd7a0708617caafa305a33cd973e6a4fdbcd7b3f555c8af",
+      "sha256": "6288a0f8bf6b88212e28467e89ed6255af283804593c56426c7dc0449bcb0c46",
       "source": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
-      "reviewedUTC": "2026-11-16",
-      "retrievalStatus": "unavailable",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
       "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
@@ -885,18 +885,20 @@
         "Pediatrics"
       ],
       "bookingSource": {
-        "label": "Government WeChat booking instructions",
+        "label": "Government-published WeChat, telephone and app appointment guide",
         "source": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
-        "instructions": "Indexed account name: 深圳市儿童医院. Indexed menu: 智慧医院 / 就诊服务 → 预约挂号. Current menu unverified because direct retrieval failed.",
-        "checked": "2026-11-16",
-        "status": "unavailable",
-        "verification": "guide_only"
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Published route: 深圳市儿童医院 WeChat account → 智慧医院 or 就诊服务 → 预约挂号. The same guide lists telephone 0755-83936101 and 健康160 / 健康深圳 apps. Confirm current menus, campus, pediatric age/guardian and foreign-passport requirements with the hospital. No verified app launch URL, live slot, queue or completed appointment is provided here."
       },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null
+      },
       "flags": [
-        "booking_source_unresolved",
-        "source_retrieval_unresolved",
         "no_verified_price"
       ],
       "insuranceSource": null
@@ -1346,8 +1348,6 @@
     {
       "id": "szch",
       "flags": [
-        "booking_source_unresolved",
-        "source_retrieval_unresolved",
         "no_verified_price"
       ]
     },

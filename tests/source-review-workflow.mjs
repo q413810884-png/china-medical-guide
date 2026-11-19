@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {execFileSync,spawnSync} from 'node:child_process';
+import {reviewTargets,createWorksheet,validateWorksheet} from '../scripts/source-review-workflow.mjs';
+const records=[{id:'test',name:'Public fixture',source:'https://example.com/official',scope:'Fixture only',note:'No clinical claim',checked:'2026-11-19',retrievalStatus:'retrieved',contactInfo:{source:'https://example.com/contact',checked:'2026-11-19',published:null,text:'Fixture contact'},feeItems:[{source:'https://example.com/fee',checked:'2026-11-19',value:'Fixture amount',scope:'Fixture only'}]}];
+const targets=reviewTargets(records,[]),created=new Date('2026-11-20T00:00:00Z'),now=new Date('2026-11-20T01:00:00Z');
+const original=JSON.stringify(records),sheet=createWorksheet(targets,created);
+assert.equal(targets.length,3);assert.equal(validateWorksheet(sheet,targets,now).counts.pending,3);
+const done=structuredClone(sheet);done.items[0].review={outcome:'matches_claim',reviewedAtUTC:'2026-11-20T00:10:00Z',method:'webpage_only',finalURL:'https://example.com/official',evidence:'Synthetic test fixture, not a real review',notes:'Claim unchanged in fixture',secondsSpent:42};
+assert.equal(validateWorksheet(done,targets,now).valid,true);assert.equal(validateWorksheet(done,targets,now).totalSeconds,42);
+for(const mutation of [
+ s=>delete s.items[0].claim,s=>s.items.push(s.items[0]),s=>s.items.pop(),s=>s.items[0].source='https://example.org',s=>s.items[0].claim.scope='altered',s=>s.items[0].review.reviewedAtUTC='2026-11-21T00:00:00Z',s=>s.items[0].review.reviewedAtUTC='2026-11-19T00:00:00Z',s=>s.items[0].review.evidence='',s=>s.items[0].review.finalURL='javascript:bad',s=>s.items[0].review.method='telephone_confirmed',s=>s.items[0].review.secondsSpent=0,s=>s.generatedAtUTC='bad',s=>s.generatedAtUTC='2026-11-21T00:00:00Z'
+]){const invalid=structuredClone(done);mutation(invalid);assert.equal(validateWorksheet(invalid,targets,now).valid,false);}
+const changed=structuredClone(records);changed[0].note='Changed maintained claim';assert.equal(validateWorksheet(done,reviewTargets(changed,[]),now).valid,false);
+for(const outcome of ['change_needed','unavailable']){const copy=structuredClone(done);copy.items[0].review.outcome=outcome;if(outcome==='unavailable')copy.items[0].review.finalURL=null;assert.equal(validateWorksheet(copy,targets,now).valid,true);}
+assert.equal(JSON.stringify(records),original);
+// Exercise the real CLI against maintained public content; no external fetch or source update.
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'careatlas-review-'));
+try{
+ const output=path.join(dir,'pending.json'),before=fs.readFileSync('public/app.js','utf8');
+ execFileSync(process.execPath,['scripts/review-sources.mjs','--worksheet',output]);
+ const receipt=JSON.parse(fs.readFileSync(output,'utf8'));assert(receipt.items.length>50);assert(receipt.items.every(i=>i.review.outcome==='pending'));
+ const result=JSON.parse(execFileSync(process.execPath,['scripts/review-sources.mjs','--validate-review',output],{encoding:'utf8'}));assert.equal(result.valid,true);assert.equal(result.counts.pending,receipt.items.length);assert.equal(result.totalSeconds,0);
+ assert.notEqual(spawnSync(process.execPath,['scripts/review-sources.mjs','--worksheet',output]).status,0);assert.equal(fs.readFileSync('public/app.js','utf8'),before);
+ console.log('PASS: offline receipts, stale/tampered/duplicate/missing target rejection, evidence/time validation, no overwrite or source-date updates. Synthetic completed reviews only.');
+}finally{fs.rmSync(dir,{recursive:true,force:true});}

@@ -224,3 +224,19 @@ NIA官方政策链接的194194.png已逐行视觉读取，录入65口岸/24地�
 源码0beac20e70bd21d3e95f2266e3c66eb1dccf1300；部署appgdep_6aff558cae8481919bbaa879de44c6d0 succeeded，env revision0。线上Chromium400px读取付款节及预算txt200并检查新增字段；这不是实际绑卡、医院付款或银行到账测试。
 
 本次首次同页hash导航保留旧DOM，未出现付款节；明确reload后再检查。不能用首次页面结果证明新内容已显示；预算txt为独立请求，首次已取得新字段。
+
+
+### v29：收藏证据对比与下载
+扩充shortlist为医院对比卡，分别显示门诊/操作、住院/床位、押金、联系、预约、保险及历史专科；逐项来源/日期/缺失可见，不计算价格总和或最便宜排名。下载补入保险来源。npm test退出0，边界断言包含缺失非零/押金/联系/独立超期。
+本地真实Chromium127.0.0.1:4180：通过保存按钮收藏qhtk/shchildren并打开对比，400px对话框scrollWidth=clientWidth=330，单列；1200px为两列且scrollWidth=clientWidth=633。实际下载china-medical-research-worksheet.txt，读取并核对两院费用、商保专线/预授权、来源和非医疗建议标记。预览进程已关闭；保留原有其他预览状态与本地合成数据库。
+源码4b2bf8ae936bf5a528243a9b7291454101f3c5c6；部署appgdep_6aff56d6999c81918247e500bd004e26 succeeded，env revision0。此轮完整对比交互为本地真实浏览器证据，线上仅核查脚本发布内容；未验证购买。
+
+
+### 离线来源复核回执工具（未新增线上部署）
+在既有review-sources脚本补--worksheet及--validate-review；新增source-review-workflow模块及测试，npm test纳入。完整npm test通过；之后仅补缺失claim防御，专项再次退出0。实际对当前22院/10指南生成96个独立声明核对项，全为pending、已完成0、记录耗时0。回执/校验结果保留在.local-demo/source-review-receipt-2026-11-20.json与source-review-validation-2026-11-20.json（忽略目录）。
+校验拦截旧指纹、来源/声明改写、重复/漏项、缺证据、无效/未来/早于创建时间、非网页核实方法和覆盖既有回执；不变更checked日期或发布内容。完成回执测试均为合成数据，valid不代表核实真实性或审批。实际值班负责人、真实每周维护耗时及96项逐条复核尚未完成。源代码本地保留，线上仍v29；未增加依赖、定时任务或外部发送。
+
+
+### 深圳儿童医院真实网页复核与回执应用（2026-11-20）
+通过正常HTTPS取得深圳市政府post_9384153完整页，解析并读取总机/预约段。保留原文.local-demo/szch-government-2026-11-20.html，SHA256 7c83b10cdcaac8032df5a69e99c3b2d3c277541f7d8ba10bb522164fea1a5bf1。官网szkid.com.cn证书验证失败，未绕过，不发布其内容。
+真实szch/main回执为change_needed，计时18秒为该声明的重读记录，不包括此前检索/下载或完整运营成本；其余95项未审。修改前校验valid；人工修改主记录与预约指引、加入contactInfo后旧回执校验拒绝3个变化/新增目标。这是网页证据更新，不是电话、预约、外籍资格或收费核实。npm test整体通过，未解决来源测试仍由hku/chfu覆盖。

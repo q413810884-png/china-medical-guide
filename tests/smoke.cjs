@@ -48,7 +48,7 @@ nodes['#specialty'].value='Pediatrics';nodes['#specialty'].listeners.change();as
 for(const city of ['Beijing','Shanghai','Guangzhou','Shenzhen']){nodes['#city'].value=city;nodes['#city'].listeners.change();assert.match(nodes['#results'].textContent,city==='Shanghai'?/2 source/:/1 source/);}
 nodes['#reset'].onclick();nodes['#search'].value='儿童';nodes['#search'].listeners.input();assert.match(nodes['#results'].textContent,/5 source/);
 click({dataset:{detail:'bch'}});assert.match(nodes['#modalContent'].innerHTML,/href="\/hospitals\/bch#booking"/);
-assert.match(vm.runInContext("bookingText(data.find(h=>h.id==='szch'))",context),/unavailable/);
+assert.match(vm.runInContext("bookingText(data.find(h=>h.id==='hku'))",context),/unavailable/);
 console.log('PASS: city/department coverage counts, four pediatric filters, Chinese search and official-guide navigation. DOM mock only.');
 for(const [name,id] of [['北京大学国际医院','pkuih'],['香港大学深圳医院','hku'],['上海和睦家医院','shufh'],['广州和睦家医院','gzufh'],['深圳前海泰康医院','qhtk']]){
  nodes['#reset'].onclick();nodes['#search'].value=name;nodes['#search'].listeners.input();
