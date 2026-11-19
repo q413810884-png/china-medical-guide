@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T19:42:08.684Z",
+  "generatedAtUTC": "2026-11-19T19:45:44.646Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1058,6 +1058,45 @@
         "price_effective_date_unknown"
       ],
       "insuranceSource": null
+    },
+    {
+      "id": "westchina",
+      "name": "West China Hospital, Sichuan University",
+      "sha256": "b6bcd34d5071bab6da38aaa354308c42ea0466c0bf6058a76552d1d4587b26c9",
+      "source": "https://www.wchscu.cn/en/interna_heal.html",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "ENT",
+        "Ophthalmology",
+        "Pediatric surgery",
+        "Cardiology"
+      ],
+      "bookingSource": {
+        "source": "https://www.wchscu.cn/en/singlePages/96243.html",
+        "label": "Official appointment instructions — image-based guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The appointment page is image-based; its detailed registration instructions have not been transcribed or independently tested. Confirm the current passport, phone, guardian and campus requirements with the hospital. This is an official guide link, not a booking integration or live queue."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.wchscu.cn/en/singlePages/91373.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
     }
   ],
   "guides": [
@@ -1256,6 +1295,12 @@
       "id": "shchildren",
       "flags": [
         "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "westchina",
+      "flags": [
+        "no_verified_price"
       ]
     },
     {

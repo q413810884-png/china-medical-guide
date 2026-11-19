@@ -189,3 +189,7 @@ v18线上普通Chromium fetch：/、/preparation.html、/hainan.html、两个txt
 源码 `69b214f97cec2fbc5424a6a289051125ee862567`；保存版本21，部署 `appgdep_6aff50acd53c8191a4d7cecb9df6e97f` succeeded，env revision0。发布前重新运行 npm test 与 npm run test:access 均退出0；合成付款、临时SQLite与DOM模拟的证据等级保持原限制。
 线上Chromium同源实际请求：/preparation.html、/hainan.html 均200，X-Robots-Tag=index, follow，meta=index,follow，各自canonical正确；/sitemap.xml 200，26个loc且含两页；robots.txt允许内容并声明地图、禁止/api/；匿名/api/access/information仍401。未改访问权限、数据库绑定或启用真实支付。
 用户最新截图为2026-11-19 22:27实际版本测试“网址可编入Google索引”，不证明已收录。当前自动化浏览器Search Console标签位于/about，无法代为再次提交；未声称请求成功、Google收录或关键词排名。
+
+
+### v22：前海泰康联系与保险证据（2026-11-20）
+官方服务流程页面重新读取后增加独立contactInfo/insuranceInfo，未刷新原费用日期。npm test退出0。源码f120df1a6404e8bde8b648dede5e84b389eebe06，部署appgdep_6aff51445d68819197cc249cec519b50 succeeded，env revision0。首次导航读到旧内容，后续相同规范URL实际fetch返回200/no-store且含新内容，重新加载页面后另行核查；首次旧响应原因未定位，不能直接归因缓存。无电话、保险确认或预约交易。
