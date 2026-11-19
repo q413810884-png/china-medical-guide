@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T21:01:40.037Z",
+  "generatedAtUTC": "2026-11-19T21:04:07.561Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -923,7 +923,7 @@
     {
       "id": "szthird",
       "name": "Shenzhen Third People's Hospital",
-      "sha256": "b519280170aeaf3235dacbac66a8c4ff2561b45355bbb6c488798447e06b71d1",
+      "sha256": "efb407f1500ade370850c6698857416be59a445d8d3919bb4be846ca6e11fa4c",
       "source": "https://www.szsdsrmyy.com/xxgk/xwzx/xwdt/content/post_1668321.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -949,7 +949,18 @@
       "serviceCategories": [],
       "bookingSource": null,
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://www.szsdsrmyy.com/hzfw/lxwm/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8675561222333",
+            "label": "General hospital contact; request the intended department"
+          }
+        ]
+      },
       "flags": [
         "no_verified_price"
       ],
