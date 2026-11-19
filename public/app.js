@@ -148,7 +148,15 @@ function specialtyText(h,day=new Date().toISOString().slice(0,10)){
 }
 function specialtyHTML(h){return `<h3>Specialty evidence — historical context</h3>${(h.specialties||[]).map(x=>`<p><b>${escapeHtml(x.label)} · ${escapeHtml(x.labelZh)}</b> — ${x.year} ${escapeHtml(x.region)} reputation #${x.rank}<br>${escapeHtml(x.scope)}<br>Reviewed ${x.checked} (UTC). ${Date.parse(new Date().toISOString().slice(0,10))-Date.parse(x.checked)>7*86400000?'Review overdue — reconfirm.':'Recheck within seven days.'}<br><a href="${escapeHtml(x.source)}" target="_blank" rel="noopener">${escapeHtml(x.sourceName)}</a></p>`).join('')||'<p>Specialty evidence not yet reviewed; this is not an assessment of quality.</p>'}`}
 function specialtyLabels(h){return [...new Set([...(h.categoryTags||[]),...(h.specialties||[]).map(x=>x.label)])]}
-function matchesHospital(h,q,city,specialty){return (!city||h.city===city)&&(!specialty||specialtyLabels(h).includes(specialty))&&`${h.name} ${h.nameZh||''} ${h.city} ${h.service} ${(h.categoryTags||[]).join(' ')} ${(h.specialties||[]).map(x=>x.label+' '+x.labelZh).join(' ')}`.toLowerCase().includes(q.trim().toLowerCase())}
+const citySearchAliases={Beijing:'北京',Shanghai:'上海',Guangzhou:'广州',Shenzhen:'深圳',Chengdu:'成都',Wuhan:'武汉',Tianjin:'天津',Changsha:'长沙',Chongqing:'重庆',Nanjing:'南京',Nantong:'南通',"Xi'an":'西安 Xian'};
+const specialtySearchAliases={Rheumatology:'风湿免疫 风湿病 风湿科',Neurology:'神经内科 神内',Cardiology:'心内科 心血管内科 心血管病',Endocrinology:'内分泌 内分泌科',Oncology:'肿瘤 肿瘤科 cancer',Gastroenterology:'消化内科 消化病',Neurosurgery:'神经外科 神外',ENT:'耳鼻喉 耳鼻咽喉 耳鼻喉科 ear nose throat',Ophthalmology:'眼科 eye',"Infectious diseases":'传染病 感染科 传染感染',Pediatrics:'儿科 儿童 paediatrics pediatric paediatric children child',"Pediatric surgery":'小儿外科 儿外科',Orthopedics:'骨科 orthopaedics'};
+function normalizeSearchText(value){return String(value).normalize('NFKC').replace(/[’‘]/g,"'").toLowerCase()}
+function matchesHospital(h,q,city,specialty){
+ if(city&&h.city!==city||specialty&&!specialtyLabels(h).includes(specialty))return false;
+ const labels=specialtyLabels(h);
+ const text=normalizeSearchText(`${h.name} ${h.nameZh||''} ${h.city} ${citySearchAliases[h.city]||''} ${h.service} ${labels.join(' ')} ${labels.map(label=>specialtySearchAliases[label]||'').join(' ')} ${(h.specialties||[]).map(x=>x.labelZh).join(' ')}`);
+ return normalizeSearchText(q).trim().split(/\s+/).filter(Boolean).every(token=>/^[a-z0-9]+$/.test(token)?new RegExp('(^|[^a-z0-9])'+token).test(text):text.includes(token));
+}
 function feeEvidenceSummary(h){
  const items=h.feeItems||[];if(!items.length)return '';
  const labels={consultation:'outpatient consultation',procedure:'procedure',ward:'bed/room',inpatient_care:'inpatient service',deposit:'deposit (advance payment)'};

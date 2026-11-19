@@ -82,3 +82,11 @@ assert.match(followupDraft,/guardian access/);assert.match(followupDraft,/cross-
 assert.match(followupDraft,/\+86 29 88330088/);assert.match(followupDraft,/https:\/\/www.gxyy.cn\/single-150.aspx/);assert.match(followupDraft,/https:\/\/wechat.imc-xa.cn\/gxhtml\//);
 assert.equal((followupDraft.match(/Status: Pending/g)||[]).length,3);assert.match(followupDraft,/UNSENT DRAFT/);assert.match(followupDraft,/No hospital contacted/);assert.match(followupDraft,/Do not add medical records/);
 console.log('PASS: companion, follow-up and access questions retain pending status, cited contacts and booking limits in the unsent draft. DOM mock only.');
+
+for(const [query,count] of [['上海',8],['儿科',5],['耳鼻喉',3],['ENT',3],['ＥＮＴ',3],['Shanghai ENT',1],['上海 儿科',2],["Xi’an",1],['ENT missing',0]]){
+ nodes['#reset'].onclick();nodes['#search'].value=query;nodes['#search'].listeners.input();assert.match(nodes['#results'].textContent,new RegExp('^'+count+' source'),query);
+}
+nodes['#reset'].onclick();nodes['#search'].value='儿科';nodes['#search'].listeners.input();nodes['#city'].value='Beijing';nodes['#city'].listeners.change();assert.match(nodes['#results'].textContent,/^1 source/);
+assert(!vm.runInContext("matchesHospital(data.find(h=>h.id==='pumch'),'ENT','','')",context),'ENT must not match patient or center substrings');
+nodes['#reset'].onclick();assert.match(nodes['#results'].textContent,/^30 source/);
+console.log('PASS: Chinese city/specialty aliases, English word prefixes, combined terms, full-width text, smart apostrophe, filter intersection and reset. Search is not clinical triage.');

@@ -2,7 +2,7 @@
 
 ## 当前状态（2026-11-20，v53）
 
-当前原项目公开免费预览，30院12城、30条独立联系来源、23条预约指南、9院58条选定费用证据。费用筛选已上线；资料数不代表已确认接诊/现价。最新逐项验收以 [LAUNCH-READINESS.md](LAUNCH-READINESS.md) 的逐项审计（含历史版本标注）为准，实际测试证据见 [QA.md](QA.md)。下方标注2026-11-16的扩充日志均为历史，不应照其旧数量验收。
+当前原项目公开免费预览，30院12城、30条独立联系来源、22条预约指南、9院58条选定费用证据。费用筛选已上线；资料数不代表已确认接诊/现价。最新逐项验收以 [LAUNCH-READINESS.md](LAUNCH-READINESS.md) 的逐项审计（含历史版本标注）为准，实际测试证据见 [QA.md](QA.md)。下方标注2026-11-16的扩充日志均为历史，不应照其旧数量验收。
 
 七天权限已有服务端规则、独立事件表、数据库读取适配器和 `/access.html` 页面；可按医院/城市/专科关键词查询，阅读官方联系来源及 `/preparation.html` 资料准备指引。生产权限写入和支付商回调尚未连接，不能收费。较早章节中的“七天权限未实现”指原版本，完整商业闭环仍未完成。
 
@@ -37,7 +37,20 @@ Every `node scripts/build-worker.mjs` now runs `scripts/content-audit.mjs` befor
 
 Run `node scripts/review-sources.mjs` to refresh the offline queue without changing any recorded review dates. Start with unresolved sources, overdue reviews and historical prices. Use the manifest's source and scope to check the official page. Record a new UTC review date only after reading the source and comparing the displayed claim with it. Record missing/conflicting evidence explicitly and leave case-specific appointment or visa eligibility pending. Review the hospital fee and separate appointment source independently.
 
-Edit hospital records in `public/app.js` and guide metadata in `content/guides.json`. Guide prose is in `public/methodology.html`. Run `npm test` before handing over the local result. Compare the queue with the prior manifest using the optional filename argument. A human operator must own recurring review and approve changes. No scheduled refresh runs today.
+Edit hospital records in `public/app.js` and guide metadata in `content/guides.json`. Guide prose is in `public/methodology.html`, `public/journey.html`, `public/preparation.html` and `public/hainan.html`; keep each source marker aligned with its metadata entry. Run `npm test` before handing over the local result. Compare the queue with the prior manifest using the optional filename argument. A human operator must own recurring review and approve changes. No scheduled refresh runs today.
+
+### 线上公开预览验收（v60）
+
+以下是可复核步骤，不表示支付、预约或交付已经打通。实际执行回执见QA.md及本地evidence。
+
+1. 打开原站，确认目录30院/12城；选择Xi’an仅出现高新，切换Nantong仅出现通大附院，再重置筛选。分类是来源描述，不是国际部开诊或质量认证。
+2. 打开医院详情，核对号码用途、来源、日期、价格类别及未知项。南通影像费用为元/部位，不是国际报价或完整检查账。电话链接存在不等于已拨通。
+3. 收藏医院、打开对比并下载研究表；从Prepare a request选择医院及陪护/回国复查/协助问题，预览后下载。检查UNSENT、每项Pending、联系来源、预约指引及不填病历提示；不提交或发送。
+4. 打开journey.html#unilateral，选Canada/2027-01-01应提示超出已核实期限，改Russia应清旧结果并可重查；始终保留就医/陪护未确认。与57国过境和61国海南查询分别使用。
+5. 打开budget.html，只用自拟测试金额核算；未输入项目不当作零，押金不重复计入最终费用，币种不得自行混算。不要填真实病历或身份信息。
+6. 分别在约400px和桌面宽度检查筛选、弹窗、下载及返回目录。匿名订单/权限接口401是未登录限制，不是成功验收；登录后业务读写仍须专门验证。
+
+网站仍免费公开预览，付费入口未启用。Google所有权/实时可索引、实际收录和关键词排名是不同证据；当前不能承诺已搜到或付款后完整使用。
 
 ### 本地验收
 

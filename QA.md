@@ -416,3 +416,12 @@ commit eccf0a7268a3a647e5f862565902524afd5e7652，saved appgprj_6afa3f1f58648191
 
 ### 行政草稿补齐陪护与回国复查（待部署）
 原6个问题ID及文字保持，新增companion/followup/accessibility（监护陪护住宿/收费、跨境随访渠道与费用及交接、行动/语言协助收费）。buildLiaisonDraft复用既有contactText/bookingText导出独立联系来源/核对日期和预约范围，不加入患者自由文本或诊断，不自动外发，不复制榜单。原商品弹窗“七天控制未实现”改成准确的未启用付费访问/托管购买与账号权限未验证，保留not for sale。npm test退出0（/tmp/careatlas-followup-tests.log），新草稿断言核对3项pending/完整官方电话及来源/预约入口/UNSENT与无病历提示。真实运行本地operator create产出.local-demo/followup-intake-v60.json，模式SYNTHETIC_LOCAL_REVIEW，3项pending；不是真实订单/人工答复/交付，未改旧问题契约或医院资料日期。
+
+### v60部署与真实草稿文件下载
+commit9f17c42ab79c858b61fe5a4acd23257953d04f0b，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_ccd38774f4388191bda7f9eafd9ccf07，deployment appgdep_6aff7ff24b688191ad445d70d59677e5 succeeded，env revision0/public保持。线上Chromium400px通过实际按钮选西安高新、勾陪护/回国随访/协助3项、Review预览、Download实际产出.playwright-cli/hospital-liaison-request-1.txt，读取文件核实UNSENT、3pending、88330088、独立联系来源、预约入口、跨境费用/交接、No hospital contacted及不添加病历提示均保留。文档385/dialog346.5无横溢出。仅证明未发送草稿路径，非真实订单/付费/医院联系/交付；无新增私人资料或外部发送。
+
+### v60整体审计与当前覆盖统计纠正
+运行源码VM统计：30院12城、30 contactInfo、22 bookingInfo、5 insuranceInfo、9院58 feeItems、17 guides、14院15 specialties。此前23预约指引为误计，README及当前上线说明修正为22；不改历史来源日期或网站资料。原35项表由旧v47更新为v60，逐项保留PARTIAL/NOT_PROVEN，加入榜单权利决定及当前单免/影像/随访路径证据。浏览器本次真实逐页fetch sitemap36页，36个200/唯一title，单canonical/description/h1且无noindex，证据.local-demo/evidence/public-crawl-v60.json。API demo/orders及access/information均401/no-store，未写订单；管理会话仍停登录入口，不把已有托管表/测试行当作业务通过。README补可操作公开预览验收步骤，区分实际回执与待验证行为。仅文档修改，本轮不发布新版。
+
+### 中文/组合检索修复（待部署）
+BEFORE直接执行现有matchesHospital：上海4（实际Shanghai8），儿科1（Pediatrics5），耳鼻喉1（ENT3），ENT24（误匹配patient/center），Shanghai ENT0，上海 儿科0。根因是仅拼接部分原字段并用整串includes，没有中文城市/分类别名及英文词起始边界。新增12城/13个既有专科标签的检索词，不增加医院服务事实、不做症状到科室诊断；空格分词AND匹配、英文按词起始前缀、NFKC及弯引号归一。中文上海8、儿科5、ENT/耳鼻喉各3、Shanghai ENT1、上海 儿科2、Xi’an1，保持城市/专科筛选交集及reset。占位提示组合检索方式。npm test退出0（/tmp/careatlas-search-final-tests.log），新增实际逻辑/DOM回归涵盖全角ENT、排除patient误中、未知组合、过滤及重置。来源记录未变，v59核实回执仍valid；不刷新核实日期。
