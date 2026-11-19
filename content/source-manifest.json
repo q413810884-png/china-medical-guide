@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:46:23.469Z",
+  "generatedAtUTC": "2026-11-19T20:58:14.210Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -214,7 +214,7 @@
     {
       "id": "sysucc",
       "name": "Sun Yat-sen University Cancer Center",
-      "sha256": "d4c5bf86c8a68207d9f45da6fe240a3c8ce8e7998c717a5bc8e4dd1d314cc525",
+      "sha256": "93e110d2c53c9d90119de56b2ae4ce93345787fb9d52c8a304cdb0e62bac52bc",
       "source": "https://english.sysucc.org.cn/index_24.aspx",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -238,7 +238,14 @@
         }
       ],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "source": "https://english.sysucc.org.cn/index_24.aspx",
+        "label": "Official international-patient appointment guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The guide describes appointment-based outpatient care, the 中肿掌上就医 app and hospital WeChat account. Both online registration routes require a Chinese phone number and accept WeChat Pay or Alipay. It also lists hospital self-service appointment registration using a medical card; this does not guarantee same-day care. Ask the international center about your passport and phone situation before travel. Medical documents are Chinese-only and the hospital does not translate them. No app registration, payment or booking tested."
+      },
       "feeItems": [
         {
           "kind": "consultation",
@@ -307,7 +314,33 @@
           "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
         }
       ],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://english.sysucc.org.cn/index_79.aspx",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862087342620",
+            "label": "International outpatient — Building 1"
+          },
+          {
+            "type": "phone",
+            "value": "+862087341976",
+            "label": "International outpatient — Building 2"
+          },
+          {
+            "type": "phone",
+            "value": "+862087342525",
+            "label": "International inpatient inquiries"
+          },
+          {
+            "type": "email",
+            "value": "gjylb@sysucc.org.cn",
+            "label": "International Medical Center email"
+          }
+        ]
+      },
       "flags": [
         "no_total_quote"
       ],
@@ -316,7 +349,7 @@
     {
       "id": "hku",
       "name": "The University of Hong Kong–Shenzhen Hospital",
-      "sha256": "e8fbfdb1a6c34c46d134bab0f8170e964cf1f8cdb85c1d32019e517090639b58",
+      "sha256": "464fcdd7af775b611a01c0e20b499010956ea384ee08f45d14e6e98ceccb726d",
       "source": "https://www.hku-szh.org/xgdxszyy/jyzn/ybwj/sfbz/",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "unavailable",
@@ -332,17 +365,37 @@
       "specialtySources": [],
       "serviceCategories": [],
       "bookingSource": {
-        "label": "Official appointment-channel overview — retrieval unresolved",
         "source": "https://www.hku-szh.org/xgdxszyy/jyzn/yygh/yyghylb/content/post_776789.html",
+        "label": "Official ordinary and international appointment channels",
         "checked": "2026-11-19",
-        "status": "unavailable",
+        "status": "retrieved",
         "verification": "guide_only",
-        "instructions": "Official search-index text distinguishes ordinary outpatient appointments and a separate International Medical Center channel. Both Chinese and English appointment pages timed out during direct retrieval. Open the official page to confirm the intended service, current IMC number, passport eligibility and campus. No registration, overseas calling, WeChat launch or booking has been tested. Do not use an older nucleic-acid-testing announcement as evidence of a current general appointment pathway."
+        "instructions": "Official page dated 2026-03-11 lists hospital WeChat hkuszh, 深圳健康云 and 腾讯健康 mini programs, Alipay hospital search, the hospital appointment website and 160. Online scope is ordinary outpatient initial/follow-up appointments; some specialties are unavailable online. International Medical Center uses separate Shenzhen and Hong Kong telephone contacts shown below. On-site booking does not guarantee same-day consultation. Foreign-passport registration, overseas phone access, mini-program launch, live slots and completed bookings have not been tested."
       },
       "feeItems": [],
-      "contactSource": null,
+      "contactSource": {
+        "url": "https://www.hku-szh.org/xgdxszyy/jyzn/yygh/yyghylb/content/post_776789.html",
+        "reviewedUTC": "2026-11-19",
+        "published": "2026-03-11",
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8675586913388",
+            "label": "International Medical Center — Shenzhen"
+          },
+          {
+            "type": "phone",
+            "value": "+85267053932",
+            "label": "International Medical Center — Hong Kong"
+          },
+          {
+            "type": "phone",
+            "value": "+8675586913366",
+            "label": "Ordinary outpatient English service"
+          }
+        ]
+      },
       "flags": [
-        "booking_source_unresolved",
         "latest_review_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
@@ -1734,7 +1787,6 @@
     {
       "id": "hku",
       "flags": [
-        "booking_source_unresolved",
         "latest_review_unresolved",
         "source_retrieval_unresolved",
         "no_verified_price"
