@@ -61,3 +61,7 @@ const admissionDraft=vm.runInContext("buildLiaisonDraft('shchildren',['outpatien
 console.log('PASS: outpatient and admission request scope plus detailed comparison worksheet fields.');
 
 nodes['#reset'].onclick();assert.match(nodes['#city'].innerHTML,/Chengdu/);nodes['#city'].value='Chengdu';nodes['#city'].listeners.change();assert.match(nodes['#results'].textContent,/1 source/);assert.match(nodes['#cards'].innerHTML,/West China Hospital/);nodes['#search'].value='四川大学华西医院';nodes['#search'].listeners.input();assert.match(nodes['#results'].textContent,/1 source/);nodes['#reset'].onclick();
+
+const compareEvidence=vm.runInContext("comparisonHTML(data.find(h=>h.id==='qhtk'))",context);assert.match(compareEvidence,/Advance deposit evidence/);assert.match(compareEvidence,/not a daily ward fee/);assert.match(compareEvidence,/extension 9371/);assert.match(compareEvidence,/Hospital payment and insurance/);
+const noEvidence=vm.runInContext("comparisonHTML(data.find(h=>h.id==='westchina'))",context);assert.match(noEvidence,/No structured item reviewed/);assert.doesNotMatch(noEvidence,/CNY 0/);assert.match(noEvidence,/Full hospital record/);
+assert.match(vm.runInContext("separateReview('2026-11-16','2026-11-24')",context),/overdue/);assert.doesNotMatch(vm.runInContext("separateReview('2026-11-16','2026-11-23')",context),/overdue/);
