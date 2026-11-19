@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T21:41:21.973Z",
+  "generatedAtUTC": "2026-11-19T21:47:02.199Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1621,7 +1621,7 @@
     {
       "id": "jiahui",
       "name": "Shanghai Jiahui International Hospital",
-      "sha256": "796dd81a714cd9f2b95702409ac053d7411f555f88c6416446df47e0d7fb3a1b",
+      "sha256": "7f5b4a3cc0dc43d750842e24a3e1bc9f5ba68c6675d3ee4eb3543fd7e16e0dc7",
       "source": "https://www.jiahui.com/en/service/36",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1637,12 +1637,12 @@
         "Orthopedics"
       ],
       "bookingSource": {
+        "label": "Hospital-published international-office coordination pathway",
         "source": "https://www.jiahui.com/en/service/36",
-        "label": "Official international patient inquiry and estimate guide",
         "checked": "2026-11-19",
         "status": "retrieved",
         "verification": "guide_only",
-        "instructions": "Request appointment and itemized estimate through the international office. Confirm campus, passport/guardian documents and written acceptance. No form submitted, app tested or slot reserved."
+        "instructions": "The hospital international office describes pre-arrival written/video second opinions, physician teleconsultation, itemized estimates, interpreter support, medical reports, airport reception, accommodation advice and ongoing follow-up. Contact its international office to confirm the exact service, receiving campus, clinician eligibility to consult across borders, appointment, fee, cancellation/refund terms and any assistance charges before travel. For follow-up after returning home, ask who will respond, by which channel, at what price, which time zone and how your local clinician receives the agreed records. These are hospital-published service descriptions, not verified current availability or included benefits, and no consultation, booking, transfer or follow-up was performed. This website does not collect or forward your records."
       },
       "feeItems": [
         {

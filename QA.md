@@ -332,3 +332,9 @@ v46：commit1ccf9361850c8729bade1971a9b94c22a68190ac，deployment appgdep_6aff69
 
 ### 西安候选来源冲突核查
 正常SSL医院页失败，未绕过证书验证。直接读取保险商官方页及xlsx原始单元格，发现国际部机构名有暂停开诊标记；仅用于阻止把旧网页摘要当当前服务，不推断医院全院停诊。原始xlsx SHA256 3ab64a17460514bef66160e57190f20b2b225aaf47f8c91c69a8eb8842b5867b，保存在.local-demo/evidence/cigna-mainland-3ab64a174605.xlsx（ignored）；未装依赖、未提交个人资料、未新增医院或改线上。研究出处/范围见MARKET-RESEARCH.md。
+
+### v48保险名单的适用范围
+直接读取招商信诺官方network页面和原始xlsx。现有医院中文名称/显式别名匹配23院53个不同provider条目，未匹配3院不作无保险结论；匹配名中未见暂停不证明实际开诊或直付。新journey保险说明区分直付/特定/优选/不予赔付清单、plan及生效日期，提供官方xlsx链接，要求单独确认授权担保/自付/排除和院区。不提供个人保单或全市场结论。guide元数据publishedDate=null，新增独立来源审查，不刷新医院费用日期。npm test退出0；指南审计计数改以输入长度验证避免旧常数漏项。commit0af0913443f3686f4c5bc18866d06694d01a4eae，deployment appgdep_6aff6d4eeba48191befe6d6b2d5c5a3a succeeded，env revision0。线上Chromium同源journey200，确认新区块、官方原表/来源、范围说明及marker替换；未外联/理赔/支付。
+
+### v48线上32URL抓取与索引配置验证
+真实Chromium从线上sitemap.xml解析32个同源URL，逐个实际fetch：32均200、title非空且唯一、恰好1个h1、canonical精确等于本站origin+各自path、无noindex。包含26院及首页/方法/行程/预算/资料/海南。原始结构化结果保存在ignored .local-demo/evidence/public-crawl-v48.json；未使用平台bypass token。robots200，含本站sitemap及Disallow /api/；demo/access/manifest实际200但noindex，且不在地图。该检查是当前浏览器的HTTP/HTML事实，不模拟Google抓取、不证明Google收录、排名、海外网络或真实账号业务。未申请索引/改权限/创建订单。
