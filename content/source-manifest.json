@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T22:02:23.957Z",
+  "generatedAtUTC": "2026-11-19T22:08:18.427Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1952,6 +1952,49 @@
         "no_verified_price"
       ],
       "insuranceSource": null
+    },
+    {
+      "id": "njgulou",
+      "name": "Nanjing Drum Tower Hospital",
+      "sha256": "7d388d167bcc831c1314887532cf7563e35d616e21b1e89afa1f22f115480faa",
+      "source": "https://www.njglyy.com/yygh/yygh.aspx",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.njglyy.com/ksdh/ksdh.aspx?id=1",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Rheumatology"
+      ],
+      "bookingSource": {
+        "label": "Official general hospital passport and appointment guidance",
+        "source": "https://www.njglyy.com/yygh/yygh.aspx",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The guide requires the patient’s own name, ID/passport number and correct phone number; do not enter them here. It lists 南京鼓楼医院互联网医院 mini program and hospital official WeChat accounts, telephone and on-site routes. It describes seven-day advance release at 08:00, with separate two-week arrangements for discharge/community referrals; current release rules and appointment availability need confirmation. Payment/number collection is described for the visit day using the booking proof and identity document. Cancellation deadline is stated as midnight before the visit. No passport registration, overseas phone/SMS, mini-program launch, international-clinic slot or completed appointment tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.njglyy.com/yygh/yygh.aspx",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862583106666",
+            "label": "General hospital switchboard; confirm intended clinic"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
     }
   ],
   "guides": [
@@ -2297,6 +2340,12 @@
     },
     {
       "id": "cqmu-jinshan",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "njgulou",
       "flags": [
         "no_verified_price"
       ]

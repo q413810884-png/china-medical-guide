@@ -350,3 +350,9 @@ v46：commit1ccf9361850c8729bade1971a9b94c22a68190ac，deployment appgdep_6aff69
 
 ### 一项真实来源复核回执（非fixture）
 2026-11-19T21:58:26Z开始，正常HTTPS重新下载重庆卫健委双语公告，读取中英介绍、2024-11-14发布/成文日期及第1院行，21:58:59Z完成内容比对。cqmu-jinshan/contact与有限网页声明匹配；未核实金山专线、号码权属/接通/语言实际响应。证据HTML SHA256 20cba83e2aec64cf437da8f2eb3f82befa6929a201a8b99b4c709d0ed8c7bb64，ignored .local-demo/evidence/chongqing-bilingual-contact-review.html。新回执source-review-v50-contact-completed.json保留原baseline，实际CLI summary valid=true、matches_claim1/pending163、33秒。33秒仅这次复核区间，不含前期研究及回执录入，不推算全站维护总工时。校验仍要求编辑复审，app.js哈希前后相同；未自动改日期/发布/拨号。与先前合成fixture测试分开记录。
+
+### v51上海和睦家牙科来源重读
+完整读取psh.ufh.com.cn/en/dental及上海官方主页，后者PRICING明确链接前者，不从psh域名猜浦东院区。价目页成人洁牙680–1155/儿童435，涂氟成人235/儿童225，X光200–900，参考均价/不含折扣/不是总方案声明仍在；不以页脚2014版权当发布日期。清除旧失败记录，成人原项更新并新增4独立项，出版/执行日未知、院区现价须确认。内容审计失败规则改独立fixture，DOM日期检查取当前来源日期，不强迫旧状态。完整npm test退出0（含上轮维护工具）。commit755a2d09503463121859f7991852e1257a33cfeb，deployment appgdep_6aff722b04d481918e156b43d64aeedf succeeded，env revision0。线上Chromium上海和睦家200，核对儿童435/涂氟225/X光200–900、旧失败消失、院区/执行日未知说明。无诊疗/预约/支付。
+
+### 离线复核回执随资料更新迁移
+实际旧v50已复核回执对v51校验失败：shufh main/fee0变化、fee1–4新增。新增rebaseWorksheet及CLI --rebase-review，要求旧回执内部指纹/复核时间/证据字段有效；按targetId+source+claim+SHA完全相同才复制review。原generatedAtUTC与review时间不变，新增迁移时间/父回执指纹；变化/新增pending、删除计数、输出wx拒绝覆盖，不改源资料。单元覆盖变化重置/新增/删除/篡改拒绝/未来拒绝/不变时间保留，CLI覆盖原文不动与拒绝覆盖。实际迁移v50到v51得到168项、167pending/1matches_claim，162未变目标含原pending，2reset、4added；重庆contact整项与原始回执完全相等，保留33秒，不声称新增复核。node tests/source-review-workflow.mjs通过。仅本地工具，线上v51业务不变。

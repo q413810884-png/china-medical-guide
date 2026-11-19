@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {execFileSync,spawnSync} from 'node:child_process';
-import {reviewTargets,createWorksheet,validateWorksheet} from '../scripts/source-review-workflow.mjs';
+import {reviewTargets,createWorksheet,validateWorksheet,rebaseWorksheet} from '../scripts/source-review-workflow.mjs';
 const records=[{id:'test',name:'Public fixture',source:'https://example.com/official',scope:'Fixture only',note:'No clinical claim',checked:'2026-11-19',retrievalStatus:'retrieved',contactInfo:{source:'https://example.com/contact',checked:'2026-11-19',published:null,text:'Fixture contact'},feeItems:[{source:'https://example.com/fee',checked:'2026-11-19',value:'Fixture amount',scope:'Fixture only'}]}];
 const targets=reviewTargets(records,[]),created=new Date('2026-11-20T00:00:00Z'),now=new Date('2026-11-20T01:00:00Z');
 const original=JSON.stringify(records),sheet=createWorksheet(targets,created);
@@ -12,6 +12,11 @@ for(const mutation of [
 ]){const invalid=structuredClone(done);mutation(invalid);assert.equal(validateWorksheet(invalid,targets,now).valid,false);}
 const changed=structuredClone(records);changed[0].note='Changed maintained claim';assert.equal(validateWorksheet(done,reviewTargets(changed,[]),now).valid,false);
 for(const outcome of ['change_needed','unavailable']){const copy=structuredClone(done);copy.items[0].review.outcome=outcome;if(outcome==='unavailable')copy.items[0].review.finalURL=null;assert.equal(validateWorksheet(copy,targets,now).valid,true);}
+const revised=structuredClone(records);revised[0].note='New main claim';revised[0].feeItems.push({...revised[0].feeItems[0],value:'New fee'});
+const rebased=rebaseWorksheet(done,reviewTargets(revised,[]),now);assert.equal(rebased.summary.reset,1);assert.equal(rebased.summary.added,1);assert.equal(rebased.worksheet.items[0].review.outcome,'pending');assert.equal(rebased.worksheet.generatedAtUTC,done.generatedAtUTC);assert.equal(validateWorksheet(rebased.worksheet,reviewTargets(revised,[]),now).valid,true);
+const unchanged=rebaseWorksheet(done,targets,now);assert.deepEqual(unchanged.worksheet.items[0].review,done.items[0].review);assert.equal(unchanged.summary.counts.matches_claim,1);assert.equal(unchanged.summary.totalSeconds,42);assert.equal(unchanged.worksheet.items[0].review.reviewedAtUTC,'2026-11-20T00:10:00Z');
+const removed=rebaseWorksheet(done,targets.slice(1),now);assert.equal(removed.summary.removed,1);assert.equal(removed.summary.counts.matches_claim,0);
+const tampered=structuredClone(done);tampered.items[0].claim.note='tampered';assert.throws(()=>rebaseWorksheet(tampered,targets,now));assert.throws(()=>rebaseWorksheet(done,targets,created));assert.deepEqual(done.items[0].review,unchanged.worksheet.items[0].review);
 assert.equal(JSON.stringify(records),original);
 // Exercise the real CLI against maintained public content; no external fetch or source update.
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'careatlas-review-'));
@@ -21,6 +26,7 @@ try{
  const receipt=JSON.parse(fs.readFileSync(output,'utf8'));assert(receipt.items.length>50);assert(receipt.items.every(i=>i.review.outcome==='pending'));
  const result=JSON.parse(execFileSync(process.execPath,['scripts/review-sources.mjs','--validate-review',output],{encoding:'utf8'}));assert.equal(result.valid,true);assert.equal(result.counts.pending,receipt.items.length);assert.equal(result.totalSeconds,0);
  const compact=JSON.parse(execFileSync(process.execPath,['scripts/review-sources.mjs','--validate-review',output,'--summary'],{encoding:'utf8'}));assert.deepEqual(compact.counts,result.counts);assert.equal(compact.actions.review_required,receipt.items.length);assert.equal(compact.totalSeconds,0);assert(!('results' in compact));
+ const rebasedPath=path.join(dir,'rebased.json');execFileSync(process.execPath,['scripts/review-sources.mjs','--rebase-review',output,rebasedPath]);const fromCLI=JSON.parse(fs.readFileSync(rebasedPath,'utf8'));assert.equal(fromCLI.items.length,receipt.items.length);assert(fromCLI.items.every(i=>i.review.outcome==='pending'));assert.equal(fromCLI.generatedAtUTC,receipt.generatedAtUTC);assert.notEqual(spawnSync(process.execPath,['scripts/review-sources.mjs','--rebase-review',output,rebasedPath]).status,0);assert.deepEqual(JSON.parse(fs.readFileSync(output,'utf8')),receipt);
  const grouped=JSON.parse(execFileSync(process.execPath,['scripts/review-sources.mjs','--source-groups'],{encoding:'utf8'}));const all=grouped.groups.flatMap(g=>g.targetIds);assert.equal(grouped.totalTargets,receipt.items.length);assert.equal(new Set(all).size,receipt.items.length);assert.deepEqual([...all].sort(),receipt.items.map(i=>i.targetId).sort());assert.equal(grouped.uniqueSources,grouped.groups.length);for(const g of grouped.groups)for(const id of g.targetIds)assert.equal(receipt.items.find(i=>i.targetId===id).source,g.source);
  const invalid=structuredClone(receipt);invalid.items.pop();const invalidPath=path.join(dir,'invalid.json');fs.writeFileSync(invalidPath,JSON.stringify(invalid));const rejected=spawnSync(process.execPath,['scripts/review-sources.mjs','--validate-review',invalidPath,'--summary'],{encoding:'utf8'});assert.equal(rejected.status,1);assert.equal(JSON.parse(rejected.stdout).valid,false);
  assert.notEqual(spawnSync(process.execPath,['scripts/review-sources.mjs','--worksheet',output]).status,0);assert.equal(fs.readFileSync('public/app.js','utf8'),before);

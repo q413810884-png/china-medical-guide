@@ -48,3 +48,27 @@ export function validateWorksheet(sheet,targets,now=new Date()){
  for(const id of expected.keys())if(!seen.has(id))errors.push(id+': Missing review target');
  return {valid:errors.length===0,errors,counts,totalSeconds,results,limitations:'Validation checks receipt consistency, not source truth, reviewer identity or approval. Never advances checked dates or publishes.'};
 }
+
+// Preserve evidence only for byte-equivalent maintained claims. This is not a new review.
+export function rebaseWorksheet(sheet,targets,now=new Date()){
+ if(sheet?.schemaVersion!==1||!Array.isArray(sheet.items))throw Error('Invalid worksheet schema');
+ const priorTargets=sheet.items.map(item=>({targetId:item?.targetId,source:item?.source,claim:item?.claim,expectedSHA256:recordDigest({targetId:item?.targetId,source:item?.source,claim:item?.claim})}));
+ const prior=validateWorksheet(sheet,priorTargets,now);
+ if(!prior.valid||priorTargets.some(t=>!https(t.source)))throw Error('Previous receipt is inconsistent: '+prior.errors.join('; '));
+ const worksheet=createWorksheet(targets,new Date(sheet.generatedAtUTC));
+ worksheet.rebasedAtUTC=now.toISOString();
+ worksheet.previousReceiptSHA256=recordDigest(sheet);
+ worksheet.limitations+=' Original generatedAtUTC and carried review timestamps are preserved; rebasedAtUTC records this refresh. Carried evidence is historical, not rechecked or approved.';
+ const old=new Map(sheet.items.map(item=>[item.targetId,item])),currentIds=new Set(targets.map(t=>t.targetId));
+ const summary={carried:0,reset:0,added:0,removed:sheet.items.filter(i=>!currentIds.has(i.targetId)).length};
+ for(const item of worksheet.items){
+  const previous=old.get(item.targetId);
+  if(!previous){summary.added++;continue;}
+  if(previous.source===item.source&&previous.expectedSHA256===item.expectedSHA256&&recordDigest(previous.claim)===recordDigest(item.claim)){
+   item.review=structuredClone(previous.review);summary.carried++;
+  }else summary.reset++;
+ }
+ const result=validateWorksheet(worksheet,targets,now);
+ if(!result.valid)throw Error('Rebased worksheet is inconsistent: '+result.errors.join('; '));
+ return {worksheet,summary:{...summary,counts:result.counts,totalSeconds:result.totalSeconds},limitations:'Carries unchanged claim evidence only; changed/new targets remain pending. No source fetch, date refresh, phone verification or publication.'};
+}

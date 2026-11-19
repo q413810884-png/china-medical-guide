@@ -95,3 +95,5 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 `node scripts/review-sources.mjs --source-groups` 按完全相同的来源URL列出对应targetId，可打开一次PDF后逐条核对关联声明；不合并不同查询参数，也不批量通过。v50当前164个独立项对应68个URL；这不是维护工时估算。
 
 `node scripts/review-sources.mjs --validate-review <receipt.json> --summary` 只输出一致性、错误、各状态数量、已记工时及下一动作汇总，保留非零失败退出码。省略--summary可查看逐项结果。新建回执所有项pending表示本次回执尚未填写，不抹除代码中已有来源核查历史。工具不联网，不更新来源日期或发布。
+
+资料更新后可运行 `node scripts/review-sources.mjs --rebase-review <old-receipt.json> <new-file.json>`。旧回执先检查自身声明指纹和复核字段；只有targetId、exact source、claim和指纹均未变时保留原review，变化/新增项为pending，删除项记入汇总。新文件拒绝覆盖，原回执不动。generatedAtUTC保留原复核周期起点，rebasedAtUTC为迁移时间，previousReceiptSHA256追溯上一回执；迁移不是新复核/审批/日期刷新。只核对回执一致性，不能证明审核者身份或来源真实。
