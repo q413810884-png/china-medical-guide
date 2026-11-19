@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:29:54.177Z",
+  "generatedAtUTC": "2026-11-19T20:34:55.322Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1348,6 +1348,64 @@
         "checked": "2026-11-19",
         "text": "The department describes international payment and insurance direct billing, without establishing eligibility for a specific policy or service. Confirm insurer, authorization, exclusions, patient cost-sharing and deposits. No particular overseas card, coverage or insured/self-pay price difference verified."
       }
+    },
+    {
+      "id": "tjmuch",
+      "name": "Tianjin Medical University Cancer Institute and Hospital",
+      "sha256": "da57b2dbd111a44f3e31e3650b0f8c7e198c917ba2cae4e329cabfce451a143a",
+      "source": "https://www.tjmuch.com/gjylb/index.shtml",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.tjmuch.com/system/2026/07/30/030323790.shtml",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Oncology"
+      ],
+      "bookingSource": {
+        "source": "https://www.tjmuch.com/system/2026/07/30/030323789.shtml",
+        "label": "Official international-department appointment contacts",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Contact the department to confirm clinic, clinician, date, campus and passport/guardian requirements. A phone number or email is not a confirmed appointment. No live slot, app launch or completed booking tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.tjmuch.com/system/2026/07/30/030323789.shtml",
+        "reviewedUTC": "2026-11-19",
+        "published": "2026-07-30",
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862223359010",
+            "label": "International outpatient inquiries"
+          },
+          {
+            "type": "phone",
+            "value": "+862223340123",
+            "label": "Outpatient extension 6699 / inpatient nurse station extension 3240"
+          },
+          {
+            "type": "email",
+            "value": "ims@tjmuch.com",
+            "label": "International medical department email"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": {
+        "source": "https://www.tjmuch.com/system/2026/07/30/030323754.shtml",
+        "published": "2026-07-30",
+        "checked": "2026-11-19",
+        "text": "The department describes self-pay settlement and outpatient/inpatient direct billing for contracted commercial insurers. Published payment methods include RMB cash, bank/credit cards, designated WeChat/Alipay channels and overseas-card payment by mobile POS. This does not verify acceptance of every foreign card, transaction limits or fees. Confirm policy-specific authorization, cost-sharing, deposits and refunds; no transaction or insurer contact made."
+      }
     }
   ],
   "guides": [
@@ -1620,6 +1678,12 @@
     },
     {
       "id": "whtongji",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "tjmuch",
       "flags": [
         "no_verified_price"
       ]

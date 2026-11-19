@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';import handler from '../dist/server/index.js';import {renderInfoPage} from '../worker/pages.mjs';
 const origin='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
-const home=await handler.fetch(new Request(origin+'/'),{}),html=await home.text();assert.match(home.headers.get('Content-Security-Policy'),/object-src 'none'/);assert.equal(home.headers.get('X-Robots-Tag'),'index, follow');assert.match(html,/Skip to main content/);assert.match(html,/aria-labelledby="dialogTitle"/);const links=[...html.matchAll(/href="(\/hospitals\/[^\"]+)"/g)];assert.equal(links.length,24);
+const home=await handler.fetch(new Request(origin+'/'),{}),html=await home.text();assert.match(home.headers.get('Content-Security-Policy'),/object-src 'none'/);assert.equal(home.headers.get('X-Robots-Tag'),'index, follow');assert.match(html,/Skip to main content/);assert.match(html,/aria-labelledby="dialogTitle"/);const links=[...html.matchAll(/href="(\/hospitals\/[^\"]+)"/g)];assert.equal(links.length,25);
 for(const [,link] of links){const r=await handler.fetch(new Request(origin+link),{}),body=await r.text();assert.equal(r.status,200);assert.match(body,/<h1>/);assert.match(body,/<link rel="canonical"/);assert.match(body,/index,follow/);assert.match(body,/Reviewed 2026-11-/);assert.match(body,/not a price effective date/);}
 const bad=await handler.fetch(new Request(origin+'/hospitals/nonexistent'),{});assert.equal(bad.status,404);const robots=await handler.fetch(new Request(origin+'/robots.txt'),{});assert.match(await robots.text(),/Disallow: \//);
 const fake={id:'dated',name:'Test',city:'City',service:'Service',validOn:'2026-11-17',price:'CNY 900',checked:'2026-11-15',note:'Example',scope:'Single visit',source:'https://example.com',sourceName:'Official example'};assert.match(renderInfoPage(fake,new Date('2026-11-17T16:00:00Z')),/Historical example/);assert.doesNotMatch(renderInfoPage(fake,new Date('2026-11-17T15:00:00Z')),/Historical example/);assert.match(renderInfoPage(fake,new Date('2026-11-23T01:00:00Z')),/Review overdue/);
-console.log('PASS: 24 server-rendered source pages, canonical and unique headings, source dates, public indexing headers, robots API exclusion, CSP, missing record 404, dated-price/freshness boundaries.');
+console.log('PASS: 25 server-rendered source pages, canonical and unique headings, source dates, public indexing headers, robots API exclusion, CSP, missing record 404, dated-price/freshness boundaries.');
 
 const pkuih=await (await handler.fetch(new Request(origin+'/hospitals/pkuih'),{})).text();assert.match(pkuih,/Appointment Confirmation Letter/);assert.match(pkuih,/not other Peking University hospitals/);assert.match(pkuih,/never to this preview/);
 const guide=await (await handler.fetch(new Request(origin+'/methodology.html'),{})).text();
@@ -13,8 +13,8 @@ assert.match(guide,/20260805\/d57788398d424f318a5d18610ee035db.html/);
 for(const [,link] of links){const body=await (await handler.fetch(new Request(origin+link),{})).text();assert.equal(body.includes('methodology.html#shanghai-appointments'),body.includes('Shanghai</span>'));}
 assert(html.includes('methodology.html#shanghai-appointments'));
 console.log('PASS: Shanghai guide official citation/date, SMS/language/eligibility caveats and Shanghai-only detail links.');
-const manifestResponse=await handler.fetch(new Request(origin+'/source-manifest.json'),{});assert.equal(manifestResponse.status,200);assert.equal(manifestResponse.headers.get('X-Robots-Tag'),'noindex, nofollow');const manifest=await manifestResponse.json();assert.equal(manifest.records.length,24);assert.deepEqual(manifest.errors,[]);assert(manifest.records.every(r=>/^[a-f0-9]{64}$/.test(r.sha256)));assert(guide.includes('/source-manifest.json'));assert(manifest.records.find(r=>r.id==='qhtk').secondarySource.includes('/176587/'));
-console.log('PASS: private source-manifest route, 24 fingerprints and source-review queue.');
+const manifestResponse=await handler.fetch(new Request(origin+'/source-manifest.json'),{});assert.equal(manifestResponse.status,200);assert.equal(manifestResponse.headers.get('X-Robots-Tag'),'noindex, nofollow');const manifest=await manifestResponse.json();assert.equal(manifest.records.length,25);assert.deepEqual(manifest.errors,[]);assert(manifest.records.every(r=>/^[a-f0-9]{64}$/.test(r.sha256)));assert(guide.includes('/source-manifest.json'));assert(manifest.records.find(r=>r.id==='qhtk').secondarySource.includes('/176587/'));
+console.log('PASS: private source-manifest route, 25 fingerprints and source-review queue.');
 
 assert.match(html, /methodology.html#visa-confirmation/);
 assert.match(guide, /id="visa-confirmation"/);
@@ -105,3 +105,5 @@ const tongjiPage=await (await handler.fetch(new Request(origin+'/hospitals/whton
 
 assert.match(await (await handler.fetch(new Request(origin+'/hospitals/pkuih'),{})).text(),/href="tel:\+861069006999"/);
 assert.match(tongjiPage,/href="mailto:ims@tjh.tjmu.edu.cn"/);assert.doesNotMatch(tongjiPage,/href="tel:.*83662640/);
+
+const tianjinPage=await (await handler.fetch(new Request(origin+'/hospitals/tjmuch'),{})).text();for(const phrase of ['18 August 2025','Building D','Building C','extension 6699','extension 3240','overseas-card payment by mobile POS','does not verify acceptance of every foreign card','No verified price available'])assert(tianjinPage.includes(phrase),phrase);assert.match(tianjinPage,/href="tel:\+862223359010"/);
