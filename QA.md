@@ -338,3 +338,6 @@ v46：commit1ccf9361850c8729bade1971a9b94c22a68190ac，deployment appgdep_6aff69
 
 ### v48线上32URL抓取与索引配置验证
 真实Chromium从线上sitemap.xml解析32个同源URL，逐个实际fetch：32均200、title非空且唯一、恰好1个h1、canonical精确等于本站origin+各自path、无noindex。包含26院及首页/方法/行程/预算/资料/海南。原始结构化结果保存在ignored .local-demo/evidence/public-crawl-v48.json；未使用平台bypass token。robots200，含本站sitemap及Disallow /api/；demo/access/manifest实际200但noindex，且不在地图。该检查是当前浏览器的HTTP/HTML事实，不模拟Google抓取、不证明Google收录、排名、海外网络或真实账号业务。未申请索引/改权限/创建订单。
+
+### v49嘉会前后衔接指南
+重读医院international service/36完整页，新增独立bookingInfo：院方公布赴华前二诊、估计、语言、资料、交通住宿及随访，要求确认具体服务/费用/跨境资格/取消及本地医生衔接；未执行临床或行政服务。未据新闻个案推导全国国籍排名/疗效。npm test退出0。commit9ba4dbdf6c0f508c8b32b7eddc229a655094f4a7，deployment appgdep_6aff6e8714ac8191bef7efed8b4d433d succeeded，env revision0。线上Chromium嘉会200，核对prearrival/返国随访问题/费用/未执行说明。旧2024费用日期未刷新。

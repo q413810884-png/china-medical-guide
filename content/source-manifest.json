@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T21:47:02.199Z",
+  "generatedAtUTC": "2026-11-19T21:50:17.817Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1874,6 +1874,47 @@
         "no_verified_price"
       ],
       "insuranceSource": null
+    },
+    {
+      "id": "cqmu-jinshan",
+      "name": "First Affiliated Hospital of Chongqing Medical University — Jinshan Campus",
+      "sha256": "00f61b34554305792f0ea2f6665d570da1938e83ba1b8b3a152a254186515be0",
+      "source": "https://www.fahcqmu.cn/js/yygk/ksjj1/nkxt1/gjylb.htm",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://wsjkw.cq.gov.cn/zwgk_242/zxgk/202411/t20241114_13796451_wap.html",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "source": "https://www.fahcqmu.cn/js/hzfw/yygh.htm",
+        "label": "Official Jinshan Campus appointment guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The campus guide lists 重医一院 WeChat/mini program, 医事通, 重庆12320, self-service machines and domestic telephone appointment channels. These are general campus routes, not a verified foreign-passport or international-department pathway. It generally excludes patients under 14 unless the relevant department confirms an exception. Confirm identity documents, child age/guardian requirements, service type, clinician and current appointment rules with the hospital. Do not assume same-day care or international slots. No phone booking, mini-program launch, registration, queue or completed appointment tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://wsjkw.cq.gov.cn/zwgk_242/zxgk/202411/t20241114_13796451_wap.html",
+        "reviewedUTC": "2026-11-19",
+        "published": "2024-11-14",
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8618623389261",
+            "label": "Government-listed bilingual consultation; confirm Jinshan routing"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
     }
   ],
   "guides": [
@@ -2215,6 +2256,12 @@
       "id": "xiangya",
       "flags": [
         "secondary_source_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "cqmu-jinshan",
+      "flags": [
         "no_verified_price"
       ]
     },
