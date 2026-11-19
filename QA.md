@@ -291,3 +291,15 @@ v39已发布：commit 8bc473828e760fbad13575d0b8a13117a0736ef4，deployment appg
 
 ### v40：儿童与妇幼联系缺口
 正常HTTPS完整读取复旦儿科海外预约指南，补首诊/复诊/罕见疑难会诊三邮箱；广州妇儿仅录官方分诊页总机，明确非国际预约专线。国际门诊链接返回不合当前日期的八月标签及暂无医生数据，记录为不可据此推定号源。npm test退出0，更新原失效来源断言为邮箱渲染验证。源码d2b93d0b66c5ad1dea680ec8cd7e313c594da5a7；deployment appgdep_6aff63dc6ad08191b34a71a26d74210a succeeded，env revision0。无电话/邮件发送或预约提交。
+
+### v41：深圳三院官方联系与到院起点
+正常SSL curl读取国际部启用报道及患者联系页，独立记录总机/院址/地铁换乘指引；总机非已确认国际预约专线，未混用投诉时段/传真。挂号页curl成功但空正文，不证明预约可用。npm test退出0。commit d384a710285c0a191a05beeb5d130974af7ab93a；deployment appgdep_6aff646ec6d881918ef3a19d9fe2d60d succeeded，env revision0。未外拨/出行/预约。
+
+### v41托管身份与持久化前置核查
+真实受控Chromium同源GET /api/demo/orders和/api/access/information分别401，响应no-store，未创建任何订单。/signin-with-chatgpt?return_to=%2Fdemo.html导航到auth.openai.com/log-in，说明登录入口可达但该浏览器尚未登录。托管D1写读/跨账号隔离/交付下载仍NOT_RUN；本地SQLite不可替代。已向用户请求仅在该窗口登录，不索取聊天凭据。当前源码实计25院7城25独立contactInfo、18bookingInfo、7院28feeItems。
+
+### 默认回归漏项修正
+发现npm test此前未调用已有test:access中的payment-match、access-migration、access-events及access-ui四项。package.json改为复用npm run test:access后再执行其余套件，避免平行测试列表漂移。最新npm test退出0，读取日志确认金额/身份匹配、旧Schema迁移保留与回滚、磁盘事件重开/重复/跨owner/争议不复活、UI失败恢复均执行。证据仍限本地fixture/SQLite/DOM，非Dodo验签、托管迁移或真实收退款。仅测试入口与验收文档变更，无支付启用、线上迁移或外部调用。
+
+### 南京鼓楼覆盖核查与首页旧文案
+官网https://www.njglyy.com/index.aspx经正常HTTPS完整读取，链接国际部开诊公告https://mp.weixin.qq.com/s/AnvxqVTSED1fDU1lpZnkyQ；公告返回环境异常/去验证，非正文。官网科室目录https://www.njglyy.com/ksdh/ksdh.aspx返回HTTP500。未录入清单中68182820及九科室等未核实细节、未新增医院记录。待官方正文可读后核查，不以第三方目录替代。首页装饰图旧Four cities文案与实际七城冲突，改为不依赖城市数量的Official sources，避免下次扩城再次过时。

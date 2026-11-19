@@ -2,7 +2,7 @@
 
 本地付款匹配增量：worker/payment-match.mjs 接受内部标准化、已核验付款记录，校验订单/账号/商品/金额/币种/环境，不包含Dodo API或回调入口。已退款、退款处理中、争议撤权分别保留不同状态；测试证明乱序旧付款不能恢复访问。`npm run test:access` 包含该模块。SQL定义新增access_revoked供新建隔离库测试，已有本地/托管数据库尚未迁移，不能假设CREATE IF NOT EXISTS会升级旧表约束。上线前须制定保留数据的迁移并验证；未连接真实支付。
 
-核实日期：2026-11-16。状态：PARTIAL；未接入真实收款，未发布。
+核实日期：2026-11-20（北京时间）。状态：PARTIAL；网站v41已发布，真实支付未接入，收费未启用。
 
 2026-11-20 再核官方 Merchant Acceptance Policy：仍将人工数字服务、医疗及专业服务、签证办理服务列入不支持类别；数字出版物及固定数字产品可能进入个案审查。不能从 DUO 已有账户推定本站获批。本文下方询问草稿可用于新业务准入确认，尚未发送。当前七天权限模块、可选资料出口校验及本地 SQLite/浏览器合成付款退款路径已实现；线上收费和平台沙箱仍未接通。旧文中的“尚未实现权限”描述属于此前状态。
 
@@ -11,7 +11,7 @@
 - 用户确认：一次购买可查询网站全部信息，一周时间；不再按此前 24 小时假设开发。
 - 用户确认主体：中国大陆个人。最终价格未定，USD 3 仅为此前测试提议，不是获批售价。
 - 医院及科室的官方联系电话属于待补齐的信息范围。未公布的科室直线不得用总机冒充；分别记录号码用途、科室/院区、官方来源、核实日期和待核实状态。
-- 建议实现口径：支付经服务端核验成功起连续 168 小时，不自动续费；重复通知不能延期，退款后撤销权限。此口径尚未实现，也不改变现有 30 天测试报告机制。
+- 建议实现口径：支付经服务端核验成功起连续 168 小时，不自动续费；重复通知不能延期，退款后撤销权限。七天权限已在本地实现并通过合成事件/SQLite测试；未证明托管支付授予权限。它与旧30天测试报告机制是不同路径。
 
 ## DUO 可复用的事实与边界
 
@@ -29,7 +29,7 @@ PAYMENTS.md 的早期“没有密钥/回调”记录已被交接文档后续记�
 
 1. [商户国家名单](https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories)：列出 China，个人以本人政府身份证明核验；支持地区不等于具体账户、商品及提现方式获批。
 2. [商户业务政策](https://docs.dodopayments.com/miscellaneous/merchant-acceptance)：医疗及其他专业服务、以人工劳动为主的数字服务被列入不支持范围；数字指南/出版物等也可能需要审查。政策还关注简单包装免费内容的价值。本项目可以申请解释“来源可追溯的数字信息查询”是否合适，但不能自行认定豁免。人工医院对接不能未经确认并入商品，不能通过改名掩盖真实交付。
-3. [公开费率](https://dodopayments.com/pricing)：美国境内卡/钱包为 4% + USD 0.40；美国以外卡/APM 加 1.5%；退款处理 USD 1、争议 USD 30。一次性购买不是自动续费订阅。按国际卡计算，USD 3 的处理费约 USD 0.565、USD 5 约 USD 0.675，均未含税务、换汇、退款、争议及维护成本，实际以账户报价为准。页面 payout 表写普通结算免费，但 FAQ 写低于 USD 1000 收 USD 5；存在表述差异，结算费和大陆个人实际收款渠道需另行确认。
+3. [公开费率](https://dodopayments.com/pricing)：美国境内卡/钱包为 4% + USD 0.40；美国以外卡/APM 加 1.5%；退款处理 USD 1、争议 USD 30。一次性购买不是自动续费订阅。按国际卡计算，USD 3 的处理费约 USD 0.565、USD 5 约 USD 0.675，均未含税务、换汇、退款、争议及维护成本，实际以账户报价为准。2026-11-20重新读取当前页：普通结算列为免费；非美国商户USD SWIFT结算列为USD 25。此前“低于USD 1000收USD 5”的FAQ表述本次未见，撤出当前费用结论，仅保留此历史更正。具体账户可用结算路径、银行/中间行费、换汇、最低额及准备金仍需平台确认。
 
 ## 待批准发送的准入询问信息（仅本地草稿，未发送）
 
@@ -41,7 +41,14 @@ The proposed product is a one-time purchase of seven days of access to a searcha
 
 The access product does not provide diagnosis, treatment advice, guaranteed appointments, or collection/forwarding of hospital fees. A broader project idea includes human administrative liaison; that service is not included in this proposed access product and would require separate eligibility confirmation before sale.
 
-Given your medical/professional-services and manual-services restrictions, is this specific digital information-access product eligible? Can it be reviewed under my existing account with a separate website/product? What evidence and policies are required? What payout routes, minimums, fees and reserves apply to a mainland China individual, and what are the current refund charges? Please confirm rather than relying on the prior video's product classification.
+Given your medical/professional-services and manual-services restrictions, is this specific digital information-access product eligible? Can it be reviewed under my existing account with a separate website/product? What evidence and policies are required? For a mainland China individual, which payout currencies and routes are available? Please clarify the published free regular payout versus USD 25 non-US USD SWIFT payout, minimum payout, intermediary/bank and FX charges, reserves, refund processing charges and whether original transaction fees are returned. Please confirm rather than relying on the prior video's product classification.
+
+## 本次规则核对与待确认边界
+
+- 商户国家资格以核验身份证明签发国判定；China列入名单不等于本站、具体账户或人民币提现获批。不得要求用户在聊天提供证件。
+- 官方政策最后修改标2026-05-20。本次仍列人工数字服务、医疗/专业服务、签证代办及预订限制；数字出版物和标准化产品可进入个案审核，但本站七天查询并无自动豁免。目录中的免费签证信息不等于代办服务，仍须如实披露整站内容与实际交付。
+- 当前公开卡费计算仍为美国卡4%+USD0.40、非美国加1.5%；USD3/5例仅测试经济性，不是定价决议。退款USD1、争议USD30可超过低价订单收入；未计内容维护、支持、税费和支付失败成本，不能据手续费余额宣称盈利。
+- 本地准入询问草稿已补具体结算/退款问题，尚未获外发授权，也未发送。无需为继续本地工程提供密钥。
 
 ## 开通前验证关卡
 

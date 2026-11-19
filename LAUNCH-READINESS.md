@@ -1,12 +1,12 @@
 # Launch readiness — partial, updated 2026-11-20
 
-## 当前状态（v38，优先于以下历史记录）
+## 当前状态（v41，优先于以下历史记录）
 
-- 原Sites项目保持公开免费预览，最新v38已部署；未启用真实支付、付费门禁或医院外联。当前源码及证据以QA.md对应版本为准。
-- 当前代码实计25院、7城市、20院独立联系记录、17院预约指引（含读取未解决项）、7院28条费用证据、14条行政指南来源。这些是资料覆盖数，不是确认接诊/电话接通/当前有效报价数。
+- 原Sites项目保持公开免费预览，最新v41已部署；未启用真实支付、付费门禁或医院外联。当前源码及证据以QA.md对应版本为准。
+- 当前代码实计25院、7城市、25院独立联系记录、18院预约指引（含读取未解决项）、7院28条费用证据、14条行政指南来源。这些是资料覆盖数，不是确认接诊/电话接通/当前有效报价数。
 - 已有城市/专科/中文搜索、收藏证据对比与下载、未发送请求草稿、官方联系跳转、七天权限本地路径、报价输入预算、57国/65口岸过境清单及61国海南名单。名单匹配不构成入境许可；预算是输入算术，不是治疗估价。
 - 完整回归最近通过；部分关键路径有本地/线上真实Chromium证据，分别记录，不能合并称真实商业闭环。真实账号托管订单写读、支付商沙箱、真实收费/退款/送达仍未证明。
-- Google技术可索引与地图配置已验证；实际收录/关键词搜索可见仍NOT_PROVEN。最后受控Search Console浏览器无可用登录会话；没有新的提交成功证据。
+- Google技术可索引与地图配置已验证；实际收录/关键词搜索可见仍NOT_PROVEN。受控Search Console浏览器无可用登录会话；没有新的提交成功证据。2026-11-20本轮线上/api/demo/orders与/api/access/information均401、no-store；未创建订单，不能据此证明D1是否工作。官方登录入口正常跳转auth.openai.com/log-in，等待用户在该受控窗口登录。
 - Dodo本业务准入/大陆个人结算、对外咨询授权及价格/退款/运营责任仍待落实。不得借用DUO视频商品替代本业务准入，不得自动联系外部。
 - 35项原需求仍未全部覆盖：其他目标城市/新增国际部、完整临床科室/价格、乐城、JoyDoctor App逐项实测、实时号源/小程序唤起、跨境随访与完整运营仍有缺口。当前整体PARTIAL，不能交付为“已收费并完整打通”。
 
@@ -26,7 +26,7 @@
 
 最近实际验证：本次修改前 npm test 八套检查退出 0；该结果仅覆盖现有原型，不覆盖上述未实现能力。修改后结果记录于 QA.md。本次只修正本地商品说明及更新现有验收文档，不修改支付状态机、认证或数据库。上线与真实收费仍不可验收。
 
-## Implemented and independently executable
+## 历史能力快照（以下旧数量和索引配置不代表当前版本）
 - Twenty-one hospital pages with official-source references, search/filter directory, local shortlist/worksheet, unsent liaison draft.
 - Server-rendered hospital detail pages and direct link index, unique title/description/canonical; noindex/nofollow and robots disallow remain in the application.
 - Source policy and prototype privacy disclosures; price/deposit/date distinctions; historical price and overdue review labels.
