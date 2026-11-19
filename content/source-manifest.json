@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-19T20:12:47.684Z",
+  "generatedAtUTC": "2026-11-19T20:17:17.808Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1099,6 +1099,99 @@
         "no_verified_price"
       ],
       "insuranceSource": null
+    },
+    {
+      "id": "jiahui",
+      "name": "Shanghai Jiahui International Hospital",
+      "sha256": "46973e2f48ae0c10bfb11fc43c9ea4619fb716829cd76976aa08eaf4ac5097ab",
+      "source": "https://www.jiahui.com/en/service/36",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.jiahui.com/en/locations/JIH",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Oncology",
+        "Orthopedics"
+      ],
+      "bookingSource": {
+        "source": "https://www.jiahui.com/en/service/36",
+        "label": "Official international patient inquiry and estimate guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Request appointment and itemized estimate through the international office. Confirm campus, passport/guardian documents and written acceptance. No form submitted, app tested or slot reserved."
+      },
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Historical 2024 outpatient physician consultation",
+          "value": "CNY 500–1,500 / visit",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. General/specialist physician visit; no named-doctor or chief-physician tier verified.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        },
+        {
+          "kind": "procedure",
+          "label": "Historical 2024 cervical-spine CT without contrast",
+          "value": "CNY 1,800 / scan",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. Cervical spine without contrast only; not all CT examinations.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        },
+        {
+          "kind": "procedure",
+          "label": "Historical 2024 brain-stem MRI without contrast",
+          "value": "CNY 3,000 / scan",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. The English row says brain stem while the Chinese row says 颅脑; confirm the intended body region and protocol. Not a general MRI quote.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        },
+        {
+          "kind": "procedure",
+          "label": "Historical 2024 acupuncture base charge",
+          "value": "CNY 700 / visit",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. Base item only; no treatment suitability, course length or full-session inclusion verified.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Historical 2024 standard-ward daily service charge",
+          "value": "CNY 4,000 / day",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. Standard-ward daily service charge; inclusions are not itemized, so do not equate to bed-only cost or a complete inpatient bill.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        }
+      ],
+      "contactSource": {
+        "url": "https://www.jiahui.com/en/service/36",
+        "reviewedUTC": "2026-11-19",
+        "published": null
+      },
+      "flags": [
+        "no_total_quote"
+      ],
+      "insuranceSource": {
+        "source": "https://jiahui.com/en/insurance",
+        "published": null,
+        "checked": "2026-11-19",
+        "text": "The hospital publishes direct-billing partner information. A listed insurer does not establish coverage for a particular policy, service or campus. Confirm authorization, exclusions and patient cost-sharing with hospital and insurer. Social-insurance statements do not establish eligibility for an overseas visitor. No insurer contacted; no insured/self-pay price difference verified."
+      }
     }
   ],
   "guides": [
@@ -1361,6 +1454,12 @@
       "id": "westchina",
       "flags": [
         "no_verified_price"
+      ]
+    },
+    {
+      "id": "jiahui",
+      "flags": [
+        "no_total_quote"
       ]
     },
     {

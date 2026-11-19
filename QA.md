@@ -240,3 +240,5 @@ NIA官方政策链接的194194.png已逐行视觉读取，录入65口岸/24地�
 ### 深圳儿童医院真实网页复核与回执应用（2026-11-20）
 通过正常HTTPS取得深圳市政府post_9384153完整页，解析并读取总机/预约段。保留原文.local-demo/szch-government-2026-11-20.html，SHA256 7c83b10cdcaac8032df5a69e99c3b2d3c277541f7d8ba10bb522164fea1a5bf1。官网szkid.com.cn证书验证失败，未绕过，不发布其内容。
 真实szch/main回执为change_needed，计时18秒为该声明的重读记录，不包括此前检索/下载或完整运营成本；其余95项未审。修改前校验valid；人工修改主记录与预约指引、加入contactInfo后旧回执校验拒绝3个变化/新增目标。这是网页证据更新，不是电话、预约、外籍资格或收费核实。npm test整体通过，未解决来源测试仍由hku/chfu覆盖。
+
+v30发布：源码9fc7b28168e9f3216cd05dba7d466da02342b00e，部署appgdep_6aff588750048191bfe28e01230b1c97 succeeded，env revision0。线上真实Chromium打开/hospitals/szch后检查总机、非国际专线限制、已发布预约路径与未核实费用；快照page-2026-11-19T20-14-22-180Z.yml。本地复核工具源码随版本保存，证据回执/原文留在忽略目录，不作为公共下载发布。
