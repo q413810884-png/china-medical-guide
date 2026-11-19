@@ -48,7 +48,7 @@
     "id": "transit-country-list",
     "name": "NIA: 240-hour transit policy and 57-country list",
     "source": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
-    "scope": "Country-list lookup only. Ordinary passport, onward ticket, designated ports, areas, purpose and individual admission require separate confirmation.",
+    "scope": "Country and 65-port table lookup only, with row-specific permitted areas. Ordinary passport, onward ticket, purpose, all destinations, exit port and individual admission require separate confirmation.",
     "checked": "2026-11-19",
     "publishedDate": "2026-08-20",
     "pendingConfirmation": true

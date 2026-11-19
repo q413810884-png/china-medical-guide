@@ -202,3 +202,8 @@ v18线上普通Chromium fetch：/、/preparation.html、/hainan.html、两个txt
 
 ### v24：华西官方图片预约流程
 四张官方图片已逐张视觉读取，补入华医通邮箱/护照建卡、登记号及国际中心预约电话，保留与支持FAQ的差异及未实测范围。npm test退出0；源码fdb68a82cbf90376c94b22a884044b5b0adde76e；部署appgdep_6aff52cdc0788191902316111a5e7646 succeeded，env revision0。图片仅在/tmp/careatlas-wch-evidence用于本地核查，不转载图、不安装App、不上传身份数据。
+
+
+### v25：240小时过境名单查询
+NIA 2026-08-20政策全文读取，57国名单本地匹配并区分护照/往返或第三地路线，强调目的、口岸、区域和入境批准未确定。六条指南纳入来源manifest，独立核查日期2026-11-19 UTC，复核周期七日。npm test退出0；新增名单唯一性、扩容国家、未列国、证件和路线边界断言。
+源码e173e6d1ed00b3d265a0517c1b1c02c166f1989a；部署appgdep_6aff5379fac48191b77c8d347dc006d9 succeeded，env revision0。线上Chromium实际选择United States并提交默认return路线：结果同时显示名单匹配与第三地条件不满足，不输出入境许可。快照page-2026-11-19T19-53-02-433Z.yml。未发送/保存选项或申请签证，未建立完整口岸查询库。

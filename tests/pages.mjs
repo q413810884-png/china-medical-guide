@@ -85,3 +85,9 @@ assert.match(transit.check('Canada','ordinary','unknown'),/actual onward route f
 assert.match(transit.check('','ordinary','onward'),/Choose a passport/);
 assert.match(transit.check('Canada','ordinary','onward'),/Medical care and companion eligibility are not established/);
 console.log('PASS: sourced transit-country lookup boundaries; no immigration approval or external submission.');
+
+const portData=runJourney(journeySource.slice(0,journeySource.indexOf('const transitCountrySelect'))+';({ports:transitPorts,check:transitPortResult})');
+assert.equal(portData.ports.length,65);assert.equal(new Set(portData.ports.map(p=>p.region)).size,24);assert.equal(new Set(portData.ports.map(p=>p.id)).size,65);
+assert.match(portData.check('62'),/Chengdu Tianfu/);assert.match(portData.check('62'),/11 cities/);assert.match(portData.check('62'),/not permission to visit anywhere/);
+assert.match(portData.check('54'),/Taiyuan City and Datong City/);assert.doesNotMatch(portData.check('54'),/area for this row: Shanxi Province/);
+assert.match(portData.check('48'),/West Kowloon/);assert.match(portData.check('65'),/Mohan Railway/);assert.match(portData.check('other'),/not matched/);
