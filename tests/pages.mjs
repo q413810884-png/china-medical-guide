@@ -129,3 +129,12 @@ for(const [,url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)){
  assert(title&&!titles.has(title),url+' distinct title');titles.add(title);
 }
 console.log('PASS: every sitemap page returns 200 with one self-canonical, description, h1 and distinct title. Local Worker only, not search-engine indexing.');
+
+for(const [,link] of links){
+ const body=await (await handler.fetch(new Request(origin+link),{})).text();
+ assert(body.indexOf('id="practical-info"')<body.indexOf('id="booking"'),link+' practical information first');
+ for(const term of ['id="foreign-prep"','id="fee-evidence"','overseas phone and SMS','foreign passport','not a claim that every document is required','No phone or email contact tested','Campus, hours and contact notes'])assert(body.includes(term),link+' '+term);
+ const practical=body.slice(body.indexOf('id="practical-info"'),body.indexOf('<h2>Service categories and external ranking inquiry'));
+ assert.match(practical,/(tel:|mailto:)/,link+' actionable contact');
+}
+console.log('PASS: every hospital has contact-first practical information, official booking/fee anchors and a clearly unconfirmed foreign-patient question list. Local rendering, not hospital confirmation.');

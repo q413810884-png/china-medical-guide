@@ -437,3 +437,9 @@ commit4aef308a9275a611b3995d28e295c7729d4a11a3，saved appgprj_6afa3f1f58648191b
 
 ### v62上线去名次与对比外链补充
 原项目commit908aaf858c70e8363aca4262988565274f3b316f，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_eea2b4f5f3c48191a767950e1892ee37，deployment appgdep_6aff8d0443f481919ebcf835090c2b60 succeeded/env0/public保持。当前浏览器只剩空标签，未恢复旧认证；正常导航原站后逐一读取app.js、source-manifest和sitemap36页共38响应，全部200，无reputation#、specialty reputation、news2023-1、rank字段，证据.local-demo/evidence/ranking-link-v62.json。9个独立服务分类存在。发现对比区标题仍写历史背景且外链仅文本，补成当前服务类别/外链标题及可点击官方地址；npm test再次退出0（/tmp/careatlas-ranking-link-comparison-tests.log），待后续部署和实际下载验证。
+
+### v63最终部署及真实外链/文件验证
+commit452a857d430d3eac2eeb207b73a5dd85f2ff6afc，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_55557e6851148191a762b5c6c4d45dcf，deployment appgdep_6aff8f61a214819197818ed5f9424f9e succeeded，env0/public保持。首次包装凭证过期失败，HEAD未变，更新同项目短期凭证后完成，未泄露或文件保存凭证。最终线上普通Chromium再扫描app.js、manifest及sitemap36页共38响应，全部200无旧名次/榜单专属URL/数值rank字段，证据.local-demo/evidence/ranking-link-v63.json。实际打开原有2院收藏对比，2条可点击官方查询链接，无名次；点击下载实际得到.playwright-cli/china-medical-research-worksheet-2.txt，读取确认官方首页外链、复旦儿科/眼耳鼻喉两个医院名称及其官方邮箱保留，无排名数据。400px文档385、dialog client/scroll均330，无横溢出。本地旧快照新报告省略名次通过回归；真实登录账号交付未测试，不写改生产快照。此项用户决定已完成，登录业务/支付准入/Google实际收录仍未证明。
+
+### 轻量信息沟通方向：实际覆盖及信息前置（待部署）
+用户明确以门诊/科室/预约/外国人材料/联系的轻量沟通为重点。本次源码实计30院12城，30附来源联系且有可点电话/邮箱，22 bookingInfo全部retrieved；8院无独立bookingInfo并不等于没有医院预约。9院58费用、9类独立服务类别；官方阅读不等于电话、外籍注册或现价验证。仅阅读大厂公开一手说明：JD开发者JoyDoctor商店 https://apps.apple.com/ae/app/joydoctor/id6798319788 ，蚂蚁 https://www.antgroup.com/en/news-media/press-releases/1751436000000 ，腾讯健康 https://healthcare.tencent.com/production/14 。借鉴入口/资料组织/下一步属于产品取舍，未安装登录完整实测竞品，未接其API或复制医疗AI/上传流程。医院页新增practical-info前置独立联系（号码用途/来源/原核对日）、预约/费用锚点，院区时段说明与外籍护照/儿童监护/手机SMS/语言材料问题可展开，明确只是确认问题而非统一材料要求。目录卡片直达该区。仅显示原有信息，不变医院记录、核实日期/访问权限/收款/外联。npm test退出0（/tmp/careatlas-lightweight-final-tests.log），30院渲染、来源/未知项/外籍问题语义、既有排名移除/价格/本地订单回归通过。

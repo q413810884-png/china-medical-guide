@@ -14,3 +14,5 @@
 .budget-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:24px 0}.budget-fields label,#budgetForm>label{display:block}#budgetForm input,#budgetForm select{display:block;max-width:100%;width:100%;padding:10px}#budgetResult{white-space:pre-line;overflow-wrap:anywhere}
 
 .card .fee-evidence{font-size:.875rem;line-height:1.5;margin:.5rem 0 0}
+
+.visit-start{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:10px;background:#fff}.visit-start h2{margin-top:0}.visit-start details{margin-top:18px}.visit-start summary{cursor:pointer;min-height:44px;font-weight:600}.visit-start a{overflow-wrap:anywhere}

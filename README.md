@@ -41,7 +41,11 @@ Run `node scripts/review-sources.mjs` to refresh the offline queue without chang
 
 Edit hospital records in `public/app.js` and guide metadata in `content/guides.json`. Guide prose is in `public/methodology.html`, `public/journey.html`, `public/preparation.html` and `public/hainan.html`; keep each source marker aligned with its metadata entry. Run `npm test` before handing over the local result. Compare the queue with the prior manifest using the optional filename argument. A human operator must own recurring review and approve changes. No scheduled refresh runs today.
 
-### 线上公开预览验收（v61）
+### 当前实施重点：轻量行政信息沟通
+
+按用户2026-11-20明确的方向，优先让海外用户找到医院/院区、科室或服务类别、门诊/就诊方式、官方预约、外籍材料问题、费用范围与联系方式。内部维护仍以官方来源、日期、适用范围和待确认项为核心。新医院页把联系/预约/费用入口放在前部，院区说明及护照/手机/语言/材料问题用可展开区承载；问题清单不等于医院已确认的材料要求。不新增病历收集、诊断或治疗承诺。原35项扩展及商业验收状态继续保留，不因界面整理标为完成。
+
+### 线上公开预览验收（v63）
 
 以下是可复核步骤，不表示支付、预约或交付已经打通。实际执行回执见QA.md及本地evidence。
 
