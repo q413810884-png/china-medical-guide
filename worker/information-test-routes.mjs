@@ -4,7 +4,7 @@ import {createInformationOrderStore} from './information-orders.mjs';
 import {createAccessStore,saveVerifiedAccessEvent} from './access-store.mjs';
 import {evaluateAccess} from './access.mjs';
 import {informationDodoTestConfig,reconcileInformationDodoWebhook} from './dodo-provider.mjs';
-import {beginInformationDodoCheckout} from './dodo-checkout.mjs';
+import {beginInformationDodoCheckout,verifyInformationDodoCatalog} from './dodo-checkout.mjs';
 const TEST_ACCESS_TABLE='information_test_access_events';
 export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Date.now()}={}) {
   const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
@@ -53,6 +53,10 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
       const allowedEmail=env.DODO_INFORMATION_TEST_USER_EMAIL;
       const email=request.headers.get('oai-authenticated-user-email');
       if(!allowedEmail||!email||email.toLowerCase().trim()!==allowedEmail.toLowerCase().trim())return json({error:'This account is not allowed to use the payment sandbox'},403);
+      if(path==='/api/information-test/catalog-check'&&request.method==='GET') {
+        await verifyInformationDodoCatalog({env,fetcher});
+        return json({mode:'TEST ONLY',catalogVerified:true,amountMinor:500,currency:'USD'});
+      }
       if(path==='/api/information-test/orders'&&request.method==='GET')return json({mode:'TEST ONLY',orders:(await orders.listForOwner(owner)).map(view)});
       if(path==='/api/information-test/access'&&request.method==='GET') {
         const entitlement=evaluateAccess(await access.forOwner(owner),owner,now());
