@@ -464,3 +464,11 @@ commit092d3acd08efd85e528cbe79e52f78ea0d58430d，saved appgprj_6afa3f1f58648191b
 - 用户在受控窗口实际登录后，线上GET /api/demo/orders返回200。新建独有合成订单87dab11d-5ee5-43c0-8ef5-1596c626830b（request f132db5d-738c-449e-9143-8e0f2d092c48），201；重复创建200且同ID；模拟付款200，旧revision更新409，准备样例200。点击Receive test sample实际下载并读取.playwright-cli/TEST-ONLY-medical-information-sample.txt，开头明确TEST SAMPLE、非付费研究。模拟退款200，重新下载409；刷新后退款状态保留，最终可恢复归档revision5。原有订单未改。此证据仅为托管旧30天TEST ONLY流程，不能升级成七天收费、Dodo沙箱、真实退款或真实医院回复。线上新增1条归档测试记录，未删除。
 - Google官方Search Console实际首页URL检查显示“网址已收录到Google”“网页已编入索引”；上次抓取2026-11-17 16:42:01、Googlebot智能手机版、抓取成功且允许索引，Google选择规范网址为所检查首页。概述聚合仍0并非首页URL实时状态；保存output/playwright/google-indexed-20261120.png及快照page-2026-11-20T12-54-43-339Z.yml。特定关键词可见、其他医院页收录及Bing仍未证明。
 - 重新提交现有/sitemap.xml一次，Google提示“已成功提交站点地图”；表格提交日11月20日、读取仍11月19日、发现24。未冒称新36页全部被发现；未重复请求首页索引。
+
+### v65 已保存发布及线上复查
+
+源提交6b15e2402b0e84373dc9d97e9ae72a52ba78d64b，保存版本65，部署appgdep_6b0044cd587881919a2579479c19bd2d返回succeeded，env_set_revision=0；原项目/public权限不变，未启用付款、七天门禁或迁移生产库。实际匿名Chromium在400/1200px逐页访问offer/terms/privacy/refunds/support，10次均200、无横向溢出、SALES CLOSED、无表单/支付按钮；线上demo下拉30项且含复旦儿科。服务页面是预览条款，不代表平台准入或法律审查通过。Dodo后台跳至login/verify设备通行密钥验证，尚未取得后台商户状态；已请用户自行完成，未读取验证码或修改验证方式。
+
+## 2026-11-20 Dodo回调核验准备（非平台沙箱）
+
+上轮为实际进展，本轮继续补齐worker/dodo-provider.mjs；node tests/dodo-provider.mjs及npm test退出0，完整日志/tmp/careatlas-dodo-protocol-tests.log，持久副本.local-demo/evidence/dodo-protocol-tests-20261120.log。测试使用合成签名密钥及注入HTTP替身，没有网络调用，覆盖正文篡改/过期签名/多签名、测试开关、品牌/商品/账号/金额/税额/订阅异常、API失败、原始成功时间、不齐状态及退款/争议。测试断言该模块不在生成Worker中。线上仍v65，没有部署新付款路由；Dodo后台仍要求用户设备验证。

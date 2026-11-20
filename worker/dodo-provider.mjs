@@ -1,0 +1,77 @@
+// Server-only preparation. NOT wired into the deployed handler. Test mode only.
+// A valid notification is a trigger, never the authority for amount or payment state.
+import {matchInformationPayment} from './payment-match.mjs';
+const API_ORIGIN='https://test.dodopayments.com';
+const identifier=(value,prefix)=>typeof value==='string'&&new RegExp('^'+prefix+'[A-Za-z0-9_-]{1,160}$').test(value);
+export function informationDodoTestConfig(env) {
+  if(env.DODO_INFORMATION_TEST_ENABLED!=='true'||env.DODO_INFORMATION_MODE!=='test')throw Error('Information payment sandbox is disabled');
+  if(!/^dodo_test_[A-Za-z0-9._-]{16,}$/.test(env.DODO_INFORMATION_API_KEY||'')||
+    !identifier(env.DODO_INFORMATION_PRODUCT_ID,'pdt_')||
+    typeof env.DODO_INFORMATION_BUSINESS_ID!=='string'||!env.DODO_INFORMATION_BUSINESS_ID||
+    typeof env.DODO_INFORMATION_BRAND_ID!=='string'||!env.DODO_INFORMATION_BRAND_ID||
+    !/^whsec_[A-Za-z0-9+/=]{16,}$/.test(env.DODO_INFORMATION_WEBHOOK_SECRET||''))throw Error('Information payment sandbox configuration is incomplete');
+  return {apiOrigin:API_ORIGIN,productId:env.DODO_INFORMATION_PRODUCT_ID,businessId:env.DODO_INFORMATION_BUSINESS_ID,brandId:env.DODO_INFORMATION_BRAND_ID,mode:'test'};
+}
+export async function verifyInformationDodoWebhook(raw,headers,secret,now=Date.now()) {
+  if(typeof raw!=='string'||new TextEncoder().encode(raw).length>262144)throw Error('Invalid webhook body');
+  const id=headers.get('webhook-id')||'',stamp=headers.get('webhook-timestamp')||'',signatures=headers.get('webhook-signature')||'';
+  if(!/^[A-Za-z0-9_-]{1,200}$/.test(id)||!/^\d{9,11}$/.test(stamp)||!Number.isFinite(now)||Math.abs(now/1000-Number(stamp))>300||signatures.length>4096)throw Error('Invalid or stale webhook headers');
+  if(!/^whsec_[A-Za-z0-9+/=]{16,}$/.test(secret||''))throw Error('Invalid webhook signing key');
+  let bytes;try{bytes=Uint8Array.from(atob(secret.slice(6)),c=>c.charCodeAt(0));}catch{throw Error('Invalid webhook signing key');}
+  if(bytes.length<16)throw Error('Invalid webhook signing key');
+  const key=await crypto.subtle.importKey('raw',bytes,{name:'HMAC',hash:'SHA-256'},false,['verify']);
+  const message=new TextEncoder().encode(id+'.'+stamp+'.'+raw);
+  let verified=false;
+  for(const part of signatures.split(' ')) {
+    const split=part.indexOf(',');if(part.slice(0,split)!=='v1')continue;
+    let signature;try{signature=Uint8Array.from(atob(part.slice(split+1)),c=>c.charCodeAt(0));}catch{continue;}
+    if(signature.length===32&&await crypto.subtle.verify('HMAC',key,signature,message))verified=true;
+  }
+  if(!verified)throw Error('Invalid webhook signature');
+  let event;try{event=JSON.parse(raw);}catch{throw Error('Invalid webhook JSON');}
+  if(!event||typeof event!=='object'||Array.isArray(event)||typeof event.type!=='string'||!event.data||typeof event.data!=='object'||Array.isArray(event.data))throw Error('Invalid webhook event');
+  return {...event,webhookId:id};
+}
+async function readPayment(paymentId,env,fetcher) {
+  if(!identifier(paymentId,'pay_'))throw Error('Invalid payment reference');
+  const response=await fetcher(API_ORIGIN+'/payments/'+encodeURIComponent(paymentId),{
+    method:'GET',redirect:'error',headers:{Authorization:'Bearer '+env.DODO_INFORMATION_API_KEY,Accept:'application/json'},signal:AbortSignal.timeout(15000)
+  });
+  if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error('Payment provider read failed');
+  const text=await response.text();if(new TextEncoder().encode(text).length>1048576)throw Error('Payment provider response too large');
+  let payment;try{payment=JSON.parse(text);}catch{throw Error('Invalid payment provider response');}
+  if(!payment||payment.payment_id!==paymentId)throw Error('Unexpected payment provider response');
+  return payment;
+}
+export async function reconcileInformationDodoWebhook({raw,headers,env,loadOrder,findPaidAt,fetcher=fetch,now=Date.now()}) {
+  const config=informationDodoTestConfig(env);
+  const event=await verifyInformationDodoWebhook(raw,headers,env.DODO_INFORMATION_WEBHOOK_SECRET,now);
+  if(event.business_id!==config.businessId)throw Error('Webhook business mismatch');
+  if(!/^(payment|refund|dispute)\.[a-z_]+$/.test(event.type))return {ignored:true,eventId:event.webhookId};
+  const payment=await readPayment(event.data.payment_id,env,fetcher);
+  if(payment.business_id!==config.businessId||payment.brand_id!==config.brandId)throw Error('Payment business or brand mismatch');
+  const metadata=payment.metadata||{};
+  if(metadata.information_product!=='all-information-seven-days'||typeof metadata.order_id!=='string'||!metadata.order_id)throw Error('Payment is not a website information order');
+  const order=await loadOrder(metadata.order_id);
+  if(!order||order.orderId!==metadata.order_id||order.owner!==metadata.owner||order.providerProductId!==config.productId||order.mode!=='test'||order.amountMinor!==500||order.currency!=='USD')throw Error('Stored information order mismatch');
+  const cart=payment.product_cart;
+  if(!Array.isArray(cart)||cart.length!==1||cart[0].product_id!==order.providerProductId||cart[0].quantity!==1||payment.checkout_session_id!==order.checkoutId||
+    payment.subscription_id||!Array.isArray(payment.subscription_ids)||payment.subscription_ids.length||!Number.isSafeInteger(payment.total_amount)||
+    (payment.tax!==null&&payment.tax!==undefined&&(!Number.isSafeInteger(payment.tax)||payment.tax<0))||payment.total_amount-(payment.tax??0)!==order.amountMinor||payment.currency!==order.currency)
+    throw Error('Payment does not match checkout, product or amount');
+  if(!Array.isArray(payment.refunds)||!Array.isArray(payment.disputes))throw Error('Payment refund/dispute state is incomplete');
+  if((payment.refund_status!=null&&!['full','partial'].includes(payment.refund_status))||
+    payment.refunds.some(r=>!r||!['succeeded','pending','review','failed'].includes(r.status)))throw Error('Unknown refund state requires review');
+  const refunded=['full','partial'].includes(payment.refund_status)||payment.refunds.some(r=>r.status==='succeeded');
+  const refundPending=payment.refunds.some(r=>['pending','review'].includes(r.status));
+  const disputed=payment.disputes.some(d=>!['dispute_won','dispute_cancelled'].includes(d.dispute_status));
+  // Never use payment.created_at (creation, not successful payment) or a later
+  // payment.updated_at/refund time as the start of a fresh seven-day period.
+  let paidAt=await findPaidAt(payment.payment_id);
+  if(!paidAt&&event.type==='payment.succeeded')paidAt=event.timestamp;
+  const start=Date.parse(paidAt),created=Date.parse(payment.created_at);
+  if(!Number.isFinite(start)||!Number.isFinite(created)||start<created||start>now)
+    return {eventId:event.webhookId,paymentId:payment.payment_id,reviewRequired:true,reason:'Verified original success time is not available; no access event produced.'};
+  const record=matchInformationPayment({paymentId:payment.payment_id,orderId:order.orderId,owner:metadata.owner,providerProductId:cart[0].product_id,checkoutId:payment.checkout_session_id,amountMinor:payment.total_amount-(payment.tax??0),currency:payment.currency,mode:config.mode,recurring:false,status:payment.status,paidAt,refunded,refundPending,disputed},order);
+  return {eventId:event.webhookId,paymentId:payment.payment_id,record};
+}
