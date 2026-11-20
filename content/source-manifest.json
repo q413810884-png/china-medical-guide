@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-20T15:50:45.081Z",
+  "generatedAtUTC": "2026-11-20T16:10:08.161Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -2532,6 +2532,118 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    }
+  ],
+  "conditionNavigation": [
+    {
+      "id": "cancer",
+      "label": "Cancer / 癌症",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "lung-cancer",
+      "label": "Lung cancer / 肺癌",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "breast-cancer",
+      "label": "Breast cancer / 乳腺癌",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "colorectal-cancer",
+      "label": "Colorectal cancer / 结直肠癌",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "liver-cancer",
+      "label": "Liver cancer / 肝癌",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "lymphoma",
+      "label": "Lymphoma / 淋巴瘤",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "cataract",
+      "label": "Cataract / 白内障",
+      "departments": [
+        "Ophthalmology"
+      ],
+      "source": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/cataracts",
+      "sourceName": "NEI: cataracts and eye care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "glaucoma",
+      "label": "Glaucoma / 青光眼",
+      "departments": [
+        "Ophthalmology"
+      ],
+      "source": "https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor",
+      "sourceName": "NEI: eye doctors and specialist eye care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "hearing-loss",
+      "label": "Hearing loss / 听力损失",
+      "departments": [
+        "ENT"
+      ],
+      "source": "https://www.nidcd.nih.gov/health/who-can-i-turn-help-my-hearing-loss",
+      "sourceName": "NIDCD: hearing professionals, including ENT and audiology",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "rheumatoid-arthritis",
+      "label": "Rheumatoid arthritis / 类风湿关节炎",
+      "departments": [
+        "Rheumatology"
+      ],
+      "source": "https://www.niams.nih.gov/health-topics/rheumatoid-arthritis/diagnosis-treatment-and-steps-to-take",
+      "sourceName": "NIAMS: rheumatoid arthritis care team",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
     }
   ]
 }

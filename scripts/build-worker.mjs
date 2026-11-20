@@ -1,6 +1,9 @@
 import fs from 'node:fs';import vm from 'node:vm';import {auditContent} from './content-audit.mjs';import {renderServicePages} from './service-pages.mjs';
+import {auditConditionTopics} from './condition-audit.mjs';
 const assets={};for(const file of ['index.html','app.js','style.css','demo.html','demo.js','access.html','access.js','payment-test.html','payment-test.js','methodology.html','journey.html','journey.js','budget.html','budget.js','googlea904a654921ce9e6.html'])assets['/'+file]={body:fs.readFileSync('public/'+file,'utf8'),type:file.endsWith('.html')?'text/html;charset=utf-8':file.endsWith('.js')?'text/javascript;charset=utf-8':'text/css;charset=utf-8'};
 const source=assets['/app.js'].body;const hospitals=vm.runInNewContext(source.slice(0,source.indexOf('function chinaDay'))+';data');
+const navigationTopics=vm.runInNewContext(source.slice(0,source.indexOf('function chinaDay'))+';conditionTopics');
+const conditionNavigation=auditConditionTopics(navigationTopics,hospitals);
 const offer=JSON.parse(fs.readFileSync(new URL('../content/service-offer.json',import.meta.url),'utf8'));
 Object.assign(assets,renderServicePages(offer,hospitals));
 const optionsMarker='/*DIRECTORY_HOSPITAL_OPTIONS*/[]';
@@ -14,6 +17,7 @@ assets['/preparation.html']={body:fs.readFileSync('public/preparation.html','utf
 const guides = JSON.parse(fs.readFileSync(new URL("../content/guides.json", import.meta.url), "utf8"));
 assets['/hainan.html'].body=assets['/hainan.html'].body.replace('This page has not implemented a complete passport-country lookup.','Use the country selector to check the sourced list; other entry conditions still require confirmation.').replace('</body>','<script src="/hainan.js"></script></body>');
 const audit=auditContent(hospitals,new Date(),guides);if(audit.errors.length)throw Error('Content publication blocked:\n'+audit.errors.join('\n'));
+audit.conditionNavigation=conditionNavigation;
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 for (const guide of audit.guides) {
  const page = assets[(guide.id.startsWith('hospital-')||guide.id==='transit-country-list'||guide.id.startsWith('visa-care-'))?'/journey.html':guide.id.startsWith('hainan-')?'/hainan.html':guide.id==='records-preparation'?'/preparation.html':'/methodology.html'];

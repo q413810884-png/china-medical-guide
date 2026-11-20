@@ -16,3 +16,5 @@
 .card .fee-evidence{font-size:.875rem;line-height:1.5;margin:.5rem 0 0}
 
 .visit-start{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:10px;background:#fff}.visit-start h2{margin-top:0}.visit-start details{margin-top:18px}.visit-start summary{cursor:pointer;min-height:44px;font-weight:600}.visit-start a{overflow-wrap:anywhere}
+
+.condition-start{padding:28px;border:1px solid var(--line);border-radius:16px;background:#edf0e5;margin:18px 0 38px}.condition-entry{display:flex;gap:12px;margin:10px 0}.condition-entry input{flex:1;min-width:0;padding:12px}.condition-start select{display:block;max-width:100%;padding:10px;margin:8px 0 16px}.condition-start button{padding:12px;border-radius:6px}.condition-start label{font-weight:650}.match-reason{padding:10px;background:#edf0e5;font-size:13px}[hidden]{display:none!important}@media(max-width:540px){.condition-entry{flex-direction:column}.condition-start{padding:20px}.condition-start button{width:100%;margin-bottom:10px}}
