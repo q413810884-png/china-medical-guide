@@ -503,3 +503,13 @@ npm test全部退出0，日志/tmp/careatlas-sandbox-deploy-tests.log；覆盖�
 - 实际托管创建测试订单 2ce16451-175e-47d0-ad78-101dbe7a879c 返回503，订单 needs_review、无付款绑定、无权限。v69 新增只读 catalog-check 及枚举化服务端诊断；真实日志显示 catalog_read / transport。
 - 已定位运行时不兼容：Cloudflare Workers 不支持 redirect:error，请求构造时即 TypeError；此前 Node HTTP替身通过未覆盖此差异。官方说明 https://developers.cloudflare.com/workers/runtime-apis/request/ 。修正商品/付款读取及收银台创建为 manual 并拒绝所有非2xx，避免授权头重定向外传。新302回归只验证不跟随外部地址。
 - 修复后的托管商品读取、Dodo TEST付款回调、七天权限与退款撤权仍须实测；不能把已有临时SQLite/HMAC夹具称为平台支付完成。失败订单保留供复核，不以盲重试制造第二笔不明订单。
+
+## v70 平台TEST付款与退款实测（2026-11-20）
+
+- 修复后托管 catalog-check 200。失败前的订单2ce16451-175e-47d0-ad78-101dbe7a879c保留needs_review；经代码及Workers官方文档复核，redirect:error在目录读取发送前抛错，未创建provider会话。因此由操作员启动新的独立合成测试，未重置未知订单。
+- 拒付订单14d2ab4d-5bee-424b-8b74-f5570ab20497、checkout cks_0NsMcSH0C0d308oqRp0Gc、payment pay_0NsMcxqbrnu2kYx2vSxIE：官方拒付测试卡4000000000000002，Dodo failed，payment.failed投递200，权限403，无付款绑定。失败会话再次打开仍跳转失败页，未可复用。
+- 成功订单a98f911f-ae6e-4b84-b694-7c2acb1f9301、checkout cks_0NsMdqIGy1TVob4kBKDT5、payment pay_0NsMe20ldjFkDnAHRVn3v：官方4242测试卡，Dodo succeeded，payment.succeeded投递200；DB付费事件paid_at=2026-11-20T14:59:35.214Z，权限200、30院、到期2026-11-27T14:59:35.214Z，恰168小时。界面浏览器刷新可恢复付款绑定和服务器状态。
+- 操作员从新CareAtlas端点仅重放该成功消息一次，投递200；DB仍一个paid事件，截止时间未变。
+- 仅对上述成功TEST付款发起USD5全额测试退款；refund.succeeded投递200，DB新增refunded事件、保留原paid_at，权限403，不返回hospitals。未触碰DUO旧付款。
+- 随后重放相同旧成功消息：权限未复活，但回调503，发现按通知ID保存的旧paid与重新读取的refunded冲突。候选修复以SHA256(通知ID+观察状态)保存独立幂等观察，保留旧记录，不更改Schema；新增同ID在退款后重放及再次重放不增行回归。修复后的平台复测尚待部署。
+- 使用合成姓名、地址和保留域邮箱careatlas-test@example.com。仅TEST产品/密钥/域名，无真实资金，无医院外联。官方测试凭据来源 https://docs.dodopayments.com/miscellaneous/testing-process 。收银台仍显示DuoStage共享品牌，正式品牌需另行确认。

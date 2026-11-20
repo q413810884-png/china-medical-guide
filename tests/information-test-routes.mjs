@@ -75,6 +75,11 @@ try {
   // Keep the provider creation timestamp older than the frozen original success.
   refunds=[{status:'pending'}];assert.equal((await webhook('refund-pending','refund.pending')).status,200);assert.equal((await call('access')).status,403);
   refunds=[{status:'succeeded'}];assert.equal((await webhook('refunded','refund.succeeded')).status,200);assert.equal((await call('access')).status,403);
+  // Replay the SAME original success notification after provider state changed.
+  assert.equal((await webhook('success')).status,200);assert.equal((await call('access')).status,403);
+  const observations=db.prepare('SELECT COUNT(*) AS n FROM information_test_access_events').get().n;
+  assert.equal((await webhook('success')).status,200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_access_events').get().n,observations);
   refunds=[];assert.equal((await webhook('late-success')).status,200);assert.equal((await call('access')).status,403);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_access_events').get().n,1);
   assert.equal((await createAccessStore(DB).forOwner(owner))[0].paymentId,production.paymentId);

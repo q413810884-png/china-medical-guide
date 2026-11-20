@@ -44,7 +44,12 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
           // Bind the payment before granting. A failed access write may safely retry;
           // a different payment must never silently replace this order's binding.
           await orders.attachPayment(receipt.orderId,receipt.record.owner,receipt.paymentId);
-          await saveVerifiedAccessEvent(env.DB,receipt.eventId,receipt.record,TEST_ACCESS_TABLE);
+          // An old success notification can be replayed after a refund. The
+          // authoritative reread then yields refunded rather than paid. Keep
+          // both observations, deduplicated by notification and observed state.
+          const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(receipt.eventId+'\0'+receipt.record.status));
+          const observationId='dodo_state_v1_'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+          await saveVerifiedAccessEvent(env.DB,observationId,receipt.record,TEST_ACCESS_TABLE);
         }
         return json({received:true,eventId:receipt.eventId,accessEventRecorded:!!receipt.record,mode:'TEST ONLY'});
       }
