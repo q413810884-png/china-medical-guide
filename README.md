@@ -1,6 +1,8 @@
 # 中国医疗信息与对接 · China Medical Information & Liaison
 
-## 当前状态（2026-11-21，线上v84，仅预览及受限TEST）
+## 当前状态（2026-11-21，线上v85，仅预览及受限TEST）
+
+v85将未发结账请求的目录检查失败保留为created，支持原请求安全恢复；丢失sessionStorage后可从服务器列表Resume。真实浏览器+内存SQLite演练0POST失败→同一订单1POST恢复通过，仅本地provider替身。托管原needs_review重试仍409、两张TEST表逐字段不变，不自动清理旧异常。
 
 v84用北京儿童医院原站补国际部直线59616263、时段/地址、一般门诊预约指引及ENT类别；实际匿名400px儿童ENT查询1条并进入独立来源详情。合成四项交付稿已生成：注册/预约partial，语言/费用unavailable；未发送或绑定收费订单，四项验收门槛未通过。
 

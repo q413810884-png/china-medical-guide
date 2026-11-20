@@ -691,3 +691,7 @@ TEST列表向原账号返回原requestId，created订单新增Resume this saved 
 完整npm test退出0（/tmp/careatlas-preflight-recovery-tests.log）：临时SQLite+HTTP替身覆盖catalog价格不符/GET超时0 POST、安全同键恢复1订单1POST、不同键拒绝、已ready/未知订单不可release。HTTP路线初次测试发现通用503遮掉安全重试原因，新增固定错误码/文案后重跑。
 
 localhost4190+内存SQLite+真实Chromium进一步验证：故意模拟catalog590与商品500不符→503、reads1/posts0、原订单created；清sessionStorage/reload后仍有Resume；修正夹具500→点击Resume→相同order/requestId、reads2/posts1、checkout_ready。模拟链接未打开，无Dodo请求/付款；临时server初版括号错误未启动，修正后才测试。fixture server及浏览器均关闭，内存数据消失；没有改原.local-demo或托管库。尚未部署/托管验证preflight失败分支，不能把本地模拟说成真实Dodo故障恢复。
+
+### v85发布与旧异常保护回归
+
+source5ec8f40b35c53e000659cf2e5f307c436b0868f7 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_d90d1987a50c81919e31e7e368c10c4c / deployment appgdep_6b0086a251608191b6a8593aa32578d9 succeeded，public/TEST环境修订3保持。真实登录浏览器GET TEST orders200含原账号requestId；POST原2ce16451-175e-47d0-ad78-101dbe7a879c原请求仍409/needs_review/reviewRequired，未误重置或发起新会话。两张TEST表前后各3行、无截断且所有字段相同。没有修改商品/环境制造真实preflight故障，故修复分支仍仅上述隔离验证，不冒充托管故障恢复成功。

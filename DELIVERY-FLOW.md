@@ -78,3 +78,5 @@ node scripts/liaison-review.mjs render .local-demo/order-review.json .local-demo
 遗漏回调的恢复仍依赖人工进入Dodo重放，本页不是定时任务、自动修复或告警系统。首次恢复后再次刷新/重放应保持到期时间与事件幂等；记录处理时间、测试订单及通知ID到QA，不记录客户病历或凭据。正式商户审核、真实退款/补偿、独立海外邮件及负责人交付验收仍未完成。
 
 会话查询未返回付款编号时，`checkout_payment_unavailable`不表示支付链接已取消、没有扣款或可以重新支付；保持人工复核。无checkoutId的needs_review仍需要独立证据，不自动清除。Dodo会话响应中的客户姓名/邮箱不会透传到本站复核结果；会话状态不授予权限，付款仍按原商品/品牌/账号/金额/会话及退款字段核验。
+
+v85区分新发生的结账前检查失败：仅服务端内部确认尚未POST时，原claim可原子恢复created。503 checkout_not_attempted提示修正目录/连接后Resume同一保存请求；丢失sessionStorage仍可从原账号列表恢复requestId。不能借此重置旧needs_review、改变key重付、取消原支付链接或自动认定旧订单无扣款。POST后超时/无效响应/持久化结果未知继续人工复核。
