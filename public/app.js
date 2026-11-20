@@ -215,7 +215,11 @@ function freshness(h,day=new Date().toISOString().slice(0,10)){return (new Date(
 // Refresh date-bound labels when a visitor returns to a previously open tab.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();if(modal.open)modal.close();}});
 
+function conditionSpecialtyChanged(){if(activeCondition&&!activeCondition.departments.includes($('#specialty').value)){$('#specialty').value=activeCondition.departments[0];$('#conditionStatus').textContent='Return to the condition step to choose a different department, or browse all hospitals.';}render();}
 // Condition input stays in DOM/memory only; never use URL, storage or a network API.
+function initConditionNavigation(){
+if(!$('#conditionInput'))return; // Cached older HTML can still use the directory.
+
 function clearConditionMatch(){pendingCondition=null;activeCondition=null;conditionContext='';$('#conditionConfirm').hidden=true;$('#conditionInput').value='';$('#conditionAge').value='';$('#conditionTopic').textContent='';$('#conditionSource').innerHTML='';$('#conditionDepartment').innerHTML='';}
 function startConditionLookup(){activeCondition=null;$('#explore').hidden=true;pendingCondition=lookupCondition($('#conditionInput').value);$('#conditionConfirm').hidden=!pendingCondition;$('#conditionTopic').textContent='';$('#conditionSource').innerHTML='';$('#conditionDepartment').innerHTML='';$('#conditionAge').value='';if(!pendingCondition){$('#conditionStatus').textContent='This condition is not in the reviewed index, or the entry needs clarification. We will not guess a diagnosis or recommend a hospital. Use one diagnosis name, ask your clinician which department to contact, or browse the directory.';return;}$('#conditionTopic').textContent=pendingCondition.label+' — '+pendingCondition.scope;$('#conditionSource').innerHTML='<a href="'+escapeHtml(pendingCondition.source)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(pendingCondition.sourceName)+'</a> · Webpage reviewed '+pendingCondition.checked+' (UTC). '+((Date.now()-Date.parse(pendingCondition.checked))/86400000>7?'Review overdue; confirm the department with a clinician.':'Recheck within seven days.')+' This source does not endorse Chinese hospitals.';$('#conditionDepartment').innerHTML=pendingCondition.departments.map(x=>'<option>'+escapeHtml(x)+'</option>').join('');$('#conditionStatus').textContent='Topic found. Confirm the related department and adult/child service before viewing hospitals.';}
 $('#findCondition').onclick=startConditionLookup;
@@ -223,6 +227,9 @@ $('#conditionInput').addEventListener('input',()=>{pendingCondition=null;activeC
 $('#conditionInput').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();startConditionLookup();}});
 $('#showConditionHospitals').onclick=()=>{const context=$('#conditionAge').value,department=$('#conditionDepartment').value;if(!pendingCondition||!['adult','child'].includes(context)||!pendingCondition.departments.includes(department)){$('#conditionStatus').textContent='Confirm a reviewed topic, department and adult/child context first.';return;}activeCondition=pendingCondition;conditionContext=context;$('#search').value='';$('#city').value='';$('#feeEvidence').value='';$('#specialty').value=department;$('#explore').hidden=false;render();$('#conditionStatus').textContent='Showing department-matched information. Order is not a quality ranking. Confirm disease-specific care, materials, languages and fees with each hospital.';$('#explore').scrollIntoView?.({behavior:'smooth'});};
 $('#browseDirectory').onclick=()=>{clearConditionMatch();$('#explore').hidden=false;$('#reset').onclick();$('#conditionStatus').textContent='Browsing all hospital records. No condition match is active.';};
-function conditionSpecialtyChanged(){if(activeCondition&&!activeCondition.departments.includes($('#specialty').value)){$('#specialty').value=activeCondition.departments[0];$('#conditionStatus').textContent='Return to the condition step to choose a different department, or browse all hospitals.';}render();}
+
 const resetDirectoryFilters=$('#reset').onclick;$('#reset').onclick=()=>{if(activeCondition){$('#search').value='';$('#city').value='';$('#feeEvidence').value='';$('#specialty').value=activeCondition.departments[0];render();}else resetDirectoryFilters();};
 if(typeof window!=='undefined')window.addEventListener('pagehide',()=>{clearConditionMatch();$('#explore').hidden=true;});
+
+}
+initConditionNavigation();

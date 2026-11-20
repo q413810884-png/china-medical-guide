@@ -103,3 +103,7 @@ nodes['#conditionAge'].value='child';nodes['#showConditionHospitals'].onclick();
 nodes['#conditionInput'].value='unknown disease';nodes['#findCondition'].onclick();assert.equal(nodes['#explore'].hidden,true);assert.equal(nodes['#conditionConfirm'].hidden,true);assert.match(nodes['#conditionStatus'].textContent,/not guess/);
 nodes['#browseDirectory'].onclick();assert.equal(nodes['#conditionInput'].value,'');assert.equal(nodes['#explore'].hidden,false);assert.match(nodes['#results'].textContent,/30 source/);
 console.log('PASS: condition-first DOM simulation: exact bilingual lookup, negation/unknown/mixed text does not match, explicit department/context, adult/child category gating, city narrowing, reset and direct-directory fallback. Real browser tested separately.');
+
+const legacyContext={...context,document:{...context.document,querySelector:s=>s.startsWith('#condition')||['#findCondition','#showConditionHospitals','#browseDirectory'].includes(s)?undefined:nodes[s]}};
+vm.createContext(legacyContext);assert.doesNotThrow(()=>vm.runInContext(fs.readFileSync(require('path').join(__dirname,'../public/app.js'),'utf8'),legacyContext));
+console.log('PASS: newer directory script tolerates cached older HTML without condition controls.');
