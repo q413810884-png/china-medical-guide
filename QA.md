@@ -617,3 +617,9 @@ source19ffd1a325c5ce859f8ab1d5a8022660041b290a / saved appgprj_6afa3f1f58648191b
 当前逐页读取NHS sinusitis、NIDCD tinnitus、NIAMS osteoarthritis care team、NHLBI heart-failure/diagnosis。新增慢性鼻窦炎、耳鸣、骨关节炎、心力衰竭精确中英文别名，14主题；骨关节炎明确风湿/骨科选择，保留其他团队成员及不意味着手术的范围。鼻窦炎仅慢性主题，说明初级医疗评估后按需转ENT；不将耳痛、胸痛、膝痛等症状推断疾病，不推断适航/紧急度/治疗或中国医院接诊。相关source及复核日期进入原manifest。新增两个已读取来源域名NHS/NHLBI，其他未审来源仍拒绝。
 
 完整npm test退出0（/tmp/careatlas-expanded-conditions-tests.log）；DOM替身覆盖新主题及骨关节炎切换科室，否定/混合/未知症状不匹配，原付款隔离回归通过。首个编辑脚本用分号定位JSON错误，未写入源文件；改用JSON解码器边界后执行，未把原基线测试当新增功能测试。尚未部署或真实浏览器验收，不宣称临床审核或完整疾病库。无Schema/凭据/外发/真实收费变更。
+
+### v80现网疾病导航验收
+
+source2ba847f310c58f88dd6850e2e6260292dc800c75 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_dbb714d60ec08191968e8e7d3464063f / deployment appgdep_6b007dfa31488191bfec1894cd2aa104 succeeded，public/TEST环境修订3不变。新匿名Chromiumcareatlas-condition80-qa真实操作输入/选择/按钮：慢性鼻窦炎ENT成人3条、心力衰竭心脏科成人2条、耳鸣ENT成人3条、骨关节炎风湿1条/骨科1条；每次显示原始来源范围，初级医疗与其他团队、不必手术等限制保留。不是5次实际患者推荐。
+
+400x880儿童慢性鼻窦炎ENT匹配0，明确本目录无记录不等于无治疗；scrollWidth385。输入chest pain后确认区/结果区均隐藏、不猜诊断；URL根路径、localStorage/sessionStorage均空。会话已关闭，原用户登录会话未关闭。未新增病例、医院外联或付款。
