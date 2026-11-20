@@ -525,3 +525,12 @@ npm test全部退出0，日志/tmp/careatlas-sandbox-deploy-tests.log；覆盖�
 ## 客服邮箱自测（2026-11-20 23:22 CST）
 
 用户明确授权一次合成咨询及同线程回复。连接账号与已公开客服一致，support.html实际返回200、mailto指向q413810884@gmail.com。咨询主题[TEST ONLY] 中国医疗指南咨询验收，测试编号CAREATLAS-SUPPORT-20261120-01；发送ID 1a1f98cd3c5ac120，回复ID 1a1f98d603cea1a7，同线程1a1f98cd3c5ac120。Gmail读取确认两封均有SENT/INBOX标签。合成问题仅含北京儿童医院预约/护照及监护材料/语言/费用来源，回复仅确认收件、列出待核实项，无临床意见、患者资料、真实预约或医院联系。证据只支持同邮箱自发自收及线程回复；不支持海外发件送达、不证明站内提交、不证明运营负责人真实人工履约。未再次向Dodo或其他外部人员发信。
+
+## v73 支付异常只读对账（2026-11-20）
+
+- 已部署source ff4227f1f9e6bdc6ad43ce0d37a6869517fb9677 / deployment appgdep_6b006851e7608191af2f61b8ed0d531a，保留public与TEST环境修订3，无新增Schema/密钥/订单/付款。
+- 当前账号每单新增Review provider and saved access。回调与对账共用付款/商品/品牌/owner/checkout/金额校验；对账不写DB、不创建或恢复权限，返回最小状态及处理动作，不返回客户邮箱、地址或原始provider对象。DELIVERY-FLOW.md已有按结果分支的人工操作步骤，仍非自动对账/告警/补偿。
+- 最新完整npm test退出0（/tmp/careatlas-payment-review-tests.log）；临时SQLite+HTTP替身覆盖缺成功回调仍拒绝访问、已授权一致、退款失败仍撤权并提示人工解决、退款一致，以及匿名/跨账号/跨Origin/多余字段/错单拒绝。退款失败并未由Dodo平台实际制造，不能标为平台验收。
+- 受控登录真实浏览器点击并实际读取既有Dodo TEST付款：成功后已退款订单返回refund_reconciled；拒付订单输入其pay_引用返回payment_not_succeeded；将成功付款引用用于拒付订单被409拒绝且UI清除旧结果；needs_review订单返回checkout_needs_review。前后两张TEST表逐行JSON比较一致，订单3行/事件3行，无写入。
+- 浏览器400x880视口无横向溢出（document scrollWidth385，innerWidth400），三个复核按钮可见；已恢复1200x900。返回页实际刷新后，地址栏只保留?returned=1，移除平台附带email/payment_id/status；这些跳转字段不参与授权。HTTP no-referrer已有，无改共享认证。
+- 共用校验提取后的平台回归：Dodo于15:37 UTC重放同一旧payment.succeeded，投递200（page-2026-11-20T15-38-31-210Z.yml）；事件表仍3行且逐行与只读复核后相同，权限403/active=false/无医院数据。证明本次校验复用没有让已退款测试订单复活。

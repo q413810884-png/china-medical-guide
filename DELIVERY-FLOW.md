@@ -64,7 +64,7 @@ node scripts/liaison-review.mjs render .local-demo/order-review.json .local-demo
 
 此入口仅访问本地预览 SQLite，以只读方式连接。操作员有权编辑本地文件，因此这一层服务于演练和防误操作。托管后台的管理员授权、人工稿上传和客户下载仍需要单独实现与验证。生成文件不改变订单 service 状态，不表示文件已送达客户。
 
-## v73候选：支付异常只读复核与人工处理
+## v73：支付异常只读复核与人工处理
 
 仅指定账号TEST页；每笔订单可选择“Review provider and saved access”，必要时输入该订单的pay_测试付款引用。服务端先查当前账号拥有的订单，再重读Dodo TEST付款并共用回调的品牌、商品、账号、checkout、金额/税额/币种校验。结果不含客户邮箱、地址或原始provider对象，不创建付款、退款或权限记录；失败不能升级为成功。
 
