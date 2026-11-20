@@ -1,4 +1,4 @@
-// Server-only preparation. NOT wired into the deployed handler. Test mode only.
+// Server-only adapter. Explicit sandbox configuration required; test mode only.
 // A valid notification is a trigger, never the authority for amount or payment state.
 import {matchInformationPayment} from './payment-match.mjs';
 const API_ORIGIN='https://test.dodopayments.com';

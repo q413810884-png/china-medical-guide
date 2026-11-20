@@ -40,7 +40,8 @@ async function webhook(id,type='payment.succeeded',{tamper=false}={}) {
   return routes.fetch(new Request('https://local.invalid/api/information-test/dodo-webhook',{method:'POST',headers:{'Content-Type':'application/json','webhook-id':id,'webhook-timestamp':stamp,'webhook-signature':'v1,'+signature},body:raw+(tamper?' ':'')}),env);
 }
 try {
-  for(const file of ['db/information-checkouts.sql','db/information-test-access.sql','db/information-access.sql'])db.exec(fs.readFileSync(file,'utf8'));
+  for(const name of fs.readdirSync('drizzle').filter(n=>n.endsWith('.sql')).sort())db.exec(fs.readFileSync('drizzle/'+name,'utf8'));
+  db.exec(fs.readFileSync('db/information-access.sql','utf8'));
   const production={paymentId:'SYNTHETIC-PRODUCTION-BASELINE',owner,product:'all-information-seven-days',status:'paid',paidAt:new Date(clock-2000).toISOString()};
   await saveVerifiedAccessEvent(DB,'production-baseline',production);
   assert.throws(()=>createAccessStore(DB,'demo_orders; DROP TABLE demo_orders'),/namespace/);

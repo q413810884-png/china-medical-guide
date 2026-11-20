@@ -489,3 +489,9 @@ node tests/information-orders.mjs退出0，临时磁盘SQLite验证重试ID稳�
 ## 2026-11-20 沙箱HTTP与权限命名空间回归
 
 最新npm test退出0，完整日志/tmp/careatlas-sandbox-http-tests.log，副本.local-demo/evidence/sandbox-http-tests-20261120.log。新增HTTP工厂在真实临时SQLite上验证：禁用/匿名/账号/Origin/内容字段/体积限制、并发checkout、原文HMAC校验后经HTTP替身重读付款、独立168小时授权和到期边界、重复回调、数据库重开、pending/refunded撤权和旧成功事件不复活；默认正式权限表保持原夹具。付款ID绑定另测同单重试、不同付款替换拒绝、同付款跨单唯一约束和重开库。HTTP替身不是Dodo沙箱付款；主handler未挂入新工厂，也没有托管迁移或实际回调。
+
+## v68候选：已授权追加迁移与关闭态界面
+
+npm test全部退出0，日志/tmp/careatlas-sandbox-deploy-tests.log；覆盖生成迁移保留旧行/旧表定义、整个Worker默认关闭测试API、旧查询/模拟订单/下载回归。锁定dev依赖此前未安装，使用Sites installer安装package-lock已有版本，未改依赖声明/lock；安装器提示4个moderate开发依赖告警，未自动强制升级，不作为生产安全审计结论。
+
+本地实际Chromium/payment-test.html在400/1200px无横向溢出，缺配置503时创建按钮禁用、不确认付款；登录链接指向Sites官方顶层流程。尚未测试实际托管新接口或真实Dodo付款。迁移前旧API读取200、2条记录，稳定字段SHA256为97a159d84138072a3f02f63e40b690b56b895aefd4012ad2e0aafaeece1e0281。数据库表名已通过原生只读overview核对。

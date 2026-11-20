@@ -43,6 +43,6 @@ try {
   assert.equal(db.prepare("SELECT snapshot FROM demo_orders WHERE id='baseline'").get().snapshot,'PRESERVE');
   for(const url of ['http://test.checkout.dodopayments.com/x','https://dodopayments.com.evil.example/x','https://user:password@checkout.dodopayments.com/x','https://checkout.dodopayments.com:8443/x','javascript:alert(1)'])assert.throws(()=>validateInformationCheckoutURL(url));
   await assert.rejects(()=>store.create({...input,owner:'',requestId:crypto.randomUUID()}),/Invalid/);
-  assert.doesNotMatch(fs.readFileSync('dist/server/index.js','utf8'),/createInformationOrderStore/);
+  const built=(await import('../dist/server/index.js?information-orders='+Date.now())).default;assert.equal((await built.fetch(new Request('https://example.com/api/information-test/orders'),{})).status,503);
   console.log('PASS: temporary SQLite information-order prototype: retry identity/configuration, account isolation, single checkout claim, immutable binding, timeout review, reopen persistence and preserved legacy data. No hosted migration, provider request or checkout route.');
 } finally {db.close();fs.rmSync(dir,{recursive:true});}

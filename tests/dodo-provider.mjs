@@ -53,5 +53,6 @@ current=structuredClone(original);storedStart=null;
 result=await reconcile('refund.failed');assert.equal(result.reviewRequired,true);assert.equal(result.record,undefined);
 for(const timestamp of ['invalid','2026-11-20T12:01:00Z','2026-11-20T11:49:00Z'])assert.equal((await reconcile('payment.succeeded',{timestamp})).reviewRequired,true);
 await assert.rejects(()=>reconcileInformationDodoWebhook({...valid,env,loadOrder:async()=>order,findPaidAt:async()=>successAt,fetcher:async()=>new Response('private upstream error',{status:503}),now}),/Payment provider read failed/);
-assert.doesNotMatch(fs.readFileSync('dist/server/index.js','utf8'),/reconcileInformationDodoWebhook|DODO_INFORMATION_API_KEY/);
+assert.match(fs.readFileSync('dist/server/index.js','utf8'),/createInformationTestRoutes/);
+for(const file of ['public/app.js','public/access.js','public/payment-test.js'])assert.doesNotMatch(fs.readFileSync(file,'utf8'),/DODO_INFORMATION_API_KEY|WEBHOOK_SECRET/);
 console.log('PASS: isolated Dodo protocol fixtures: raw-body HMAC, replay window, key rotation, authoritative-state re-read, business/brand/order/price/tax/account matching, original success time, failed/refund/dispute outcomes and no deployed route/live mode. NO provider sandbox request or real payment.');

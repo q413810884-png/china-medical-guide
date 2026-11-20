@@ -115,3 +115,11 @@ worker/dodo-provider.mjs实现仅test模式的内部核验：Standard Webhooks�
 worker/information-test-routes.mjs提供独立工厂，尚未挂入主handler。路径为/api/information-test/checkouts、orders、access及dodo-webhook；测试开关、完整test凭据及单一平台账号邮箱白名单必须具备。浏览器不接受金额/owner等自报字段，回调须验签并重读Dodo。订单先不可变绑定付款ID，再写权限事件，避免一个付款关联多个订单或新付款覆盖旧关联。
 
 共享access-store只增加两种固定表名白名单，旧调用仍默认information_access_events，沙箱指定information_test_access_events，禁止用户提供任意SQL表名。测试权限不会授予正式访问；原公开预览及旧测试订单路由未改。新增表仍只在临时SQLite执行，未修改db/schema.ts或Drizzle迁移，未部署；托管新增两张测试表的授权仍待答复。退款失败后的恢复/补偿仍是上线前待完成人工流程，不因局部HTTP测试通过而关闭该缺口。
+
+## 已授权追加托管测试表，准备部署（2026-11-20）
+
+用户明确授权新增information_test_checkout_orders与information_test_access_events并部署，保留旧数据。db/schema.ts仅追加这两表，运行原锁定版本Drizzle生成0004_heavy_leopardon.sql及元数据；审查结果只含CREATE TABLE/INDEX，无ALTER/DROP/数据写入。临时数据库保存旧行/旧表定义的回归通过。主handler接入独立测试路由工厂，新增/payment-test.html，初始测试开关仍false；准备先部署关闭状态，再配置已获授权的测试回调密钥与账号白名单。
+
+迁移前线上DB只有deleted_test_requests和demo_orders；已登录旧订单读取200、2条可见合成记录，稳定字段摘要97a159d84138072a3f02f63e40b690b56b895aefd4012ad2e0aafaeece1e0281，部署后需核对。未导出个人信息或变更旧数据。
+
+修复访问服务错误提示：网络失败不能声称没有扣款，应提示不要重复付款、凭订单联系支持。access.js同时移除遗留specialties渲染，避免旧排名数据在权限视图复现。沙箱链接仅允许实际观察到的test.checkout.dodopayments.com，拒绝正式收银台域名。

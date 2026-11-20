@@ -16,7 +16,7 @@ click({dataset:{detail:'shufh'}});assert.match(nodes['#modalContent'].innerHTML,
 click({dataset:{detail:'gzufh'}});assert.match(nodes['#modalContent'].innerHTML,/does not establish that every medical record/);
 click({dataset:{detail:'pumch'}});assert.match(nodes['#modalContent'].innerHTML,/2026-04-07/);assert.match(nodes['#modalContent'].innerHTML,/does not refresh/);assert.equal(vm.runInContext("data[0].checked",context),'2026-11-15');
 click({dataset:{detail:'hku'}});assert.match(nodes['#modalContent'].innerHTML,/Selected consultation and bed rows/);
-const publicFiles=fs.readdirSync(require('path').join(__dirname,'../public'));assert(!publicFiles.some(f=>/order-domain|payment|paypal/i.test(f)));assert(!fs.readFileSync(require('path').join(__dirname,'../public/app.js'),'utf8').includes('applyTestPayment'));
+const publicFiles=fs.readdirSync(require('path').join(__dirname,'../public'));assert(!publicFiles.filter(f=>!['payment-test.html','payment-test.js'].includes(f)).some(f=>/order-domain|payment|paypal/i.test(f)));assert(!/simulate_paid|simulate_refund|saveVerifiedAccessEvent|DODO_INFORMATION_API_KEY/.test(fs.readFileSync('public/payment-test.js','utf8')));assert(!fs.readFileSync(require('path').join(__dirname,'../public/app.js'),'utf8').includes('applyTestPayment'));
 console.log('PASS: new source dates, deposit isolation, language limits, independent contact provenance, unresolved-source status and simulator not in public assets.');
 
 assert.equal(nodes['#modal'].scrollTop,0); console.log('PASS: dialog content resets to top for review.');

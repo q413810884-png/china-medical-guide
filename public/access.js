@@ -53,7 +53,6 @@ accessButton.addEventListener('click',async()=>{
    };
    if(hospital.nameZh)paragraph(hospital.nameZh);
    if(hospital.insuranceInfo){paragraph(hospital.insuranceInfo.text);paragraph('Insurance source reviewed: '+hospital.insuranceInfo.checked+' UTC. Confirm applicability before use.');if(Date.now()-Date.parse(hospital.insuranceInfo.checked+'T00:00:00Z')>7*86400000)paragraph('Insurance information review overdue. Reconfirm your policy and hospital agreement.');link('Official insurance and hospital payment information',hospital.insuranceInfo.source);}
-   for(const specialty of hospital.specialties||[])paragraph([specialty.label,specialty.labelZh,'Historical reputation evidence: '+specialty.year,specialty.region,specialty.scope].filter(Boolean).join(' — '));
    const reviewed=Date.parse(hospital.checked+'T00:00:00Z');
    if(!Number.isFinite(reviewed)||Date.now()-reviewed>7*86400000)paragraph('Source review overdue or unavailable. Reconfirm before relying on this information.');
    const chinaDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -67,7 +66,7 @@ accessButton.addEventListener('click',async()=>{
    accessInformation.append(article);
   }
   accessCount.textContent=result.hospitals.length+' hospitals available. Search by name, city or department.';
- }catch{clearTimeout(accessExpiryTimer);accessWasGranted=false;accessSearch.hidden=true;accessCount.textContent='';accessInformation.replaceChildren();accessStatus.textContent='Access service is unavailable. Please try again later. No payment was taken.';}
+ }catch{clearTimeout(accessExpiryTimer);accessWasGranted=false;accessSearch.hidden=true;accessCount.textContent='';accessInformation.replaceChildren();accessStatus.textContent='Access service is unavailable. If you already completed a payment, do not pay again to resolve this error. Contact support with your order reference.';}
  finally{accessButton.disabled=false;}
 });
 document.addEventListener('visibilitychange',()=>{

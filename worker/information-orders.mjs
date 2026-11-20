@@ -8,7 +8,7 @@ const iso = value => {
 export function validateInformationCheckoutURL(value) {
   let url;try{url=new URL(value);}catch{throw Error('Invalid checkout URL');}
   if(url.protocol!=='https:'||url.username||url.password||url.port||url.hash||value.length>4096||
-    !(url.hostname==='dodopayments.com'||url.hostname.endsWith('.dodopayments.com')))
+    url.hostname!=='test.checkout.dodopayments.com')
     throw Error('Untrusted checkout URL');
   return url.href;
 }

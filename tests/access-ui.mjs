@@ -15,9 +15,9 @@ let response;
 let expiryCallback;
 const context={document:{getElementById:id=>elements[id],createElement:()=>new Element(),addEventListener(){}},setTimeout:callback=>{expiryCallback=callback;return 1},clearTimeout(){},URL,Date,Intl,fetch:async()=>{if(response instanceof Error)throw response;return response}};
 vm.runInNewContext(fs.readFileSync('public/access.js','utf8'),context);
-const success={entitlement:{active:true,expiresAt:new Date(Date.now()+86400000).toISOString()},hospitals:[{id:'test',name:'Hospital',city:'City',source:'javascript:alert(1)',contactInfo:{text:'Call official reception',checked:'2026-11-20',source:'https://example.com/contact'}}]};
+const success={entitlement:{active:true,expiresAt:new Date(Date.now()+86400000).toISOString()},hospitals:[{id:'test',name:'Hospital',city:'City',specialties:[{label:'RETIRED-RANK-FIXTURE',rank:99}],source:'javascript:alert(1)',contactInfo:{text:'Call official reception',checked:'2026-11-20',source:'https://example.com/contact'}}]};
 response={ok:true,status:200,json:async()=>success};await button.click();
-assert.equal(information.children.length,1);assert.equal(button.disabled,false);
+assert.equal(information.children.length,1);assert(!JSON.stringify(information.children).includes('RETIRED-RANK-FIXTURE'));assert.equal(button.disabled,false);
 const article=information.children[0];assert(article.children.some(c=>c.textContent==='Call official reception'));
 assert(!article.children.some(c=>String(c.href).startsWith('javascript:')));
 assert(article.children.some(c=>c.href==='https://example.com/contact'));
@@ -28,6 +28,6 @@ for(const code of [401,403,503]){
  assert(status.textContent.length>0);
 }
 for(const failure of [new Error('offline'),{ok:true,status:200,json:async()=>({entitlement:{active:false},hospitals:[]})}]){
- response=failure;await button.click();assert.equal(information.children.length,0);assert.equal(button.disabled,false);assert.match(status.textContent,/unavailable/);
+ response=failure;await button.click();assert.equal(information.children.length,0);assert.equal(button.disabled,false);assert.match(status.textContent,/unavailable/);assert.match(status.textContent,/do not pay again/);assert.doesNotMatch(status.textContent,/No payment was taken/);
 }
 console.log('PASS: access UI DOM simulation: successful rendering, unsafe link exclusion, denial clears data, network/malformed response and retry recovery. Real browser NOT_RUN.');

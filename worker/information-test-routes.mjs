@@ -1,4 +1,4 @@
-// Standalone preparation; not attached to the deployed main handler yet.
+// Restricted sandbox routes; disabled unless the complete test configuration is supplied.
 // The explicit test switch, test API key and one allowed platform account are all required.
 import {createInformationOrderStore} from './information-orders.mjs';
 import {createAccessStore,saveVerifiedAccessEvent} from './access-store.mjs';
