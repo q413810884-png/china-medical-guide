@@ -611,3 +611,9 @@ source ef1b94f0280c34ddccb39592bb62e3196387f4c2 / saved appgprj_6afa3f1f58648191
 ### v79现网复核
 
 source19ffd1a325c5ce859f8ab1d5a8022660041b290a / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_c6efafce45b081919cab9d64bcd621bd / deployment appgdep_6b007cd6aca88191b675ca86efe8ad06 succeeded，public/环境修订3不变。已登录浏览器瑞金详情初次导航/刷新仍旧；同源default/no-cache/no-store fetch均取得新HTML、Cache-Control:no-store、无Age/ETag、无service worker控制。临时CDP禁缓存重载后新DOM出现，断开CDP再普通reload仍有新邮箱、联系Read日期、英语限制且预约未核实说明保留。只能确认这些观测，尚不能区分发布传播与既有浏览器缓存，不声称所有海外设备已刷新。未改变缓存配置、认证、数据表或支付开关。无外联/新订单。
+
+## v80候选：扩大疾病优先导航（2026-11-21）
+
+当前逐页读取NHS sinusitis、NIDCD tinnitus、NIAMS osteoarthritis care team、NHLBI heart-failure/diagnosis。新增慢性鼻窦炎、耳鸣、骨关节炎、心力衰竭精确中英文别名，14主题；骨关节炎明确风湿/骨科选择，保留其他团队成员及不意味着手术的范围。鼻窦炎仅慢性主题，说明初级医疗评估后按需转ENT；不将耳痛、胸痛、膝痛等症状推断疾病，不推断适航/紧急度/治疗或中国医院接诊。相关source及复核日期进入原manifest。新增两个已读取来源域名NHS/NHLBI，其他未审来源仍拒绝。
+
+完整npm test退出0（/tmp/careatlas-expanded-conditions-tests.log）；DOM替身覆盖新主题及骨关节炎切换科室，否定/混合/未知症状不匹配，原付款隔离回归通过。首个编辑脚本用分号定位JSON错误，未写入源文件；改用JSON解码器边界后执行，未把原基线测试当新增功能测试。尚未部署或真实浏览器验收，不宣称临床审核或完整疾病库。无Schema/凭据/外发/真实收费变更。

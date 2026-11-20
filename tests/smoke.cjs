@@ -107,3 +107,14 @@ console.log('PASS: condition-first DOM simulation: exact bilingual lookup, negat
 const legacyContext={...context,document:{...context.document,querySelector:s=>s.startsWith('#condition')||['#findCondition','#showConditionHospitals','#browseDirectory'].includes(s)?undefined:nodes[s]}};
 vm.createContext(legacyContext);assert.doesNotThrow(()=>vm.runInContext(fs.readFileSync(require('path').join(__dirname,'../public/app.js'),'utf8'),legacyContext));
 console.log('PASS: newer directory script tolerates cached older HTML without condition controls.');
+
+// Reviewed existing conditions, including a choice of departments.
+for(const [query,topic,department] of [['慢性鼻窦炎','chronic-sinusitis','ENT'],['心衰','heart-failure','Cardiology'],['耳鸣','tinnitus','ENT'],['骨关节炎','osteoarthritis','Rheumatology']]){
+ nodes['#conditionInput'].value=query;nodes['#findCondition'].onclick();
+ assert.equal(vm.runInContext('pendingCondition.id',context),topic);assert(nodes['#conditionDepartment'].innerHTML.includes(department));
+ nodes['#conditionDepartment'].value=department;nodes['#conditionAge'].value='adult';nodes['#showConditionHospitals'].onclick();
+ assert.equal(nodes['#explore'].hidden,false);assert.match(nodes['#cards'].innerHTML,/Why shown/);
+}
+nodes['#conditionDepartment'].value='Orthopedics';nodes['#showConditionHospitals'].onclick();assert.match(nodes['#cards'].innerHTML,/Jiahui/);assert.match(nodes['#conditionTopic'].textContent,/does not imply that surgery is needed/);
+for(const query of ['胸痛','chest pain','耳痛','膝盖痛','心衰和肺癌','not heart failure','acute sinusitis'])assert.equal(vm.runInContext('lookupCondition('+JSON.stringify(query)+')',context),null);
+console.log('PASS: reviewed ENT, cardiology and osteoarthritis department alternatives; symptom, negated and mixed inputs do not infer diagnoses. DOM mocks only.');

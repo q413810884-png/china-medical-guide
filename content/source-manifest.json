@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-20T16:59:37.839Z",
+  "generatedAtUTC": "2026-11-20T17:04:57.173Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -2649,6 +2649,51 @@
       "sourceName": "NIAMS: rheumatoid arthritis care team",
       "checked": "2026-11-20",
       "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "chronic-sinusitis",
+      "label": "Chronic sinusitis / 慢性鼻窦炎",
+      "departments": [
+        "ENT"
+      ],
+      "source": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+      "sourceName": "NHS: sinusitis and ENT referral",
+      "scope": "Broad specialty information only. The NHS guide describes ENT referral for persistent or recurring sinusitis after primary-care assessment; this is not advice that every sinus infection needs a specialist, surgery or travel.",
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "osteoarthritis",
+      "label": "Osteoarthritis / 骨关节炎",
+      "departments": [
+        "Rheumatology",
+        "Orthopedics"
+      ],
+      "source": "https://www.niams.nih.gov/health-topics/osteoarthritis/diagnosis-treatment-and-steps-to-take",
+      "sourceName": "NIAMS: osteoarthritis care team",
+      "scope": "The source describes a care team including primary care, rheumatology, orthopaedics and rehabilitation. Choose a department to research with your clinician; showing orthopaedics does not imply that surgery is needed.",
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "heart-failure",
+      "label": "Heart failure / 心力衰竭",
+      "departments": [
+        "Cardiology"
+      ],
+      "source": "https://www.nhlbi.nih.gov/health/heart-failure/diagnosis",
+      "sourceName": "NHLBI: heart failure and cardiology",
+      "scope": "For an existing diagnosis only: the source describes possible cardiology referral for tests and care. This index does not assess symptoms, urgency, fitness to fly or the suitability of travel or a hospital.",
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "tinnitus",
+      "label": "Tinnitus / 耳鸣",
+      "departments": [
+        "ENT"
+      ],
+      "source": "https://www.nidcd.nih.gov/health/tinnitus",
+      "sourceName": "NIDCD: tinnitus and related professionals",
+      "scope": "The source describes primary-care assessment followed, when appropriate, by ENT and audiology. This topic is information navigation, not an explanation of the cause, a diagnosis or a guarantee that an ENT clinic is the appropriate first step.",
+      "checked": "2026-11-20"
     }
   ]
 }
