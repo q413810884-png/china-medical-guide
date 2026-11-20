@@ -36,6 +36,11 @@ try {
   assert.match(delivered,/TEST DELIVERY/);
   assert.notEqual(run('render',reviewFile,reportFile).status,0);
   assert.equal(fs.readFileSync(reportFile,'utf8'),delivered);
+  review.items[0].status='partial';review.items[0].evidenceURL='';save();
+  assert.notEqual(run('render',reviewFile,path.join(directory,'partial-no-source.txt')).status,0);
+  review.items[0].evidenceURL=review.hospital.source;save();
+  assert.equal(run('render',reviewFile,path.join(directory,'partial.txt')).status,0);
+  assert.match(fs.readFileSync(path.join(directory,'partial.txt'),'utf8'),/Status partial/);
   review.items[0].evidenceCheckedUTC='2999-01-01';save();
   assert.notEqual(run('render',reviewFile,path.join(directory,'future.txt')).status,0);
   review.items[0].evidenceCheckedUTC=review.reviewedUTC;

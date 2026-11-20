@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-20T17:21:38.434Z",
+  "generatedAtUTC": "2026-11-20T17:28:27.740Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1126,38 +1126,44 @@
     {
       "id": "bch",
       "name": "Beijing Children's Hospital",
-      "sha256": "92e064fe93945bc7f2808fc06be7de06e6480a2615ed7c68fe182e1fe608709b",
-      "source": "https://kfqgw.beijing.gov.cn/zwgkkfq/zfxxgk/fdzdgknr/zdmsxx/ylws/202303/t20230330_4219708.html",
-      "reviewedUTC": "2026-11-16",
+      "sha256": "73800b5f56269e2f981a7dbf237d2ff41da0694e43a93d366cda406ca0407dc4",
+      "source": "https://www.bch.com.cn/Html/Hospitals/Departments/Index56.html",
+      "reviewedUTC": "2026-11-20",
       "retrievalStatus": "retrieved",
       "lastReviewAttempt": null,
-      "publicationDate": "2023-03-30",
+      "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": null,
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [
-        "Pediatrics"
+        "Pediatrics",
+        "ENT"
       ],
       "bookingSource": {
-        "label": "Official APP / WeChat instructions",
-        "source": "https://kfqgw.beijing.gov.cn/zwgkkfq/zfxxgk/fdzdgknr/zdmsxx/ylws/202303/t20230330_4219708.html",
-        "instructions": "Beijing Children’s Hospital APP / 北京儿童医院; WeChat / 北京儿童医院服务号. Follow the government instructions and verify the account operator. No verified app-launch URL is available here.",
-        "checked": "2026-11-16",
+        "source": "https://www.bch.com.cn/Html/News/Articles/6737.html",
+        "label": "Official general outpatient visit and booking guide",
+        "checked": "2026-11-20",
         "status": "retrieved",
-        "verification": "guide_only"
+        "verification": "guide_only",
+        "instructions": "First visits need a real-name hospital QR code before registration. The general outpatient guide lists the Beijing Children’s Hospital APP, WeChat/Alipay mini-programs, 010-114 and 114yygh.com; booked visits receive SMS instructions. It describes same-day and advance routes, check-in and cancellation through the original booking channel. Page header is dated 28 March 2024, while the body ends 13 May 2026; current screens and release rules require confirmation. The code-registration checklist could not be retrieved in this review, so foreign-passport/guardian documents and overseas SMS acceptance remain unverified. These ordinary outpatient steps do not establish an international-department appointment. Ask the international service desk for the applicable route. No app launch, live slot, queue or booking tested."
       },
       "feeItems": [],
       "contactSource": {
-        "url": "https://map.beijing.gov.cn/place?categoryId=ekzlfwjg&placeId=695b66903161b24f3946b2a3",
-        "reviewedUTC": "2026-11-19",
-        "published": "2026-01-05",
+        "url": "https://www.bch.com.cn/Html/Hospitals/Departments/Index56.html",
+        "reviewedUTC": "2026-11-20",
+        "published": null,
         "channels": [
           {
             "type": "phone",
-            "value": "+861059616161",
-            "label": "General hospital contact; not an international specialty line"
+            "value": "+861059616263",
+            "label": "Hospital-listed international medical department service desk"
+          },
+          {
+            "type": "phone",
+            "value": "+861059612345",
+            "label": "Hospital footer general contact; not a dedicated international booking line"
           }
         ]
       },

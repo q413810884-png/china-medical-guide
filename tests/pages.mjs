@@ -118,7 +118,7 @@ for(const phrase of ['href="tel:4006260121"','href="mailto:customer.service@zs-h
 const huashanBooking=await (await handler.fetch(new Request(origin+'/hospitals/huashan'),{})).text();assert(huashanBooking.includes('not a zero consultation, registration or treatment price'));assert(huashanBooking.includes('does not establish foreign-passport acceptance'));
 const thirdBooking=await (await handler.fetch(new Request(origin+'/hospitals/szthird'),{})).text();for(const phrase of ['published 2021','does not prove that the international/special outpatient service','no verified admission-deposit amount','must not be presented as foreign-patient admission rules'])assert(thirdBooking.includes(phrase),phrase);
 
-for(const [id,phone,scope] of [['friendship','+861080838436','not China–Japan Friendship Hospital'],['bch','+861059616161','not a verified international-patient'],['tiantan','+861059976611','not proof of an international-clinic']]){const body=await (await handler.fetch(new Request(origin+'/hospitals/'+id),{})).text();assert(body.includes('href="tel:'+phone+'"'));assert(body.includes(scope));}
+for(const [id,phone,scope] of [['friendship','+861080838436','not China–Japan Friendship Hospital'],['bch','+861059616263','overseas phone registration, languages and charges directly'],['tiantan','+861059976611','not proof of an international-clinic']]){const body=await (await handler.fetch(new Request(origin+'/hospitals/'+id),{})).text();assert(body.includes('href="tel:'+phone+'"'));assert(body.includes(scope));}
 
 // Public search entry pages must have one unambiguous self-canonical and description.
 const titles=new Set();

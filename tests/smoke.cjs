@@ -82,7 +82,7 @@ assert.match(followupDraft,/\+86 29 88330088/);assert.match(followupDraft,/https
 assert.equal((followupDraft.match(/Status: Pending/g)||[]).length,3);assert.match(followupDraft,/UNSENT DRAFT/);assert.match(followupDraft,/No hospital contacted/);assert.match(followupDraft,/Do not add medical records/);
 console.log('PASS: companion, follow-up and access questions retain pending status, cited contacts and booking limits in the unsent draft. DOM mock only.');
 
-for(const [query,count] of [['上海',8],['儿科',5],['耳鼻喉',3],['ENT',3],['ＥＮＴ',3],['Shanghai ENT',1],['上海 儿科',2],["Xi’an",1],['ENT missing',0]]){
+for(const [query,count] of [['上海',8],['儿科',5],['耳鼻喉',4],['ENT',4],['ＥＮＴ',4],['Shanghai ENT',1],['上海 儿科',2],["Xi’an",1],['ENT missing',0]]){
  nodes['#reset'].onclick();nodes['#search'].value=query;nodes['#search'].listeners.input();assert.match(nodes['#results'].textContent,new RegExp('^'+count+' source'),query);
 }
 nodes['#reset'].onclick();nodes['#search'].value='儿科';nodes['#search'].listeners.input();nodes['#city'].value='Beijing';nodes['#city'].listeners.change();assert.match(nodes['#results'].textContent,/^1 source/);
@@ -118,3 +118,5 @@ for(const [query,topic,department] of [['慢性鼻窦炎','chronic-sinusitis','E
 nodes['#conditionDepartment'].value='Orthopedics';nodes['#showConditionHospitals'].onclick();assert.match(nodes['#cards'].innerHTML,/Jiahui/);assert.match(nodes['#conditionTopic'].textContent,/does not imply that surgery is needed/);
 for(const query of ['胸痛','chest pain','耳痛','膝盖痛','心衰和肺癌','not heart failure','acute sinusitis'])assert.equal(vm.runInContext('lookupCondition('+JSON.stringify(query)+')',context),null);
 console.log('PASS: reviewed ENT, cardiology and osteoarthritis department alternatives; symptom, negated and mixed inputs do not infer diagnoses. DOM mocks only.');
+
+nodes['#conditionInput'].value='慢性鼻窦炎';nodes['#findCondition'].onclick();nodes['#conditionDepartment'].value='ENT';nodes['#conditionAge'].value='child';nodes['#showConditionHospitals'].onclick();assert.match(nodes['#results'].textContent,/1 source/);assert.match(nodes['#cards'].innerHTML,/Beijing Children/);assert.match(nodes['#cards'].innerHTML,/Specific disease treatment and international-patient acceptance are not verified/);

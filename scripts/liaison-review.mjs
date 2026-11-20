@@ -84,9 +84,9 @@ try {
     for (const item of review.items) {
       if (!Object.hasOwn(questions, item.id) || ids.has(item.id) || item.question !== questions[item.id]) fail('Invalid or duplicate question.');
       ids.add(item.id);
-      if (!['answered', 'unavailable'].includes(item.status)) fail('Resolve pending questions as answered or unavailable.');
+      if (!['answered', 'partial', 'unavailable'].includes(item.status)) fail('Resolve pending questions as answered or unavailable.');
       if (![item.response, item.limitations, item.nextStep].every(nonempty)) fail('Each item needs a response, limitations and next step.');
-      if (item.status === 'answered' && (!publicURL(item.evidenceURL) || !validDate(item.evidenceCheckedUTC))) fail('Answered items need an HTTPS source and checked date.');
+      if (['answered','partial'].includes(item.status) && (!publicURL(item.evidenceURL) || !validDate(item.evidenceCheckedUTC))) fail('Answered or partial items need an HTTPS source and checked date.');
       if (item.evidenceURL && !publicURL(item.evidenceURL)) fail('Invalid evidence URL.');
       if (item.evidenceCheckedUTC && (!validDate(item.evidenceCheckedUTC) || item.evidenceCheckedUTC > review.reviewedUTC)) fail('Invalid evidence date.');
       lines.push(item.question, 'Status ' + item.status, item.response,

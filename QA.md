@@ -657,3 +657,13 @@ sourcef015eb6d36d4adc847c1d767b1979b8e2913461d / saved appgprj_6afa3f1f58648191b
 ### v83既有Dodo TEST会话只读验收
 
 sourceccb9ede7ef25e583e89a06e179fb399f62511c8d / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_283d691f05008191aede3cc1a0310b6f / deployment appgdep_6b0081f3f5988191b79a7252fdc0d0e5 succeeded，public/TEST环境修订3保持。真实登录浏览器POST review，仅orderId=14d2ab4d-5bee-424b-8b74-f5570ab20497，不传paymentId，200/payment_not_succeeded/provider.failed，自动找到原pay_0NsMcxqbrnu2kYx2vSxIE；writesPerformed=false。证明当前TEST密钥可读既有会话，不需要新增权限。原2ce16451-175e-47d0-ad78-101dbe7a879c无会话仍checkout_needs_review，保持保守边界。两张TEST表前后均3行、无截断、所有字段相同。没有新session、付款、退款或事件；不是正式支付/人工结案成功。
+
+## v84候选：北京儿童医院原站证据与四项交付稿（2026-11-21）
+
+实际curlGET读取www.bch.com.cn/Html/Hospitals/Departments/Index56.html：国际部综合服务台59616263（08:00–17:00）、南礼士路56号综合楼、含ENT门诊及住院；页脚总联系59612345。web工具同URL403、curl实际正文200，未借第三方镜像当原站。替换先前政府地图一般联系为独立医院国际部/页脚联系，保留角色限制；主来源改院方页、独立日期更新且无明确发布日期不猜造。按该页给BCH增加ENT类别；只是儿童/ENT类别交集，不证明特定疾病接诊。
+
+原站/Html/News/Articles/6737.html读取到普通门诊实名建码、APP/微信/支付宝/114、短信/报到及原渠道取消；页面头2024-03-28、正文末2026/5/13不同，不能假定所有规则现时有效。建码材料6735及价格135目录实际HTTP418，未填护照清单或收费金额；英语/翻译及具体费用仍未知。更新bookingInfo范围，不增加预约覆盖数或费用数。
+
+现有本地liaison-review工具新增partial状态，要求与answered同样有来源/复核日；unavailable不冒充无服务。完整npm test退出0（/tmp/careatlas-bch-delivery-tests.log），首轮旧一般号码断言失败后按新独立联系证据更新；ENT目录/中文搜索数变4，儿童慢性鼻窦炎匹配BCH1条。partial无来源拒绝、既有快照/未付款/退款/独占输出保护回归通过。
+
+用真实读取的官方公开行政信息、合成请求完成.local-demo/bch-four-areas-review-20261121.json及delivery.txt：2项partial（注册/预约）、2项unavailable（语言/费用），明确未联系人、未付款、未发送、待负责人审核，不将四项写为完成。该输出未绑定订单、不证明收款交付。无病历/身份资料、邮箱外发或schema变化。尚未部署/现网验证。
