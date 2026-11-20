@@ -11,6 +11,16 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
   const url=new URL(req.url),path=url.pathname;
   if(path.startsWith('/api/information-test/'))return informationTestRoutes?await informationTestRoutes.fetch(req,env):json({error:'Information payment sandbox is unavailable'},503);
   if(env.INFORMATION_PAYWALL==='enabled'&&['/','/index.html'].includes(path)){
+   const owner=req.headers.get('oai-authenticated-user-id');
+   if(owner){
+    const store=env.ACCESS_STORE||(env.INFORMATION_ACCESS_DB&&accessStoreFactory?accessStoreFactory(env.INFORMATION_ACCESS_DB):null);
+    if(!store||!accessPolicy)return json({error:'Information access is not configured'},503);
+    if(accessPolicy(await store.forOwner(owner),owner).active){
+     const asset=assets['/index.html'];
+     if(!asset)return json({error:'Information page is unavailable'},503);
+     return new Response(asset.body,{headers:{...security,'Content-Type':asset.type,'Cache-Control':'no-store'}});
+    }
+   }
    const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
    const items=hospitals.map(h=>'<li>'+escape(h.name)+' — '+escape(h.city)+'</li>').join('');
    return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>China Medical Guide · Hospital information</title><meta name="description" content="Explore Chinese hospital information, official sources and practical administrative preparation."><link rel="canonical" href="https://careatlas-china-liyue.exquisitegem1.chatgpt.site/"><link rel="stylesheet" href="/style.css"></head><body><main><h1>China Medical Guide</h1><p>Find hospital departments, published fees, official contacts and appointment guidance. Sources and review dates accompany the information; current availability requires hospital confirmation.</p><h2>Seven-day information access</h2><p>One purchase is intended to unlock all site information for seven days from payment. Sales are not open yet. Price and payment are unavailable.</p><p><a href="/access.html">Check your information access</a></p><h2>Hospital coverage</h2><ul>'+items+'</ul><p>Information and administrative preparation only. No diagnosis, treatment recommendation, appointment guarantee or hospital liaison has been provided.</p></main></body></html>',{headers:{...security,'X-Robots-Tag':'index, follow','Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});

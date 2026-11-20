@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHandler} from '../worker/handler.mjs';
 import {evaluateAccess} from '../worker/access.mjs';
 const hospitals=[{id:'test',name:'Synthetic information'}];
-const handler=createHandler({},hospitals,null,evaluateAccess);
+const handler=createHandler({'/index.html':{body:'<main id="condition-start">CONDITION-NAVIGATION-FIXTURE</main>',type:'text/html;charset=utf-8'}},hospitals,null,evaluateAccess);
 let records=[];
 const env={ACCESS_STORE:{async forOwner(owner){return records.filter(r=>r.owner===owner)}}};
 async function call(owner='a',environment=env,method='GET'){
@@ -26,5 +26,14 @@ for(const path of ['/app.js','/methodology.html','/journey.html','/preparation.h
  const denied=await handler.fetch(new Request('https://test.site'+path),gatedEnv);assert.equal(denied.status,401,path);
  const wrong=await handler.fetch(new Request('https://test.site'+path,{headers:{'oai-authenticated-user-id':'b'}}),gatedEnv);assert.equal(wrong.status,403,path);
 }
+// Active buyers must receive the real entry page; all inactive states keep the teaser.
+for(const path of ['/','/index.html']){
+ const root=owner=>handler.fetch(new Request('https://test.site'+path,{headers:owner?{'oai-authenticated-user-id':owner}:{}}),gatedEnv);
+ records=[paid];const active=await root('a');assert.equal(active.status,200);assert.match(await active.text(),/CONDITION-NAVIGATION-FIXTURE/);assert.equal(active.headers.get('Cache-Control'),'no-store');assert.equal(active.headers.get('X-Robots-Tag'),'noindex, nofollow');
+ for(const owner of [null,'b']){const denied=await root(owner);assert.equal(denied.status,200);assert.doesNotMatch(await denied.text(),/CONDITION-NAVIGATION-FIXTURE/);}
+ for(const inactive of [[paid,{...paid,status:'refunded'}],[{...paid,paidAt:new Date(Date.now()-8*86400000).toISOString()}]]){records=inactive;assert.doesNotMatch(await (await root('a')).text(),/CONDITION-NAVIGATION-FIXTURE/);}
+ records=[paid];
+}
 env.ACCESS_STORE.forOwner=async()=>{throw Error('store unavailable')};assert.equal((await call()).status,503);
+assert.equal((await handler.fetch(new Request('https://test.site/',{headers:{'oai-authenticated-user-id':'a'}}),gatedEnv)).status,503);
 console.log('PASS: actual handler access route with synthetic store: authentication, account isolation, expiry, refund, no-store, method and store failure. No hosted payment integration.');

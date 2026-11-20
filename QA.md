@@ -623,3 +623,11 @@ source19ffd1a325c5ce859f8ab1d5a8022660041b290a / saved appgprj_6afa3f1f58648191b
 source2ba847f310c58f88dd6850e2e6260292dc800c75 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_dbb714d60ec08191968e8e7d3464063f / deployment appgdep_6b007dfa31488191bfec1894cd2aa104 succeeded，public/TEST环境修订3不变。新匿名Chromiumcareatlas-condition80-qa真实操作输入/选择/按钮：慢性鼻窦炎ENT成人3条、心力衰竭心脏科成人2条、耳鸣ENT成人3条、骨关节炎风湿1条/骨科1条；每次显示原始来源范围，初级医疗与其他团队、不必手术等限制保留。不是5次实际患者推荐。
 
 400x880儿童慢性鼻窦炎ENT匹配0，明确本目录无记录不等于无治疗；scrollWidth385。输入chest pain后确认区/结果区均隐藏、不猜诊断；URL根路径、localStorage/sessionStorage均空。会话已关闭，原用户登录会话未关闭。未新增病例、医院外联或付款。
+
+## v81候选：付费权限首页恢复疾病主流程（2026-11-21）
+
+发现INFORMATION_PAYWALL隔离开启时根路径无条件返回售前页，有效账号也无法进入已经实现的疾病主流程。现只对平台提供owner、原既有accessPolicy/ACCESS_STORE验证有效后返回原首页资产；个人权限HTML为no-store/noindex。匿名/未购买/过期/退款仍售前页，存储不可用503，不用客户端付款状态或TEST表冒充正式授权。access页成功验证后出现疾病主入口，开始重查/到期/失败时隐藏。未修改认证方式、表结构或现网门禁配置。
+
+完整npm test退出0（/tmp/careatlas-paid-entry-tests.log），含根路径及index.html有效/跨账号/匿名/过期/退款/存储异常。临时localhost4189内存SQLite，合成LOCAL-PAID-ENTRY和fixture-payment，不联网支付、不写原.local-demo或托管DB：实际Chromium检查access→有效→疾病入口→白内障/成人/眼科→3条；医院eent、记录提纲、manifest和app.js均200。内存插入fixture退款后根页无conditionInput/售前页；app.js、医院、提纲、access API均403。未执行真实文件下载，仅读取下载接口内容。临时浏览器和服务器均关闭，内存数据消失。
+
+候选尚未部署。正式information_access_events表、真实支付/正式账号、线上付费门禁、海外用户验收仍未完成；此证据仅本地合成支付事件+真实浏览器，不是Dodo支付或生产商业闭环。已打开页/已下载数据不能因退款追回。
