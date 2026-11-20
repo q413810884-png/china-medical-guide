@@ -643,3 +643,7 @@ source141c5ea4a339df8a7b8dc692cc51191c724375c3 / saved appgprj_6afa3f1f58648191b
 完整npm test退出0（/tmp/careatlas-access-lifecycle-tests.log），status匿名401/跨账号403/退款403/POST405、无医院载荷/no-store和免费HTML无注入回归通过。临时localhost4189内存SQLite+真实Chromium：合成有效权限→白内障/眼科成人3条；内存退款并触发回页事件→输入与卡片移除、/access.html恢复入口。另一合成7秒剩余权限，实际医院详情从Plan your visit出现到真实计时后移除并显示到期。模拟status503后回页，主目录清除并显示重查失败。浏览器和服务器关闭、内存数据消失。仅服务/定时/浏览器验证，无真实支付或生产撤权。
 
 边界：不会追回已获取的数据；轮询并非即时退款推送；用户禁用/修改JS不构成内容DRM，服务端新请求门禁独立有效。长时间系统休眠/浏览器计时限制及目标海外设备未验；正式权限表/门禁未启用。候选尚未部署。
+
+### v82发布与预览回归
+
+sourcef015eb6d36d4adc847c1d767b1979b8e2913461d / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_7948b40ddbc48191b1d2fb2cb4e0970e / deployment appgdep_6b0080b4981c819189ff152defbca66c succeeded，public/TEST环境修订3不变。新匿名浏览器根页疾病入口存在且不注入guard，Payments are not enabled保持；GET status401、guard静态脚本200。不把免费预览回归视作生产付费生命周期验收。临时浏览器关闭，无数据库/凭据/支付配置变化。
