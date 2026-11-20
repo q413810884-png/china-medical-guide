@@ -513,3 +513,11 @@ npm test全部退出0，日志/tmp/careatlas-sandbox-deploy-tests.log；覆盖�
 - 仅对上述成功TEST付款发起USD5全额测试退款；refund.succeeded投递200，DB新增refunded事件、保留原paid_at，权限403，不返回hospitals。未触碰DUO旧付款。
 - 随后重放相同旧成功消息：权限未复活，但回调503，发现按通知ID保存的旧paid与重新读取的refunded冲突。候选修复以SHA256(通知ID+观察状态)保存独立幂等观察，保留旧记录，不更改Schema；新增同ID在退款后重放及再次重放不增行回归。修复后的平台复测尚待部署。
 - 使用合成姓名、地址和保留域邮箱careatlas-test@example.com。仅TEST产品/密钥/域名，无真实资金，无医院外联。官方测试凭据来源 https://docs.dodopayments.com/miscellaneous/testing-process 。收银台仍显示DuoStage共享品牌，正式品牌需另行确认。
+
+## v72 最终平台复测（2026-11-20 23:19 CST）
+
+- 线上版本v72 / source ea5bc260af2cd75e0a0460ba64375381e9c66f95 / deployment appgdep_6b0063d585508191a52e1878a92d487f，原public权限保留，环境修订3仅TEST。实际catalog-check返回200及protocolRevision=observations-v1，确认受控浏览器运行新版。
+- 退款后原成功消息在15:16 UTC及15:18 UTC各重放一次，Dodo投递列表两次均200。DB保留旧paid/refunded，并新增一个dodo_state_v1_状态观察；再次重放总行数稳定3，无重复膨胀；权限接口403、不返回医院资料。截图证据引用快照page-2026-11-20T15-19-24-246Z.yml（忽略目录）。v71阶段一次151ms的503没有完整原因日志，不能断言也由旧冲突导致；已保留阶段诊断，不用成功覆盖历史失败。
+- 真实登录旧/demo/orders仍200，2行，稳定字段SHA256=97a159d84138072a3f02f63e40b690b56b895aefd4012ad2e0aafaeece1e0281，与迁移前相同。没有删除旧数据。
+- 最新完整npm test退出0；包含Workers兼容重定向策略、302不跟随、相同通知在退款前后重放及观察幂等回归。日志/tmp/careatlas-webhook-observation-diagnostics-tests.log。测试夹具仍非平台付款；上述平台操作单独记证。
+- 本轮结论：测试付款/拒付/168小时权限/重复通知/退款撤权/旧成功不复活链路已平台沙箱验证。完整商业闭环PARTIAL，真实商户审核、结算/正式品牌、人工咨询收件回复、漏通知对账/告警、退款失败补偿及目标用户真实设备验收未完成；不开放真实收费。GitHub私有备份的四项验收门槛尚未全通过。
