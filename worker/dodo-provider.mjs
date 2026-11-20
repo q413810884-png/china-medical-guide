@@ -3,13 +3,13 @@
 import {matchInformationPayment} from './payment-match.mjs';
 const API_ORIGIN='https://test.dodopayments.com';
 const identifier=(value,prefix)=>typeof value==='string'&&new RegExp('^'+prefix+'[A-Za-z0-9_-]{1,160}$').test(value);
-export function informationDodoTestConfig(env) {
+export function informationDodoTestConfig(env,{requireWebhook=true}={}) {
   if(env.DODO_INFORMATION_TEST_ENABLED!=='true'||env.DODO_INFORMATION_MODE!=='test')throw Error('Information payment sandbox is disabled');
   if(!/^dodo_test_[A-Za-z0-9._-]{16,}$/.test(env.DODO_INFORMATION_API_KEY||'')||
     !identifier(env.DODO_INFORMATION_PRODUCT_ID,'pdt_')||
     typeof env.DODO_INFORMATION_BUSINESS_ID!=='string'||!env.DODO_INFORMATION_BUSINESS_ID||
     typeof env.DODO_INFORMATION_BRAND_ID!=='string'||!env.DODO_INFORMATION_BRAND_ID||
-    !/^whsec_[A-Za-z0-9+/=]{16,}$/.test(env.DODO_INFORMATION_WEBHOOK_SECRET||''))throw Error('Information payment sandbox configuration is incomplete');
+    (requireWebhook&&!/^whsec_[A-Za-z0-9+/=]{16,}$/.test(env.DODO_INFORMATION_WEBHOOK_SECRET||'')))throw Error('Information payment sandbox configuration is incomplete');
   return {apiOrigin:API_ORIGIN,productId:env.DODO_INFORMATION_PRODUCT_ID,businessId:env.DODO_INFORMATION_BUSINESS_ID,brandId:env.DODO_INFORMATION_BRAND_ID,mode:'test'};
 }
 export async function verifyInformationDodoWebhook(raw,headers,secret,now=Date.now()) {
@@ -54,6 +54,7 @@ export async function reconcileInformationDodoWebhook({raw,headers,env,loadOrder
   if(metadata.information_product!=='all-information-seven-days'||typeof metadata.order_id!=='string'||!metadata.order_id)throw Error('Payment is not a website information order');
   const order=await loadOrder(metadata.order_id);
   if(!order||order.orderId!==metadata.order_id||order.owner!==metadata.owner||order.providerProductId!==config.productId||order.mode!=='test'||order.amountMinor!==500||order.currency!=='USD')throw Error('Stored information order mismatch');
+  if(order.paymentId&&order.paymentId!==payment.payment_id)throw Error('Stored payment binding needs review');
   const cart=payment.product_cart;
   if(!Array.isArray(cart)||cart.length!==1||cart[0].product_id!==order.providerProductId||cart[0].quantity!==1||payment.checkout_session_id!==order.checkoutId||
     payment.subscription_id||!Array.isArray(payment.subscription_ids)||payment.subscription_ids.length||!Number.isSafeInteger(payment.total_amount)||
@@ -65,13 +66,15 @@ export async function reconcileInformationDodoWebhook({raw,headers,env,loadOrder
   const refunded=['full','partial'].includes(payment.refund_status)||payment.refunds.some(r=>r.status==='succeeded');
   const refundPending=payment.refunds.some(r=>['pending','review'].includes(r.status));
   const disputed=payment.disputes.some(d=>!['dispute_won','dispute_cancelled'].includes(d.dispute_status));
+  if(!refunded&&!refundPending&&!disputed&&payment.status!=='succeeded')
+    return {eventId:event.webhookId,paymentId:payment.payment_id,orderId:order.orderId,record:null};
   // Never use payment.created_at (creation, not successful payment) or a later
   // payment.updated_at/refund time as the start of a fresh seven-day period.
-  let paidAt=await findPaidAt(payment.payment_id);
+  let paidAt=await findPaidAt(payment.payment_id,order.owner);
   if(!paidAt&&event.type==='payment.succeeded')paidAt=event.timestamp;
   const start=Date.parse(paidAt),created=Date.parse(payment.created_at);
   if(!Number.isFinite(start)||!Number.isFinite(created)||start<created||start>now)
     return {eventId:event.webhookId,paymentId:payment.payment_id,reviewRequired:true,reason:'Verified original success time is not available; no access event produced.'};
   const record=matchInformationPayment({paymentId:payment.payment_id,orderId:order.orderId,owner:metadata.owner,providerProductId:cart[0].product_id,checkoutId:payment.checkout_session_id,amountMinor:payment.total_amount-(payment.tax??0),currency:payment.currency,mode:config.mode,recurring:false,status:payment.status,paidAt,refunded,refundPending,disputed},order);
-  return {eventId:event.webhookId,paymentId:payment.payment_id,record};
+  return {eventId:event.webhookId,paymentId:payment.payment_id,orderId:order.orderId,record};
 }

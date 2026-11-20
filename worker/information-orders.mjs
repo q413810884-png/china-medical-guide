@@ -1,0 +1,66 @@
+// Preparation only. No public route, automatic schema migration or provider calls.
+const nonempty = value => typeof value === 'string' && value.length > 0 && value.length <= 200;
+const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+const iso = value => {
+  if (!Number.isFinite(Date.parse(value))) throw Error('Valid order timestamp required');
+  return new Date(value).toISOString();
+};
+export function validateInformationCheckoutURL(value) {
+  let url;try{url=new URL(value);}catch{throw Error('Invalid checkout URL');}
+  if(url.protocol!=='https:'||url.username||url.password||url.port||url.hash||value.length>4096||
+    !(url.hostname==='dodopayments.com'||url.hostname.endsWith('.dodopayments.com')))
+    throw Error('Untrusted checkout URL');
+  return url.href;
+}
+const fromRow = row => row ? ({orderId:row.id,owner:row.owner,requestId:row.request_key,product:row.product,mode:row.mode,
+  providerProductId:row.provider_product_id,providerBrandId:row.provider_brand_id,amountMinor:row.amount_minor,currency:row.currency,
+  state:row.state,checkoutId:row.checkout_id,checkoutURL:row.checkout_url,paymentId:row.payment_id,createdAt:row.created_at,updatedAt:row.updated_at}) : null;
+export function createInformationOrderStore(DB) {
+  const get = async (id, owner) => fromRow(await DB.prepare('SELECT * FROM information_test_checkout_orders WHERE id = ? AND owner = ?').bind(id,owner).first());
+  return {
+    async create({owner,requestId,providerProductId,providerBrandId,now=new Date().toISOString()}) {
+      if(!nonempty(owner)||!uuid(requestId)||!nonempty(providerBrandId)||!/^pdt_[A-Za-z0-9_-]{1,160}$/.test(providerProductId||''))throw Error('Invalid test information order');
+      const stamp=iso(now),id=crypto.randomUUID();
+      await DB.prepare("INSERT INTO information_test_checkout_orders (id,owner,request_key,product,mode,provider_product_id,provider_brand_id,amount_minor,currency,state,created_at,updated_at) SELECT ?,?,?,'all-information-seven-days','test',?,?,500,'USD','created',?,? WHERE (SELECT COUNT(*) FROM information_test_checkout_orders WHERE owner = ?) < 100 ON CONFLICT(owner, request_key) DO NOTHING").bind(id,owner,requestId,providerProductId,providerBrandId,stamp,stamp,owner).run();
+      const row=fromRow(await DB.prepare('SELECT * FROM information_test_checkout_orders WHERE owner = ? AND request_key = ?').bind(owner,requestId).first());
+      if(!row)throw Error('Test information-order limit reached');
+      if(row.providerProductId!==providerProductId||row.providerBrandId!==providerBrandId)throw Error('Retry key belongs to a different checkout configuration');
+      return row;
+    },
+    async forOwner(id,owner) {if(!nonempty(owner)||!uuid(id))throw Error('Invalid order lookup');return get(id,owner);},
+    async internalById(id) {
+      if(!uuid(id))return null;
+      return fromRow(await DB.prepare('SELECT * FROM information_test_checkout_orders WHERE id = ?').bind(id).first());
+    },
+    async attachPayment(id,owner,paymentId) {
+      if(!uuid(id)||!nonempty(owner)||!/^pay_[A-Za-z0-9_-]{1,160}$/.test(paymentId||''))throw Error('Invalid payment binding');
+      await DB.prepare("UPDATE information_test_checkout_orders SET payment_id = ? WHERE id = ? AND owner = ? AND state = 'checkout_ready' AND (payment_id IS NULL OR payment_id = ?)").bind(paymentId,id,owner,paymentId).run();
+      const row=await get(id,owner);
+      if(row?.paymentId!==paymentId)throw Error('Payment binding needs review');
+      return row;
+    },
+    async listForOwner(owner) {
+      if(!nonempty(owner))throw Error('Invalid order lookup');
+      const result=await DB.prepare('SELECT * FROM information_test_checkout_orders WHERE owner = ? ORDER BY created_at DESC LIMIT 100').bind(owner).all();
+      return result.results.map(fromRow);
+    },
+    async claimCheckout(id,owner,now=new Date().toISOString()) {
+      const result=await DB.prepare("UPDATE information_test_checkout_orders SET state = 'checkout_creating', updated_at = ? WHERE id = ? AND owner = ? AND state = 'created'").bind(iso(now),id,owner).run();
+      return {claimed:result.meta.changes===1,order:await get(id,owner)};
+    },
+    async attachCheckout({id,owner,checkoutId,checkoutURL,now=new Date().toISOString()}) {
+      if(!nonempty(checkoutId)||!nonempty(owner)||!uuid(id))throw Error('Invalid checkout binding');
+      const url=validateInformationCheckoutURL(checkoutURL);
+      const result=await DB.prepare("UPDATE information_test_checkout_orders SET state = 'checkout_ready', checkout_id = ?, checkout_url = ?, updated_at = ? WHERE id = ? AND owner = ? AND state = 'checkout_creating'").bind(checkoutId,url,iso(now),id,owner).run();
+      const row=await get(id,owner);
+      if(result.meta.changes!==1&&!(row?.state==='checkout_ready'&&row.checkoutId===checkoutId&&row.checkoutURL===url))throw Error('Checkout binding needs review');
+      return row;
+    },
+    async requireReview(id,owner,now=new Date().toISOString()) {
+      // A request may have reached the provider before a timeout. Do not release
+      // the claim or create another session until the ambiguity is reconciled.
+      const result=await DB.prepare("UPDATE information_test_checkout_orders SET state = 'needs_review', updated_at = ? WHERE id = ? AND owner = ? AND state = 'checkout_creating'").bind(iso(now),id,owner).run();
+      return {changed:result.meta.changes===1,order:await get(id,owner)};
+    }
+  };
+}

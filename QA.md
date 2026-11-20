@@ -472,3 +472,20 @@ commit092d3acd08efd85e528cbe79e52f78ea0d58430d，saved appgprj_6afa3f1f58648191b
 ## 2026-11-20 Dodo回调核验准备（非平台沙箱）
 
 上轮为实际进展，本轮继续补齐worker/dodo-provider.mjs；node tests/dodo-provider.mjs及npm test退出0，完整日志/tmp/careatlas-dodo-protocol-tests.log，持久副本.local-demo/evidence/dodo-protocol-tests-20261120.log。测试使用合成签名密钥及注入HTTP替身，没有网络调用，覆盖正文篡改/过期签名/多签名、测试开关、品牌/商品/账号/金额/税额/订阅异常、API失败、原始成功时间、不齐状态及退款/争议。测试断言该模块不在生成Worker中。线上仍v65，没有部署新付款路由；Dodo后台仍要求用户设备验证。
+
+## 2026-11-20 Dodo登录后复核与专用订单原型
+
+Dodo后台/home、/verification、/products实际读取：商户验证基础信息和产品信息表单未完成。测试模式明确横幅后只见原视频商品。本站TEST商品已填写并保存浏览器草稿，重开添加页名称和USD5保留，列表未新增商品；无新密钥、回调或付款。快照page-2026-11-20T13-23-42-334Z.yml。
+
+node tests/information-orders.mjs退出0，临时磁盘SQLite验证重试ID稳定、跨账号隔离、并发占用仅一方成功、收银台绑定不可改、超时进入needs_review且不能盲重试、重新开库状态保留、原demo_orders夹具未改变。仅原型，未应用托管库，无API请求。完整回归见本轮后续日志。
+
+### 独立沙箱配置与实际API增量
+
+- 新TEST商品创建成功，原视频商品保留。专用最小权限测试API密钥已安全保存，未显示密钥。GET测试商品200，商品价格500分USD、非订阅及不含税等字段与草稿一致。Sites环境修订2已保存、尚未部署应用、TEST_ENABLED=false。
+- 真实Dodo test API收银台创建成功，session cks_0NsMR6dC2ThgKJ19Qwn1q；receipt .local-demo/evidence/dodo-actual-checkout-20261120.json。仅创建会话，没有支付或退款；订单留在独立本地SQLite，未迁移托管库。
+- 源码/public/dist及本任务浏览器/本地证据目录的真实格式dodo_test凭据扫描未发现匹配（只输出文件名，未输出值）。回调签名密钥尚未创建。
+- 新dodo-checkout模块本地测试通过，HTTP替身验证商品/品牌/税前价、并发只创建一个会话、重试复用、网络结果不明不盲重建、目录价格变更和live模式拒绝。
+
+## 2026-11-20 沙箱HTTP与权限命名空间回归
+
+最新npm test退出0，完整日志/tmp/careatlas-sandbox-http-tests.log，副本.local-demo/evidence/sandbox-http-tests-20261120.log。新增HTTP工厂在真实临时SQLite上验证：禁用/匿名/账号/Origin/内容字段/体积限制、并发checkout、原文HMAC校验后经HTTP替身重读付款、独立168小时授权和到期边界、重复回调、数据库重开、pending/refunded撤权和旧成功事件不复活；默认正式权限表保持原夹具。付款ID绑定另测同单重试、不同付款替换拒绝、同付款跨单唯一约束和重开库。HTTP替身不是Dodo沙箱付款；主handler未挂入新工厂，也没有托管迁移或实际回调。

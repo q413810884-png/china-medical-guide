@@ -89,3 +89,29 @@ worker/dodo-provider.mjs实现仅test模式的内部核验：Standard Webhooks�
 新增环境变量名均以DODO_INFORMATION_开头：TEST_ENABLED、MODE、API_KEY、PRODUCT_ID、BUSINESS_ID、BRAND_ID、WEBHOOK_SECRET。MODE仅支持test；尚未配置任何值或调用真实API，不能据本地签名/HTTP替身测试称沙箱已通。正式接入仍需持久化信息商品订单、保存原始成功时间、幂等回调入库及失败/退款对账；不能沿用旧30天测试订单冒充七天付费商品。退款处理中后又失败的恢复/补偿须有可审核处理机制，当前保守撤权逻辑不会凭旧paid事件自动恢复，未完成此项不得上线。
 
 当前官方依据：https://docs.dodopayments.com/developer-resources/webhooks （Standard Webhooks核验）；https://docs.dodopayments.com/api-reference/payments/get-payments-1 （付款创建时间并非成功时间、商品/退款/争议字段）。2026-11-20读取。
+
+## 2026-11-20 后台实际复核（优先于此前登录阻碍）
+
+用户完成双重身份验证后，实际进入Dodo后台。商户验证页仍停在基础信息选择“个人／注册实体”，首页提示产品信息表单未提交；因此账户登录成功不等于商户验证通过。未选择/提交经营主体，不修改DUO既有业务。
+
+正式模式产品列表为空；切换到明确标注“您处于测试模式”的环境，读取到原DuoStage AI Duet Video一次性USD5.90商品。既有测试交易不归属本站，也不作为真实收入或本站支付证据。未改该商品/交易/退款。
+
+已在测试模式填入China Medical Guide - Seven-Day Information Access (TEST)，USD5一次性、无订阅，类别为界面提供的通用“数字产品”（仅测试分类，不作为税务或准入结论）；当前可选品牌仅DuoStage，正式销售前须解决本站品牌展示。点击保存草稿后返回产品列表，仍只有原视频商品；重新进入添加页可读取已填名称和5美元，证明浏览器草稿可恢复，不证明已创建平台活跃商品或跨设备保存。未点击添加产品、未生成支付链接或新密钥。创建独立测试商品/API密钥/回调签名密钥的具体授权已提交用户，仍待答复。
+
+新增独立订单存储原型：db/information-checkouts.sql、worker/information-orders.mjs。仅用于临时SQLite；独立信息商品、账号/重试键、固定USD500分、仅test模式、单次收银台创建占用及超时人工复核。不得在网络失败后自动释放占用重建支付会话。尚无HTTP路由或托管迁移；新表不改旧demo_orders。生产接入和迁移须另行说明影响并获授权，不能把临时库测试升级为线上完成。
+
+## 2026-11-20 已授权独立沙箱设置的实际结果
+
+用户明确授权仅测试环境商品、API密钥和回调签名密钥，不包含正式审核或真实收费。已创建独立测试商品pdt_0NsMNc49Ku1mwgDGk27z2，名称China Medical Guide - Seven-Day Information Access (TEST)。实际GET https://test.dodopayments.com/products/该ID返回200，确认USD500分、一次性、非订阅、未含税、折扣/PPP/随心付关闭。原视频商品未改。当前测试品牌仍是DuoStage，不能作为正式品牌准备完成。
+
+已创建专用测试API密钥CareAtlas information sandbox 2026-11-20，仅产品读取、支付读取、结账会话写入及退款写入，未授予提现/余额或品牌修改权限。一次性密钥从浏览器直接转入Sites秘密配置，未写入源码/本地凭据文件；配置修订2已保存但尚未部署应用，测试接入开关仍false。变量名DODO_INFORMATION_API_KEY/MODE/PRODUCT_ID/BUSINESS_ID/BRAND_ID/TEST_ENABLED，全部is_secret。未修改原DuoStage密钥。回调签名密钥尚未创建。
+
+新增worker/dodo-checkout.mjs已通过HTTP替身与临时SQLite并发/重试测试；真实Dodo测试API创建1个测试收银台，session cks_0NsMR6dC2ThgKJ19Qwn1q，域名test.checkout.dodopayments.com。订单e6c8ccd4-c6ef-4276-bb58-0b839715ec17仅保存在.local-demo内专用SQLite，owner为合成别名，无个人资料；未填写支付资料、未付款、未获托管权限。此证据证明沙箱收银台API创建，不证明付款、回调、退款或商业闭环。重复调用会复用本地已保存会话，网络结果不明进入人工复核，避免盲目重建。
+
+两张独立测试表采用information_test_checkout_orders与information_test_access_events，与正式权限记录及旧demo_orders隔离。临时数据库测试通过；追加托管迁移的具体授权已提交用户，待答复，不擅自执行。
+
+## 专用沙箱HTTP处理准备（未接入线上）
+
+worker/information-test-routes.mjs提供独立工厂，尚未挂入主handler。路径为/api/information-test/checkouts、orders、access及dodo-webhook；测试开关、完整test凭据及单一平台账号邮箱白名单必须具备。浏览器不接受金额/owner等自报字段，回调须验签并重读Dodo。订单先不可变绑定付款ID，再写权限事件，避免一个付款关联多个订单或新付款覆盖旧关联。
+
+共享access-store只增加两种固定表名白名单，旧调用仍默认information_access_events，沙箱指定information_test_access_events，禁止用户提供任意SQL表名。测试权限不会授予正式访问；原公开预览及旧测试订单路由未改。新增表仍只在临时SQLite执行，未修改db/schema.ts或Drizzle迁移，未部署；托管新增两张测试表的授权仍待答复。退款失败后的恢复/补偿仍是上线前待完成人工流程，不因局部HTTP测试通过而关闭该缺口。

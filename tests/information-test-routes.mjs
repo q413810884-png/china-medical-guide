@@ -1,0 +1,81 @@
+// Full request handling with real temporary SQLite and synthetic HTTP responses.
+// No Dodo network request, hosted migration, actual account or money movement.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {DatabaseSync} from 'node:sqlite';
+import {createInformationTestRoutes} from '../worker/information-test-routes.mjs';
+import {createAccessStore,saveVerifiedAccessEvent} from '../worker/access-store.mjs';
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'careatlas-test-http-')),file=path.join(dir,'test.sqlite');
+let db=new DatabaseSync(file),clock=Date.now()+5000;
+const DB={prepare(sql){return {bind(...args){return {
+  async first(){return db.prepare(sql).get(...args)||null;},
+  async all(){return {results:db.prepare(sql).all(...args)};},
+  async run(){return {meta:{changes:db.prepare(sql).run(...args).changes}};}
+};}};}};
+const owner='SYNTHETIC-OWNER',email='synthetic-operator@example.com';
+const signingKey='SYNTHETIC-KEY-NOT-A-REAL-SECRET';
+const env={DB,DODO_INFORMATION_TEST_ENABLED:'true',DODO_INFORMATION_MODE:'test',DODO_INFORMATION_API_KEY:'dodo_test_SYNTHETIC_NOT_A_REAL_API_KEY',DODO_INFORMATION_PRODUCT_ID:'pdt_SYNTHETIC_INFORMATION',DODO_INFORMATION_BUSINESS_ID:'bus_SYNTHETIC',DODO_INFORMATION_BRAND_ID:'brand_SYNTHETIC',DODO_INFORMATION_WEBHOOK_SECRET:'whsec_'+btoa(signingKey),DODO_INFORMATION_TEST_USER_EMAIL:email};
+const product={product_id:env.DODO_INFORMATION_PRODUCT_ID,business_id:env.DODO_INFORMATION_BUSINESS_ID,brand_id:env.DODO_INFORMATION_BRAND_ID,is_recurring:false,price:{type:'one_time_price',price:500,currency:'USD',tax_inclusive:false,pay_what_you_want:false,purchasing_power_parity:false,discount:0,discount_bps:0}};
+let metadata,apiCalls=0,paymentStatus='succeeded',refunds=[],sessionId='cks_SYNTHETIC';
+const fetcher=async(url,options)=>{
+  apiCalls++;assert.ok(url.startsWith('https://test.dodopayments.com/'));
+  if(url.includes('/products/'))return Response.json(product);
+  if(url.endsWith('/checkouts')){metadata=JSON.parse(options.body).metadata;return Response.json({session_id:sessionId,checkout_url:'https://test.checkout.dodopayments.com/SYNTHETIC'});}
+  assert.equal(url,'https://test.dodopayments.com/payments/pay_SYNTHETIC');
+  return Response.json({payment_id:'pay_SYNTHETIC',business_id:env.DODO_INFORMATION_BUSINESS_ID,brand_id:env.DODO_INFORMATION_BRAND_ID,metadata,product_cart:[{product_id:product.product_id,quantity:1}],checkout_session_id:sessionId,total_amount:550,tax:50,currency:'USD',subscription_id:null,subscription_ids:[],status:paymentStatus,created_at:new Date(clock-3000).toISOString(),refund_status:null,refunds,disputes:[]});
+};
+const routes=createInformationTestRoutes([{id:'SYNTHETIC-HOSPITAL',name:'Synthetic public information'}],{fetcher,now:()=>clock});
+async function call(path,body,{user=owner,userEmail=email,origin='https://local.invalid',environment=env,method=body?'POST':'GET'}={}) {
+  const headers={'Content-Type':'application/json','Origin':origin};
+  if(user)headers['oai-authenticated-user-id']=user;if(userEmail)headers['oai-authenticated-user-email']=userEmail;
+  return routes.fetch(new Request('https://local.invalid/api/information-test/'+path,{method,headers,...(method==='GET'?{}:{body:JSON.stringify(body)})}),environment);
+}
+async function webhook(id,type='payment.succeeded',{tamper=false}={}) {
+  const raw=JSON.stringify({type,business_id:env.DODO_INFORMATION_BUSINESS_ID,timestamp:new Date(clock-1000).toISOString(),data:{payment_id:'pay_SYNTHETIC'}});
+  const stamp=String(Math.floor(clock/1000)),key=await crypto.subtle.importKey('raw',new TextEncoder().encode(signingKey),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const bytes=new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(id+'.'+stamp+'.'+raw)));
+  const signature=btoa(String.fromCharCode(...bytes));
+  return routes.fetch(new Request('https://local.invalid/api/information-test/dodo-webhook',{method:'POST',headers:{'Content-Type':'application/json','webhook-id':id,'webhook-timestamp':stamp,'webhook-signature':'v1,'+signature},body:raw+(tamper?' ':'')}),env);
+}
+try {
+  for(const file of ['db/information-checkouts.sql','db/information-test-access.sql','db/information-access.sql'])db.exec(fs.readFileSync(file,'utf8'));
+  const production={paymentId:'SYNTHETIC-PRODUCTION-BASELINE',owner,product:'all-information-seven-days',status:'paid',paidAt:new Date(clock-2000).toISOString()};
+  await saveVerifiedAccessEvent(DB,'production-baseline',production);
+  assert.throws(()=>createAccessStore(DB,'demo_orders; DROP TABLE demo_orders'),/namespace/);
+  assert.equal((await call('orders',null,{user:null})).status,401);
+  assert.equal((await call('orders',null,{userEmail:'other@example.com'})).status,403);
+  assert.equal((await call('orders',null,{environment:{...env,DODO_INFORMATION_TEST_ENABLED:'false'}})).status,503);
+  assert.equal((await call('access')).status,403); // A production baseline cannot grant test access.
+  const requestId=crypto.randomUUID();
+  assert.equal((await call('checkouts',{requestId,amountMinor:1})).status,400);
+  assert.equal((await call('checkouts',{requestId},{origin:'https://other.invalid'})).status,403);
+  assert.equal((await call('checkouts',{requestId,notes:'x'.repeat(1100)})).status,413);
+  let response=await call('checkouts',{requestId});assert.equal(response.status,200);
+  const checkout=await response.json();assert.equal(checkout.order.state,'checkout_ready');
+  const count=apiCalls;response=await call('checkouts',{requestId});assert.equal((await response.json()).reused,true);assert.equal(apiCalls,count);
+  assert.equal((await call('orders',null,{user:'OTHER-OWNER'})).status,200);
+  assert.deepEqual((await (await call('orders',null,{user:'OTHER-OWNER'})).json()).orders,[]);
+  assert.equal((await webhook('invalid','payment.succeeded',{tamper:true})).status,401);
+  assert.equal(apiCalls,count);
+  paymentStatus='failed';assert.equal((await webhook('failed','payment.failed')).status,200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_access_events').get().n,0);
+  paymentStatus='succeeded';response=await webhook('success');assert.equal(response.status,200);
+  assert.equal((await response.json()).accessEventRecorded,true);
+  response=await webhook('success');assert.equal(response.status,200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_access_events').get().n,1);
+  response=await call('access');assert.equal(response.status,200);let access=await response.json();
+  assert.equal(access.hospitals.length,1);assert.equal(Date.parse(access.entitlement.expiresAt)-(clock-1000),168*3600000);
+  const currentClock=clock;clock=Date.parse(access.entitlement.expiresAt);
+  assert.equal((await call('access')).status,403);clock=currentClock;
+  assert.equal(db.prepare('SELECT payment_id FROM information_test_checkout_orders WHERE id=?').get(checkout.order.id).payment_id,'pay_SYNTHETIC');
+  db.close();db=new DatabaseSync(file);assert.equal((await call('access')).status,200);
+  // Keep the provider creation timestamp older than the frozen original success.
+  refunds=[{status:'pending'}];assert.equal((await webhook('refund-pending','refund.pending')).status,200);assert.equal((await call('access')).status,403);
+  refunds=[{status:'succeeded'}];assert.equal((await webhook('refunded','refund.succeeded')).status,200);assert.equal((await call('access')).status,403);
+  refunds=[];assert.equal((await webhook('late-success')).status,200);assert.equal((await call('access')).status,403);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_access_events').get().n,1);
+  assert.equal((await createAccessStore(DB).forOwner(owner))[0].paymentId,production.paymentId);
+  console.log('PASS: LOCAL HTTP-to-SQLite sandbox: disabled/anonymous/account/origin/body guards; one checkout; verified notification + provider HTTP fixture → isolated 168-hour grant; duplicate/restart/refund/late-event handling; production namespace preserved. No hosted account, real Dodo payment or refund tested.');
+} finally {db.close();fs.rmSync(dir,{recursive:true});}

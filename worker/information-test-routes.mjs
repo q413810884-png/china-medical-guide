@@ -1,0 +1,74 @@
+// Standalone preparation; not attached to the deployed main handler yet.
+// The explicit test switch, test API key and one allowed platform account are all required.
+import {createInformationOrderStore} from './information-orders.mjs';
+import {createAccessStore,saveVerifiedAccessEvent} from './access-store.mjs';
+import {evaluateAccess} from './access.mjs';
+import {informationDodoTestConfig,reconcileInformationDodoWebhook} from './dodo-provider.mjs';
+import {beginInformationDodoCheckout} from './dodo-checkout.mjs';
+const TEST_ACCESS_TABLE='information_test_access_events';
+export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Date.now()}={}) {
+  const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
+  const fail=(message,status)=>Object.assign(new Error(message),{status});
+  async function bodyText(request,limit) {
+    if(Number(request.headers.get('Content-Length'))>limit)throw fail('Request too large',413);
+    const reader=request.body?.getReader();if(!reader)return '';
+    const chunks=[];let size=0;
+    while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw fail('Request too large',413);}chunks.push(value);}
+    const bytes=new Uint8Array(size);let offset=0;for(const part of chunks){bytes.set(part,offset);offset+=part.length;}
+    return new TextDecoder().decode(bytes);
+  }
+  const view=order=>({id:order.orderId,mode:'TEST ONLY',state:order.state,amountMinor:order.amountMinor,currency:order.currency,checkoutURL:order.checkoutURL,paymentLinked:!!order.paymentId,createdAt:order.createdAt});
+  return {async fetch(request,env) {
+    try {
+      const url=new URL(request.url),path=url.pathname;
+      if(!path.startsWith('/api/information-test/'))return null;
+      try{informationDodoTestConfig(env);}catch{return json({error:'Information payment sandbox is not enabled or fully configured'},503);}
+      if(!env.DB)return json({error:'Information payment sandbox database is unavailable'},503);
+      const orders=createInformationOrderStore(env.DB),access=createAccessStore(env.DB,TEST_ACCESS_TABLE);
+      if(path==='/api/information-test/dodo-webhook') {
+        if(request.method!=='POST')return json({error:'Method not allowed'},405);
+        if(!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json'))return json({error:'JSON required'},415);
+        const raw=await bodyText(request,262144);
+        let receipt;
+        try {
+          receipt=await reconcileInformationDodoWebhook({raw,headers:request.headers,env,now:now(),fetcher,
+            loadOrder:id=>orders.internalById(id),findPaidAt:(paymentId,owner)=>access.paidAtForPayment(paymentId,owner)});
+        }catch(error) {
+          if(/signature|webhook headers|signing key/i.test(error.message))return json({error:'Invalid sandbox webhook authentication'},401);
+          if(error.message==='Payment is not a website information order')return json({received:true,ignored:true,mode:'TEST ONLY'});
+          return json({error:'Sandbox webhook requires retry or operator review'},503);
+        }
+        if(receipt.ignored)return json({received:true,ignored:true,mode:'TEST ONLY'});
+        if(receipt.reviewRequired)return json({received:true,reviewRequired:true,mode:'TEST ONLY'},202);
+        if(receipt.record) {
+          // Bind the payment before granting. A failed access write may safely retry;
+          // a different payment must never silently replace this order's binding.
+          await orders.attachPayment(receipt.orderId,receipt.record.owner,receipt.paymentId);
+          await saveVerifiedAccessEvent(env.DB,receipt.eventId,receipt.record,TEST_ACCESS_TABLE);
+        }
+        return json({received:true,eventId:receipt.eventId,accessEventRecorded:!!receipt.record,mode:'TEST ONLY'});
+      }
+      const owner=request.headers.get('oai-authenticated-user-id');
+      if(!owner)return json({error:'Sign in to use the restricted payment sandbox'},401);
+      const allowedEmail=env.DODO_INFORMATION_TEST_USER_EMAIL;
+      const email=request.headers.get('oai-authenticated-user-email');
+      if(!allowedEmail||!email||email.toLowerCase().trim()!==allowedEmail.toLowerCase().trim())return json({error:'This account is not allowed to use the payment sandbox'},403);
+      if(path==='/api/information-test/orders'&&request.method==='GET')return json({mode:'TEST ONLY',orders:(await orders.listForOwner(owner)).map(view)});
+      if(path==='/api/information-test/access'&&request.method==='GET') {
+        const entitlement=evaluateAccess(await access.forOwner(owner),owner,now());
+        return json({mode:'TEST ONLY',entitlement,...(entitlement.active?{hospitals}:{error:'No active test entitlement'})},entitlement.active?200:403);
+      }
+      if(path==='/api/information-test/checkouts') {
+        if(request.method!=='POST')return json({error:'Method not allowed'},405);
+        if(request.headers.get('Origin')!==url.origin||request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json')return json({error:'Same-origin JSON required'},403);
+        let body;try{body=JSON.parse(await bodyText(request,1000));}catch(error){if(error.status)throw error;return json({error:'Invalid JSON'},400);}
+        if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(key=>key!=='requestId')||typeof body.requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId))return json({error:'Only a synthetic request identifier is accepted'},400);
+        try {
+          const result=await beginInformationDodoCheckout({store:orders,owner,requestId:body.requestId,env,fetcher});
+          return json({mode:'TEST ONLY',order:view(result.order),reused:!!result.reused,reviewRequired:!!result.reviewRequired,pending:!!result.pending},result.pending||result.reviewRequired?409:200);
+        }catch{return json({error:'Sandbox checkout needs refresh or operator review; do not create another request'},503);}
+      }
+      return json({error:'Sandbox route not found'},404);
+    }catch(error){return json({error:error.status?error.message:'Payment sandbox unavailable; inspect saved state before retrying'},error.status||503);}
+  }};
+}
