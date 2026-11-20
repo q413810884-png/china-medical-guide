@@ -593,3 +593,11 @@ Dodo后台/verification仍主体未选/Continue禁用，只读无配置变更；
 - 最新完整npm test退出0（/tmp/careatlas-checkout-guard-tests.log）。临时SQLite+HTTP替身实测两个不同键并发→一个200/一个409、仅一个catalog GET及一个checkout POST、仅一新订单；获胜请求重试不再调用provider。有效权限及已知未确认订单的新请求拒绝后，行数/provider调用数均不变。保留退款/迟到通知/旧数据回归。最初并发夹具错误复用旧cks_导致唯一约束失败，已为独立测试分配独立session ID，未放宽产品唯一约束。
 - 静态JS/CSS统一按内容哈希引用，包括payment-test.js，避免新服务端拒绝原因被旧缓存脚本掩盖；新增构建结果断言。尚未部署或完成托管API检查。
 - 边界：不取消已经发出的支付链接，不保证旧链接同时付款不会发生重复支付；正式退款/对账及过期会话关闭仍待验收。未确认测试会话可能保守阻止新买单，需要人工查证并建立经授权的结果解决机制，不自动释放unknown。不能把这一修复称为所有防重付场景已闭环。
+
+## v78托管付款请求保护验收（2026-11-21 00:56 CST）
+
+source ef1b94f0280c34ddccb39592bb62e3196387f4c2 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_198b4ccd6f8c81918b06ecfdb5d88614 / deployment appgdep_6b007b61dd9c819185fff609cb32e52f succeeded，public及TEST环境修订3保持。
+
+真实登录浏览器直接POST /api/information-test/checkouts：已有needs_review的账号，两条不同合成requestId并发均409 checkout_requires_review；原退款订单相同requestId重试200 reused=true、原checkout_ready会话。首次run-code未返回console结果，不作成功证据；随后eval明确取得以上响应。没有打开支付链接或提交付款。两次检查间两张TEST表均3行，完整分页无截断、所有行逐字段与测试前一致。没有新增订单或权限事件。
+
+这验证已知未决订单拦截和旧会话复用，不证明干净账号在D1上并发创建或有有效权限账号的实际托管行为；后两者目前仅临时SQLite/HTTP替身测试。旧链接取消、人工解决未知会话、正式商户批准、真实支付和海外用户交付仍未完成。
