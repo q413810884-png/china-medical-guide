@@ -667,3 +667,9 @@ sourceccb9ede7ef25e583e89a06e179fb399f62511c8d / saved appgprj_6afa3f1f58648191b
 现有本地liaison-review工具新增partial状态，要求与answered同样有来源/复核日；unavailable不冒充无服务。完整npm test退出0（/tmp/careatlas-bch-delivery-tests.log），首轮旧一般号码断言失败后按新独立联系证据更新；ENT目录/中文搜索数变4，儿童慢性鼻窦炎匹配BCH1条。partial无来源拒绝、既有快照/未付款/退款/独占输出保护回归通过。
 
 用真实读取的官方公开行政信息、合成请求完成.local-demo/bch-four-areas-review-20261121.json及delivery.txt：2项partial（注册/预约）、2项unavailable（语言/费用），明确未联系人、未付款、未发送、待负责人审核，不将四项写为完成。该输出未绑定订单、不证明收款交付。无病历/身份资料、邮箱外发或schema变化。尚未部署/现网验证。
+
+### v84现网及交付稿边界
+
+sourcea0a4e245690bbe7338ffa6ab3ec5a6b75dec3980 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_1cd93f61ab008191982bf34affed722d / deployment appgdep_6b0083bee84c8191b4697ee7e22a9ee5 succeeded，public/TEST环境修订3不变。新匿名Chromium400x880：慢性鼻窦炎→ENT/child→BCH1条及病种接诊未核实说明；进入BCH详情国际直线tel:+861059616263、原站source、护照/海外SMS未知及No verified price available均存在。根/详情scrollWidth385。未点击拨号或打开医院预约系统。临时会话关闭。
+
+该浏览器日志另有inline script被现有CSP阻止及favicon404；未放宽CSP。当前疾病/详情交互确已运行，内联脚本的来源/用途尚未定因，不能把本次称无控制台错误。独立研究交付稿只在.local-demo，未发送、未发布、待用户人工审核；此前同邮箱自测仍不升级为该研究稿实际送达。

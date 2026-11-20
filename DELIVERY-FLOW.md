@@ -42,7 +42,7 @@ Sample access expires 30 days after creation; expired orders remain available fo
 node scripts/liaison-review.mjs create pkuph .local-demo/review.json fees availability
 ```
 
-操作员在 JSON 中填写 reviewedBy、reviewedUTC，以及每项的 response、limitations、nextStep。查到官方证据的项目标为 answered，附 evidenceURL 和 evidenceCheckedUTC。无法确认的项目标为 unavailable，明确原因和下一动作。仍为 pending 的项目会阻止生成交付稿。
+操作员在 JSON 中填写 reviewedBy、reviewedUTC，以及每项的 response、limitations、nextStep。查到完整适用证据的项目标为 answered；只查明部分范围标为 partial，并写明仍未知部分。两者均附 evidenceURL 和 evidenceCheckedUTC。无法确认的项目标为 unavailable，明确原因和下一动作。仍为 pending 的项目会阻止生成交付稿。
 
 ```sh
 node scripts/liaison-review.mjs render .local-demo/review.json .local-demo/delivery.txt
