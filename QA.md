@@ -495,3 +495,11 @@ node tests/information-orders.mjs退出0，临时磁盘SQLite验证重试ID稳�
 npm test全部退出0，日志/tmp/careatlas-sandbox-deploy-tests.log；覆盖生成迁移保留旧行/旧表定义、整个Worker默认关闭测试API、旧查询/模拟订单/下载回归。锁定dev依赖此前未安装，使用Sites installer安装package-lock已有版本，未改依赖声明/lock；安装器提示4个moderate开发依赖告警，未自动强制升级，不作为生产安全审计结论。
 
 本地实际Chromium/payment-test.html在400/1200px无横向溢出，缺配置503时创建按钮禁用、不确认付款；登录链接指向Sites官方顶层流程。尚未测试实际托管新接口或真实Dodo付款。迁移前旧API读取200、2条记录，稳定字段SHA256为97a159d84138072a3f02f63e40b690b56b895aefd4012ad2e0aafaeece1e0281。数据库表名已通过原生只读overview核对。
+
+## 2026-11-20 托管迁移与付款运行时复核
+
+- v68 已部署，DB 现有两张旧表及 information_test_checkout_orders / information_test_access_events。迁移前后登录账号旧订单两行的稳定字段摘要一致：97a159d84138072a3f02f63e40b690b56b895aefd4012ad2e0aafaeece1e0281。未删除、覆盖旧订单。
+- v68 环境修订3仅打开指定账号的 TEST 接口。新 CareAtlas TEST 回调 ep_3MNJT6NDC8dW906fckwVHZ3hVit 已启用，DUO 原商品、密钥及两条回调未修改。密钥仅安全运行时配置。
+- 实际托管创建测试订单 2ce16451-175e-47d0-ad78-101dbe7a879c 返回503，订单 needs_review、无付款绑定、无权限。v69 新增只读 catalog-check 及枚举化服务端诊断；真实日志显示 catalog_read / transport。
+- 已定位运行时不兼容：Cloudflare Workers 不支持 redirect:error，请求构造时即 TypeError；此前 Node HTTP替身通过未覆盖此差异。官方说明 https://developers.cloudflare.com/workers/runtime-apis/request/ 。修正商品/付款读取及收银台创建为 manual 并拒绝所有非2xx，避免授权头重定向外传。新302回归只验证不跟随外部地址。
+- 修复后的托管商品读取、Dodo TEST付款回调、七天权限与退款撤权仍须实测；不能把已有临时SQLite/HMAC夹具称为平台支付完成。失败订单保留供复核，不以盲重试制造第二笔不明订单。

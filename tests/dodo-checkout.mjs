@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
-import {beginInformationDodoCheckout} from '../worker/dodo-checkout.mjs';
+import {beginInformationDodoCheckout,verifyInformationDodoCatalog} from '../worker/dodo-checkout.mjs';
 import {createInformationOrderStore} from '../worker/information-orders.mjs';
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'careatlas-checkout-flow-')),db=new DatabaseSync(path.join(dir,'test.sqlite'));
 const DB={
@@ -22,7 +22,7 @@ const product={product_id:env.DODO_INFORMATION_PRODUCT_ID,business_id:env.DODO_I
 let reads=0,posts=0,failPost=false;
 const fetcher=async(url,options)=>{
   assert.ok(url.startsWith('https://test.dodopayments.com/'));
-  assert.equal(options.redirect,'error');
+  assert.equal(options.redirect,'manual');
   if(url.endsWith('/products/'+env.DODO_INFORMATION_PRODUCT_ID)){reads++;return Response.json(product);}
   assert.equal(url,'https://test.dodopayments.com/checkouts');assert.equal(options.method,'POST');posts++;
   const body=JSON.parse(options.body);assert.equal(body.billing_currency,'USD');assert.deepEqual(body.product_cart,[{product_id:env.DODO_INFORMATION_PRODUCT_ID,quantity:1}]);
@@ -32,7 +32,10 @@ const fetcher=async(url,options)=>{
   return Response.json({session_id:'cks_SYNTHETIC',checkout_url:'https://test.checkout.dodopayments.com/SYNTHETIC'});
 };
 try {
-  db.exec(fs.readFileSync('db/information-checkouts.sql','utf8'));
+  let redirectCalls=0;
+  await assert.rejects(()=>verifyInformationDodoCatalog({env,fetcher:async(url,options)=>{redirectCalls++;assert.equal(options.redirect,'manual');return new Response(null,{status:302,headers:{Location:'https://untrusted.invalid'}});}}),/request failed/);
+  assert.equal(redirectCalls,1);
+  db.exec(fs.readFileSync('db/information-checkouts.sql','utf8')); 
   const store=createInformationOrderStore(DB),requestId=crypto.randomUUID(),args={store,owner:'SYNTHETIC-OWNER',requestId,env,fetcher};
   const results=await Promise.all([beginInformationDodoCheckout(args),beginInformationDodoCheckout(args)]);
   assert.equal(posts,1);assert.equal(reads,1);assert.ok(results.some(r=>r.order.state==='checkout_ready'));

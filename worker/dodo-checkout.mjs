@@ -4,7 +4,9 @@ import {validateInformationCheckoutURL} from './information-orders.mjs';
 async function providerJSON(route,env,fetcher,options={}) {
   const stage=options.method==='POST'?'checkout_create':'catalog_read';
   let r;
-  try {r=await fetcher('https://test.dodopayments.com'+route,{...options,redirect:'error',headers:{Authorization:'Bearer '+env.DODO_INFORMATION_API_KEY,Accept:'application/json',...(options.body?{'Content-Type':'application/json'}:{})},signal:AbortSignal.timeout(15000)});}
+  // Workers rejects redirect:error before sending. Manual keeps credentials on
+  // the fixed provider origin; all 3xx responses fail the !ok check below.
+  try {r=await fetcher('https://test.dodopayments.com'+route,{...options,redirect:'manual',headers:{Authorization:'Bearer '+env.DODO_INFORMATION_API_KEY,Accept:'application/json',...(options.body?{'Content-Type':'application/json'}:{})},signal:AbortSignal.timeout(15000)});}
   catch {console.error(JSON.stringify({event:'information_test_provider_failure',stage,reason:'transport'}));throw Error('Payment sandbox transport failed');}
   if(!r.ok||!r.headers.get('content-type')?.includes('application/json')) {
     console.error(JSON.stringify({event:'information_test_provider_failure',stage,status:r.status,reason:r.ok?'content_type':'http'}));

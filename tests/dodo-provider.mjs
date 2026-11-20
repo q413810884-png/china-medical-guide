@@ -11,7 +11,7 @@ const original={payment_id:'pay_SYNTHETIC',business_id:env.DODO_INFORMATION_BUSI
 let current=structuredClone(original),calls=0,storedStart=null;
 const fetcher=async(url,options)=>{
   calls++;assert.equal(url,'https://test.dodopayments.com/payments/pay_SYNTHETIC');
-  assert.equal(options.method,'GET');assert.equal(options.redirect,'error');
+  assert.equal(options.method,'GET');assert.equal(options.redirect,'manual');
   assert.equal(options.headers.Authorization,'Bearer '+env.DODO_INFORMATION_API_KEY);
   return new Response(JSON.stringify(current),{headers:{'content-type':'application/json'}});
 };

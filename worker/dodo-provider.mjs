@@ -35,7 +35,7 @@ export async function verifyInformationDodoWebhook(raw,headers,secret,now=Date.n
 async function readPayment(paymentId,env,fetcher) {
   if(!identifier(paymentId,'pay_'))throw Error('Invalid payment reference');
   const response=await fetcher(API_ORIGIN+'/payments/'+encodeURIComponent(paymentId),{
-    method:'GET',redirect:'error',headers:{Authorization:'Bearer '+env.DODO_INFORMATION_API_KEY,Accept:'application/json'},signal:AbortSignal.timeout(15000)
+    method:'GET',redirect:'manual',headers:{Authorization:'Bearer '+env.DODO_INFORMATION_API_KEY,Accept:'application/json'},signal:AbortSignal.timeout(15000)
   });
   if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error('Payment provider read failed');
   const text=await response.text();if(new TextEncoder().encode(text).length>1048576)throw Error('Payment provider response too large');
