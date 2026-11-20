@@ -631,3 +631,7 @@ source2ba847f310c58f88dd6850e2e6260292dc800c75 / saved appgprj_6afa3f1f58648191b
 完整npm test退出0（/tmp/careatlas-paid-entry-tests.log），含根路径及index.html有效/跨账号/匿名/过期/退款/存储异常。临时localhost4189内存SQLite，合成LOCAL-PAID-ENTRY和fixture-payment，不联网支付、不写原.local-demo或托管DB：实际Chromium检查access→有效→疾病入口→白内障/成人/眼科→3条；医院eent、记录提纲、manifest和app.js均200。内存插入fixture退款后根页无conditionInput/售前页；app.js、医院、提纲、access API均403。未执行真实文件下载，仅读取下载接口内容。临时浏览器和服务器均关闭，内存数据消失。
 
 候选尚未部署。正式information_access_events表、真实支付/正式账号、线上付费门禁、海外用户验收仍未完成；此证据仅本地合成支付事件+真实浏览器，不是Dodo支付或生产商业闭环。已打开页/已下载数据不能因退款追回。
+
+### v81发布及免费预览回归
+
+source141c5ea4a339df8a7b8dc692cc51191c724375c3 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_9c66ffc74d6c819195094d28931dc275 / deployment appgdep_6b007f5db5048191a9354ff18f343c1d succeeded，public/TEST环境修订3保持。新匿名浏览器主页conditionInput存在、目录初始隐藏、Payments are not enabled仍显示；TEST订单API401。没有启用INFORMATION_PAYWALL、正式权限DB、真实商品或新增凭据。现网只验免费预览回归，付费分支证据仍仅上述本地隔离测试。临时会话关闭。
