@@ -19,6 +19,7 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
   }
   const view=order=>({id:order.orderId,mode:'TEST ONLY',state:order.state,amountMinor:order.amountMinor,currency:order.currency,checkoutURL:order.checkoutURL,paymentLinked:!!order.paymentId,createdAt:order.createdAt});
   return {async fetch(request,env) {
+    let phase='request';
     try {
       const url=new URL(request.url),path=url.pathname;
       if(!path.startsWith('/api/information-test/'))return null;
@@ -30,10 +31,13 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
         if(!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json'))return json({error:'JSON required'},415);
         const raw=await bodyText(request,262144);
         let receipt;
+        phase='webhook_reconcile';
         try {
           receipt=await reconcileInformationDodoWebhook({raw,headers:request.headers,env,now:now(),fetcher,
             loadOrder:id=>orders.internalById(id),findPaidAt:(paymentId,owner)=>access.paidAtForPayment(paymentId,owner)});
         }catch(error) {
+          const known=['Payment provider read failed','Payment business or brand mismatch','Stored information order mismatch','Stored payment binding needs review','Payment does not match checkout, product or amount','Payment refund/dispute state is incomplete','Unknown refund state requires review'];
+          console.error(JSON.stringify({event:'information_test_webhook_failure',phase,reason:known.includes(error.message)?error.message:'validation_or_transport'}));
           if(/signature|webhook headers|signing key/i.test(error.message))return json({error:'Invalid sandbox webhook authentication'},401);
           if(error.message==='Payment is not a website information order')return json({received:true,ignored:true,mode:'TEST ONLY'});
           return json({error:'Sandbox webhook requires retry or operator review'},503);
@@ -43,12 +47,15 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
         if(receipt.record) {
           // Bind the payment before granting. A failed access write may safely retry;
           // a different payment must never silently replace this order's binding.
+          phase='payment_binding';
           await orders.attachPayment(receipt.orderId,receipt.record.owner,receipt.paymentId);
           // An old success notification can be replayed after a refund. The
           // authoritative reread then yields refunded rather than paid. Keep
           // both observations, deduplicated by notification and observed state.
+          phase='observation_key';
           const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(receipt.eventId+'\0'+receipt.record.status));
           const observationId='dodo_state_v1_'+Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+          phase='access_persistence';
           await saveVerifiedAccessEvent(env.DB,observationId,receipt.record,TEST_ACCESS_TABLE);
         }
         return json({received:true,eventId:receipt.eventId,accessEventRecorded:!!receipt.record,mode:'TEST ONLY'});
@@ -60,7 +67,7 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
       if(!allowedEmail||!email||email.toLowerCase().trim()!==allowedEmail.toLowerCase().trim())return json({error:'This account is not allowed to use the payment sandbox'},403);
       if(path==='/api/information-test/catalog-check'&&request.method==='GET') {
         await verifyInformationDodoCatalog({env,fetcher});
-        return json({mode:'TEST ONLY',catalogVerified:true,amountMinor:500,currency:'USD'});
+        return json({mode:'TEST ONLY',protocolRevision:'observations-v1',catalogVerified:true,amountMinor:500,currency:'USD'});
       }
       if(path==='/api/information-test/orders'&&request.method==='GET')return json({mode:'TEST ONLY',orders:(await orders.listForOwner(owner)).map(view)});
       if(path==='/api/information-test/access'&&request.method==='GET') {
@@ -78,6 +85,6 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
         }catch{return json({error:'Sandbox checkout needs refresh or operator review; do not create another request'},503);}
       }
       return json({error:'Sandbox route not found'},404);
-    }catch(error){return json({error:error.status?error.message:'Payment sandbox unavailable; inspect saved state before retrying'},error.status||503);}
+    }catch(error){if(!error.status)console.error(JSON.stringify({event:'information_test_route_failure',phase,reason:['Conflicting payment event; access record was not replaced','Payment binding needs review','Invalid verified access event'].includes(error.message)?error.message:'internal'}));return json({error:error.status?error.message:'Payment sandbox unavailable; inspect saved state before retrying'},error.status||503);}
   }};
 }
