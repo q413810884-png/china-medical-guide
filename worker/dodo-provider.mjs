@@ -43,16 +43,10 @@ async function readPayment(paymentId,env,fetcher) {
   if(!payment||payment.payment_id!==paymentId)throw Error('Unexpected payment provider response');
   return payment;
 }
-export async function reconcileInformationDodoWebhook({raw,headers,env,loadOrder,findPaidAt,fetcher=fetch,now=Date.now()}) {
-  const config=informationDodoTestConfig(env);
-  const event=await verifyInformationDodoWebhook(raw,headers,env.DODO_INFORMATION_WEBHOOK_SECRET,now);
-  if(event.business_id!==config.businessId)throw Error('Webhook business mismatch');
-  if(!/^(payment|refund|dispute)\.[a-z_]+$/.test(event.type))return {ignored:true,eventId:event.webhookId};
-  const payment=await readPayment(event.data.payment_id,env,fetcher);
+function validateInformationDodoPayment(payment,order,config) {
   if(payment.business_id!==config.businessId||payment.brand_id!==config.brandId)throw Error('Payment business or brand mismatch');
   const metadata=payment.metadata||{};
   if(metadata.information_product!=='all-information-seven-days'||typeof metadata.order_id!=='string'||!metadata.order_id)throw Error('Payment is not a website information order');
-  const order=await loadOrder(metadata.order_id);
   if(!order||order.orderId!==metadata.order_id||order.owner!==metadata.owner||order.providerProductId!==config.productId||order.mode!=='test'||order.amountMinor!==500||order.currency!=='USD')throw Error('Stored information order mismatch');
   if(order.paymentId&&order.paymentId!==payment.payment_id)throw Error('Stored payment binding needs review');
   const cart=payment.product_cart;
@@ -66,6 +60,26 @@ export async function reconcileInformationDodoWebhook({raw,headers,env,loadOrder
   const refunded=['full','partial'].includes(payment.refund_status)||payment.refunds.some(r=>r.status==='succeeded');
   const refundPending=payment.refunds.some(r=>['pending','review'].includes(r.status));
   const disputed=payment.disputes.some(d=>!['dispute_won','dispute_cancelled'].includes(d.dispute_status));
+  return {refunded,refundPending,disputed};
+}
+// Account-bound review reuses the same provider/order validation as callbacks.
+// It never creates a payment, changes a refund or writes access records.
+export async function inspectInformationDodoPayment({paymentId,order,env,fetcher=fetch}) {
+  const config=informationDodoTestConfig(env),payment=await readPayment(paymentId,env,fetcher);
+  const state=validateInformationDodoPayment(payment,order,config);
+  return {paymentId:payment.payment_id,status:payment.status,amountMinor:payment.total_amount,taxMinor:payment.tax??0,currency:payment.currency,
+    ...state,refundFailed:payment.refunds.some(r=>r.status==='failed')};
+}
+export async function reconcileInformationDodoWebhook({raw,headers,env,loadOrder,findPaidAt,fetcher=fetch,now=Date.now()}) {
+  const config=informationDodoTestConfig(env);
+  const event=await verifyInformationDodoWebhook(raw,headers,env.DODO_INFORMATION_WEBHOOK_SECRET,now);
+  if(event.business_id!==config.businessId)throw Error('Webhook business mismatch');
+  if(!/^(payment|refund|dispute)\.[a-z_]+$/.test(event.type))return {ignored:true,eventId:event.webhookId};
+  const payment=await readPayment(event.data.payment_id,env,fetcher);
+  const metadata=payment.metadata||{};
+  const order=await loadOrder(metadata.order_id);
+  const {refunded,refundPending,disputed}=validateInformationDodoPayment(payment,order,config);
+  const cart=payment.product_cart;
   if(!refunded&&!refundPending&&!disputed&&payment.status!=='succeeded')
     return {eventId:event.webhookId,paymentId:payment.payment_id,orderId:order.orderId,record:null};
   // Never use payment.created_at (creation, not successful payment) or a later

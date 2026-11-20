@@ -55,6 +55,18 @@ try {
   assert.equal((await call('checkouts',{requestId,notes:'x'.repeat(1100)})).status,413);
   let response=await call('checkouts',{requestId});assert.equal(response.status,200);
   const checkout=await response.json();assert.equal(checkout.order.state,'checkout_ready');
+  const reviewBody={orderId:checkout.order.id,paymentId:'pay_SYNTHETIC'};
+  assert.equal((await call('review',reviewBody,{user:null})).status,401);
+  assert.equal((await call('review',reviewBody,{user:'OTHER-OWNER'})).status,404);
+  assert.equal((await call('review',reviewBody,{origin:'https://other.invalid'})).status,403);
+  assert.equal((await call('review',{...reviewBody,amountMinor:1})).status,400);
+  assert.equal((await call('review',{...reviewBody,paymentId:'not-a-payment'})).status,400);
+  response=await call('review',reviewBody);assert.equal(response.status,200);
+  assert.equal((await response.json()).outcome,'success_callback_missing');
+  assert.equal((await call('access')).status,403);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_access_events').get().n,0);
+  const originalMetadata=metadata;metadata={...metadata,owner:'OTHER-OWNER'};
+  assert.equal((await call('review',reviewBody)).status,409);metadata=originalMetadata;
   const count=apiCalls;response=await call('checkouts',{requestId});assert.equal((await response.json()).reused,true);assert.equal(apiCalls,count);
   assert.equal((await call('orders',null,{user:'OTHER-OWNER'})).status,200);
   assert.deepEqual((await (await call('orders',null,{user:'OTHER-OWNER'})).json()).orders,[]);
@@ -68,13 +80,17 @@ try {
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_access_events').get().n,1);
   response=await call('access');assert.equal(response.status,200);let access=await response.json();
   assert.equal(access.hospitals.length,1);assert.equal(Date.parse(access.entitlement.expiresAt)-(clock-1000),168*3600000);
+  response=await call('review',{orderId:checkout.order.id});assert.equal((await response.json()).outcome,'payment_reconciled');
   const currentClock=clock;clock=Date.parse(access.entitlement.expiresAt);
   assert.equal((await call('access')).status,403);clock=currentClock;
   assert.equal(db.prepare('SELECT payment_id FROM information_test_checkout_orders WHERE id=?').get(checkout.order.id).payment_id,'pay_SYNTHETIC');
   db.close();db=new DatabaseSync(file);assert.equal((await call('access')).status,200);
   // Keep the provider creation timestamp older than the frozen original success.
   refunds=[{status:'pending'}];assert.equal((await webhook('refund-pending','refund.pending')).status,200);assert.equal((await call('access')).status,403);
+  refunds=[{status:'failed'}];response=await call('review',{orderId:checkout.order.id});
+  const failedRefund=await response.json();assert.equal(failedRefund.outcome,'refund_failed_manual_resolution');assert.equal(failedRefund.writesPerformed,false);assert.equal((await call('access')).status,403);
   refunds=[{status:'succeeded'}];assert.equal((await webhook('refunded','refund.succeeded')).status,200);assert.equal((await call('access')).status,403);
+  assert.equal((await (await call('review',{orderId:checkout.order.id})).json()).outcome,'refund_reconciled');
   // Replay the SAME original success notification after provider state changed.
   assert.equal((await webhook('success')).status,200);assert.equal((await call('access')).status,403);
   const observations=db.prepare('SELECT COUNT(*) AS n FROM information_test_access_events').get().n;

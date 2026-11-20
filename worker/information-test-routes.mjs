@@ -5,6 +5,7 @@ import {createAccessStore,saveVerifiedAccessEvent} from './access-store.mjs';
 import {evaluateAccess} from './access.mjs';
 import {informationDodoTestConfig,reconcileInformationDodoWebhook} from './dodo-provider.mjs';
 import {beginInformationDodoCheckout,verifyInformationDodoCatalog} from './dodo-checkout.mjs';
+import {reviewInformationTestPayment} from './information-review.mjs';
 const TEST_ACCESS_TABLE='information_test_access_events';
 export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Date.now()}={}) {
   const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
@@ -70,6 +71,16 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
         return json({mode:'TEST ONLY',protocolRevision:'observations-v1',catalogVerified:true,amountMinor:500,currency:'USD'});
       }
       if(path==='/api/information-test/orders'&&request.method==='GET')return json({mode:'TEST ONLY',orders:(await orders.listForOwner(owner)).map(view)});
+      if(path==='/api/information-test/review'&&request.method==='POST') {
+        if(request.headers.get('Origin')!==url.origin||request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json')return json({error:'Same-origin JSON required'},403);
+        let body;try{body=JSON.parse(await bodyText(request,1000));}catch(error){if(error.status)throw error;return json({error:'Invalid JSON'},400);}
+        if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['orderId','paymentId'].includes(k))||typeof body.orderId!=='string'||!/^([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i.test(body.orderId)||
+          (body.paymentId!==undefined&&!/^pay_[A-Za-z0-9_-]{1,160}$/.test(body.paymentId)))return json({error:'Only a test order and optional payment reference are accepted'},400);
+        const order=await orders.forOwner(body.orderId,owner);
+        if(!order)return json({error:'Test order not found'},404);
+        try{return json(await reviewInformationTestPayment({order,paymentId:body.paymentId,records:await access.forOwner(owner),env,fetcher,now:now()}));}
+        catch(error){const unavailable=/provider read failed|response too large|provider response/i.test(error.message)||error instanceof TypeError||error.name==='TimeoutError';return json({error:unavailable?'Provider review unavailable. No payment or access state changed.':'Payment could not be matched to this test order. No payment or access state changed.'},unavailable?503:409);}
+      }
       if(path==='/api/information-test/access'&&request.method==='GET') {
         const entitlement=evaluateAccess(await access.forOwner(owner),owner,now());
         return json({mode:'TEST ONLY',entitlement,...(entitlement.active?{hospitals}:{error:'No active test entitlement'})},entitlement.active?200:403);

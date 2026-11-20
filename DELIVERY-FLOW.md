@@ -63,3 +63,16 @@ node scripts/liaison-review.mjs render .local-demo/order-review.json .local-demo
 中间填写核实记录的步骤与上文一致。from-order 使用该订单保存的医院快照。render 重新读取合成身份所属订单，核对快照，并拒绝未模拟付款、退款、归档、删除或到期的订单。读事务覆盖到输出文件写入，其他 SQLite 写事务在此期间无法提交。输出保留订单编号及读取时的 revision。已生成的文件不会因随后退款而消失。
 
 此入口仅访问本地预览 SQLite，以只读方式连接。操作员有权编辑本地文件，因此这一层服务于演练和防误操作。托管后台的管理员授权、人工稿上传和客户下载仍需要单独实现与验证。生成文件不改变订单 service 状态，不表示文件已送达客户。
+
+## v73候选：支付异常只读复核与人工处理
+
+仅指定账号TEST页；每笔订单可选择“Review provider and saved access”，必要时输入该订单的pay_测试付款引用。服务端先查当前账号拥有的订单，再重读Dodo TEST付款并共用回调的品牌、商品、账号、checkout、金额/税额/币种校验。结果不含客户邮箱、地址或原始provider对象，不创建付款、退款或权限记录；失败不能升级为成功。
+
+- `success_callback_missing`：Dodo成功但本地缺paid。操作员在本站独立TEST回调端点定位该付款原始payment.succeeded通知，仅重放该消息；回到页面刷新，应以原成功时间计算168小时。不得用检查时间、订单创建时间或返回页status替代，不要求客户再次付款。
+- `refund_callback_missing`：Dodo已退款/退款处理中、本地仍active。重放该付款的对应签名退款消息，再刷新，须403及不返回医院资料；退款处理中不承诺到账。
+- `refund_failed_manual_resolution`：退款失败但本地曾撤权。不得显示“已退款”，不得自动清掉撤权或重新起算七天。负责人先核对平台失败原因，再在已获授权范围内重试退款，或与客户确认可审查的服务补偿；正式补偿工具/条款与真实验收仍未完成，不能开放销售。
+- `checkout_needs_review`：会话结果不明；先核对平台，禁止盲目新建订单。只读检查不会重置needs_review。
+- `payment_reconciled` / `refund_reconciled` / `access_expired`：分别表示当前支付与访问一致、退款后访问关闭、原168小时结束。检查不续期，不表示真实资金已到账。
+- `dispute_review` / `revocation_requires_manual_review` / `payment_state_mismatch`：负责人复核平台及已有事件，不自动恢复权限；必要时重放该付款的原签名通知。
+
+遗漏回调的恢复仍依赖人工进入Dodo重放，本页不是定时任务、自动修复或告警系统。首次恢复后再次刷新/重放应保持到期时间与事件幂等；记录处理时间、测试订单及通知ID到QA，不记录客户病历或凭据。正式商户审核、真实退款/补偿、独立海外邮件及负责人交付验收仍未完成。
