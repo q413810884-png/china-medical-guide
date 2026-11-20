@@ -562,3 +562,11 @@ source de7ef72a641440b5824ba0007844d45a3ef100e1 / saved appgprj_6afa3f1f58648191
 这些是合成主题演练，不是病人诊断或真实病例推荐；10个主题不是完整疾病库。正式收费未启用、没有新增患者数据/医院联系/支付。付费关闭态首页的未来整合及临床审核仍须单独验收；尚未部署本候选。
 
 v75已部署（source527a5442ec9409a16af6038875f48591891b4a53，deployment appgdep_6b00718d2d8c8191bda5f5ca8bd877a1）。初次线上导航观察到旧HTML与新脚本混用，condition控件缺失；随后cache:no-store读/、/index.html、/?verify=v75均返回新HTML，无法仅凭此判定是浏览器缓存还是发布传播。已补新资源查询版本与新脚本兼容旧HTML的初始化保护；没有修改认证、路由或支付开关。新增旧DOM兼容回归；修复候选的完整npm test退出0。最终线上交互仍待后续复测，不能把v75原生部署成功等同用户流程已通过。
+
+## v76 疾病优先线上验收（2026-11-21 00:19 CST）
+
+source58de054264642a554f72e1135e3ad51d0f20099f / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_4b4c89a9ff508191ab59360098089b32 / deployment appgdep_6b00726fed188191b50bba37042b02e3 succeeded。保留public及TEST环境修订3，不新增Schema/凭据/订单/真实收款。
+
+受控匿名Chromium实际线上步骤：普通reload显示疾病入口；肺癌→确认Oncology/adult→3条科室匹配卡及3条匹配理由；URL仍根路径，资源只有style/app无疾病请求，local/sessionStorage共0条。点击第一条中山大学肿瘤防治中心/practical-info，医院详情有booking、fee-evidence及8个电话/邮箱链接；这不证明电话接通或接诊肺癌。400x880根页面及详情页scrollWidth385，无横向溢出。返回主页input空且医院结果隐藏，恢复1200x900。CLI无back命令的首次尝试未执行；改为真实page.goBack后才取得清空证据。
+
+最新完整npm test退出0；旧DOM加载新版脚本兼容、原目录筛选/收藏/对比/草稿、支付/退款隔离用例均通过。疾病输入仅用于信息导航，未上传/储存；个体诊断、疾病阶段/方案/医院临床推荐、所有疾病/儿科专病覆盖、目标海外真实网络及最终人工验收未完成。没有医院外联；现有支付沙箱结果不升级为真实商业闭环。
