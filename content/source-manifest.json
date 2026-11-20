@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-20T00:44:30.883Z",
+  "generatedAtUTC": "2026-11-20T12:58:02.591Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -556,7 +556,7 @@
     {
       "id": "pkuph",
       "name": "Peking University People's Hospital",
-      "sha256": "eb82d20b2992304e948a0d24526903a4d42cbdd7c6cf0458f2767bec2c09b17c",
+      "sha256": "51ad4afc187502b022e8b7cb73035135e73563d769a0b3f7e0835372ad6d10bc",
       "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -568,7 +568,14 @@
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "label": "Official international-patient registration guide",
+        "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "For the international department, the hospital lists telephone registration (+86 10 8832 4190), email (pkuphims@163.com) and on-site registration. It names a passport or other valid identification for the third-floor reception. First visits may use the 北京大学人民医院服务号 WeChat account or register on site. Confirm receiving clinician, guardian documents, language and overseas SMS directly. This is a webpage guide, not a completed booking; do not assume the hospital’s visa suggestion establishes immigration eligibility."
+      },
       "feeItems": [
         {
           "kind": "consultation",
@@ -757,7 +764,7 @@
     {
       "id": "qhtk",
       "name": "Shenzhen Qianhai Taikang Hospital — International Medical Center",
-      "sha256": "ccbff6fb08c23a355221b26158e0a56a88def6016596e563f1cd584f5cd213b9",
+      "sha256": "38433013b008cb5a6acbf8e3a914ce867baec2b8bf45d7cd27a83fe0c79d3ae3",
       "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -769,7 +776,14 @@
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "label": "Official international-center appointment and foreign-patient guide",
+        "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital lists international outpatient telephone +86 755 32899122 and the 深圳前海泰康医院 WeChat mini-program for self-paying clients. Its foreign-patient section names a passport; insured clients should confirm the required policy/card and preauthorization with the hospital. Clinical records and any visa-support documents belong only in a hospital-confirmed channel, never this site. Language, overseas phone registration, child/guardian requirements, current availability and mini-program launch remain untested. No call, document transfer or booking made."
+      },
       "feeItems": [
         {
           "kind": "deposit",
@@ -1263,7 +1277,7 @@
     {
       "id": "shchildren",
       "name": "Shanghai Children’s Hospital",
-      "sha256": "f91a23f2d5ca27f00db2f5dcaa36fa5aeff1f510cc1cb6e5e5462cbf25d0f8b7",
+      "sha256": "81a72ddec45dc5f8e5ee6b7585fea096ba4a37e50c3ce7c82e4cd7c9f3fd153c",
       "source": "https://www.shchildren.com.cn/contents/94/4224.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1277,7 +1291,14 @@
       "serviceCategories": [
         "Pediatrics"
       ],
-      "bookingSource": null,
+      "bookingSource": {
+        "label": "Official appointment guide by campus",
+        "source": "https://www.shchildren.com.cn/contents/19/2240.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Choose Luding Road or Beijing West Road before booking. The hospital guide lists the Shanghai municipal appointment platform, its 上海市儿童医院 WeChat service account (shchildren1), telephone and on-site routes. The WeChat route requires a linked hospital card; self-service booking is described for returning patients. First visits require confirmation at the service center. Passport/guardian documents, overseas phone acceptance and language service are not established by this general guide: ask the receiving campus before travel. No card creation, app launch, slot, phone call or appointment tested."
+      },
       "feeItems": [
         {
           "kind": "consultation",

@@ -1,0 +1,16 @@
+{
+  "mode": "preview",
+  "product": "all-information-seven-days",
+  "currency": "USD",
+  "amountMinor": 500,
+  "durationHours": 168,
+  "autoRenew": false,
+  "responseBusinessDays": 2,
+  "responseTimezone": "Asia/Shanghai",
+  "approvedUse": "preview-and-test-only",
+  "operatorDisplayName": null,
+  "supportEmail": "q413810884@gmail.com",
+  "humanSupportOwnerConfirmed": true,
+  "refundReasons": ["duplicate-payment", "paid-without-access", "material-scope-mismatch"],
+  "liveSalesApproved": false
+}

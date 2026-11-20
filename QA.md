@@ -443,3 +443,24 @@ commit452a857d430d3eac2eeb207b73a5dd85f2ff6afc，saved appgprj_6afa3f1f58648191b
 
 ### 轻量信息沟通方向：实际覆盖及信息前置（待部署）
 用户明确以门诊/科室/预约/外国人材料/联系的轻量沟通为重点。本次源码实计30院12城，30附来源联系且有可点电话/邮箱，22 bookingInfo全部retrieved；8院无独立bookingInfo并不等于没有医院预约。9院58费用、9类独立服务类别；官方阅读不等于电话、外籍注册或现价验证。仅阅读大厂公开一手说明：JD开发者JoyDoctor商店 https://apps.apple.com/ae/app/joydoctor/id6798319788 ，蚂蚁 https://www.antgroup.com/en/news-media/press-releases/1751436000000 ，腾讯健康 https://healthcare.tencent.com/production/14 。借鉴入口/资料组织/下一步属于产品取舍，未安装登录完整实测竞品，未接其API或复制医疗AI/上传流程。医院页新增practical-info前置独立联系（号码用途/来源/原核对日）、预约/费用锚点，院区时段说明与外籍护照/儿童监护/手机SMS/语言材料问题可展开，明确只是确认问题而非统一材料要求。目录卡片直达该区。仅显示原有信息，不变医院记录、核实日期/访问权限/收款/外联。npm test退出0（/tmp/careatlas-lightweight-final-tests.log），30院渲染、来源/未知项/外籍问题语义、既有排名移除/价格/本地订单回归通过。
+
+### v64轻量资料入口部署与实测
+commit092d3acd08efd85e528cbe79e52f78ea0d58430d，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_7a2e8aca976c81918000dca36c54a73e，deployment appgdep_6aff9920ea008191b62a52ac7ac1009b succeeded/env0/public不变。真实Chromium从目录搜索“复旦大学附属儿科医院”得到1条，再点击Contact & visit preparation进入/hospitals/chfu#practical-info，3条官方邮件链接可见。展开外籍问题清单，400px文档385/practical346.5，1200px文档1185/practical781.5，无横溢出；文字明确问题清单非每院已确认材料要求。Huashan页实际显示预约渠道未独立记录，同时保留可点联系电话及材料问题入口。未点击拨号/发送邮件，未注册医院/支付/提交真实请求。本轮公开搜索site域名仍无结果，不升级为Google索引结论。当前可交付公开信息查询体验，收费/真实人工收件回复、外籍真实挂号、Google可见性与持续运营仍未完成。
+
+## 2026-11-20 当前状态复查
+
+- 本地npm test执行至最后ranking-policy检查，所有套件通过；日志/tmp/careatlas-recheck-tests.log。范围仍为单元、DOM模拟、本地Worker和临时SQLite，不含平台沙箱或真实付款。测试生成的时间戳已恢复为检查前值；未改运行代码或部署。
+- 复用careatlas-access实际Chromium：导航首页正常；页面上下文fetch首页、sitemap.xml、robots.txt、access.html均200，订单和七天权限接口401。page.request直接请求403，与实际页面访问结果不同，不能推定普通用户或爬虫不可达。
+- /privacy.html、/terms.html为404；现有methodology页面含来源/隐私说明，不等于完整付费条款、退款政策及售后责任齐备。
+- site:域名检索未返回结果，实际Google收录仍NOT_PROVEN，未请求重新提交或修改权限。
+- Dodo已回复但为AI客服，未获业务批准；详见PAYMENTS.md。GitHub私有备份仍按四项验收完成后执行，未上传。
+
+## 2026-11-20 晚：商业预览及真实登录增量
+
+- 用户批准仅预览/测试的USD5、168小时、无自动续费、退款审核原因及中国工作日2天首次回复目标；本人负责人工复核，既有Gmail可公开为客服。content/service-offer.json为配置源。新增5个服务/政策页面，销售关闭；经营者披露、专业审查、假日值守和实际客服收件/回复未完成。
+- 最新npm test全部退出0，含service-pages及commerce-journey，日志/tmp/careatlas-commerce-preview-tests.log；后者串联临时SQLite、标准化合成付款、实际Worker受控资料出口、重复授权、168小时期限、账号隔离、重开库、退款状态与到期。没有Dodo网络调用、签名回调、真实资金或人工交付。
+- 实际Chromium本地400/1200px：5个政策页200，无横向溢出；客服邮箱为用户已批准地址，无表单或自动发送。最终实例检查25条预约覆盖、测试页30个目录选项及复旦儿科名称正确。
+- 逐条读取北大人民国际患者FAQ、前海泰康服务流程、上海市儿童医院预约指南后，新增独立bookingInfo，25条。只更新这些预约记录日期，未刷新其他联系方式或历史价格。其余5院仍无独立预约记录。无电话、注册或预约行为。
+- 用户在受控窗口实际登录后，线上GET /api/demo/orders返回200。新建独有合成订单87dab11d-5ee5-43c0-8ef5-1596c626830b（request f132db5d-738c-449e-9143-8e0f2d092c48），201；重复创建200且同ID；模拟付款200，旧revision更新409，准备样例200。点击Receive test sample实际下载并读取.playwright-cli/TEST-ONLY-medical-information-sample.txt，开头明确TEST SAMPLE、非付费研究。模拟退款200，重新下载409；刷新后退款状态保留，最终可恢复归档revision5。原有订单未改。此证据仅为托管旧30天TEST ONLY流程，不能升级成七天收费、Dodo沙箱、真实退款或真实医院回复。线上新增1条归档测试记录，未删除。
+- Google官方Search Console实际首页URL检查显示“网址已收录到Google”“网页已编入索引”；上次抓取2026-11-17 16:42:01、Googlebot智能手机版、抓取成功且允许索引，Google选择规范网址为所检查首页。概述聚合仍0并非首页URL实时状态；保存output/playwright/google-indexed-20261120.png及快照page-2026-11-20T12-54-43-339Z.yml。特定关键词可见、其他医院页收录及Bing仍未证明。
+- 重新提交现有/sitemap.xml一次，Google提示“已成功提交站点地图”；表格提交日11月20日、读取仍11月19日、发现24。未冒称新36页全部被发现；未重复请求首页索引。

@@ -1,6 +1,11 @@
-import fs from 'node:fs';import vm from 'node:vm';import {auditContent} from './content-audit.mjs';
+import fs from 'node:fs';import vm from 'node:vm';import {auditContent} from './content-audit.mjs';import {renderServicePages} from './service-pages.mjs';
 const assets={};for(const file of ['index.html','app.js','style.css','demo.html','demo.js','access.html','access.js','methodology.html','journey.html','journey.js','budget.html','budget.js','googlea904a654921ce9e6.html'])assets['/'+file]={body:fs.readFileSync('public/'+file,'utf8'),type:file.endsWith('.html')?'text/html;charset=utf-8':file.endsWith('.js')?'text/javascript;charset=utf-8':'text/css;charset=utf-8'};
 const source=assets['/app.js'].body;const hospitals=vm.runInNewContext(source.slice(0,source.indexOf('function chinaDay'))+';data');
+const offer=JSON.parse(fs.readFileSync(new URL('../content/service-offer.json',import.meta.url),'utf8'));
+Object.assign(assets,renderServicePages(offer,hospitals));
+const optionsMarker='/*DIRECTORY_HOSPITAL_OPTIONS*/[]';
+if(assets['/demo.js'].body.split(optionsMarker).length!==2)throw Error('Expected one demo directory marker');
+assets['/demo.js'].body=assets['/demo.js'].body.replace(optionsMarker,()=>JSON.stringify(hospitals.map(h=>[h.id,h.name])));
 assets['/hainan.js']={body:fs.readFileSync('public/hainan.js','utf8'),type:'text/javascript;charset=utf-8'};
 assets['/records-outline.txt']={body:fs.readFileSync('public/records-outline.txt','utf8'),type:'text/plain;charset=utf-8'};
 assets['/budget-outline.txt']={body:fs.readFileSync('public/budget-outline.txt','utf8'),type:'text/plain;charset=utf-8'};
