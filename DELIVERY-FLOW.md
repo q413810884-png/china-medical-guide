@@ -64,9 +64,9 @@ node scripts/liaison-review.mjs render .local-demo/order-review.json .local-demo
 
 此入口仅访问本地预览 SQLite，以只读方式连接。操作员有权编辑本地文件，因此这一层服务于演练和防误操作。托管后台的管理员授权、人工稿上传和客户下载仍需要单独实现与验证。生成文件不改变订单 service 状态，不表示文件已送达客户。
 
-## v73：支付异常只读复核与人工处理
+## 支付异常只读复核与人工处理（v73 / v83）
 
-仅指定账号TEST页；每笔订单可选择“Review provider and saved access”，必要时输入该订单的pay_测试付款引用。服务端先查当前账号拥有的订单，再重读Dodo TEST付款并共用回调的品牌、商品、账号、checkout、金额/税额/币种校验。结果不含客户邮箱、地址或原始provider对象，不创建付款、退款或权限记录；失败不能升级为成功。
+仅指定账号TEST页；每笔订单可选择“Review provider and saved access”，已有保存会话时可不填付款引用，由v83通过Dodo GET /checkouts/{id}只读发现；必要时输入该订单的pay_测试付款引用。服务端先查当前账号拥有的订单，再重读Dodo TEST付款并共用回调的品牌、商品、账号、checkout、金额/税额/币种校验。结果不含客户邮箱、地址或原始provider对象，不创建付款、退款或权限记录；失败不能升级为成功。
 
 - `success_callback_missing`：Dodo成功但本地缺paid。操作员在本站独立TEST回调端点定位该付款原始payment.succeeded通知，仅重放该消息；回到页面刷新，应以原成功时间计算168小时。不得用检查时间、订单创建时间或返回页status替代，不要求客户再次付款。
 - `refund_callback_missing`：Dodo已退款/退款处理中、本地仍active。重放该付款的对应签名退款消息，再刷新，须403及不返回医院资料；退款处理中不承诺到账。
@@ -76,3 +76,5 @@ node scripts/liaison-review.mjs render .local-demo/order-review.json .local-demo
 - `dispute_review` / `revocation_requires_manual_review` / `payment_state_mismatch`：负责人复核平台及已有事件，不自动恢复权限；必要时重放该付款的原签名通知。
 
 遗漏回调的恢复仍依赖人工进入Dodo重放，本页不是定时任务、自动修复或告警系统。首次恢复后再次刷新/重放应保持到期时间与事件幂等；记录处理时间、测试订单及通知ID到QA，不记录客户病历或凭据。正式商户审核、真实退款/补偿、独立海外邮件及负责人交付验收仍未完成。
+
+会话查询未返回付款编号时，`checkout_payment_unavailable`不表示支付链接已取消、没有扣款或可以重新支付；保持人工复核。无checkoutId的needs_review仍需要独立证据，不自动清除。Dodo会话响应中的客户姓名/邮箱不会透传到本站复核结果；会话状态不授予权限，付款仍按原商品/品牌/账号/金额/会话及退款字段核验。

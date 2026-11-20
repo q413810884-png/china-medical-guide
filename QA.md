@@ -653,3 +653,7 @@ sourcef015eb6d36d4adc847c1d767b1979b8e2913461d / saved appgprj_6afa3f1f58648191b
 当前查Dodo官方TypeScript checkout-sessions.ts：retrieve为GET /checkouts/{id}，仅返回付款编号/状态/客户字段，没有凭此取消会话的接口。Context7官方docs同样要求后台完整核验付款，不能信任SDK/UI状态。新增inspectInformationDodoCheckout只读保存的TEST会话，先核对TEST商品/品牌/环境；只投影session/payment ID，不输出客户邮箱姓名。review缺少付款编号时可查会话后复用原付款全校验，不创建/写回付款、会话或权限。payment_id=null明确不证明取消/无扣款/链接失效，继续禁止盲目新建。无会话ID的needs_review仍人工复核，不伪造结案。
 
 完整npm test退出0（/tmp/careatlas-session-review-tests.log）。本地HTTP/SQLite夹具：自动发现付款但缺回调→success_callback_missing且不授予权限；空付款引用→checkout_payment_unavailable；错会话409、provider403→503，DB不变、客户字段不外露。首轮错会话错误文字被原通用provider response规则归为503，已拆开无效响应与会话不匹配后全量重跑。尚未部署/真实Dodo GET验收；不增加API密钥权限、不改schema或凭据。
+
+### v83既有Dodo TEST会话只读验收
+
+sourceccb9ede7ef25e583e89a06e179fb399f62511c8d / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_283d691f05008191aede3cc1a0310b6f / deployment appgdep_6b0081f3f5988191b79a7252fdc0d0e5 succeeded，public/TEST环境修订3保持。真实登录浏览器POST review，仅orderId=14d2ab4d-5bee-424b-8b74-f5570ab20497，不传paymentId，200/payment_not_succeeded/provider.failed，自动找到原pay_0NsMcxqbrnu2kYx2vSxIE；writesPerformed=false。证明当前TEST密钥可读既有会话，不需要新增权限。原2ce16451-175e-47d0-ad78-101dbe7a879c无会话仍checkout_needs_review，保持保守边界。两张TEST表前后均3行、无截断、所有字段相同。没有新session、付款、退款或事件；不是正式支付/人工结案成功。
