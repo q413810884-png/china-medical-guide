@@ -37,7 +37,7 @@ nodes['#city'].value='Beijing';nodes['#city'].listeners.change();assert.match(no
 nodes['#reset'].onclick();assert.equal(nodes['#specialty'].value,'');assert.match(nodes['#results'].textContent,/30 source/);
 click({dataset:{detail:'szthird'}});assert.doesNotMatch(nodes['#modalContent'].innerHTML,/reputation #|news2023/);assert.match(nodes['#modalContent'].innerHTML,/does not prove the outpatient service/);
 assert.match(vm.runInContext("specialtyText(data[0])",context),/Ranking data is not reproduced/);
-click({dataset:{save:'zoc'}});nodes['#openSaved'].onclick();assert.doesNotMatch(nodes['#modalContent'].innerHTML,/reputation #/);click({dataset:{},id:'download'});
+click({dataset:{save:'zoc'}});nodes['#openSaved'].onclick();assert.doesNotMatch(nodes['#modalContent'].innerHTML,/reputation #/);assert(nodes['#modalContent'].innerHTML.includes('href="https://fdygs.q-health.cn/"'));assert.match(nodes['#modalContent'].innerHTML,/Service categories and external ranking inquiry/);click({dataset:{},id:'download'});
 blobs.at(-1).text().then(text=>{assert.match(text,/https:\/\/fdygs.q-health.cn\//);assert.doesNotMatch(text,/reputation #|news2023/)});
 console.log('PASS: independently sourced filters, external ranking inquiry and rank-free comparison/worksheet. DOM mock.');
 

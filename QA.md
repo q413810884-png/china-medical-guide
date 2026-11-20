@@ -434,3 +434,6 @@ commit4aef308a9275a611b3995d28e295c7729d4a11a3，saved appgprj_6afa3f1f58648191b
 
 ### 用户批准榜单外链替代：变更与本地证据
 用户明确无授权并选择官方外链。先将既有dirty文档diff及变更前30院运行数据备份到ignored .local-demo/backups/ranking-link-20261120，不覆盖旧成果。物理移除public/app.js中的14院15条名次数据及所有rank-only科室映射，保留医院中文名称；天坛主来源改用已核对的普通预约指南，采用该指南原核对日期，不伪造新核查。Sysucc/EENT/ZOC/深圳三院分类用其独立官方服务来源，其他既有独立分类保留；无法由独立来源支持的榜单分类撤下。首页、详情、对比、研究表和测试样本改官方首页外链，不自动抓取榜单。旧订单报告生成不再读取specialties，旧天坛榜单主来源输出改外链说明；原数据库/本地快照/旧下载不写改、不回收。新增构建门禁拒绝specialties/rank，完整npm test退出0（/tmp/careatlas-rank-removal-final-tests.log），新增测试扫描公开脚本/manifest/30院页以及旧快照新报告无名次。独立对照备份：30院名称、城市、价格、feeItems、contactInfo、bookingInfo、insuranceInfo全部相同。来源维护回执rebase移除15项、重置天坛main1项，其余172保留，共173项172pending/1历史match；旧回执只在ignored本地保存。仅此项授权落实，支付/登录/Google收录仍未打通。
+
+### v62上线去名次与对比外链补充
+原项目commit908aaf858c70e8363aca4262988565274f3b316f，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_eea2b4f5f3c48191a767950e1892ee37，deployment appgdep_6aff8d0443f481919ebcf835090c2b60 succeeded/env0/public保持。当前浏览器只剩空标签，未恢复旧认证；正常导航原站后逐一读取app.js、source-manifest和sitemap36页共38响应，全部200，无reputation#、specialty reputation、news2023-1、rank字段，证据.local-demo/evidence/ranking-link-v62.json。9个独立服务分类存在。发现对比区标题仍写历史背景且外链仅文本，补成当前服务类别/外链标题及可点击官方地址；npm test再次退出0（/tmp/careatlas-ranking-link-comparison-tests.log），待后续部署和实际下载验证。
