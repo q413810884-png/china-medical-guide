@@ -607,3 +607,7 @@ source ef1b94f0280c34ddccb39592bb62e3196387f4c2 / saved appgprj_6afa3f1f58648191
 当前读取上海市政府瑞金医院专页（来源署上海市卫健委）：https://english.shanghai.gov.cn/en-FindaHospital/20241014/c1033495f786489db7adbad3a62c3ecf.html ，电话/邮箱/英语服务/楼层与电话时段逐项比对。新增vip@rjh.com.cn可点击邮箱，保留+86 21 64678970；区分电话08:00–11:30/13:30–16:30与服务08:00–17:00，均周一至周六中国时间。更新独立contactInfo复核日期，不刷新原价格/预约/主记录日期，不把网页路径中的日期当明确发布日期。目录所述英语服务不等于每名医生/免费翻译/实际可预约。护照、监护材料、海外号码、语言费用仍未知；无外联。预约覆盖数仍28/30，不用联系页冒充新增预约指南。
 
 最新完整npm test退出0（/tmp/careatlas-ruijin-contact-tests.log）。首轮测试将独立联系日期误断言为主记录Reviewed日期而失败，修正为实际联系Read日期及邮箱/适用限制检查，未改写其他来源日期。所有既有目录、疾病导航、草稿和TEST支付回归通过。尚未部署/现网验收。湘雅搜索找到媒体说明，尚未取得独立院方预约指引，未收录媒体步骤为院方事实。
+
+### v79现网复核
+
+source19ffd1a325c5ce859f8ab1d5a8022660041b290a / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_c6efafce45b081919cab9d64bcd621bd / deployment appgdep_6b007cd6aca88191b675ca86efe8ad06 succeeded，public/环境修订3不变。已登录浏览器瑞金详情初次导航/刷新仍旧；同源default/no-cache/no-store fetch均取得新HTML、Cache-Control:no-store、无Age/ETag、无service worker控制。临时CDP禁缓存重载后新DOM出现，断开CDP再普通reload仍有新邮箱、联系Read日期、英语限制且预约未核实说明保留。只能确认这些观测，尚不能区分发布传播与既有浏览器缓存，不声称所有海外设备已刷新。未改变缓存配置、认证、数据表或支付开关。无外联/新订单。
