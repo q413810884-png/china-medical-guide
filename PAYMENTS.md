@@ -1,10 +1,59 @@
 # 收款准备：7 天全站查询
 
-## 最新状态：v72受限平台TEST已验证，正式销售关闭
+## 最新状态：平台TEST已验证，正式销售关闭（2026-11-21复核）
 
 两张独立TEST表已授权追加并部署，旧数据保留。独立USD5 TEST商品/密钥/回调仅允许指定登录账号，未复制为live商品。实测官方拒付卡不授权；成功卡回调授予连续168小时、返回30院；重复通知不续期；全额TEST退款撤权；退款后原成功通知重放返回200且仍无权限。详见QA.md最新实测，付款与退款均为Dodo沙箱模拟资金。
 
 商户验证/PIF尚未完成；一次准入邮件已发送且只有AI客服答复，不能作为正式批准。收银台共享DuoStage品牌，正式品牌未确认。大陆个人准入与结算/税费、人工咨询收件回复、退款失败后的人工补偿、漏回调补查及正式法律隐私审查仍待落实。不得启用真实收费、提交PIF/KYC或改DUO原商品/密钥。
+
+## 当前准入准备：整站人工预审，尚不提交PIF
+
+2026-11-21受控浏览器/verification实际仍停在账户类型选择，Individual/Registered Entity未选、Continue禁用；没有选择或提交。当前业务/品牌仍DuoStage；其主体/审核是共享外部配置，不擅自修改。原准入邮件线程1a1f688d0abbe764读取仍只有一次询问与AI答复，没有新增人工批准。
+
+本次复核：[Dodo验证流程](https://docs.dodopayments.com/miscellaneous/verification-process)、[商户政策](https://docs.dodopayments.com/miscellaneous/merchant-acceptance)、[国家名单](https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories)。国家名单列China；身份/账户审核、具体业务与结算仍须分别核准。政策列有人工数字服务、医疗专业服务、健康产品及预上线/未完成产品限制；数字出版物/固定产品也不保证接纳。当前新疾病导航和未开放人工对接栏目必须一并披露，不能仅说“卖信息”掩盖整站内容。
+
+### PIF字段本地草稿（依据公开字段说明，不是已填入后台）
+
+| 字段 | 可核实草稿及待定边界 |
+| --- | --- |
+| Account type | 中国大陆个人已由用户确认；平台选择尚未执行。 |
+| Website | https://careatlas-china-liyue.exquisitegem1.chatgpt.site/ ，公开免费预览。 |
+| One-sentence description | A source-linked China hospital information directory with local condition-to-department navigation and proposed seven-day access. |
+| Product category | 申请平台人工分类；候选为数字信息出版/目录，不自行认定医疗或健康内容豁免。 |
+| Delivery | 计划服务端核验付款后连续168小时，无自动续费；已完成指定账号TEST演练，live交付未验收。 |
+| Automation | 目录、证据与词表由人工核对维护；检索与拟定的权限交付自动化。单独人工医院外联仅为未开放规划，不包含在5美元信息商品。 |
+| Sensitive areas | 医疗行政信息；10个疾病主题只匹配大类科室，不诊断、不判断病例适配、不排名；签证官方外链不是代办；不收病历、不代收医疗费、不代预约。请审整站及规划栏目。 |
+| Integration | 独立TEST商品/checkout/API/签名回调/168小时/拒付退款已实测，live商品、密钥及付费门禁未启用。 |
+| Stage/acquisition | 30院12城、28预约指南、9院58费用证据；10个中英文导航主题。公开预览，未证明付费需求、完整收费库、海外实际设备或所有疾病可用性。自然搜索计划，Google首页收录不等于流量或收入。 |
+| Price/policies | USD5/168小时仅获准预览测试；正式价格、最终税费、经营者披露和适用法律审查未确认。offer/terms/privacy/refunds/support可公开访问。 |
+| Social profiles | 未核实；不代填DUO/个人社媒作为本站正式渠道。 |
+| Accuracy confirmation | 尚不勾选/提交；只在用户核对事实、必要信息补齐并授权后办理。 |
+
+正式提交前还需：整站书面准入意见、经营者公开披露方案、正式价格/税费及售后承诺、平台主体/KYC/银行验证由用户在其安全界面操作、正式品牌及结算费用确认。不得让用户把证件、银行卡、密码或密钥发聊天。当前PIF仍不具备可直接提交的完整事实基础。
+
+### 待授权补充邮件（只回复原线程一次，不提交审核）
+
+To: compliance@dodopayments.com
+Subject: Re: Eligibility review — seven-day access to a China hospital information directory
+
+Hello Dodo compliance team,
+
+Please route this follow-up to a human compliance reviewer. Your earlier response did not approve our eligibility.
+
+Website: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/
+Merchant: an individual in mainland China, using an existing account branded DuoStage. This is a separate proposed product; we have not submitted its Product Information Form or enabled live sales.
+
+The public preview contains 30 hospitals, official-source contacts, appointment guidance and selected historical/dated fee evidence. The new condition-first entry has 10 curated bilingual topics: it maps a disease name to a broad department and source-linked hospital records, not diagnosis, patient-specific referral, treatment suitability or quality ranking. Entries stay in the browser without transmission or storage by this feature.
+
+We manually maintain the information. Proposed one-time access is USD 5 for 168 hours, no renewal; that price is currently approved only for testing. Dedicated test checkout, payment callbacks, access and refunds have been tested, with no real funds.
+
+Please review the entire site, including official visa-information links and a clearly unlaunched human hospital-liaison proposal, which is not included in the access product. We do not currently contact hospitals, book appointments, collect medical documents or receive hospital fees.
+
+Given your medical/health-content, manual-service and pre-launch restrictions, is this specific model eligible? What changes or limitations, separate-brand/account steps and mainland-individual payout routes/fees would apply? Please confirm the review path before we submit verification or sell.
+
+Thank you.
+
+此邮件没有发送。此前仅授权一次初始询问，追加发送须另获用户授权。它披露真实阶段与规划，不承诺产品已获批、正式交付已就绪或免责条款已获法律审查。
 
 ## 以下为准备过程及历史记录
 
@@ -80,7 +129,7 @@ Given your medical/professional-services and manual-services restrictions, is th
 - 沙箱实际验证创建、支付、取消、重试、重复/乱序事件、退款、到期、跨用户访问和服务重启。回跳页面不授予权限；只有已核验的服务端订单状态可授予。
 - 托管登录、支付回调送达和订单持久化仍须分别证明。真实收费、提现及用户最终验收均 NOT_RUN。
 
-## 正式审核提交准备（未提交）
+## 2026-11-20早期审核准备快照（以下状态已过时，未提交）
 
 - 网站：原Sites公开URL；v65公开可读，信息访问产品仍销售关闭。
 - 产品：来源可追溯的中国医院信息目录，计划一次性连续168小时全站访问，无自动续费。USD5已批准用于预览测试，正式销售/最终税费展示仍待确认。

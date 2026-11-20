@@ -15,6 +15,8 @@ assert.match(pages['/refunds.html'].body,/Revoking access does not prove money w
 assert.match(pages['/support.html'].body,/does not send a message automatically/);
 assert.match(pages['/support.html'].body,/mailto:/);
 assert.match(pages['/privacy.html'].body,/retention and processing terms must be confirmed/);
+assert.match(pages['/privacy.html'].body,/processed in browser memory/);
+assert.match(pages['/privacy.html'].body,/Leaving the page clears the entry/);
 assert.equal(serviceLaunchGaps(offer).length,5);
 for (const [path, page] of Object.entries(pages)) {
   assert.match(page.body,/SALES CLOSED/);
@@ -32,6 +34,15 @@ const hostile=renderServicePages({...offer,operatorDisplayName:'<script>alert(1)
 assert.doesNotMatch(hostile['/privacy.html'].body,/<script>/);
 assert.match(hostile['/privacy.html'].body,/&lt;script&gt;/);
 const worker=(await import('../dist/server/index.js?service-check='+Date.now())).default;
+const sitemap=await (await worker.fetch(new Request('https://careatlas.example/sitemap.xml'),{})).text();
+const publicPaths=[...sitemap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(m=>m[1]);
+assert.equal(publicPaths.length,36);
+for(const path of publicPaths){
+  const response=await worker.fetch(new Request('https://careatlas.example'+path),{});assert.equal(response.status,200);
+  const html=await response.text();
+  for(const target of Object.keys(pages))assert.ok(html.includes('href="'+target+'"'),path+' missing policy link '+target);
+  assert.match(html,/style\.css\?v=[0-9a-f]{12}/);
+}
 for (const env of [{},{INFORMATION_PAYWALL:'enabled'}]) {
   for(const path of Object.keys(pages)) {
     const response=await worker.fetch(new Request('https://careatlas.example'+path),env);

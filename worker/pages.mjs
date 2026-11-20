@@ -1,3 +1,4 @@
+import {withServiceNavigationHTML} from './service-navigation.mjs';
 const contactEscape=value=>String(value).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
 function pageContactChannelHref(c){return typeof c?.value!=='string'?null:c?.type==='phone'&&/^\+?[0-9]{7,15}$/.test(c.value)?'tel:'+c.value:c?.type==='email'&&/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(c.value)?'mailto:'+c.value:null}
 function pageContactLinksHTML(h){return (h.contactInfo?.channels||[]).map(c=>{const href=pageContactChannelHref(c);return href?`<p><a href="${contactEscape(href)}">${contactEscape(c.label)}: ${contactEscape(c.value)}</a></p>`:''}).join('')}
@@ -18,7 +19,7 @@ function renderInfoPageBase(h,now=new Date()){
 }
 
 export function renderInfoPage(h,now=new Date()){
- const html=renderInfoPageBase(h,now),info=h.insuranceInfo;
+ const html=withServiceNavigationHTML(renderInfoPageBase(h,now)),info=h.insuranceInfo;
  if(!info)return html;
  const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
  const overdue=(Date.parse(now.toISOString().slice(0,10))-Date.parse(info.checked))/86400000>7;
