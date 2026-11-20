@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-20T15:31:42.733Z",
+  "generatedAtUTC": "2026-11-20T15:50:45.081Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -59,7 +59,7 @@
     {
       "id": "huashan",
       "name": "Huashan Hospital",
-      "sha256": "70266b8b300d32e9f6f98be0cdb2e137968f99aa735eecb09538630d421a6fac",
+      "sha256": "f41141087c7a6e76ed5f979877ce542bfb4221b18cfd9fb1c11d5a0ca1e44c93",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -71,7 +71,14 @@
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "label": "Official general outpatient appointment guide",
+        "source": "https://www.huashan.org.cn/mzdh/yygh.htm",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "General outpatient scope: the hospital lists its 华山医院门诊微信服务号, Shanghai municipal platform, telephone and on-site routes; expert clinics require advance booking. The guide asks for real-name identification and appointment confirmation. It does not establish foreign-passport acceptance, guardian documents, an overseas SMS pathway or interpreter availability for each route. Ask the international center before travel. The hospital says appointment reservation itself has no service charge; that is not a zero consultation, registration or treatment price. The guide includes older timing references, so use the selected official platform for current release and cancellation rules. No app launch, account creation, phone call, live slot, queue or booking tested."
+      },
       "feeItems": [],
       "contactSource": {
         "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
@@ -98,29 +105,41 @@
     {
       "id": "zhongshan",
       "name": "Zhongshan Hospital",
-      "sha256": "70beb34a22987deecb10f5bdb2a5aa55112af4621cb1dea1443c72431a573d06",
-      "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
-      "reviewedUTC": "2026-11-16",
+      "sha256": "ec36effc146e889c48f475073addba70b91db1e5f69bcbc5f44464bb969e61d3",
+      "source": "https://www.zs-hospital.sh.cn/guoji/channel/5327.html",
+      "reviewedUTC": "2026-11-20",
       "retrievalStatus": "retrieved",
       "lastReviewAttempt": null,
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
-      "secondarySource": null,
+      "secondarySource": "https://www.zs-hospital.sh.cn/guoji",
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [],
-      "bookingSource": null,
+      "bookingSource": {
+        "label": "Official international-department booking and materials guide",
+        "source": "https://www.zs-hospital.sh.cn/guoji/channel/5327.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "International department: reserve by the hospital-listed telephone or customer.service@zs-hospital.sh.cn, or follow the WeChat channel shown on its page; insured clients may also ask their insurer. The page lists valid identification, including passport, previous clinical records/reports if available, and a direct-billing card for commercial-insurance clients. These documents belong only in a hospital-confirmed channel, never this website. It describes SMS confirmation and asks for changes/cancellations at least one working day ahead. Overseas SMS, child/guardian documents, named languages/interpreters and their charges remain unverified. Confirm the campus, clinic and actual slot before travel. No message, document transfer, app launch or booking tested."
+      },
       "feeItems": [],
       "contactSource": {
-        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
-        "reviewedUTC": "2026-11-19",
+        "url": "https://www.zs-hospital.sh.cn/guoji/channel/5327.html",
+        "reviewedUTC": "2026-11-20",
         "published": null,
         "channels": [
           {
             "type": "phone",
             "value": "4006260121",
-            "label": "Domestic directory contact; overseas reachability untested"
+            "label": "Hospital-listed international department; domestic 400 line"
+          },
+          {
+            "type": "email",
+            "value": "customer.service@zs-hospital.sh.cn",
+            "label": "Hospital-listed international-department booking email"
           }
         ]
       },
@@ -1059,7 +1078,7 @@
     {
       "id": "szthird",
       "name": "Shenzhen Third People's Hospital",
-      "sha256": "eed9d36e064df8b09233a0d43d6c7c0e5dc5f1ee006b695147fd3b0bb85f414d",
+      "sha256": "d0a62be11e9d79762c994bfb518e4eadc7d28e5a681094fe02c9f3f1e88f9c44",
       "source": "https://www.szsdsrmyy.com/xxgk/xwzx/xwdt/content/post_1668321.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1067,13 +1086,20 @@
       "publicationDate": "2026-04-03",
       "priceEffectiveDate": null,
       "appointmentDate": null,
-      "secondarySource": null,
+      "secondarySource": "https://www.szsdsrmyy.com/hzfw/jyxz/zyfw/zyxz/content/post_696811.html",
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [
         "Infectious diseases"
       ],
-      "bookingSource": null,
+      "bookingSource": {
+        "label": "Official telephone / WeChat appointment guide (published 2021)",
+        "source": "https://www.szsdsrmyy.com/hzfw/ghjz/dhwxyy/content/post_699861.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital’s 9 March 2021 guide describes its 深圳市第三人民医院 WeChat account: 就诊服务 → 预约挂号 → department and doctor → sign in → time slot → confirmation SMS. It separately lists outpatient telephone +86 755 61238901, daily 08:00–12:00 and 14:00–17:00 China time. The guide is dated; current hours and channel screens require confirmation. It does not verify foreign-passport registration, overseas SMS, child/guardian materials or language service. This general guide does not prove that the international/special outpatient service announced in April 2026 has opened. No phone call, app launch, queue, live slot or appointment tested."
+      },
       "feeItems": [],
       "contactSource": {
         "url": "https://www.szsdsrmyy.com/hzfw/lxwm/index.html",

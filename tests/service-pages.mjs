@@ -7,7 +7,7 @@ const source=fs.readFileSync('public/app.js','utf8');
 const hospitals=vm.runInNewContext(source.slice(0,source.indexOf('function chinaDay'))+';data');
 const pages=renderServicePages(offer,hospitals);
 assert.equal(Object.keys(pages).length,5);
-assert.match(pages['/offer.html'].body,/30 hospital records across 12 cities; 25 records with a separate booking guide; 9 hospitals with 58 selected fee evidence items/);
+assert.match(pages['/offer.html'].body,/30 hospital records across 12 cities; 28 records with a separate booking guide; 9 hospitals with 58 selected fee evidence items/);
 assert.match(pages['/offer.html'].body,/USD 5/);
 assert.match(pages['/offer.html'].body,/168 consecutive hours/);
 assert.match(pages['/refunds.html'].body,/two China business days/);
