@@ -695,3 +695,9 @@ localhost4190+内存SQLite+真实Chromium进一步验证：故意模拟catalog59
 ### v85发布与旧异常保护回归
 
 source5ec8f40b35c53e000659cf2e5f307c436b0868f7 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_d90d1987a50c81919e31e7e368c10c4c / deployment appgdep_6b0086a251608191b6a8593aa32578d9 succeeded，public/TEST环境修订3保持。真实登录浏览器GET TEST orders200含原账号requestId；POST原2ce16451-175e-47d0-ad78-101dbe7a879c原请求仍409/needs_review/reviewRequired，未误重置或发起新会话。两张TEST表前后各3行、无截断且所有字段相同。没有修改商品/环境制造真实preflight故障，故修复分支仍仅上述隔离验证，不冒充托管故障恢复成功。
+
+## 商业关键路径授权审计（2026-11-21 01:47 CST）
+
+原生get_site读当前public/v85/active；实际Dodo /verification快照仍TEST/DuoStage，Individual/Entity都未选、Continue禁用。只读，无提交或选择。content/service-offer.json仍liveSalesApproved=false、preview-and-test-only；现有沙箱/隔离证据不能据此跨越正式准入。已请求一次更新后的原线程人工补充询问授权，PAYMENTS.md为具体可审阅稿；未执行发送。额外外发确认源于用户明确边界，而非技能新增审批。
+
+本轮仅审计与决策收敛，无产品实现进展，不发布新版、不运行无关全量测试。执行证据核查收据为escalate并验证accepted；它仅确认记录结构，不表示商户批准、业务完成或自动定时任务。证据.local-demo/evidence/commercial-authority-audit-20261121.json；未来检查时间只是该本地收据字段，未创建后台定时任务。
