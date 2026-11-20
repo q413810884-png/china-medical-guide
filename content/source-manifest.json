@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-20T16:48:28.290Z",
+  "generatedAtUTC": "2026-11-20T16:59:37.839Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -151,7 +151,7 @@
     {
       "id": "ruijin",
       "name": "Ruijin Hospital",
-      "sha256": "e4f7e3c2238898cf906b456c02e4fe001b8ca104a72e4af0a1aeb0ba326c6041",
+      "sha256": "6d6313dee9c39eb1e0fefbd1a10bf2a979fef4b630765d79a3d8484a7de6b455",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -166,14 +166,19 @@
       "bookingSource": null,
       "feeItems": [],
       "contactSource": {
-        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
-        "reviewedUTC": "2026-11-19",
+        "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/c1033495f786489db7adbad3a62c3ecf.html",
+        "reviewedUTC": "2026-11-20",
         "published": null,
         "channels": [
           {
             "type": "phone",
             "value": "+862164678970",
-            "label": "Government-listed contact; check phone hours"
+            "label": "Government-listed international medical service contact; hours in China time"
+          },
+          {
+            "type": "email",
+            "value": "vip@rjh.com.cn",
+            "label": "Government-listed international medical service email; response unverified"
           }
         ]
       },
