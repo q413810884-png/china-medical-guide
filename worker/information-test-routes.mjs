@@ -1,6 +1,6 @@
 // Restricted sandbox routes; disabled unless the complete test configuration is supplied.
 // The explicit test switch, test API key and one allowed platform account are all required.
-import {createInformationOrderStore} from './information-orders.mjs';
+import {createInformationOrderStore,informationCheckoutCreationConflict} from './information-orders.mjs';
 import {createAccessStore,saveVerifiedAccessEvent} from './access-store.mjs';
 import {evaluateAccess} from './access.mjs';
 import {informationDodoTestConfig,reconcileInformationDodoWebhook} from './dodo-provider.mjs';
@@ -90,10 +90,12 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
         if(request.headers.get('Origin')!==url.origin||request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json')return json({error:'Same-origin JSON required'},403);
         let body;try{body=JSON.parse(await bodyText(request,1000));}catch(error){if(error.status)throw error;return json({error:'Invalid JSON'},400);}
         if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(key=>key!=='requestId')||typeof body.requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId))return json({error:'Only a synthetic request identifier is accepted'},400);
+        const conflict=informationCheckoutCreationConflict({orders:await orders.listForOwner(owner),owner,requestId:body.requestId,entitlement:evaluateAccess(await access.forOwner(owner),owner,now())});
+        if(conflict)return json({mode:'TEST ONLY',...conflict},409);
         try {
           const result=await beginInformationDodoCheckout({store:orders,owner,requestId:body.requestId,env,fetcher});
           return json({mode:'TEST ONLY',order:view(result.order),reused:!!result.reused,reviewRequired:!!result.reviewRequired,pending:!!result.pending},result.pending||result.reviewRequired?409:200);
-        }catch{return json({error:'Sandbox checkout needs refresh or operator review; do not create another request'},503);}
+        }catch(error){if(error.status===409&&error.code==='checkout_requires_review')return json({mode:'TEST ONLY',code:error.code,error:error.message},409);return json({error:'Sandbox checkout needs refresh or operator review; do not create another request'},503);}
       }
       return json({error:'Sandbox route not found'},404);
     }catch(error){if(!error.status)console.error(JSON.stringify({event:'information_test_route_failure',phase,reason:['Conflicting payment event; access record was not replaced','Payment binding needs review','Invalid verified access event'].includes(error.message)?error.message:'internal'}));return json({error:error.status?error.message:'Payment sandbox unavailable; inspect saved state before retrying'},error.status||503);}

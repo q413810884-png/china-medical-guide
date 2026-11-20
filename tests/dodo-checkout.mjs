@@ -41,11 +41,12 @@ try {
   assert.equal(posts,1);assert.equal(reads,1);assert.ok(results.some(r=>r.order.state==='checkout_ready'));
   const again=await beginInformationDodoCheckout(args);assert.equal(again.reused,true);assert.equal(posts,1);
   assert.equal((await store.listForOwner(args.owner)).length,1);assert.equal((await store.listForOwner('OTHER')).length,0);
+  await store.attachPayment(again.order.orderId,args.owner,'pay_SYNTHETIC_COMPLETE');
   failPost=true;const ambiguous={...args,requestId:crypto.randomUUID()};
   await assert.rejects(()=>beginInformationDodoCheckout(ambiguous),/do not create another/);
   const count=posts,review=await beginInformationDodoCheckout(ambiguous);assert.equal(review.reviewRequired,true);assert.equal(posts,count);
   const before=posts;product.price.price=590;
-  await assert.rejects(()=>beginInformationDodoCheckout({...args,requestId:crypto.randomUUID()}),/could not be confirmed/);assert.equal(posts,before);
+  await assert.rejects(()=>beginInformationDodoCheckout({...args,owner:'SYNTHETIC-CATALOG-OWNER',requestId:crypto.randomUUID()}),/could not be confirmed/);assert.equal(posts,before);
   await assert.rejects(()=>beginInformationDodoCheckout({...args,env:{...env,DODO_INFORMATION_MODE:'live'}}),/disabled/);
   console.log('PASS: local gateway integration: canonical catalog checked, concurrent request creates one fixture checkout, retry reuses persisted session, cross-account lists isolated, ambiguous timeout blocks blind recreation and catalog/live-mode changes rejected. HTTP substitutes only; no provider payment.');
 } finally {db.close();fs.rmSync(dir,{recursive:true});}

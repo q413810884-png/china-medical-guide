@@ -30,7 +30,7 @@ paymentTestUI.create.onclick=()=>runTestAction(async()=>{
  if(!testAllowed||testActive)return;
  if(!testRequest){testRequest=crypto.randomUUID();try{sessionStorage.setItem('careatlas-information-test-request',testRequest);}catch{}}
  const result=await testJSON('checkouts',{requestId:testRequest});
- if(result.status!==200){await refreshTestState();throw Error('Checkout not confirmed. Inspect the saved order; retrying uses the same request, and an uncertain result needs operator review.');}
+ if(result.status!==200){await refreshTestState();throw Error(result.data.error||'Checkout not confirmed. Inspect the saved order; retrying uses the same request, and an uncertain result needs operator review.');}
  await refreshTestState();paymentTestUI.status.textContent='Test checkout saved. Open its Dodo TEST link to continue. This does not confirm payment.';
 });
 paymentTestUI.another.onclick=()=>{if(testBusy||!testAllowed||testActive||testOrders.some(o=>['checkout_creating','needs_review'].includes(o.state)))return;if(!testNewArmed){testNewArmed=true;paymentTestUI.another.textContent='Confirm another synthetic test';paymentTestUI.status.textContent='Only confirm for a separate synthetic test. Existing checkout links may remain usable; do not use a new request to resolve an uncertain payment.';return;}testRequest=null;try{sessionStorage.removeItem('careatlas-information-test-request');}catch{}testNewArmed=false;paymentTestUI.another.textContent='Prepare another synthetic test';testOrders=[];testAllowed=true;setTestBusy(false);paymentTestUI.status.textContent='A new synthetic test can be created. No new order has been sent yet.';};

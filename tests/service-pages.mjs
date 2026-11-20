@@ -34,6 +34,8 @@ const hostile=renderServicePages({...offer,operatorDisplayName:'<script>alert(1)
 assert.doesNotMatch(hostile['/privacy.html'].body,/<script>/);
 assert.match(hostile['/privacy.html'].body,/&lt;script&gt;/);
 const worker=(await import('../dist/server/index.js?service-check='+Date.now())).default;
+const paymentTestHTML=await(await worker.fetch(new Request('https://careatlas.example/payment-test.html'),{})).text();
+assert.match(paymentTestHTML,/payment-test\.js\?v=[0-9a-f]{12}/);
 const sitemap=await (await worker.fetch(new Request('https://careatlas.example/sitemap.xml'),{})).text();
 const publicPaths=[...sitemap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(m=>m[1]);
 assert.equal(publicPaths.length,36);

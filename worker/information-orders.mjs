@@ -1,10 +1,19 @@
-// Preparation only. No public route, automatic schema migration or provider calls.
+// TEST order persistence and creation policy. No automatic migration or live mode.
 const nonempty = value => typeof value === 'string' && value.length > 0 && value.length <= 200;
 const uuid = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 const iso = value => {
   if (!Number.isFinite(Date.parse(value))) throw Error('Valid order timestamp required');
   return new Date(value).toISOString();
 };
+export function informationCheckoutCreationConflict({orders,owner,requestId,entitlement}) {
+  const owned=orders.filter(o=>o.owner===owner);
+  // Retrying an existing request only reads/resumes its saved session.
+  const existing=owned.find(o=>o.requestId===requestId);
+  if(existing&&existing.state!=='created')return null;
+  if(entitlement.active)return {code:'access_already_active',expiresAt:entitlement.expiresAt,error:'Test access is already active. No new checkout was created; use your saved access.'};
+  const unresolved=owned.find(o=>o.requestId!==requestId&&(['created','checkout_creating','needs_review'].includes(o.state)||o.state==='checkout_ready'&&!o.paymentId));
+  return unresolved?{code:'checkout_requires_review',orderId:unresolved.orderId,error:'A previous test checkout awaits confirmation or operator review. Resume or review that order before creating another request.'}:null;
+}
 export function validateInformationCheckoutURL(value) {
   let url;try{url=new URL(value);}catch{throw Error('Invalid checkout URL');}
   if(url.protocol!=='https:'||url.username||url.password||url.port||url.hash||value.length>4096||
@@ -21,9 +30,9 @@ export function createInformationOrderStore(DB) {
     async create({owner,requestId,providerProductId,providerBrandId,now=new Date().toISOString()}) {
       if(!nonempty(owner)||!uuid(requestId)||!nonempty(providerBrandId)||!/^pdt_[A-Za-z0-9_-]{1,160}$/.test(providerProductId||''))throw Error('Invalid test information order');
       const stamp=iso(now),id=crypto.randomUUID();
-      await DB.prepare("INSERT INTO information_test_checkout_orders (id,owner,request_key,product,mode,provider_product_id,provider_brand_id,amount_minor,currency,state,created_at,updated_at) SELECT ?,?,?,'all-information-seven-days','test',?,?,500,'USD','created',?,? WHERE (SELECT COUNT(*) FROM information_test_checkout_orders WHERE owner = ?) < 100 ON CONFLICT(owner, request_key) DO NOTHING").bind(id,owner,requestId,providerProductId,providerBrandId,stamp,stamp,owner).run();
+      await DB.prepare("INSERT INTO information_test_checkout_orders (id,owner,request_key,product,mode,provider_product_id,provider_brand_id,amount_minor,currency,state,created_at,updated_at) SELECT ?,?,?,'all-information-seven-days','test',?,?,500,'USD','created',?,? WHERE (SELECT COUNT(*) FROM information_test_checkout_orders WHERE owner = ?) < 100 AND NOT EXISTS (SELECT 1 FROM information_test_checkout_orders WHERE owner = ? AND request_key != ? AND (state != 'checkout_ready' OR payment_id IS NULL)) ON CONFLICT(owner, request_key) DO NOTHING").bind(id,owner,requestId,providerProductId,providerBrandId,stamp,stamp,owner,owner,requestId).run();
       const row=fromRow(await DB.prepare('SELECT * FROM information_test_checkout_orders WHERE owner = ? AND request_key = ?').bind(owner,requestId).first());
-      if(!row)throw Error('Test information-order limit reached');
+      if(!row){const unresolved=await DB.prepare("SELECT id FROM information_test_checkout_orders WHERE owner = ? AND (state != 'checkout_ready' OR payment_id IS NULL) LIMIT 1").bind(owner).first();if(unresolved)throw Object.assign(Error('A previous test checkout requires confirmation or operator review; no new checkout was created.'),{status:409,code:'checkout_requires_review'});throw Error('Test information-order limit reached');}
       if(row.providerProductId!==providerProductId||row.providerBrandId!==providerBrandId)throw Error('Retry key belongs to a different checkout configuration');
       return row;
     },

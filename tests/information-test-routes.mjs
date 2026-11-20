@@ -55,6 +55,9 @@ try {
   assert.equal((await call('checkouts',{requestId,notes:'x'.repeat(1100)})).status,413);
   let response=await call('checkouts',{requestId});assert.equal(response.status,200);
   const checkout=await response.json();assert.equal(checkout.order.state,'checkout_ready');
+  const beforeUnresolvedCalls=apiCalls;
+  let blocked=await call('checkouts',{requestId:crypto.randomUUID()});assert.equal(blocked.status,409);assert.equal((await blocked.json()).code,'checkout_requires_review');assert.equal(apiCalls,beforeUnresolvedCalls);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_checkout_orders').get().n,1);
   const reviewBody={orderId:checkout.order.id,paymentId:'pay_SYNTHETIC'};
   assert.equal((await call('review',reviewBody,{user:null})).status,401);
   assert.equal((await call('review',reviewBody,{user:'OTHER-OWNER'})).status,404);
@@ -81,6 +84,10 @@ try {
   response=await call('access');assert.equal(response.status,200);let access=await response.json();
   assert.equal(access.hospitals.length,1);assert.equal(Date.parse(access.entitlement.expiresAt)-(clock-1000),168*3600000);
   response=await call('review',{orderId:checkout.order.id});assert.equal((await response.json()).outcome,'payment_reconciled');
+  const beforeActiveCalls=apiCalls;
+  blocked=await call('checkouts',{requestId:crypto.randomUUID()});assert.equal(blocked.status,409);assert.equal((await blocked.json()).code,'access_already_active');assert.equal(apiCalls,beforeActiveCalls);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_checkout_orders').get().n,1);
+  assert.equal((await (await call('checkouts',{requestId})).json()).reused,true);assert.equal(apiCalls,beforeActiveCalls);
   const currentClock=clock;clock=Date.parse(access.entitlement.expiresAt);
   assert.equal((await call('access')).status,403);clock=currentClock;
   assert.equal(db.prepare('SELECT payment_id FROM information_test_checkout_orders WHERE id=?').get(checkout.order.id).payment_id,'pay_SYNTHETIC');
@@ -99,5 +106,15 @@ try {
   refunds=[];assert.equal((await webhook('late-success')).status,200);assert.equal((await call('access')).status,403);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_access_events').get().n,1);
   assert.equal((await createAccessStore(DB).forOwner(owner))[0].paymentId,production.paymentId);
+  // Distinct parallel request keys must not create two unresolved sessions.
+  sessionId='cks_SYNTHETIC_RACE';
+  const raceOwner='SYNTHETIC-RACE-OWNER',raceRequests=[crypto.randomUUID(),crypto.randomUUID()],beforeRaceCalls=apiCalls;
+  const raced=await Promise.all(raceRequests.map(requestId=>call('checkouts',{requestId},{user:raceOwner})));
+  assert.deepEqual(raced.map(r=>r.status).sort(),[200,409]);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_checkout_orders WHERE owner=?').get(raceOwner).n,1);
+  assert.equal(apiCalls-beforeRaceCalls,2); // One catalog read, one POST.
+  const winner=await raced.find(r=>r.status===200).json();
+  const winningRequest=db.prepare('SELECT request_key FROM information_test_checkout_orders WHERE id=?').get(winner.order.id).request_key;
+  const raceRetry=await call('checkouts',{requestId:winningRequest},{user:raceOwner});assert.equal(raceRetry.status,200);assert.equal((await raceRetry.json()).reused,true);assert.equal(apiCalls-beforeRaceCalls,2);
   console.log('PASS: LOCAL HTTP-to-SQLite sandbox: disabled/anonymous/account/origin/body guards; one checkout; verified notification + provider HTTP fixture → isolated 168-hour grant; duplicate/restart/refund/late-event handling; production namespace preserved. No hosted account, real Dodo payment or refund tested.');
 } finally {db.close();fs.rmSync(dir,{recursive:true});}
