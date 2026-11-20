@@ -3,6 +3,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
  const informationTestRoutes=informationTestRoutesFactory?.(hospitals);
  const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com"};
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...security,'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+ const guardedHTML=html=>html.includes('</head>')?html.replace('</head>','<script src="/access-guard.js" defer></script></head>'):html+'<script src="/access-guard.js" defer></script>';
  const known=id=>hospitals.find(h=>h.id===id);
  const expired=(o,now=Date.now())=>now>=Date.parse(o.created)+30*86400000;
  const fingerprint=async(owner,key)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('test-delete-v1|'+owner+'|'+key))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -18,7 +19,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
     if(accessPolicy(await store.forOwner(owner),owner).active){
      const asset=assets['/index.html'];
      if(!asset)return json({error:'Information page is unavailable'},503);
-     return new Response(asset.body,{headers:{...security,'Content-Type':asset.type,'Cache-Control':'no-store'}});
+     return new Response(guardedHTML(asset.body),{headers:{...security,'Content-Type':asset.type,'Cache-Control':'no-store'}});
     }
    }
    const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -38,7 +39,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    if(!store||!accessPolicy)return denied('Information access is not configured',503);
    if(!accessPolicy(await store.forOwner(owner),owner).active)return denied('Seven-day information access required',403);
   }
-  if(path==='/api/access/information'){
+  if(['/api/access/information','/api/access/status'].includes(path)){
    if(req.method!=='GET')return json({error:'Method not allowed'},405);
    const owner=req.headers.get('oai-authenticated-user-id');
    if(!owner)return json({error:'Sign in to check access'},401);
@@ -46,13 +47,13 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    if(!accessPolicy||!store)return json({error:'Information access is not configured'},503);
    const entitlement=accessPolicy(await store.forOwner(owner),owner);
    if(!entitlement.active)return json({error:'No active seven-day access'},403);
-   return json({entitlement,hospitals});
+   return path==='/api/access/status'?json({entitlement,serverNow:new Date().toISOString()}):json({entitlement,hospitals});
   }
   if(path==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml\n',{headers:{...security,'Content-Type':'text/plain'}});
   const publicPage=['/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
   const pageSecurity={...security,'X-Robots-Tag':publicPage&&!gatedInformation?'index, follow':'noindex, nofollow',...(gatedInformation?{'Cache-Control':'no-store'}:{})};
-  if(path.startsWith('/hospitals/')&&renderInfoPage){const h=known(path.slice('/hospitals/'.length));return h?new Response(renderInfoPage(h),{headers:{...pageSecurity,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}}):new Response('Record not found',{status:404,headers:security});}
-  if(!path.startsWith('/api/demo')){const asset=assets[path==='/'?'/index.html':path];return asset?new Response(asset.body,{headers:{...pageSecurity,'Content-Type':asset.type,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}):new Response('Not found',{status:404,headers:security});}
+  if(path.startsWith('/hospitals/')&&renderInfoPage){const h=known(path.slice('/hospitals/'.length));return h?new Response(gatedInformation?guardedHTML(renderInfoPage(h)):renderInfoPage(h),{headers:{...pageSecurity,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}}):new Response('Record not found',{status:404,headers:security});}
+  if(!path.startsWith('/api/demo')){const asset=assets[path==='/'?'/index.html':path];return asset?new Response(gatedInformation&&asset.type.startsWith('text/html')?guardedHTML(asset.body):asset.body,{headers:{...pageSecurity,'Content-Type':asset.type,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}):new Response('Not found',{status:404,headers:security});}
   const owner=req.headers.get('oai-authenticated-user-id');if(!owner)return json({error:'The test workflow did not receive a signed-in account. Open the site in your signed-in session and reload the page.'},401);
   if(!env.DB)return json({error:'Test persistence is unavailable. No order was created.'},503);
   if(req.method==='POST'&&(req.headers.get('Origin')!==url.origin||req.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json'))return json({error:'Same-origin JSON required'},403);

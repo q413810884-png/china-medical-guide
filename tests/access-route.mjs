@@ -34,6 +34,13 @@ for(const path of ['/','/index.html']){
  for(const inactive of [[paid,{...paid,status:'refunded'}],[{...paid,paidAt:new Date(Date.now()-8*86400000).toISOString()}]]){records=inactive;assert.doesNotMatch(await (await root('a')).text(),/CONDITION-NAVIGATION-FIXTURE/);}
  records=[paid];
 }
+// Status checks return no hospital payload and retain all server entitlement checks.
+const statusCall=(owner,method='GET')=>handler.fetch(new Request('https://test.site/api/access/status',{method,headers:owner?{'oai-authenticated-user-id':owner}:{}}),gatedEnv);
+records=[paid];const status=await statusCall('a');assert.equal(status.status,200);assert.equal(status.headers.get('Cache-Control'),'no-store');const statusBody=await status.json();assert.equal(statusBody.entitlement.active,true);assert.equal(statusBody.hospitals,undefined);assert(Number.isFinite(Date.parse(statusBody.serverNow)));
+assert.equal((await statusCall(null)).status,401);assert.equal((await statusCall('b')).status,403);assert.equal((await statusCall('a','POST')).status,405);
+records=[paid,{...paid,status:'refunded'}];assert.equal((await statusCall('a')).status,403);records=[paid];
+const activeRoot=await handler.fetch(new Request('https://test.site/',{headers:{'oai-authenticated-user-id':'a'}}),gatedEnv);assert.match(await activeRoot.text(),/access-guard.js/);
+const publicRoot=await handler.fetch(new Request('https://test.site/'),{});assert.doesNotMatch(await publicRoot.text(),/access-guard.js/);
 env.ACCESS_STORE.forOwner=async()=>{throw Error('store unavailable')};assert.equal((await call()).status,503);
 assert.equal((await handler.fetch(new Request('https://test.site/',{headers:{'oai-authenticated-user-id':'a'}}),gatedEnv)).status,503);
 console.log('PASS: actual handler access route with synthetic store: authentication, account isolation, expiry, refund, no-store, method and store failure. No hosted payment integration.');

@@ -635,3 +635,11 @@ source2ba847f310c58f88dd6850e2e6260292dc800c75 / saved appgprj_6afa3f1f58648191b
 ### v81发布及免费预览回归
 
 source141c5ea4a339df8a7b8dc692cc51191c724375c3 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_9c66ffc74d6c819195094d28931dc275 / deployment appgdep_6b007f5db5048191a9354ff18f343c1d succeeded，public/TEST环境修订3保持。新匿名浏览器主页conditionInput存在、目录初始隐藏、Payments are not enabled仍显示；TEST订单API401。没有启用INFORMATION_PAYWALL、正式权限DB、真实商品或新增凭据。现网只验免费预览回归，付费分支证据仍仅上述本地隔离测试。临时会话关闭。
+
+## v82候选：已打开付费页面的权限生命周期（2026-11-21）
+
+在v81隔离模式发现主目录脚本载入后无到期/退款复核。新增最小GET /api/access/status：仍用平台owner及原正式权限存储/策略，无医院或健康输入响应，返回权限和服务器时间。仅通过门禁的HTML注入带内容哈希的access-guard；免费预览不注入。初始化/回页复核、服务器时间剩余期限定时关闭、最长60秒轮询；401/403/503/网络异常关闭当前页面操作并保留恢复链接，不提示再次付款。没有改变身份认证、schema、支付来源或真实收费开关。
+
+完整npm test退出0（/tmp/careatlas-access-lifecycle-tests.log），status匿名401/跨账号403/退款403/POST405、无医院载荷/no-store和免费HTML无注入回归通过。临时localhost4189内存SQLite+真实Chromium：合成有效权限→白内障/眼科成人3条；内存退款并触发回页事件→输入与卡片移除、/access.html恢复入口。另一合成7秒剩余权限，实际医院详情从Plan your visit出现到真实计时后移除并显示到期。模拟status503后回页，主目录清除并显示重查失败。浏览器和服务器关闭、内存数据消失。仅服务/定时/浏览器验证，无真实支付或生产撤权。
+
+边界：不会追回已获取的数据；轮询并非即时退款推送；用户禁用/修改JS不构成内容DRM，服务端新请求门禁独立有效。长时间系统休眠/浏览器计时限制及目标海外设备未验；正式权限表/门禁未启用。候选尚未部署。
