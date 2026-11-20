@@ -681,3 +681,13 @@ sourcea0a4e245690bbe7338ffa6ab3ec5a6b75dec3980 / saved appgprj_6afa3f1f58648191b
 发现原source-review CLI漏掉conditionTopics，现将14主题原始别名/科室/来源/范围/日期全部纳入同一reviewTargets、来源分组、指纹校验和rebase。默认只读队列也列超7天的疾病导航，不改网页日期或自动审批。目标总195，独立URL94；不是完整来源复核或工时估算。针对source-review-workflow和condition-navigation测试均退出0，涵盖别名变化使回执失效、重整保留未变证据/重置变更项、CLI确有14主题及防覆盖；仅本地工具变化，不需改部署、DB或认证。
 
 实际把原v59回执安全重整到.local-demo/source-review-v84-navigation-rebased.json：164项沿用、9项重置、22项新增、15项已移除，valid=true；194pending/1历史matches_claim，旧33秒证据是历史记录，绝非本次工时或195项均未核实。原回执未覆盖、所有日期未刷新；14主题进入清单本身不等于已重新核实。
+
+## v85候选：区分结账前检查失败与未知支付结果（2026-11-21）
+
+根因：商品目录GET/金额校验失败时尚未发POST /checkouts，却与POST超时一起requireReview，制造不必要的未决订单。现仅createInformationDodoCheckout内部确认尚未POST的preflight错误带内部标记；拥有原claim且仍checkout_creating/无checkout/payment绑定时原子回到created。只允许原requestId重试，不释放不同新请求；provider POST/响应/保存结果不明仍needs_review。旧needs_review无自动重置。原状态集合/表结构未改，无凭据/商品配置变化。
+
+TEST列表向原账号返回原requestId，created订单新增Resume this saved TEST request，可在浏览器丢失sessionStorage后恢复同一请求；不会给其他账号展示或创建新键。服务端503 checkout_not_attempted明确说明是结账前失败，其他错误仍保守。
+
+完整npm test退出0（/tmp/careatlas-preflight-recovery-tests.log）：临时SQLite+HTTP替身覆盖catalog价格不符/GET超时0 POST、安全同键恢复1订单1POST、不同键拒绝、已ready/未知订单不可release。HTTP路线初次测试发现通用503遮掉安全重试原因，新增固定错误码/文案后重跑。
+
+localhost4190+内存SQLite+真实Chromium进一步验证：故意模拟catalog590与商品500不符→503、reads1/posts0、原订单created；清sessionStorage/reload后仍有Resume；修正夹具500→点击Resume→相同order/requestId、reads2/posts1、checkout_ready。模拟链接未打开，无Dodo请求/付款；临时server初版括号错误未启动，修正后才测试。fixture server及浏览器均关闭，内存数据消失；没有改原.local-demo或托管库。尚未部署/托管验证preflight失败分支，不能把本地模拟说成真实Dodo故障恢复。

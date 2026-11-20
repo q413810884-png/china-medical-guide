@@ -56,7 +56,7 @@ try {
   assert.equal((await call('checkouts',{requestId},{origin:'https://other.invalid'})).status,403);
   assert.equal((await call('checkouts',{requestId,notes:'x'.repeat(1100)})).status,413);
   let response=await call('checkouts',{requestId});assert.equal(response.status,200);
-  const checkout=await response.json();assert.equal(checkout.order.state,'checkout_ready');
+  const checkout=await response.json();assert.equal(checkout.order.state,'checkout_ready');assert.equal(checkout.order.requestId,requestId);
   const beforeUnresolvedCalls=apiCalls;
   let blocked=await call('checkouts',{requestId:crypto.randomUUID()});assert.equal(blocked.status,409);assert.equal((await blocked.json()).code,'checkout_requires_review');assert.equal(apiCalls,beforeUnresolvedCalls);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_checkout_orders').get().n,1);
@@ -125,5 +125,13 @@ try {
   const winner=await raced.find(r=>r.status===200).json();
   const winningRequest=db.prepare('SELECT request_key FROM information_test_checkout_orders WHERE id=?').get(winner.order.id).request_key;
   const raceRetry=await call('checkouts',{requestId:winningRequest},{user:raceOwner});assert.equal(raceRetry.status,200);assert.equal((await raceRetry.json()).reused,true);assert.equal(apiCalls-beforeRaceCalls,2);
+  const safeOwner='SYNTHETIC-PREFLIGHT-OWNER',safeRequest=crypto.randomUUID();
+  product.price.price=590;const beforeCatalogFailure=apiCalls;
+  response=await call('checkouts',{requestId:safeRequest},{user:safeOwner});assert.equal(response.status,503);assert.match((await response.json()).error,/before a checkout request was sent/);
+  assert.equal(apiCalls-beforeCatalogFailure,1); // Only the catalog GET, no checkout POST.
+  const safeSaved=db.prepare('SELECT * FROM information_test_checkout_orders WHERE owner=?').get(safeOwner);assert.equal(safeSaved.state,'created');assert.equal(safeSaved.checkout_id,null);
+  assert.equal((await call('checkouts',{requestId:crypto.randomUUID()},{user:safeOwner})).status,409);assert.equal(apiCalls-beforeCatalogFailure,1);
+  product.price.price=500;sessionId='cks_SYNTHETIC_PREFLIGHT';response=await call('checkouts',{requestId:safeRequest},{user:safeOwner});assert.equal(response.status,200);const safeRecovered=await response.json();assert.equal(safeRecovered.order.id,safeSaved.id);assert.equal(safeRecovered.order.state,'checkout_ready');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_checkout_orders WHERE owner=?').get(safeOwner).n,1);assert.equal(apiCalls-beforeCatalogFailure,3);
   console.log('PASS: LOCAL HTTP-to-SQLite sandbox: disabled/anonymous/account/origin/body guards; one checkout; verified notification + provider HTTP fixture → isolated 168-hour grant; duplicate/restart/refund/late-event handling; production namespace preserved. No hosted account, real Dodo payment or refund tested.');
 } finally {db.close();fs.rmSync(dir,{recursive:true});}

@@ -18,7 +18,7 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
     const bytes=new Uint8Array(size);let offset=0;for(const part of chunks){bytes.set(part,offset);offset+=part.length;}
     return new TextDecoder().decode(bytes);
   }
-  const view=order=>({id:order.orderId,mode:'TEST ONLY',state:order.state,amountMinor:order.amountMinor,currency:order.currency,checkoutURL:order.checkoutURL,paymentLinked:!!order.paymentId,createdAt:order.createdAt});
+  const view=order=>({id:order.orderId,requestId:order.requestId,mode:'TEST ONLY',state:order.state,amountMinor:order.amountMinor,currency:order.currency,checkoutURL:order.checkoutURL,paymentLinked:!!order.paymentId,createdAt:order.createdAt});
   return {async fetch(request,env) {
     let phase='request';
     try {
@@ -95,7 +95,7 @@ export function createInformationTestRoutes(hospitals,{fetcher=fetch,now=()=>Dat
         try {
           const result=await beginInformationDodoCheckout({store:orders,owner,requestId:body.requestId,env,fetcher});
           return json({mode:'TEST ONLY',order:view(result.order),reused:!!result.reused,reviewRequired:!!result.reviewRequired,pending:!!result.pending},result.pending||result.reviewRequired?409:200);
-        }catch(error){if(error.status===409&&error.code==='checkout_requires_review')return json({mode:'TEST ONLY',code:error.code,error:error.message},409);return json({error:'Sandbox checkout needs refresh or operator review; do not create another request'},503);}
+        }catch(error){if(error.status===503&&error.code==='checkout_not_attempted')return json({mode:'TEST ONLY',code:error.code,error:'Catalog checks failed before a checkout request was sent. Retry this same saved request after the catalog or connection is corrected.'},503);if(error.status===409&&error.code==='checkout_requires_review')return json({mode:'TEST ONLY',code:error.code,error:error.message},409);return json({error:'Sandbox checkout needs refresh or operator review; do not create another request'},503);}
       }
       return json({error:'Sandbox route not found'},404);
     }catch(error){if(!error.status)console.error(JSON.stringify({event:'information_test_route_failure',phase,reason:['Conflicting payment event; access record was not replaced','Payment binding needs review','Invalid verified access event'].includes(error.message)?error.message:'internal'}));return json({error:error.status?error.message:'Payment sandbox unavailable; inspect saved state before retrying'},error.status||503);}

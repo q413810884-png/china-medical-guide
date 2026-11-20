@@ -28,7 +28,8 @@ export async function createInformationDodoCheckout({order,env,fetcher=fetch}) {
   const cfg=informationDodoTestConfig(env,{requireWebhook:false});
   if(!order||order.mode!=='test'||order.product!=='all-information-seven-days'||order.providerProductId!==cfg.productId||order.providerBrandId!==cfg.brandId||order.amountMinor!==500||order.currency!=='USD'||!order.orderId||!order.owner)
     throw Error('Stored test checkout configuration mismatch');
-  await verifyInformationDodoCatalog({env,fetcher});
+  try {await verifyInformationDodoCatalog({env,fetcher});}
+  catch {throw Object.assign(Error('Sandbox catalog preflight failed before checkout creation'),{checkoutNotAttempted:true});}
   const data=await providerJSON('/checkouts',env,fetcher,{method:'POST',body:JSON.stringify({
     product_cart:[{product_id:cfg.productId,quantity:1}],billing_currency:'USD',
     feature_flags:{allow_currency_selection:false,allow_discount_code:false},
@@ -50,7 +51,14 @@ export async function beginInformationDodoCheckout({store,owner,requestId,env,fe
     const checkout=await createInformationDodoCheckout({order:claim.order,env,fetcher});
     stage='checkout_persistence';
     return {order:await store.attachCheckout({id:order.orderId,owner,...checkout}),reused:false};
-  } catch {
+  } catch(error) {
+    if(stage==='provider'&&error.checkoutNotAttempted===true){
+      const released=await store.releasePreflightClaim(order.orderId,owner);
+      if(released.changed){
+        console.error(JSON.stringify({event:'information_test_checkout_failure',stage:'catalog_preflight',orderId:order.orderId}));
+        throw Object.assign(Error('Catalog checks failed before a checkout request was sent. Retry this same saved request after the catalog or connection is corrected.'),{status:503,code:'checkout_not_attempted'});
+      }
+    }
     console.error(JSON.stringify({event:'information_test_checkout_failure',stage,orderId:order.orderId}));
     await store.requireReview(order.orderId,owner);
     throw Error('Sandbox checkout could not be confirmed. Refresh this order; do not create another payment request.');

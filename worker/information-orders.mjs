@@ -65,6 +65,12 @@ export function createInformationOrderStore(DB) {
       if(result.meta.changes!==1&&!(row?.state==='checkout_ready'&&row.checkoutId===checkoutId&&row.checkoutURL===url))throw Error('Checkout binding needs review');
       return row;
     },
+    async releasePreflightClaim(id,owner,now=new Date().toISOString()) {
+      // Internal-only: caller proved that no checkout POST was attempted.
+      if(!uuid(id)||!nonempty(owner))throw Error('Invalid preflight claim');
+      const result=await DB.prepare("UPDATE information_test_checkout_orders SET state = 'created', updated_at = ? WHERE id = ? AND owner = ? AND state = 'checkout_creating' AND checkout_id IS NULL AND payment_id IS NULL").bind(iso(now),id,owner).run();
+      return {changed:result.meta.changes===1,order:await get(id,owner)};
+    },
     async requireReview(id,owner,now=new Date().toISOString()) {
       // A request may have reached the provider before a timeout. Do not release
       // the claim or create another session until the ambiguity is reconciled.
