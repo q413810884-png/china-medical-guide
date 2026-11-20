@@ -1,12 +1,12 @@
 // Read-only reconciliation. Provider status never creates a fresh access period.
-import {inspectInformationDodoPayment} from './dodo-provider.mjs';
+import {inspectInformationDodoPayment,inspectInformationDodoCheckout} from './dodo-provider.mjs';
 import {evaluateAccess} from './access.mjs';
 export async function reviewInformationTestPayment({order,paymentId,records,env,fetcher=fetch,now=Date.now()}) {
   if(!order)throw Error('Owned test order required');
   const result={mode:'TEST ONLY',orderId:order.orderId,checkedAt:new Date(now).toISOString(),writesPerformed:false};
   if(order.state!=='checkout_ready'||!order.checkoutId)return {...result,outcome:'checkout_needs_review',action:'Inspect the provider checkout result before creating another request.'};
   paymentId=paymentId||order.paymentId;
-  if(!paymentId)return {...result,outcome:'payment_reference_required',action:'Find this checkout in the provider dashboard. A checkout link alone does not prove payment.'};
+  if(!paymentId){const checkout=await inspectInformationDodoCheckout({order,env,fetcher});paymentId=checkout.paymentId;if(!paymentId)return {...result,outcome:'checkout_payment_unavailable',action:'The saved checkout has no payment reference in this provider response. This does not prove cancellation, no charge or an expired link. Do not create another request; confirm the session with the provider dashboard.'};}
   const provider=await inspectInformationDodoPayment({paymentId,order,env,fetcher});
   const local=records.filter(r=>r.paymentId===paymentId&&r.owner===order.owner&&r.product===order.product);
   const entitlement=evaluateAccess(local,order.owner,now),hasPaid=local.some(r=>r.status==='paid');

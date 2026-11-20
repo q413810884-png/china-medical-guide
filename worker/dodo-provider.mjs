@@ -32,6 +32,18 @@ export async function verifyInformationDodoWebhook(raw,headers,secret,now=Date.n
   if(!event||typeof event!=='object'||Array.isArray(event)||typeof event.type!=='string'||!event.data||typeof event.data!=='object'||Array.isArray(event.data))throw Error('Invalid webhook event');
   return {...event,webhookId:id};
 }
+// Read a saved checkout only to discover a reference. Never grant from session status.
+export async function inspectInformationDodoCheckout({order,env,fetcher=fetch}) {
+  const config=informationDodoTestConfig(env,{requireWebhook:false});
+  if(!order||order.mode!=='test'||order.product!=='all-information-seven-days'||order.providerProductId!==config.productId||order.providerBrandId!==config.brandId||!identifier(order.checkoutId,'cks_'))throw Error('Stored checkout reference mismatch');
+  const response=await fetcher(API_ORIGIN+'/checkouts/'+encodeURIComponent(order.checkoutId),{method:'GET',redirect:'manual',headers:{Authorization:'Bearer '+env.DODO_INFORMATION_API_KEY,Accept:'application/json'},signal:AbortSignal.timeout(15000)});
+  if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error('Checkout provider read failed');
+  const text=await response.text();if(new TextEncoder().encode(text).length>1048576)throw Error('Checkout provider response too large');
+  let data;try{data=JSON.parse(text);}catch{throw Error('Invalid checkout provider response');}
+  if(!data||typeof data!=='object'||!Object.hasOwn(data,'payment_id')||(data.payment_id!==null&&!identifier(data.payment_id,'pay_')))throw Error('Invalid checkout provider response');
+  if(data.id!==order.checkoutId)throw Error('Checkout does not match saved session');
+  return {checkoutId:order.checkoutId,paymentId:data.payment_id};
+}
 async function readPayment(paymentId,env,fetcher) {
   if(!identifier(paymentId,'pay_'))throw Error('Invalid payment reference');
   const response=await fetcher(API_ORIGIN+'/payments/'+encodeURIComponent(paymentId),{

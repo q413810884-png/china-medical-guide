@@ -18,10 +18,12 @@ const owner='SYNTHETIC-OWNER',email='synthetic-operator@example.com';
 const signingKey='SYNTHETIC-KEY-NOT-A-REAL-SECRET';
 const env={DB,DODO_INFORMATION_TEST_ENABLED:'true',DODO_INFORMATION_MODE:'test',DODO_INFORMATION_API_KEY:'dodo_test_SYNTHETIC_NOT_A_REAL_API_KEY',DODO_INFORMATION_PRODUCT_ID:'pdt_SYNTHETIC_INFORMATION',DODO_INFORMATION_BUSINESS_ID:'bus_SYNTHETIC',DODO_INFORMATION_BRAND_ID:'brand_SYNTHETIC',DODO_INFORMATION_WEBHOOK_SECRET:'whsec_'+btoa(signingKey),DODO_INFORMATION_TEST_USER_EMAIL:email};
 const product={product_id:env.DODO_INFORMATION_PRODUCT_ID,business_id:env.DODO_INFORMATION_BUSINESS_ID,brand_id:env.DODO_INFORMATION_BRAND_ID,is_recurring:false,price:{type:'one_time_price',price:500,currency:'USD',tax_inclusive:false,pay_what_you_want:false,purchasing_power_parity:false,discount:0,discount_bps:0}};
+let checkoutReference='pay_SYNTHETIC',checkoutStatus=200,checkoutResponseId='cks_SYNTHETIC';
 let metadata,apiCalls=0,paymentStatus='succeeded',refunds=[],sessionId='cks_SYNTHETIC';
 const fetcher=async(url,options)=>{
   apiCalls++;assert.ok(url.startsWith('https://test.dodopayments.com/'));
   if(url.includes('/products/'))return Response.json(product);
+  if(url.includes('/checkouts/'))return Response.json({id:checkoutResponseId,payment_id:checkoutReference,customer_email:'DO-NOT-EXPOSE@example.com',customer_name:'DO-NOT-EXPOSE'}, {status:checkoutStatus});
   if(url.endsWith('/checkouts')){metadata=JSON.parse(options.body).metadata;return Response.json({session_id:sessionId,checkout_url:'https://test.checkout.dodopayments.com/SYNTHETIC'});}
   assert.equal(url,'https://test.dodopayments.com/payments/pay_SYNTHETIC');
   return Response.json({payment_id:'pay_SYNTHETIC',business_id:env.DODO_INFORMATION_BUSINESS_ID,brand_id:env.DODO_INFORMATION_BRAND_ID,metadata,product_cart:[{product_id:product.product_id,quantity:1}],checkout_session_id:sessionId,total_amount:550,tax:50,currency:'USD',subscription_id:null,subscription_ids:[],status:paymentStatus,created_at:new Date(clock-3000).toISOString(),refund_status:null,refunds,disputes:[]});
@@ -66,6 +68,13 @@ try {
   assert.equal((await call('review',{...reviewBody,paymentId:'not-a-payment'})).status,400);
   response=await call('review',reviewBody);assert.equal(response.status,200);
   assert.equal((await response.json()).outcome,'success_callback_missing');
+  const savedBeforeDiscovery=JSON.stringify(db.prepare('SELECT * FROM information_test_checkout_orders').all());
+  response=await call('review',{orderId:checkout.order.id});assert.equal(response.status,200);const discovered=await response.json();assert.equal(discovered.outcome,'success_callback_missing');assert.equal(discovered.writesPerformed,false);assert(!JSON.stringify(discovered).includes('DO-NOT-EXPOSE'));
+  checkoutReference=null;response=await call('review',{orderId:checkout.order.id});assert.equal((await response.json()).outcome,'checkout_payment_unavailable');
+  checkoutReference='pay_SYNTHETIC';checkoutResponseId='cks_OTHER';assert.equal((await call('review',{orderId:checkout.order.id})).status,409);checkoutResponseId='cks_SYNTHETIC';
+  checkoutStatus=403;assert.equal((await call('review',{orderId:checkout.order.id})).status,503);checkoutStatus=200;
+  assert.equal(JSON.stringify(db.prepare('SELECT * FROM information_test_checkout_orders').all()),savedBeforeDiscovery);
+
   assert.equal((await call('access')).status,403);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_access_events').get().n,0);
   const originalMetadata=metadata;metadata={...metadata,owner:'OTHER-OWNER'};
