@@ -1,6 +1,6 @@
 // Offline editorial receipts only. Never fetches, updates content or approves publication.
 import {recordDigest} from './content-audit.mjs';
-export function reviewTargets(records,guides){
+export function reviewTargets(records,guides,conditionTopics=[]){
  const targets=[];
  const add=(targetId,source,claim)=>targets.push({targetId,source,claim,expectedSHA256:recordDigest({targetId,source,claim})});
  for(const h of records){
@@ -11,6 +11,7 @@ export function reviewTargets(records,guides){
   for(const [i,f] of (h.specialties||[]).entries())add(h.id+'/specialty/'+i,f.source,f);
  }
  for(const g of guides)add('guide/'+g.id,g.source,g);
+ for(const topic of conditionTopics)add('condition/'+topic.id,topic.source,topic);
  return targets;
 }
 export function createWorksheet(targets,now=new Date()){

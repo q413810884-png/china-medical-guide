@@ -673,3 +673,11 @@ sourceccb9ede7ef25e583e89a06e179fb399f62511c8d / saved appgprj_6afa3f1f58648191b
 sourcea0a4e245690bbe7338ffa6ab3ec5a6b75dec3980 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_1cd93f61ab008191982bf34affed722d / deployment appgdep_6b0083bee84c8191b4697ee7e22a9ee5 succeeded，public/TEST环境修订3不变。新匿名Chromium400x880：慢性鼻窦炎→ENT/child→BCH1条及病种接诊未核实说明；进入BCH详情国际直线tel:+861059616263、原站source、护照/海外SMS未知及No verified price available均存在。根/详情scrollWidth385。未点击拨号或打开医院预约系统。临时会话关闭。
 
 该浏览器日志另有inline script被现有CSP阻止及favicon404；未放宽CSP。当前疾病/详情交互确已运行，内联脚本的来源/用途尚未定因，不能把本次称无控制台错误。独立研究交付稿只在.local-demo，未发送、未发布、待用户人工审核；此前同邮箱自测仍不升级为该研究稿实际送达。
+
+## v84之后的维护工具补缺（未发网站新版，2026-11-21）
+
+普通匿名Chromium实际打开北京儿童医院6735建码材料和135价格目录，两者均403；与上轮curl418共同说明当前访问路径不可读，不据第三方词条补材料/价格。已关闭临时浏览器，未注册/预约/电话外联。Gmail只读原线程1a1f688d0abbe764，仍仅原发信及AI回复，无人工批准，无新发送。
+
+发现原source-review CLI漏掉conditionTopics，现将14主题原始别名/科室/来源/范围/日期全部纳入同一reviewTargets、来源分组、指纹校验和rebase。默认只读队列也列超7天的疾病导航，不改网页日期或自动审批。目标总195，独立URL94；不是完整来源复核或工时估算。针对source-review-workflow和condition-navigation测试均退出0，涵盖别名变化使回执失效、重整保留未变证据/重置变更项、CLI确有14主题及防覆盖；仅本地工具变化，不需改部署、DB或认证。
+
+实际把原v59回执安全重整到.local-demo/source-review-v84-navigation-rebased.json：164项沿用、9项重置、22项新增、15项已移除，valid=true；194pending/1历史matches_claim，旧33秒证据是历史记录，绝非本次工时或195项均未核实。原回执未覆盖、所有日期未刷新；14主题进入清单本身不等于已重新核实。

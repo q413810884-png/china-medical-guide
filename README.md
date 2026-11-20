@@ -137,6 +137,8 @@ Edit hospital records in `public/app.js` and guide metadata in `content/guides.j
 
 ### 减少复核重复操作
 
+维护清单现包含14个疾病导航主题，按同一来源分组、指纹校验及旧回执重整流程处理；别名、科室或范围变化会使旧映射回执失效。2026-11-21离线统计为195个声明/94个独立URL，不代表已完成195次复核。当前回执 `.local-demo/source-review-v84-navigation-rebased.json` 保留历史证据，194项pending只是这份回执的待填状态，不抹除网页已有核查日期，也不证明本次网络核实。
+
 `node scripts/review-sources.mjs --source-groups` 按完全相同的来源URL列出对应targetId，可打开一次PDF后逐条核对关联声明；不合并不同查询参数，也不批量通过。v50当前164个独立项对应68个URL；这不是维护工时估算。
 
 `node scripts/review-sources.mjs --validate-review <receipt.json> --summary` 只输出一致性、错误、各状态数量、已记工时及下一动作汇总，保留非零失败退出码。省略--summary可查看逐项结果。新建回执所有项pending表示本次回执尚未填写，不抹除代码中已有来源核查历史。工具不联网，不更新来源日期或发布。

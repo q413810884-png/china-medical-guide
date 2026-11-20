@@ -43,7 +43,7 @@ Please route this follow-up to a human compliance reviewer. Your earlier respons
 Website: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/
 Merchant: an individual in mainland China, using an existing account branded DuoStage. This is a separate proposed product; we have not submitted its Product Information Form or enabled live sales.
 
-The public preview contains 30 hospitals, official-source contacts, appointment guidance and selected historical/dated fee evidence. The new condition-first entry has 10 curated bilingual topics: it maps a disease name to a broad department and source-linked hospital records, not diagnosis, patient-specific referral, treatment suitability or quality ranking. Entries stay in the browser without transmission or storage by this feature.
+The public preview contains 30 hospitals, official-source contacts, appointment guidance and selected historical/dated fee evidence. The new condition-first entry has 14 curated bilingual topics: it maps a disease name to a broad department and source-linked hospital records, not diagnosis, patient-specific referral, treatment suitability or quality ranking. Entries stay in the browser without transmission or storage by this feature.
 
 We manually maintain the information. Proposed one-time access is USD 5 for 168 hours, no renewal; that price is currently approved only for testing. Dedicated test checkout, payment callbacks, access and refunds have been tested, with no real funds.
 

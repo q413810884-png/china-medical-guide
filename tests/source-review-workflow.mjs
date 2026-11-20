@@ -18,12 +18,18 @@ const unchanged=rebaseWorksheet(done,targets,now);assert.deepEqual(unchanged.wor
 const removed=rebaseWorksheet(done,targets.slice(1),now);assert.equal(removed.summary.removed,1);assert.equal(removed.summary.counts.matches_claim,0);
 const tampered=structuredClone(done);tampered.items[0].claim.note='tampered';assert.throws(()=>rebaseWorksheet(tampered,targets,now));assert.throws(()=>rebaseWorksheet(done,targets,created));assert.deepEqual(done.items[0].review,unchanged.worksheet.items[0].review);
 assert.equal(JSON.stringify(records),original);
+// Topic mapping, aliases and scope share the same immutable editorial receipt.
+const topics=[{id:'fixture-topic',source:'https://www.nei.nih.gov/health-information/eye-health',aliases:['fixture diagnosis'],departments:['Ophthalmology'],scope:'Broad navigation only',checked:'2026-11-19'}];
+const combined=reviewTargets(records,[],topics),topicSheet=createWorksheet(combined,created);assert.equal(combined.length,4);assert.equal(combined.at(-1).targetId,'condition/fixture-topic');
+const topicDone=structuredClone(topicSheet);topicDone.items.at(-1).review=structuredClone(done.items[0].review);assert.equal(validateWorksheet(topicDone,combined,now).valid,true);
+const changedTopics=structuredClone(topics);changedTopics[0].aliases.push('new phrase');assert.equal(validateWorksheet(topicDone,reviewTargets(records,[],changedTopics),now).valid,false);
+const topicRebase=rebaseWorksheet(topicDone,reviewTargets(records,[],changedTopics),now);assert.equal(topicRebase.summary.reset,1);assert.equal(topicRebase.worksheet.items.at(-1).review.outcome,'pending');
 // Exercise the real CLI against maintained public content; no external fetch or source update.
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'careatlas-review-'));
 try{
  const output=path.join(dir,'pending.json'),before=fs.readFileSync('public/app.js','utf8');
  execFileSync(process.execPath,['scripts/review-sources.mjs','--worksheet',output]);
- const receipt=JSON.parse(fs.readFileSync(output,'utf8'));assert(receipt.items.length>50);assert(receipt.items.every(i=>i.review.outcome==='pending'));
+ const receipt=JSON.parse(fs.readFileSync(output,'utf8'));assert(receipt.items.length>50);assert.equal(receipt.items.filter(i=>i.targetId.startsWith('condition/')).length,14);assert(receipt.items.every(i=>i.review.outcome==='pending'));
  const result=JSON.parse(execFileSync(process.execPath,['scripts/review-sources.mjs','--validate-review',output],{encoding:'utf8'}));assert.equal(result.valid,true);assert.equal(result.counts.pending,receipt.items.length);assert.equal(result.totalSeconds,0);
  const compact=JSON.parse(execFileSync(process.execPath,['scripts/review-sources.mjs','--validate-review',output,'--summary'],{encoding:'utf8'}));assert.deepEqual(compact.counts,result.counts);assert.equal(compact.actions.review_required,receipt.items.length);assert.equal(compact.totalSeconds,0);assert(!('results' in compact));
  const rebasedPath=path.join(dir,'rebased.json');execFileSync(process.execPath,['scripts/review-sources.mjs','--rebase-review',output,rebasedPath]);const fromCLI=JSON.parse(fs.readFileSync(rebasedPath,'utf8'));assert.equal(fromCLI.items.length,receipt.items.length);assert(fromCLI.items.every(i=>i.review.outcome==='pending'));assert.equal(fromCLI.generatedAtUTC,receipt.generatedAtUTC);assert.notEqual(spawnSync(process.execPath,['scripts/review-sources.mjs','--rebase-review',output,rebasedPath]).status,0);assert.deepEqual(JSON.parse(fs.readFileSync(output,'utf8')),receipt);
