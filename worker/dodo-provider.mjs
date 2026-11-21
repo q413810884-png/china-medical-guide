@@ -102,5 +102,8 @@ export async function reconcileInformationDodoWebhook({raw,headers,env,loadOrder
   if(!Number.isFinite(start)||!Number.isFinite(created)||start<created||start>now)
     return {eventId:event.webhookId,paymentId:payment.payment_id,reviewRequired:true,reason:'Verified original success time is not available; no access event produced.'};
   const record=matchInformationPayment({paymentId:payment.payment_id,orderId:order.orderId,owner:metadata.owner,providerProductId:cart[0].product_id,checkoutId:payment.checkout_session_id,amountMinor:payment.total_amount-(payment.tax??0),currency:payment.currency,mode:config.mode,recurring:false,status:payment.status,paidAt,refunded,refundPending,disputed},order);
-  return {eventId:event.webhookId,paymentId:payment.payment_id,orderId:order.orderId,record};
+  const pendingRefunds=payment.refunds.filter(r=>['pending','review'].includes(r.status));
+  const candidateRefund=pendingRefunds.find(r=>r.refund_id===event.data.refund_id)||(pendingRefunds.length===1?pendingRefunds[0]:null);
+  const refundId=typeof candidateRefund?.refund_id==='string'&&/^[A-Za-z0-9_-]{1,164}$/.test(candidateRefund.refund_id)?candidateRefund.refund_id:null;
+  return {eventId:event.webhookId,paymentId:payment.payment_id,orderId:order.orderId,record,eventType:event.type,refundId};
 }

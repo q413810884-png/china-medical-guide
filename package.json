@@ -2,10 +2,12 @@
   "name": "china-medical-private-demo",
   "private": true,
   "scripts": {
+    "test:refund-recovery-local": "node tests/refund-recovery-local.mjs",
+    "test:refund-recovery-routes": "node tests/refund-recovery-routes.mjs",
     "db:generate": "drizzle-kit generate",
     "dev": "node scripts/preview.mjs",
     "test:access": "node scripts/build-worker.mjs && node tests/payment-match.mjs && node tests/access-migration.mjs && node tests/access-events.mjs && node tests/access.mjs && node tests/access-route.mjs && node tests/access-store.mjs && node tests/access-ui.mjs",
-    "test": "npm run test:access && node tests/content-audit.mjs && node tests/condition-navigation.mjs && node tests/smoke.cjs && node tests/order-domain.cjs && node tests/server-demo.mjs && node tests/sample-report.mjs && node tests/demo-ui.cjs && node tests/pages.mjs && node tests/liaison-review.mjs && node tests/source-review-workflow.mjs && node tests/budget.mjs && node tests/unilateral.mjs && node tests/ranking-policy.mjs && node tests/service-pages.mjs && node tests/commerce-journey.mjs && node tests/dodo-provider.mjs && node tests/information-orders.mjs && node tests/dodo-checkout.mjs && node tests/information-test-routes.mjs && node tests/sandbox-migration.mjs"
+    "test": "npm run test:access && node tests/content-audit.mjs && node tests/condition-navigation.mjs && node tests/smoke.cjs && node tests/order-domain.cjs && node tests/server-demo.mjs && node tests/sample-report.mjs && node tests/demo-ui.cjs && node tests/pages.mjs && node tests/liaison-review.mjs && node tests/source-review-workflow.mjs && node tests/budget.mjs && node tests/unilateral.mjs && node tests/ranking-policy.mjs && node tests/service-pages.mjs && node tests/commerce-journey.mjs && node tests/dodo-provider.mjs && node tests/information-orders.mjs && node tests/dodo-checkout.mjs && node tests/information-test-routes.mjs && node tests/sandbox-migration.mjs && node tests/refund-recovery-local.mjs && node tests/refund-recovery-routes.mjs"
   },
   "devDependencies": {
     "drizzle-kit": "0.31.10",

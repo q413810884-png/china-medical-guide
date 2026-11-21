@@ -10,7 +10,13 @@
 
 ## Required before actual paid service
 
-2026-11-21退款失败决策尚待用户答复：拟在服务端核实原付款仍成功、退款失败且无成功退款/其他未决退款/争议时，只恢复原168小时内剩余时间；不重置起点，过期转人工。现有evaluateAccess把refund_pending/refunded/access_revoked全部作为持续撤权，不能用重放旧paid来实现恢复。尚未修改此语义、事件Contract或Schema；用户选择前不实施依赖变更。即使采用，先隔离本地设计/验证，重要数据库迁移须另按具体审查结果取得授权；不启用真实收费。
+2026-11-21用户已采用退款失败恢复规则：服务端确认原付款成功、退款失败且无成功退款/其他未决退款/争议时，只恢复原168小时内剩余时间；不重置起点，过期转人工。授权范围先隔离本地准备和测试，未授权改线上数据库或真实收费。现网evaluateAccess仍将refund_pending/refunded/access_revoked作为持续撤权，没有改变其语义或重放旧paid恢复权限。
+
+当前本地已接入原TEST路由，单一规则实现为worker/information-refund-recovery.mjs；scripts/lib入口仅重导出供旧测试使用。仅DODO_INFORMATION_TEST_REFUND_RECOVERY_ENABLED=true时启用。复用服务端完整付款/订单/品牌/金额核验；POST /api/information-test/recover-refund只接受已有订单及其付款绑定，同源/已登录/既有TEST邮箱限制不变。退款失败通知亦会复核；不能假定平台有refund.pending通知，可由原签名付款通知重读当前退款状态。多退款无法唯一关联、缺编号旧事件、成功退款、争议、未知状态转人工，不猜测。
+
+worker/information-refund-store.mjs使用单条SELECT读取事件和恢复证据，单条条件INSERT原子比较原事件元组，避免JS预查与写入之间新增退款/撤权事件。原事件保留；恢复审计单列。重复成功通知不续期或无故使恢复失效，新的退款/撤权会关闭权限。Drizzle生成且尚未部署的0005_useful_groot.sql仅追加可空refund_id、新建information_test_refund_recoveries和索引；原0000–0004未改。旧独立SQL提案已合并为此单一迁移，基线保留.local-demo/baselines/refund-recovery-before-test-integration/。
+
+运行npm test（含两项新测试），或npm run test:refund-recovery-local / npm run test:refund-recovery-routes。证据是本机HTTP替身＋真实TEST请求处理器＋内存SQLite及实际Chromium按钮操作；不是托管D1或真实Dodo退款失败。新迁移在临时库验证旧demo及三条旧事件保留，旧编号NULL不猜测。原TEST页面仅开关开启时显示恢复按钮，复核页会显示实际恢复状态。线上迁移/开关及托管验收仍需具体授权；真实收费仍关闭。
 - Owner-approved seller identity, jurisdiction, support channel, service scope, price, turnaround, refund/cancel terms.
 - Written processor eligibility for informational service and liaison scope; completed merchant verification.
 - Backend checkout, signature-verified/idempotent event processing, server-side payment status and entitlements.

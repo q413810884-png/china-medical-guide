@@ -25,9 +25,17 @@ export const informationTestCheckoutOrders=sqliteTable('information_test_checkou
 ]);
 export const informationTestAccessEvents=sqliteTable('information_test_access_events',{
   eventId:text('event_id').primaryKey(),paymentId:text('payment_id').notNull(),owner:text('owner').notNull(),
-  product:text('product').notNull(),status:text('status').notNull(),paidAt:text('paid_at').notNull()
+  product:text('product').notNull(),status:text('status').notNull(),paidAt:text('paid_at').notNull(),refundId:text('refund_id')
 },t=>[
   index('information_test_access_owner').on(t.owner),
   check('information_test_access_product',sql`${t.product} = 'all-information-seven-days'`),
   check('information_test_access_status',sql`${t.status} IN ('paid','refunded','refund_pending','failed','access_revoked')`)
+]);
+
+// Proposed TEST-only recovery audit; hosted migration still requires approval.
+export const informationTestRefundRecoveries=sqliteTable('information_test_refund_recoveries',{
+  recoveryId:text('recovery_id').primaryKey(),owner:text('owner').notNull(),paymentId:text('payment_id').notNull(),recordJSON:text('record_json').notNull()
+},t=>[
+  index('information_test_refund_recovery_owner').on(t.owner),
+  check('information_test_recovery_identity',sql`COALESCE(json_valid(${t.recordJSON}) AND json_extract(${t.recordJSON}, '$.mode') = 'TEST_REFUND_RECOVERY_V1' AND json_extract(${t.recordJSON}, '$.id') = ${t.recoveryId} AND json_extract(${t.recordJSON}, '$.owner') = ${t.owner} AND json_extract(${t.recordJSON}, '$.paymentId') = ${t.paymentId}, 0)`)
 ]);

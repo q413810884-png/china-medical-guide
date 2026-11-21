@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 const db=new DatabaseSync(':memory:');
 try {
-  const files=fs.readdirSync('drizzle').filter(n=>n.endsWith('.sql')).sort();
+  // Keep auditing the original authorized migration, including after new ones exist.
+  const files=fs.readdirSync('drizzle').filter(n=>n.endsWith('.sql')&&n<='0004_heavy_leopardon.sql').sort();
   const migration=files.at(-1);assert.equal(migration,'0004_heavy_leopardon.sql');
   for(const file of files.slice(0,-1))db.exec(fs.readFileSync('drizzle/'+file,'utf8'));
   db.prepare('INSERT INTO demo_orders (id,owner,hospital,payment,service,revision,created,archived,request_key,snapshot) VALUES (?,?,?,?,?,?,?,?,?,?)').run('BASELINE','SYNTHETIC','pumch','unpaid','not_started',0,'2026-11-20T00:00:00Z',0,'BASELINE-REQUEST','{"synthetic":true}');

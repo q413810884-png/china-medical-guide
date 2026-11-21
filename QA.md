@@ -1,5 +1,23 @@
 # QA and source audit
 
+## 2026-11-21 11:05 CST：退款恢复接入TEST流程，本地验收完成、待线上迁移授权
+
+将单一规则移入Worker兼容模块，新增TEST恢复审计适配器和受原账号/同源限制的恢复入口；由独立默认关闭开关控制。原正式权限表和授权策略未改。迁移0005_useful_groot.sql由Drizzle生成：只给information_test_access_events加可空refund_id，新增information_test_refund_recoveries及索引；旧迁移不改。用单条条件INSERT比较原事件元组，避免分离预查的竞态；成功退款、新未决退款或撤权保持关闭，重复旧成功不续期也不无故撤销恢复。
+
+最新npm test退出0：/tmp/careatlas-refund-final-regression-20261121.log，包含原套件、28次loopback GET规则测试、17次付款读取的真实TEST处理器/SQLite测试。覆盖原通知观察pending→403→签名refund.failed→恢复原剩余期限、重复事件、重建处理器、准点到期、跨账号/跨源/错付款、复核页一致性、并发新退款导致条件INSERT不写入、成功退款压过迟到失败、缺迁移时503且默认关闭回归。生成迁移实际在临时SQLite执行，三条旧合成权限事件和原demo记录保留。不是Dodo真实退款失败、D1执行或真实登录验收。
+
+实际Chromium打开本地原payment-test页面，缺退款失败通知时点“Recheck failed refund and restore remaining TEST access”→恢复；再次点击及页面重新加载仍为原2026-11-28T00:59:59Z到期，400px实际385/385无横向溢出。页面明确LOCAL SYNTHETIC ACCOUNT，使用loopback支付替身，未打开其外部付款链接。截图.local-demo/evidence/refund-recovery-local-ui-20261121.png；测试服务和专用浏览器已关闭。全程无线上写入、真实收费或外联。
+
+本次只读托管DB overview仍4张旧业务表，没有恢复审计表；Dodo原线程仍转交团队，无人工批准；瑞金原线程仍仅SENT无回复。待用户对上述具体TEST迁移及开关/部署授权，之后才能验托管路径。不把本地浏览器/SQLite当作线上完整商业闭环。
+
+## 2026-11-21 用户采用退款失败恢复规则：仅本地实验
+
+收到用户明确选择“采用恢复原剩余期限规则”后实施，未将此前自动继续消息视为同意。新增本地模块scripts/lib/refund-recovery-local.mjs、独立测试命令npm run test:refund-recovery-local及未应用SQL提案db/proposals/refund-recovery-test-only.sql；Worker/公开页面/既有事件处理与托管库均未改。
+
+最新命令退出0，/tmp/careatlas-refund-recovery-local-20261121.log：28次实际loopback HTTP GET，原Dodo适配器重读并验证合成订单/品牌/商品/金额后，内存SQLite记录一次恢复，原事件保留，原到期时间2026-11-27T10:00:00Z不因复核/重复操作后移；验证准确到期关闭、跨账号隔离、其他未决/成功/部分/未知退款、任何争议、缺退款编号旧记录、错误品牌/账号/金额、连接失败及复核后新增退款事件阻止恢复。SQL提案在内存库应用，三条旧合成记录原列逐值保留，新增退款编号为NULL；无效/缺字段审计JSON被拒绝。既有node tests/access.mjs退出0，确认旧权限策略保留。
+
+本地SQLite事务中的快照检查不是已验证的D1并发方案。没有真实Dodo退款失败、托管恢复、浏览器用户恢复或真实客户交付证据；没有应用线上Schema、创建密钥/订单或发布新版。接入既有TEST路由与D1原子写适配仍NOT_RUN；四项资料、Dodo准入及商业闭环仍PARTIAL。所有改动留在本地，未上传GitHub或Sites源码仓库。
+
 ## 2026-11-21 09:49 商业关卡复核（未改线上）
 
 当前源码874da994cf458676fee39d6e40622ba970a9e9fe、工作区复查初始干净。复用careatlas-access的Dodo/verification：旧DOM最初有个人/PIF字段；重新加载后回到主体类型选择，产品字段不存在。没有点击选择/保存/继续，不据旧DOM声称商户或PIF已提交。PIF本地草稿补充已授权瑞金公开资料外联事实，不改发送时历史邮件。
