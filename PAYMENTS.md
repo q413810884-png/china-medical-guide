@@ -2,6 +2,24 @@
 
 ## 最新状态：平台TEST已验证，正式销售关闭（2026-11-21复核）
 
+最新正式提交尝试：用户明确授权一次产品审核提交后，按已保存草稿勾准确性确认并点击一次Save and Continue。界面社媒字段返回“必须是有效 URL”，仍为草稿/0/3；未取得正式提交成功响应，不记为已送审。遵守用户“不提供主页”和本次授权“若平台不接受留空则停”的边界，未填假链接、未用公司资料、未绕过网页校验、未再次点击提交。需要平台明确是否可人工接收或豁免此字段，或用户另行决定提供愿意用于审核的个人公开主页。
+
+### 社媒字段阻碍的人工路径询问（用户授权后已发送一次）
+
+用户已对本项明确授权。发送message 1a1fc2f9b247e1d1、原thread 1a1f688d0abbe764；Gmail重读SENT、To/Subject一致、正文完整前缀与授权稿一致，Gmail另附历史线程引文，因此整封正文不逐字等于草稿。此刻线程5条，无新人工回复。只证明发件记录，不证明送达、人工受理、字段豁免或准入；这次外联授权已用，不自动追加或重试表单。
+
+To: compliance@dodopayments.com（原线程1a1f688d0abbe764）
+
+Hello Dodo compliance team,
+
+Our China Medical Guide product-information draft is saved under the existing individual merchant account. Website: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/ . The owner has approved a planned USD 5 / 168-hour access product, without renewal; live sales remain closed. The draft discloses the medical-administrative directory, manually maintained content, broad condition-to-department navigation, and the unlaunched liaison proposal excluded from this product.
+
+The applicant does not wish to provide a product/founder social-media profile or use a company profile for this individual application. We disclosed that in the product description and left the social-link field blank. Save Draft works, but Save and Continue is blocked with “Must be a valid URL”; no successful formal submission has been confirmed.
+
+Can your team accept the product information manually, waive this field, or provide an approved route for an applicant who does not provide social-media links? We will not invent a URL or bypass validation. Please also confirm the pending eligibility review before we proceed with identity/bank verification or any live sales. No identity documents, bank details or credentials are included.
+
+Thank you.
+
 用户最新确定：USD5／连续168小时／不自动续费作为正式首发基础方案，适用税费在付款前收银台展示，沿用退款范围和中国工作日2天内首次回复目标；此确认不等于平台准入、KYC、结算或真实收费已开启。申请仍用中国大陆个人，不使用公司资料；用户不提供本次审核的产品/创始人社交主页，不虚构链接，也不能写成“用户没有任何社交账号”。
 
 Dodo草稿实际保存核验：点击Save Draft后显示草稿；刷新页面仍回主体选择，不能据此认定丢失。通过该页面自然加载的已认证GET响应核实，业务business_type=Individual，draft-forms/product返回200，保存的网址为本站、描述含已批准USD5拟首发及本次不提供社交主页、social_media_links=[""]。只读取这些申请公开字段，未读取/输出令牌、证件或银行值。准确性确认仍未勾选，未点Save and Continue；正式送审、是否允许不提供社媒及具体准入仍未验证。表单与后台草稿已备，不等于审核通过。官方说明账户/业务/银行/验证资料跨test/live共享，因此不能把TEST界面的主体/草稿当成与DUO完全隔离；原商品/密钥未改。

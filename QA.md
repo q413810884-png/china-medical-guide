@@ -1,5 +1,21 @@
 # QA and source audit
 
+## 2026-11-21 获授权的一次正式产品提交被平台社媒校验拦截
+
+用户随后授权一次人工路径询问，已发送至原compliance线程：message 1a1fc2f9b247e1d1，thread 1a1f688d0abbe764。发送前核对连接客服账号及原4条消息，无该询问重复发送；发送后SENT/To/Subject及完整授权正文前缀匹配（Gmail自动追加原线程引文），此刻5条且无新回复。未再试提交表单、未填公司/假链接、未提交证件银行。平台人工受理/豁免或用户另行愿意提供有效主页前，正式产品送审仍受阻，真实收费关闭。
+
+实际重开Dodo已保存草稿，核对本站、正式拟首发USD5以及本次不提供社媒说明后，在用户明确授权下勾准确性确认并仅点击一次“保存并继续”。界面出现“必须是有效 URL”，product仍草稿、总进度0/3，身份/银行锁定；观察窗口未捕获产品提交成功响应，不能记为已送审。没有虚构社媒、使用公司资料、改内部API参数绕过校验或重复提交。准备原compliance线程人工受理/字段豁免询问全文于PAYMENTS.md，尚未发出，不把原提交授权扩大成新的外联授权。
+
+源码验收记录备份初次失败原因为系统/usr/bin/git受新出现的Xcode license提示阻止，不是.git丢失。独立已安装/Users/liyue/.brew/bin/git 2.54.0可正常读取同一HEAD和两项文档改动，未重建/覆盖仓库、未接受系统许可、未装依赖。后续源助手用该Git的PATH继续。
+
+## 2026-11-21 v91拟首发价格与政策现网验收
+
+source 90ab6fc29d7049eb417a270a555a181423b8cdbe；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_c2da323580808191916137b7c20c58fc；deployment appgdep_6b01102724608191994de7e2af80376d succeeded（03:29:47Z），环境revision4不变。用户批准正式首发条款后发布，未配置live商品/密钥/收款开关。
+
+独立匿名Chromium依次实际导航offer/terms/privacy/refunds/support：均200且SALES CLOSED，400px实际385/385，无checkout链接；offer含owner-approved planned launch price及付款前税费展示，refunds含原168小时剩余期限与当前仅TEST适用边界。专用匿名会话已关闭，未触及其他项目。完整npm test最新通过；其中旧弹窗测试文字断言随准确的“Live checkout is not enabled”更新，关闭收款行为断言保持。
+
+Dodo产品草稿已在保存后刷新时的正常GET响应中读取，包含批准拟首发价格及“不提供社交主页”的说明，social_media_links=[""]。只查公开申请字段，未取认证头或敏感资料；准确性确认未勾、未点击正式保存并继续。空社媒能保存草稿，不证明正式校验也接受，不能据此称正式申请已送达或批准。具体正式送审授权待用户答复。
+
 ## 2026-11-21 首发方案确认与产品审核草稿持久性
 
 用户明确采用正式首发USD5/168小时/不续费，税前基础价、税费付款前显示；仍使用个人主体，不使用公司社媒。新增launchTermsApproved与对应公开文案，保留preview模式、liveSalesApproved=false和所有收款关闭保护。最新npm test退出0（/tmp/careatlas-launch-final-20261121.log），原收费关闭与匿名/权限回归保持，新断言覆盖已批准拟首发价、税费说明与仅TEST退款恢复边界；不是实际付款。
