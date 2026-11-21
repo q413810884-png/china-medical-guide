@@ -1,5 +1,13 @@
 # QA and source audit
 
+## 2026-11-21 隔离HTTP付款与交付接口
+
+新增 scripts/lib/live-http-preparation.mjs，仅由测试显式构造，不被部署Worker导入。固定HTTPS来源、必须注入服务端会话解析器，不直接相信浏览器owner字段或oai身份头。接口覆盖checkout/orders/status/access、签名webhook和按保存订单发起退款恢复。POST同源JSON、千字节业务请求/256KiB回调限制；响应no-store、不公开CORS、不返回内部owner或已付款收银台链接；数据库/平台错误不泄漏详情。
+
+实际启动loopback HTTP服务器，通过fetch验证：匿名/伪造身份头401、错误方法405、跨来源403、额外owner字段400、超限413；其他用户看不到订单、不能恢复其退款或读资料。另用合成cookie会话串起HTTP创建/复用→签名回调→200资料→待退款403→失败核实恢复剩余权限→成功退款403。支付平台也仅loopback，临时SQLite，最新47次合成平台请求/8次合成POST，无真实资金。
+
+NOT_PROVEN：OpenAI托管认证网关及防伪头机制、正式Schema/路由/环境、真实付款/退款/海外交付。复购会话关闭尚未实现。未发布或修改线上数据库、开关。
+
 ## 2026-11-21 LIVE准备的退款失败恢复（仅本地）
 
 将既有TEST退款恢复策略提取为共用的内部已验证快照规则；默认TEST不变，新增显式live命名空间，固定表名和不同恢复mode。LIVE适配器仅返回已校验且去除客户资料的退款证据；本地交付协调器通过保存订单的paymentId进行核实，不接受调用者指定付款状态。没有新增迁移、线上Schema或路由，生产功能未启用。
