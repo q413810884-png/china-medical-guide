@@ -1,5 +1,17 @@
 # QA and source audit
 
+## 2026-11-21 v92已授权追加正式空表与关闭态部署
+
+用户明确授权0006三张空表/索引、关闭态部署及回归。source 5b1b2a0576acae99f765fc215276ad7b83747de5；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_45ea6c430c88819187017d6172490c65；deployment appgdep_6b011e69f5608191a8d123fd01fc1de5 succeeded，2026-11-21T04:30:46.407653Z。环境revision4未改，仍public/active，最新v92。
+
+Sites发布流程已执行0006；线上DB从5表到8表，information_checkout_orders/information_access_events/information_refund_recoveries均0行，回归后再次读取仍0。旧TEST订单3、权限事件3、恢复审计0及删除回执0的完整工具投影与之前一致。demo_orders两行可见投影一致，但一段长snapshot被工具截断，其全文逐字一致NOT_PROVEN；没有扩大为完整blob校验。基线/之后原始投影保存在.local-demo/evidence/live-migration-{before,after}-20261121.json。
+
+Ego官方技能/当前skill指南已读并使用space2，复用其既有登录，无需重新登录。浏览器内实际读取TEST orders200/3，access403；通过原页面DOM click触发已退款订单复核得到refund_reconciled；恢复接口实际POST409/manual_review/writesPerformed=false，随后access403且无医院数据。Ego原生pointer click在TEST页连续遇到element detached；最终用官方允许的page.evaluate触发原按钮及浏览器fetch核实。因此本轮证明DOM处理/真实托管API，不声称该TEST页原生指针交互验收通过。首页原生输入/点击白内障→Ophthalmology→adult→医院筛选成功。
+
+未登录浏览器fetch(credentials:omit)实际TEST orders/access401，正式access503。直接Node公网fetch受边缘403 HTML拦截，不把它当应用认证结果。正式orders/status/access均503且无医院数据；旧/api/access/status仍503“not configured”，所以正式访问交付尚未打通。offer/terms/privacy/refunds/support均200且SALES CLOSED。400px首页与筛选结果检查scrollWidth=clientWidth=385，截图v92-mobile(-results)-20261121.png；Ego操作轮次会重置桌面尺寸，因此仅称这两个实际400px状态无横向溢出，不扩展为全部窄屏交互通过。space2已finish，无遗留本轮浏览器页。
+
+真实收费、LIVE商品/密钥/订单写入、正式登录防伪边界、付费页面切换及真实客户交付仍NOT_PROVEN。医院资料四项缺口/人工核实、Dodo准入/身份与结算、私有GitHub备份门槛仍未因此完成。当前主线仍PARTIAL。
+
 ## 2026-11-21 正式托管接入候选与0006迁移（待授权，不部署）
 
 已生成 drizzle/0006_eager_mimic.sql，仅CREATE三张表及索引：information_checkout_orders、information_access_events、information_refund_recoveries；不ALTER/写入/删除现有五张表。db/schema.ts、Drizzle journal/snapshot同步。测试已切换为该实际生成迁移，避免另造近似LIVE结构。
