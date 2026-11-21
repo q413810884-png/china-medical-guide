@@ -7,6 +7,8 @@ const fake={id:'dated',name:'Test',city:'City',service:'Service',validOn:'2026-1
 console.log('PASS: 30 server-rendered source pages, canonical and unique headings, source dates, public indexing headers, robots API exclusion, CSP, missing record 404, dated-price/freshness boundaries.');
 const ruijinSourceReview=await (await handler.fetch(new Request(origin+'/hospitals/ruijin'),{})).text();
 for(const text of ['French, Japanese, Korean and Nepali','differing from the older English directory','Confirm the assigned ward directly','passport/guardian materials','2026-11-21 UTC','french.shanghai.gov.cn/fr-Healthcare/20250815/a77394075c10491982a88d11bad4d81f.html'])assert(ruijinSourceReview.includes(text),text);
+const bchLanguageReview=await (await handler.fetch(new Request(origin+'/hospitals/bch'),{})).text();
+for(const text of ['directory separately lists English','hospital-wide listing does not confirm','interpreter charges','publication/update date was not captured','2026-11-21 UTC','english.beijing.gov.cn/quickguideservices/medicalguide/othermedicalinstitutions/202312/t20231220_3505780.html'])assert(bchLanguageReview.includes(text),text);
 
 const pkuih=await (await handler.fetch(new Request(origin+'/hospitals/pkuih'),{})).text();assert.match(pkuih,/Appointment Confirmation Letter/);assert.match(pkuih,/not other Peking University hospitals/);assert.match(pkuih,/never to this preview/);
 const guide=await (await handler.fetch(new Request(origin+'/methodology.html'),{})).text();

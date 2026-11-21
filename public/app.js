@@ -156,6 +156,12 @@ const conditionTopics=[{"id": "cancer", "label": "Cancer / 癌症", "aliases": [
  h.note='The municipal French directory lists English, French, Japanese, Korean and Nepali service, outpatient B1/ground floor Building 10 and Monday–Saturday 08:00–17:00. It lists inpatient floors 9/18/19 Building 10 and floor 11 Building 9, differing from the older English directory (19/20 Building 10; 12 Building 9). Confirm the assigned ward directly. Listed languages do not guarantee a particular clinician or interpreter; availability, charges, passport/guardian materials and a completed booking remain unverified.';
  h.contactInfo.text+=' Source discrepancy reviewed 2026-11-21 UTC: the additional municipal French directory lists different inpatient floors (9/18/19 Building 10; 11 Building 9). The older floors above are not confirmed current ward directions. Confirm your assigned ward directly. The French listing also names English, French, Japanese, Korean and Nepali; interpreter availability and charges remain unverified. This additional review does not refresh the older phone/hours record.';
 }
+{
+ const h=data.find(h=>h.id==='bch');
+ h.extraSource='https://english.beijing.gov.cn/quickguideservices/medicalguide/othermedicalinstitutions/202312/t20231220_3505780.html';
+ h.extraSourceName='Beijing Government foreign-language services directory: English listed for this hospital; reviewed 2026-11-21 UTC';
+ h.note+=' The Beijing Government foreign-language services directory separately lists English for Beijing Children\'s Hospital (Capital Medical University). Webpage reviewed 2026-11-21 UTC; its current publication/update date was not captured. This hospital-wide listing does not confirm an English-speaking clinician, advance interpreter booking, interpreter charges or a specific international-department appointment. Ask the service desk to confirm those arrangements.';
+}
 function chinaDay(now=new Date()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)}
 function feeStatus(h,day=chinaDay()){if(h.validOn)return day>h.validOn?`Historical example (${h.validOn}) — not a current quote`:`Dated example (${h.validOn}) — reconfirm availability`;return h.priceLabel||'Treatment total not verified'}
 function feeValue(h,day=chinaDay()){return h.validOn&&day>h.validOn?`Historical: ${h.price}`:h.price||(h.feeItems?.length?'Selected fee items available; request total estimate':'Request hospital estimate')}

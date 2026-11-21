@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-21T01:35:59.056Z",
+  "generatedAtUTC": "2026-11-21T01:43:54.355Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1126,7 +1126,7 @@
     {
       "id": "bch",
       "name": "Beijing Children's Hospital",
-      "sha256": "73800b5f56269e2f981a7dbf237d2ff41da0694e43a93d366cda406ca0407dc4",
+      "sha256": "df3e2c0efef1351624e075cb34b5ac704376de1cfae0adac6869dac1146dd382",
       "source": "https://www.bch.com.cn/Html/Hospitals/Departments/Index56.html",
       "reviewedUTC": "2026-11-20",
       "retrievalStatus": "retrieved",
@@ -1134,7 +1134,7 @@
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
-      "secondarySource": null,
+      "secondarySource": "https://english.beijing.gov.cn/quickguideservices/medicalguide/othermedicalinstitutions/202312/t20231220_3505780.html",
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [

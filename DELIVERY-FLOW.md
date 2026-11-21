@@ -36,6 +36,8 @@ Sample access expires 30 days after creation; expired orders remain available fo
 
 ## 本地人工核实与交付演练
 
+2026-11-21外联：用户明确授权后，已从客服Gmail向瑞金国际部vip@rjh.com.cn发送一次公开行政资料核实邮件。完整授权稿保留在.local-demo/ruijin-public-information-inquiry-20261121.txt；message/thread 1a1fbc598b2d0501，01:43:13Z。重读SENT确认To、主题、正文精确一致、无附件。范围为预约、护照/监护材料、海外手机号、语言与收费来源及楼层冲突；不提交患者、不代约，并询问答复可否摘要公开。发出不证明送达或院方核实，未获追发授权。湘雅院方原站本次curl412、浏览器导航60秒超时，第三方预约材料不能作为已核实资料发布。
+
 操作员可使用已有医院和问题清单创建结构化核实记录。脚本读取与网站相同的医院资料和问题定义，并将当时医院资料存入请求。适用于合成请求和公开行政信息，输入中仅填写操作员别名，避免个人或病历资料。
 
 ```sh

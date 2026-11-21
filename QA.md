@@ -1,5 +1,13 @@
 # QA and source audit
 
+## 2026-11-21 北京儿童医院语言来源与首次医院核实邮件
+
+读取北京市政府Medical Guide外语服务附表，原文明确列北京儿童医院（首都医科大学）English。网站增加该独立来源、2026-11-21 UTC复核日期及范围；原文更新日期未捕获，不把URL年份当现行有效期限。仅医院层级语言列示，不能证明指定医生、翻译预约/价格或病历翻译要求；未刷新院方联系方式/价格复核日期、增加费用或预约计数。
+
+本地合成交付v3保留v2原始医院快照，仅新增语言证据并将language由unavailable改partial；其余项目仍partial，不是四项全部已确认。文件.local-demo/bch-four-areas-review-20261121-language-v3.json与对应delivery.txt，脚本独占创建成功；未关联真实订单、未发送客户。最新npm test退出0，日志/tmp/careatlas-bch-language-review-tests.log；新增服务端断言检查原文链接、英语列示及未知边界。
+
+用户明确授权一次瑞金外联后，Gmail预查无相同主题发件；从客服账号发给vip@rjh.com.cn，message/thread 1a1fbc598b2d0501，2026-11-21T01:43:13Z。重读SENT验证收件人/主题/正文逐字一致，无附件。只请求公开行政资料与摘要公开许可，无患者/证件/预约提交；发出不证明送达或医院核实。Dodo原线程只读复查仍4条消息，最新仍1a1fba6eaf454db7转交团队确认，没有人工准入批准。没有重复外发Dodo邮件。
+
 ## 2026-11-21 瑞金服务语言与来源冲突纠正（本地验证）
 
 发布后验收：v88，source 7629323a8e31aed5810ee776f4ca27e35dd40f8a，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_7681f23f64288191939d58a72b3d5466，deployment appgdep_6b00f5ce40b48191a6a9d4be80e6a261 succeeded，运行环境revision3不变。独立匿名浏览器实际详情200，五种语言、楼层冲突、材料未知、新原文链接及原电话/邮箱入口均存在；400px宽度385/385，1200px布局另作检查。仍有既有平台脚本CSP错误，未放宽策略。未写数据库、启用收费或新增外联。
