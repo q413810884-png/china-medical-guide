@@ -55,11 +55,11 @@ async function readPayment(paymentId,env,fetcher) {
   if(!payment||payment.payment_id!==paymentId)throw Error('Unexpected payment provider response');
   return payment;
 }
-function validateInformationDodoPayment(payment,order,config) {
+export function validateInformationDodoPayment(payment,order,config) {
   if(payment.business_id!==config.businessId||payment.brand_id!==config.brandId)throw Error('Payment business or brand mismatch');
   const metadata=payment.metadata||{};
   if(metadata.information_product!=='all-information-seven-days'||typeof metadata.order_id!=='string'||!metadata.order_id)throw Error('Payment is not a website information order');
-  if(!order||order.orderId!==metadata.order_id||order.owner!==metadata.owner||order.providerProductId!==config.productId||order.mode!=='test'||order.amountMinor!==500||order.currency!=='USD')throw Error('Stored information order mismatch');
+  if(!order||order.orderId!==metadata.order_id||order.owner!==metadata.owner||order.providerProductId!==config.productId||order.mode!==config.mode||order.amountMinor!==500||order.currency!=='USD')throw Error('Stored information order mismatch');
   if(order.paymentId&&order.paymentId!==payment.payment_id)throw Error('Stored payment binding needs review');
   const cart=payment.product_cart;
   if(!Array.isArray(cart)||cart.length!==1||cart[0].product_id!==order.providerProductId||cart[0].quantity!==1||payment.checkout_session_id!==order.checkoutId||

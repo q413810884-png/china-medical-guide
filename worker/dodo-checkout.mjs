@@ -15,12 +15,15 @@ async function providerJSON(route,env,fetcher,options={}) {
   const text=await r.text();if(new TextEncoder().encode(text).length>1048576)throw Error('Payment sandbox response too large');
   try{return JSON.parse(text);}catch{throw Error('Invalid payment sandbox response');}
 }
+export function informationDodoCatalogMatches(product,cfg) {
+  const p=product?.price;
+  return product?.product_id===cfg.productId&&product.business_id===cfg.businessId&&product.brand_id===cfg.brandId&&product.is_recurring===false&&
+    p?.type==='one_time_price'&&p.price===500&&p.currency==='USD'&&p.tax_inclusive===false&&p.pay_what_you_want===false&&p.purchasing_power_parity===false&&(p.discount||0)===0&&(p.discount_bps||0)===0;
+}
 export async function verifyInformationDodoCatalog({env,fetcher=fetch}) {
   const cfg=informationDodoTestConfig(env,{requireWebhook:false});
   const product=await providerJSON('/products/'+encodeURIComponent(cfg.productId),env,fetcher);
-  const p=product?.price;
-  if(product.product_id!==cfg.productId||product.business_id!==cfg.businessId||product.brand_id!==cfg.brandId||product.is_recurring!==false||
-    p?.type!=='one_time_price'||p.price!==500||p.currency!=='USD'||p.tax_inclusive!==false||p.pay_what_you_want!==false||p.purchasing_power_parity!==false||(p.discount||0)!==0||(p.discount_bps||0)!==0)
+  if(!informationDodoCatalogMatches(product,cfg))
     {console.error(JSON.stringify({event:'information_test_provider_failure',stage:'catalog_validation',reason:'offer_mismatch'}));throw Error('Sandbox catalog differs from the approved test offer');}
   return cfg;
 }

@@ -1,0 +1,56 @@
+// Offline LIVE-shape protocol tests. Every HTTP request is rewritten to loopback.
+// Synthetic approval flags below are fixtures, not real merchant qualifications.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import {createPreparedLiveInformationProvider} from '../scripts/lib/live-provider-preparation.mjs';
+import {evaluateAccess,ACCESS_DURATION_MS} from '../worker/access.mjs';
+const now=Date.parse('2026-11-21T03:00:00Z'),start=new Date(now-1000).toISOString();
+const signing='SYNTHETIC-LIVE-PROTOCOL-NOT-A-REAL-KEY';
+const env={DODO_INFORMATION_LIVE_ENABLED:'true',DODO_INFORMATION_LIVE_MERCHANT_APPROVED:'true',DODO_INFORMATION_LIVE_API_KEY:'dodo_live_SYNTHETIC_NOT_A_REAL_API_KEY',DODO_INFORMATION_LIVE_PRODUCT_ID:'pdt_LOCAL_LIVE',DODO_INFORMATION_LIVE_BUSINESS_ID:'bus_LOCAL',DODO_INFORMATION_LIVE_BRAND_ID:'brand_LOCAL',DODO_INFORMATION_LIVE_WEBHOOK_SECRET:'whsec_'+btoa(signing),DODO_INFORMATION_PRODUCT_ID:'pdt_LOCAL_TEST'};
+const offer={product:'all-information-seven-days',amountMinor:500,currency:'USD',durationHours:168,autoRenew:false,launchTermsApproved:true,liveSalesApproved:true,operatorDisplayName:'SYNTHETIC OPERATOR',supportEmail:'synthetic@example.com',humanSupportOwnerConfirmed:true};
+const claim={orderId:'LOCAL-LIVE-ORDER',owner:'LOCAL-OWNER',mode:'live',product:offer.product,providerProductId:'pdt_LOCAL_LIVE',providerBrandId:'brand_LOCAL',amountMinor:500,currency:'USD',state:'checkout_creating',medicalNote:'SYNTHETIC_PRIVATE_DO_NOT_SEND'};
+const order={...claim,state:'checkout_ready',checkoutId:'cks_LOCAL',paymentId:null};
+const catalog={product_id:'pdt_LOCAL_LIVE',business_id:'bus_LOCAL',brand_id:'brand_LOCAL',is_recurring:false,price:{type:'one_time_price',price:500,currency:'USD',tax_inclusive:false,pay_what_you_want:false,purchasing_power_parity:false,discount:0,discount_bps:0}};
+const original={payment_id:'pay_LOCAL',business_id:'bus_LOCAL',brand_id:'brand_LOCAL',metadata:{order_id:order.orderId,owner:order.owner,information_product:order.product},product_cart:[{product_id:catalog.product_id,quantity:1}],checkout_session_id:order.checkoutId,total_amount:550,tax:50,currency:'USD',subscription_id:null,subscription_ids:[],status:'succeeded',created_at:new Date(now-2000).toISOString(),updated_at:new Date(now+5000).toISOString(),refund_status:null,refunds:[],disputes:[],customer:{email:'SYNTHETIC_PRIVATE_CUSTOMER@example.com'}};
+let product=structuredClone(catalog),payment=structuredClone(original),checkoutURL='https://checkout.dodopayments.com/LOCAL',catalogStatus=200,postFails=false,postBody,calls=0,posts=0;
+const server=http.createServer(async(req,res)=>{
+ calls++;assert.equal(req.headers.authorization,'Bearer '+env.DODO_INFORMATION_LIVE_API_KEY);
+ if(req.url==='/products/pdt_LOCAL_LIVE'){assert.equal(req.method,'GET');res.writeHead(catalogStatus,{'content-type':'application/json',...(catalogStatus===302?{location:'https://untrusted.invalid'}:{})});res.end(JSON.stringify(product));return;}
+ if(req.url==='/checkouts'){assert.equal(req.method,'POST');posts++;let body='';for await(const part of req)body+=part;postBody=JSON.parse(body);if(postFails){res.destroy();return;}res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({session_id:'cks_LOCAL',checkout_url:checkoutURL}));return;}
+ assert.equal(req.url,'/payments/pay_LOCAL');assert.equal(req.method,'GET');res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(payment));
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const fetcher=(url,options)=>{assert.equal(new URL(url).origin,'https://live.dodopayments.com');assert.equal(options.redirect,'manual');return fetch('http://127.0.0.1:'+server.address().port+new URL(url).pathname,options);};
+const create=(changes={},offerChanges={})=>createPreparedLiveInformationProvider({env:{...env,...changes},offer:{...offer,...offerChanges},fetcher});
+async function signed(id,type='payment.succeeded',changes={}){
+ const raw=JSON.stringify({business_id:'bus_LOCAL',type,timestamp:start,data:{payment_id:'pay_LOCAL'},...changes}),stamp=String(now/1000);
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(signing),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const bytes=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(id+'.'+stamp+'.'+raw));
+ return {raw,headers:new Headers({'webhook-id':id,'webhook-timestamp':stamp,'webhook-signature':'v1,'+btoa(String.fromCharCode(...new Uint8Array(bytes)))})};
+}
+let savedStart=null;
+const reconcile=async(adapter,id,type='payment.succeeded',changes={})=>adapter.reconcileWebhook({...await signed(id,type,changes),loadOrder:async id=>id===order.orderId?order:null,findPaidAt:async()=>savedStart,now});
+try{
+ const actualOffer=JSON.parse(fs.readFileSync('content/service-offer.json','utf8'));
+ assert.throws(()=>createPreparedLiveInformationProvider({env,offer:actualOffer,fetcher}),/approval/);
+ for(const changes of [{DODO_INFORMATION_LIVE_ENABLED:'false'},{DODO_INFORMATION_LIVE_MERCHANT_APPROVED:'false'},{DODO_INFORMATION_LIVE_API_KEY:'dodo_test_SYNTHETIC_NOT_A_REAL_API_KEY'},{DODO_INFORMATION_LIVE_PRODUCT_ID:'pdt_LOCAL_TEST'}])assert.throws(()=>create(changes));
+ for(const changes of [{liveSalesApproved:false},{operatorDisplayName:null},{amountMinor:300},{durationHours:24}])assert.throws(()=>create({},changes));
+ assert.equal(calls,0); // Failed launch/config gates perform no provider requests.
+ const adapter=create();const checkout=await adapter.createClaimedCheckout(claim);assert.equal(checkout.mode,'live');assert.equal(posts,1);
+ assert.deepEqual(Object.keys(postBody.metadata).sort(),['information_product','order_id','owner']);assert(!JSON.stringify(postBody).includes('SYNTHETIC_PRIVATE'));assert.equal(postBody.billing_currency,'USD');assert.equal(postBody.feature_flags.allow_discount_code,false);
+ const beforeClaimFailure=calls;await assert.rejects(()=>adapter.createClaimedCheckout({...claim,mode:'test'}));await assert.rejects(()=>adapter.createClaimedCheckout({...claim,state:'checkout_ready'}));assert.equal(calls,beforeClaimFailure);
+ product={...catalog,price:{...catalog.price,price:590}};const postCount=posts;await assert.rejects(()=>adapter.createClaimedCheckout(claim),e=>e.checkoutNotAttempted===true);assert.equal(posts,postCount);product=structuredClone(catalog);
+ catalogStatus=302;const requestCount=calls;await assert.rejects(()=>adapter.createClaimedCheckout(claim),e=>e.checkoutNotAttempted===true);assert.equal(calls,requestCount+1);catalogStatus=200;
+ for(const bad of ['https://test.checkout.dodopayments.com/LOCAL','https://checkout.dodopayments.com.evil.invalid/','https://user:pass@checkout.dodopayments.com/','http://checkout.dodopayments.com/']){checkoutURL=bad;await assert.rejects(()=>adapter.createClaimedCheckout(claim),e=>e.providerWriteMayHaveOccurred===true);}
+ checkoutURL='https://checkout.dodopayments.com/LOCAL';postFails=true;await assert.rejects(()=>adapter.createClaimedCheckout(claim),e=>e.providerWriteMayHaveOccurred===true);postFails=false;
+ const inspected=await adapter.inspectPayment('pay_LOCAL',order);assert.equal(inspected.status,'succeeded');assert(!JSON.stringify(inspected).includes('SYNTHETIC_PRIVATE_CUSTOMER'));
+ const receipt=await reconcile(adapter,'success-1');assert.equal(receipt.record.status,'paid');assert.equal(receipt.record.paidAt,start);savedStart=start;
+ const duplicate=await reconcile(adapter,'success-2','payment.succeeded',{timestamp:new Date(now).toISOString()});assert.equal(duplicate.record.paidAt,start);assert.equal(evaluateAccess([receipt.record,duplicate.record],order.owner,Date.parse(start)+ACCESS_DURATION_MS).active,false);
+ for(const [changes,type,status] of [[{status:'failed'},'payment.failed',null],[{refunds:[{status:'pending'}]},'payment.succeeded','refund_pending'],[{refund_status:'partial'},'refund.succeeded','refunded'],[{disputes:[{dispute_status:'dispute_opened'}]},'dispute.opened','access_revoked']]){payment={...structuredClone(original),...changes};const result=await reconcile(adapter,'case-'+type.replaceAll('.','-'),type);assert.equal(result.record?.status??null,status);}
+ payment={...structuredClone(original),refund_status:'full'};const refunded=await reconcile(adapter,'refund-1','refund.succeeded');const late=await reconcile(adapter,'late-success');assert.equal(late.record.status,'refunded');assert.equal(evaluateAccess([receipt.record,refunded.record,late.record],order.owner,now).active,false);
+ savedStart=null;assert.equal((await reconcile(adapter,'no-start','refund.succeeded')).reviewRequired,true);savedStart=start;
+ payment={...structuredClone(original),total_amount:600};await assert.rejects(()=>reconcile(adapter,'wrong-amount'));payment={...structuredClone(original),brand_id:'brand_OTHER'};await assert.rejects(()=>reconcile(adapter,'wrong-brand'));
+ payment=structuredClone(original);const forged=await signed('invalid-signature');const before=calls;await assert.rejects(()=>adapter.reconcileWebhook({...forged,raw:forged.raw+' ',loadOrder:async()=>order,findPaidAt:async()=>start,now}),/signature/);assert.equal(calls,before);
+ console.log(JSON.stringify({result:'PASS',scope:'OFFLINE LIVE-shape adapter + loopback HTTP only',providerReadsAndPosts:calls,syntheticCheckoutPosts:posts,verified:['launch/config gates before network','TEST/live key and product isolation','approved USD5 catalog before POST','strict live checkout host','no patient/customer details returned','signature and authoritative payment checks','original success time preserved','failure/refund/dispute/late-event exclusion'],notProven:['merchant approval','live keys/product','production storage/idempotent coordinator/routes','real checkout/payment/refund/delivery']}));
+}finally{await new Promise(resolve=>server.close(resolve));}
