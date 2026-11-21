@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-21T04:57:23.047Z",
+  "generatedAtUTC": "2026-11-21T05:10:01.740Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -151,7 +151,7 @@
     {
       "id": "ruijin",
       "name": "Ruijin Hospital",
-      "sha256": "de87466eae965d55927bf1aed3ecd2a27239c5c8c4e2a408934412c346b9a9d9",
+      "sha256": "54bfe1fed89f0322d2bf2bfc93e28a3957e610c1f74d8bf1f6875c8940009eb0",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1126,11 +1126,14 @@
     {
       "id": "bch",
       "name": "Beijing Children's Hospital",
-      "sha256": "df3e2c0efef1351624e075cb34b5ac704376de1cfae0adac6869dac1146dd382",
+      "sha256": "c64c02056874ff3a55fcd0c174c31f8d1bdff00b766f015ff568e20aa7933ab6",
       "source": "https://www.bch.com.cn/Html/Hospitals/Departments/Index56.html",
       "reviewedUTC": "2026-11-20",
       "retrievalStatus": "retrieved",
-      "lastReviewAttempt": null,
+      "lastReviewAttempt": {
+        "date": "2026-11-21",
+        "outcome": "unavailable"
+      },
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
@@ -1145,9 +1148,9 @@
         "source": "https://www.bch.com.cn/Html/News/Articles/6737.html",
         "label": "Official general outpatient visit and booking guide",
         "checked": "2026-11-20",
-        "status": "retrieved",
+        "status": "unavailable",
         "verification": "guide_only",
-        "instructions": "First visits need a real-name hospital QR code before registration. The general outpatient guide lists the Beijing Children’s Hospital APP, WeChat/Alipay mini-programs, 010-114 and 114yygh.com; booked visits receive SMS instructions. It describes same-day and advance routes, check-in and cancellation through the original booking channel. Page header is dated 28 March 2024, while the body ends 13 May 2026; current screens and release rules require confirmation. The code-registration checklist could not be retrieved in this review, so foreign-passport/guardian documents and overseas SMS acceptance remain unverified. These ordinary outpatient steps do not establish an international-department appointment. Ask the international service desk for the applicable route. No app launch, live slot, queue or booking tested."
+        "instructions": "First visits need a real-name hospital QR code before registration. The general outpatient guide lists the Beijing Children’s Hospital APP, WeChat/Alipay mini-programs, 010-114 and 114yygh.com; booked visits receive SMS instructions. It describes same-day and advance routes, check-in and cancellation through the original booking channel. Page header is dated 28 March 2024, while the body ends 13 May 2026; current screens and release rules require confirmation. The code-registration checklist could not be retrieved in this review, so foreign-passport/guardian documents and overseas SMS acceptance remain unverified. These ordinary outpatient steps do not establish an international-department appointment. Ask the international service desk for the applicable route. No app launch, live slot, queue or booking tested. Latest recheck on 2026-11-21 returned HTTP 403 in the browser; the earlier successful guide review has not been refreshed."
       },
       "feeItems": [],
       "contactSource": {
@@ -1168,6 +1171,8 @@
         ]
       },
       "flags": [
+        "booking_source_unresolved",
+        "latest_review_unresolved",
         "no_verified_price"
       ],
       "insuranceSource": null
@@ -1314,7 +1319,7 @@
     {
       "id": "shchildren",
       "name": "Shanghai Children’s Hospital",
-      "sha256": "81a72ddec45dc5f8e5ee6b7585fea096ba4a37e50c3ce7c82e4cd7c9f3fd153c",
+      "sha256": "0a0758f49fb3e57611b5881445ee0fc18c41f228228905d7d5ca77f81b32fa49",
       "source": "https://www.shchildren.com.cn/contents/94/4224.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1322,7 +1327,7 @@
       "publicationDate": "2026-06-30",
       "priceEffectiveDate": null,
       "appointmentDate": null,
-      "secondarySource": null,
+      "secondarySource": "https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html",
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [
@@ -1471,19 +1476,29 @@
         }
       ],
       "contactSource": {
-        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
-        "reviewedUTC": "2026-11-19",
+        "url": "https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html",
+        "reviewedUTC": "2026-11-21",
         "published": null,
         "channels": [
           {
             "type": "phone",
-            "value": "+862152976370",
-            "label": "Shanghai Children’s Hospital directory contact"
+            "value": "+862152976386",
+            "label": "Luding Road special outpatient appointments"
           },
           {
             "type": "phone",
-            "value": "+862152976369",
-            "label": "Shanghai Children’s Hospital directory contact"
+            "value": "+862152976370",
+            "label": "Luding Road inpatient inquiries"
+          },
+          {
+            "type": "phone",
+            "value": "+862162793211",
+            "label": "Beijing West Road special outpatient appointments"
+          },
+          {
+            "type": "email",
+            "value": "tezhenbu@shchildren.com.cn",
+            "label": "Hospital special-services email"
           }
         ]
       },
@@ -2293,6 +2308,18 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    },
+    {
+      "id": "beijing-booking-materials",
+      "name": "Beijing municipal outpatient appointment standard, Article 15 and 21",
+      "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202301/t20230131_2909194.html",
+      "scope": "Regional outpatient registration information only. Hospital-specific foreign-child documents, guardian evidence and international-clinic eligibility remain unconfirmed.",
+      "reviewedUTC": "2026-11-21",
+      "publicationDate": "2023-01-28",
+      "sha256": "6d01e5a24fec87060c0e50b8b8495fd1803c1aac267d721a04247f5f5fa6e242",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
     }
   ],
   "reviewQueue": [
@@ -2396,6 +2423,8 @@
     {
       "id": "bch",
       "flags": [
+        "booking_source_unresolved",
+        "latest_review_unresolved",
         "no_verified_price"
       ]
     },
@@ -2594,6 +2623,12 @@
     },
     {
       "id": "beijing-fee-implementation",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-booking-materials",
       "flags": [
         "applicability_unconfirmed"
       ]

@@ -31,7 +31,7 @@ for (const entry of manifest.guides) {
  assert(rendered.includes('href="' + entry.source + '"'));
  assert(rendered.includes(entry.scope));
 }
-assert.equal(manifest.guides.length, 20);
+assert.equal(manifest.guides.length, 21);
 const sitemap=await (await handler.fetch(new Request(origin+'/sitemap.xml'),{})).text();
 for(const path of ['/preparation.html','/hainan.html']){
  const response=await handler.fetch(new Request(origin+path),{}),body=await response.text();
@@ -115,7 +115,7 @@ const tianjinPage=await (await handler.fetch(new Request(origin+'/hospitals/tjmu
 const lecheng=await (await handler.fetch(new Request(origin+'/hainan.html'),{})).text();for(const phrase of ['entry permission does not approve','not general retail access','not a patient checkout','have not verified an individual product','not establish permission to export','old fixed photo/video-upload schedule','issued 25 March 2023'])assert(lecheng.includes(phrase),phrase);
 assert.doesNotMatch(lecheng,/P020250708424197526730/);
 
-for(const [id,number] of [['huashan','+862162483986'],['ruijin','+862164678970'],['eent','+862164377134'],['shchildren','+862152976370']]){const page=await (await handler.fetch(new Request(origin+'/hospitals/'+id),{})).text();assert(page.includes('href="tel:'+number+'"'));assert(page.includes('not a verified direct line or schedule for every specialty')||id==='ruijin');if(id==='ruijin'){for(const term of ['Read 2026-11-20','href="mailto:vip@rjh.com.cn"','directory lists English service','passport/guardian materials','c1033495f786489db7adbad3a62c3ecf.html'])assert(page.includes(term),term);}else assert(page.includes('Reviewed 2026-11-16')||id==='eent');}
+for(const [id,number] of [['huashan','+862162483986'],['ruijin','+862164678970'],['eent','+862164377134'],['shchildren','+862152976370']]){const page=await (await handler.fetch(new Request(origin+'/hospitals/'+id),{})).text();assert(page.includes('href="tel:'+number+'"'));if(id==='shchildren'){for(const term of ['tel:+862152976386','tel:+862162793211','mailto:tezhenbu@shchildren.com.cn','inpatient inquiries','English, Japanese, Mandarin and Shanghainese'])assert(page.includes(term),term);}else assert(page.includes('not a verified direct line or schedule for every specialty')||id==='ruijin');if(id==='ruijin'){for(const term of ['Read 2026-11-20','href="mailto:vip@rjh.com.cn"','directory lists English service','passport/guardian materials','c1033495f786489db7adbad3a62c3ecf.html'])assert(page.includes(term),term);}else assert(page.includes('Reviewed 2026-11-16')||id==='eent');}
 
 const currentZhongshan=await (await handler.fetch(new Request(origin+'/hospitals/zhongshan'),{})).text();
 for(const phrase of ['href="tel:4006260121"','href="mailto:customer.service@zs-hospital.sh.cn"','123 Yixueyuan Road','differs from the older government directory','including passport','guardian documents','Reviewed 2026-11-20','No verified price available'])assert(currentZhongshan.includes(phrase),phrase);
@@ -142,7 +142,7 @@ console.log('PASS: every sitemap page returns 200 with one self-canonical, descr
 for(const [,link] of links){
  const body=await (await handler.fetch(new Request(origin+link),{})).text();
  assert(body.indexOf('id="practical-info"')<body.indexOf('id="booking"'),link+' practical information first');
- for(const term of ['id="foreign-prep"','id="fee-evidence"','overseas phone and SMS','foreign passport','not a claim that every document is required','No phone or email contact tested','Campus, hours and contact notes'])assert(body.includes(term),link+' '+term);
+ for(const term of ['id="foreign-prep"','id="fee-evidence"','overseas phone and SMS','foreign passport','not a claim that every document is required','Published channels do not confirm current service or a successful booking','Campus, hours and contact notes'])assert(body.includes(term),link+' '+term);
  const practical=body.slice(body.indexOf('id="practical-info"'),body.indexOf('<h2>Service categories and external ranking inquiry'));
  assert.match(practical,/(tel:|mailto:)/,link+' actionable contact');
 }

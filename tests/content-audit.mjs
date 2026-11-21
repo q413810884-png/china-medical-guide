@@ -3,10 +3,10 @@ const src=fs.readFileSync('public/app.js','utf8'),liveRecords=JSON.parse(JSON.st
 // Audit maintained content against the real clock. Historical boundary tests use
 // a separate copy with review timestamps capped to their fixed fixture date.
 assert.deepEqual(auditContent(liveRecords,new Date()).errors,[]);
-function historicalFixture(value){
- if(Array.isArray(value))return value.map(historicalFixture);
+function historicalFixture(value,parentKey=''){
+ if(Array.isArray(value))return value.map(item=>historicalFixture(item,parentKey));
  if(!value||typeof value!=='object')return value;
- return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,key==='checked'&&typeof item==='string'&&item>'2026-11-16'?'2026-11-16':historicalFixture(item)]));
+ return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,(key==='checked'||parentKey==='lastReviewAttempt'&&key==='date')&&typeof item==='string'&&item>'2026-11-16'?'2026-11-16':historicalFixture(item,key)]));
 }
 const records=historicalFixture(liveRecords);
 assert(mutateInsurance('source','javascript:bad').some(e=>e.includes('insurance provenance')));

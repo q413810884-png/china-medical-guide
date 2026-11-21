@@ -178,5 +178,14 @@
     "checked": "2026-11-21",
     "publishedDate": "2026-06-24",
     "pendingConfirmation": true
+  },
+  {
+    "id": "beijing-booking-materials",
+    "name": "Beijing municipal outpatient appointment standard, Article 15 and 21",
+    "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202301/t20230131_2909194.html",
+    "scope": "Regional outpatient registration information only. Hospital-specific foreign-child documents, guardian evidence and international-clinic eligibility remain unconfirmed.",
+    "checked": "2026-11-21",
+    "publishedDate": "2023-01-28",
+    "pendingConfirmation": true
   }
 ]

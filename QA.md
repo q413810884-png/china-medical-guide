@@ -1,5 +1,17 @@
 # QA and source audit
 
+## 2026-11-21 医院行政信息复核候选
+
+Dodo原线程重读仍5条、瑞金仍只有1条发件，无新回复；未追加外联。纠正瑞金contactInfo中“No call or email sent”的过时事实：已发一次公开信息邮件，尚无答复，不能视为目录核实。公共详情模板改为“发布的渠道不证明当前服务或预约成功”，避免与实际邮件记录冲突。
+
+上海市儿童医院特诊部原站https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html已由web与Ego space8实际读取：泸定路门诊52976386/住院52976370、北京西路门诊62793211及tezhenbu邮箱；明确各自用途、院区/楼层、常规门诊时段与列示英语/日语/普通话/沪语。保留“非医生或翻译保证、材料/海外SMS/号源未确认”。原站未显示出版日期，不复制排名、宣传性强弱或保险直付保证。旧费用及普通预约guide日期不刷新。
+
+北京儿童医院官方6737页web失败、Ego实际403；新增lastReviewAttempt=2026-11-21/unavailable并标预约来源当前无法重取，保留旧成功阅读日期20日及费用null。北京官方预约规范https://www.beijing.gov.cn/zhengce/zhengcefagui/202301/t20230131_2909194.html第15/21条可读，增加独立地区材料说明与各北京医院详情链接：姓名/护照等证件号/联系方式、代约人信息、就诊核对同一证件；明确不是该院国际门诊/外国儿童监护材料清单、不证明海外SMS/APP可用、不收身份资料。互联网医院二维码PDF不被误用为现场预约入口。
+
+完整npm test已退出0（/tmp/careatlas-hospital-admin-final-20261121.log）；之后仅修正英文地址为24, Lane 1400，再重建/页面/内容审计退出0。旧测试guides计数20→21，联系断言由一般目录改为专科来源的明确分工；历史fixture只cap checked遗漏lastReviewAttempt.date，已补同类日期归一，未放宽真实时钟审计。源数据比较确认全30院主review日期、全部feeItems逐项不变；上海儿童预约guide日期未动，独立contact日期21日。
+
+费用仍仅9院58项，BCH四项未全确认；没有电话、预约或患者数据操作。拟发布内容更正，不改支付环境/Schema。
+
 ## 2026-11-21 v94购买入口关闭态发布
 
 source 7e2e41ccf261dcad4276740f0daaa3e8b8f47780；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_26d9042b8c18819181e28448ef0b539c；deployment appgdep_6b01254504588191a1f1e029eefbef1f succeeded，2026-11-21T05:00:00.672978Z；环境revision4不变，public/active/v94。无新迁移、无LIVE商品/凭据操作。
