@@ -42,9 +42,9 @@ Test orders retain a source snapshot and owner-scoped request key. Retries canno
 The user may select a single test order and then explicitly confirm permanent deletion. Owner and revision are rechecked. D1 atomically inserts a minimal deletion receipt and deletes the order; the receipt contains only a SHA-256 pseudonymous owner/request fingerprint and deletion/expiry timestamps, not hospital, amount, order snapshot or plaintext owner ID. It is not anonymous data or a full financial audit trail. Receipt matching prevents creation retries from resurrecting deleted requests during its 90-day validity window. No real payments exist, and deletion is not a payment refund.
 Sample access expires 30 days after creation; expired orders remain available for owner-reviewed deletion. Automatic order deletion is NOT enabled. Receipts have a 90-day expiry target. A source-only, dry-run-by-default maintenance helper is tested locally; it is not bundled into the hosted Worker or scheduled, so physical scheduled receipt cleanup is NOT promised as active. Existing downloads and platform logs are outside this action. Permanent account erasure and legally reviewed retention remain launch work.
 
-## 上海市儿童医院特诊部核实草稿（未发送）
+## 上海市儿童医院特诊部核实邮件（获授权后已发送一次）
 
-2026-11-21新读院方特诊部页面确认公开tezhenbu@shchildren.com.cn及分院区门诊/住院电话、列示语言。为补外国儿童材料、海外号码、特诊预约和收费适用性，已准备.local-demo/shchildren-public-information-inquiry-20261121.txt。仅公开行政问题，不涉及患者、不代约、不作合作承诺，并询问答复可否摘要公开。此次医院未获外联授权，不发送；瑞金此前一次授权不能复用。
+2026-11-21新读院方特诊部页面确认公开tezhenbu@shchildren.com.cn及分院区门诊/住院电话、列示语言。为补外国儿童材料、海外号码、特诊预约和收费适用性，已准备.local-demo/shchildren-public-information-inquiry-20261121.txt。仅公开行政问题，不涉及患者、不代约、不作合作承诺，并询问答复可否摘要公开。用户随后明确授权这一次发送。已核对客服Gmail q413810884@gmail.com，发送前in:sent查重为0；按草稿正文生成HTML并发送，message/thread 1a1fc8a4ab9778ec。发件重读SENT、To/Subject及HTML完整正文精确一致、无附件；线程目前只有这封发件，无回复。授权已用完，不自动追发；发送不能证明送达或资料核实。
 
 ## 本地人工核实与交付演练
 

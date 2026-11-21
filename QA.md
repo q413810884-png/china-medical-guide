@@ -1,5 +1,11 @@
 # QA and source audit
 
+## 2026-11-21 上海市儿童医院特诊部一次外联已获授权并发送
+
+用户明确授权后，核对已连接Gmail为q413810884@gmail.com，in:sent收件人/主题查重为0。现成.local-demo/shchildren-public-information-inquiry-20261121.txt未改实质内容，以转义HTML发送一次至tezhenbu@shchildren.com.cn，无CC/BCC/附件、不涉患者、不代约、不承诺合作；披露独立目录与拟收费查询，并问答复可否摘要公开。message/thread 1a1fc8a4ab9778ec；重读SENT、To、主题和完整HTML正文精确匹配，无附件，目前线程1封。授权已用完，不重发/追发；不是送达、院方确认或四项验收完成。
+
+同步把shchildren联系人说明的“未发邮件”改成21日已发询问/该日未记录回复；联系来源核查日、原价目及费用日期不刷新。以源数据和发件记录分别证明“公开来源已读”与“已发询问”，不升级为医院核实。
+
 ## 2026-11-21 v95医院行政信息已发布
 
 source 3aa8a990103723fd92d936db86385dbe6a49f2a0；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_10605674f1c08191b0b1de4b774ccbc6；deployment appgdep_6b01282831a081918a4539bf268908e4 succeeded，2026-11-21T05:12:20.215745Z；环境revision4不变。

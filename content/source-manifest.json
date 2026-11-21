@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-21T05:10:01.740Z",
+  "generatedAtUTC": "2026-11-21T05:19:37.564Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -1319,7 +1319,7 @@
     {
       "id": "shchildren",
       "name": "Shanghai Children’s Hospital",
-      "sha256": "0a0758f49fb3e57611b5881445ee0fc18c41f228228905d7d5ca77f81b32fa49",
+      "sha256": "0c41d4e11a23bedbd844374421547c5b0e7e3d78095ed3f1e20c48ba172484a8",
       "source": "https://www.shchildren.com.cn/contents/94/4224.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
