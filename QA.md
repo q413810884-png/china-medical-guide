@@ -1,5 +1,11 @@
 # QA and source audit
 
+## 2026-11-21 v93统一权限接入关闭态发布
+
+source f6ef8180cc0205218b57991f210d05e18f7df63d；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_8a3d18ce7da88191a0563722a49d0588；deployment appgdep_6b01216325248191a59df278c1b6da96 succeeded，2026-11-21T04:43:26.958458Z；环境revision4保持，没有新迁移。正式三表再次只读核对均0行。
+
+Ego space5在线原生点击Check my access：地址中合成email/payment_id/status清除为?returned=1，不授予资料（0条）；正式/information/access仍503关闭；既有登录TEST orders200/3、access403，omit凭据orders401。旧/api/access/information仍未配置，因此当前显示服务未开放/不可用，未证明线上正式资料交付。space5已finish。源码修复与本地真实浏览器恢复链路通过，不等于开放LIVE或完成商业验收。
+
 ## 2026-11-21 付费页面统一权限候选（本地验收）
 
 发现旧/api/access接口与首页/医院详情仍使用旧事件评估器，不能读取LIVE退款恢复审计。改为LIVE启用时统一通过information-live-routes.entitlementFor读取同一refund-aware存储；不允许回退到旧ACCESS_STORE授权。LIVE开关为true时自动保护资料路由，即使遗漏paywall配置也关闭并503；provider配置还要求明确paywall enabled。当前offer/live开关未变，未开启收费，没有新Schema。
