@@ -715,3 +715,7 @@ Gmail只读原线程新增1a1fba6eaf454db7（2026-11-21 09:09:39 CST），仅表
 发现access页收到401后只有“登录”文案而无直接入口，售前offer也未具体说明账号体系。新增既有平台/signin-with-chatgpt?return_to=%2Faccess.html链接及同一账号说明；401提示指向该入口，不让用户重付。明确地区、移动登录/恢复及无账号访问尚未商业验收。不改认证实现、owner来源、路由基础设施、访问权限、DB/凭据/支付开关。
 
 最新完整npm test退出0（/tmp/careatlas-account-entry-tests.log），包含生成页面的准确登录返回路径、售前披露和既有权限/退款/隔离回归。候选尚未部署/匿名浏览器实际登录跳转验证，不声称恢复链路或无ChatGPT账号购买已可用。
+
+### v86现网账号入口验收
+
+sourcef2d01518d903fd3ebee5d0d8ad4bbeeec05dbf88 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_024bc07a0604819197dd7339edea9934 / deployment appgdep_6b00f0ee66288191a4feef4bb42bf552 succeeded，public/TEST环境修订3保持。新匿名careatlas-account86-qa：access页有登录入口；Check my access收到401后显示具体登录/不要重付说明，医院展示0条；五政策页fetch均200/Sales closed，offer包含同一ChatGPT账号限制，support邮箱匹配。实际点击Sign in with ChatGPT到https://auth.openai.com/log-in（OpenAI登录页），未填写账户或提交。此证明真实登录跳转，不证明完成登录、回跳、跨设备恢复、付费授权或特定海外地区可用。临时会话关闭，既有careatlas-access及Huda会话未关闭。没有DB/凭据/支付或商户资料变更。

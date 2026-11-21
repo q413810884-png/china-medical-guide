@@ -1,6 +1,8 @@
 # 中国医疗信息与对接 · China Medical Information & Liaison
 
-## 当前状态（2026-11-21，线上v85，仅预览及受限TEST）
+## 当前状态（2026-11-21，线上v86，仅预览及受限TEST）
+
+v86权限页补现有ChatGPT登录入口，售前说明同一购买账号及地区/移动端/恢复未验收范围；实际匿名点击到auth.openai.com/log-in，401提示与五政策页200/销售关闭回归通过。没有完成新的登录或账号恢复验收。Dodo补充邮件已获“转交团队”确认，尚无准入批准。
 
 v85将未发结账请求的目录检查失败保留为created，支持原请求安全恢复；丢失sessionStorage后可从服务器列表Resume。真实浏览器+内存SQLite演练0POST失败→同一订单1POST恢复通过，仅本地provider替身。托管原needs_review重试仍409、两张TEST表逐字段不变，不自动清理旧异常。
 

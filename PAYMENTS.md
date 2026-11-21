@@ -6,11 +6,11 @@
 
 两张独立TEST表已授权追加并部署，旧数据保留。独立USD5 TEST商品/密钥/回调仅允许指定登录账号，未复制为live商品。实测官方拒付卡不授权；成功卡回调授予连续168小时、返回30院；重复通知不续期；全额TEST退款撤权；退款后原成功通知重放返回200且仍无权限。详见QA.md最新实测，付款与退款均为Dodo沙箱模拟资金。
 
-商户验证/PIF尚未完成；一次准入邮件已发送且只有AI客服答复，不能作为正式批准。收银台共享DuoStage品牌，正式品牌未确认。大陆个人准入与结算/税费、人工咨询收件回复、退款失败后的人工补偿、漏回调补查及正式法律隐私审查仍待落实。不得启用真实收费、提交PIF/KYC或改DUO原商品/密钥。
+商户验证/PIF尚未完成；初始询问得到AI客服答复，获授权追加邮件后得到转交团队确认，均不能作为正式批准。收银台共享DuoStage品牌，正式品牌未确认。大陆个人准入与结算/税费、人工咨询收件回复、退款失败后的人工补偿、漏回调补查及正式法律隐私审查仍待落实。不得启用真实收费、提交PIF/KYC或改DUO原商品/密钥。
 
 ## 当前准入准备：整站人工预审，尚不提交PIF
 
-2026-11-21受控浏览器/verification实际仍停在账户类型选择，Individual/Registered Entity未选、Continue禁用；没有选择或提交。当前业务/品牌仍DuoStage；其主体/审核是共享外部配置，不擅自修改。原准入邮件线程1a1f688d0abbe764读取仍只有一次询问与AI答复，没有新增人工批准。
+2026-11-21受控浏览器/verification实际仍停在账户类型选择，Individual/Registered Entity未选、Continue禁用；没有选择或提交。当前业务/品牌仍DuoStage；其主体/审核是共享外部配置，不擅自修改。补充邮件发送前，原线程1a1f688d0abbe764只有一次询问与AI答复；当前已追加一封并收到转交团队确认，尚无人工准入批准。
 
 本次复核：[Dodo验证流程](https://docs.dodopayments.com/miscellaneous/verification-process)、[商户政策](https://docs.dodopayments.com/miscellaneous/merchant-acceptance)、[国家名单](https://docs.dodopayments.com/miscellaneous/accepted-countries-and-territories)。国家名单列China；身份/账户审核、具体业务与结算仍须分别核准。政策列有人工数字服务、医疗专业服务、健康产品及预上线/未完成产品限制；数字出版物/固定产品也不保证接纳。当前新疾病导航和未开放人工对接栏目必须一并披露，不能仅说“卖信息”掩盖整站内容。
 
