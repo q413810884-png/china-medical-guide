@@ -1,5 +1,11 @@
 # QA and source audit
 
+## 2026-11-21 v97首发信息查询范围已发布
+
+source 1390c88b139de2f26c6331eed09741b92e5ce073；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_1dfb696dbaec819183e2dbb6306557f2；deployment appgdep_6b012cc041cc8191b3ad7119a42f3cae succeeded，05:31:56.360034Z，环境revision4未改。Sites管理标题同步“中国医疗指南 · China Medical Guide”，URL不变。
+
+Ego space12现网确认标题、两张信息访问卡、对接CTA/测试工作流入口不存在、疾病入口保留；七天内容弹窗实际打开并含168h/不提供医院对接或代约/收费关闭。关闭动作工具报zero-sized，但后续实际dialog.open=false，未凭工具报错修改正常代码。400px价格单列346.5px、scrollWidth=clientWidth=385，正式status503。space12已finish。真实收费尚未开启；此变更是按用户明确的新范围去除首发人工服务，不以医院回复作为查询产品前提。
+
 ## 2026-11-21 用户明确首发仅信息查询：范围收敛候选
 
 依最新指令移除首页LAYER2远程对接卡片/Prepare a request与公开TEST入口，站名改中国医疗指南/China Medical Guide、七天查询导航，两张价格卡；原疾病→科室→医院、搜索/筛选/收藏/对比/费用来源和官方联系方式保持。计划说明与offer强调用户自行联系医院，不提供医院对接/代约。商品配置serviceScope=information-only，价格/168h/不续费/live关闭未变。
