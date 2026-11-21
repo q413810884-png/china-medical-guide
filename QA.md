@@ -979,6 +979,16 @@ sourcef090b8c0233a2ba4866faa2d0fcd240bcf7e1ff2 / saved appgprj_6afa3f1f58648191b
 既有BCH四项交付稿保留，另生成regional-v2 review及delivery：费用partial只加区域参考，保留具体医院/国际部金额未知、语言unavailable，其余证据日期未刷新。验证器通过且实际读取输出，不宣称已送达/人工签字。当前维护清单198声明/97URL，3个区域来源进入同一元数据/回执体系；生成文件在.local-demo，不外发。
 # 2026-11-21：送审后纠错与售后入口，本地增量
 
+v100账号导出已部署（a59382f502d7eda3b58e44f14c264969975109cb；appgdep_6b01b75e0b708191a142fbc343b73ede；public/env revision4未变）。真实Ego同源fetch：credentials omit401、omit并伪造oai-authenticated-user-id仍401、当前登录会话200且正式订单0、登录会话query指定其他owner400；各响应no-store，隐私页下载链接存在。只证明当前托管账号与这些边界，不升级为海外所有账号、实际下载文件保存或完整隐私请求验收；没有数据删除、Schema变更或真实收费。
+
+本地账号导出接入：handler新增GET /api/privacy/export，经现有平台身份读取正式命名空间；拒绝query账号选择、匿名401、非GET405、无DB/查询失败503，附件JSON/no-store。隐私页新增下载入口及平台/Dodo/Gmail/历史TEST记录不在范围内的说明。构建产物+临时SQLite两账号隔离测试通过，未改变原支付和查询路径；npm test完整通过（/tmp/careatlas-account-export-route-20261121.log）。尚未部署或托管账号验收，不执行删除、不改Schema/环境/收费。
+
+隐私工程准备：worker/information-privacy.mjs新增按已核实账号读取网站订单/权限/退款恢复引用的只读导出函数，排除checkout URL、重试键和任意record_json。未挂托管接口，不接收浏览器自报账号、不删除记录。真实临时SQLite两账号测试验证隔离、空账号拒绝、命名空间拒绝、DB故障不冒充空结果及旧数据保留；已纳入npm test，完整回归通过（/tmp/careatlas-privacy-export-20261121.log）。这不是正式用户身份复核、完整资料导出或删除/留存验收，不涉及平台/Dodo/Gmail/备份的数据处理完成。
+
+v99已实际发布（部署appgdep_6b01b502766c8191aa449a2cc0eff5da，source4b6497577d769be3406adb00900d5b7bce621f04，public，env revision4）。Ego现网400px检查四客服入口存在、scrollWidth385、SALES CLOSED；privacy.html200且新数据流说明存在；/api/information/status503/sales_closed。没有配置LIVE密钥、改Schema或启用收费。Dodo新邮件检索未见批准，不以旧未完成提醒作为最新审核状态。
+
+GitHub私有快照备份已完成：q413810884-png/china-medical-guide，main提交2877320933dd6a0ec814d5777c37eae8b96989e8，tree d8133830afbd949faae9536b6aaf3dcb995253b6，与隔离副本本地Git tree一致，共128受控文件。已扫描当前快照，密钥格式命中仅为明确合成测试值；不携带旧Git历史、忽略目录、数据库、证件或银行资料。Git HTTPS推送返回Empty reply且远端空，确认终止后改用已认证gh REST上传整棵树并比较哈希后更新main，非force。Sites仍是主源码来源，未改canonical配置。备份是预上线状态，不证明正式合规、收费或商业闭环。
+
 UI增量：客服四分类从长说明末尾移到标题下方；政策导航改为触控友好的链接区域，段落与标题宽度统一。实际Ego截图前/tmp/careatlas-support-before.png、后/tmp/careatlas-support-after.png、桌面/tmp/careatlas-support-desktop.png已查看。400px无横向溢出，四入口各58px高；1280px为两列，未见裁切。仍销售关闭，未发邮件。npm test完整通过（/tmp/careatlas-support-ui-20261121.log），git diff --check通过。最终审美待用户验收，尚未发布。
 
 隐私说明增量已对照0006订单/权限/退款恢复Schema：明确账号关联记录类别、平台登录/日志、拟用Dodo、Gmail客服和医院外链的分别处理范围；明确商户证件不得进入网站仓库。没有填写未经核实的留存期限、跨境处理地点或法律结论。npm test完整通过，日志/tmp/careatlas-policy-dataflow-20261121.log；git diff --check通过。本段仍属本地待发布政策准备，不等于正式合规验收。
