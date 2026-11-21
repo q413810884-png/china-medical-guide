@@ -1,6 +1,8 @@
 // ISOLATED preparation only; never imported by the deployed Worker.
 // resolveOwner must come from a verified server-side session integration.
 // No caller-controlled owner/header/body is treated as authentication here.
+import {createAccessStore} from '../../worker/access-store.mjs';
+import {createPreparedPreviousPurchaseReview} from './live-repurchase-preparation.mjs';
 import {createPreparedLiveDelivery} from './live-delivery-preparation.mjs';
 import {createPreparedLiveCheckoutCoordinator} from './live-checkout-preparation.mjs';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
@@ -14,7 +16,9 @@ async function text(request,max){
 export function createPreparedLiveHTTP({DB,provider,readInformation,resolveOwner,origin,now}){
  if(typeof resolveOwner!=='function'||new URL(origin).origin!==origin||new URL(origin).protocol!=='https:')throw Error('Verified session resolver and fixed HTTPS origin required');
  const delivery=createPreparedLiveDelivery({DB,provider,readInformation,now});
- const checkout=createPreparedLiveCheckoutCoordinator({DB,provider,entitlementForOwner:owner=>delivery.status(owner)});
+ const history=createAccessStore(DB);
+ const reviewPreviousPayments=createPreparedPreviousPurchaseReview({provider,findPaidAt:(id,owner)=>history.paidAtForPayment(id,owner),now});
+ const checkout=createPreparedLiveCheckoutCoordinator({DB,provider,entitlementForOwner:owner=>delivery.status(owner),reviewPreviousPayments});
  const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Referrer-Policy':'no-referrer'}});
  const view=o=>({orderId:o.orderId,state:o.state,createdAt:o.createdAt,checkoutURL:o.state==='checkout_ready'&&!o.paymentId?o.checkoutURL:null,paymentLinked:!!o.paymentId});
  return {async fetch(request){

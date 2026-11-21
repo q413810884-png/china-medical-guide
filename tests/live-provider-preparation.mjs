@@ -19,11 +19,13 @@ const claim={orderId:'LOCAL-LIVE-ORDER',owner:'LOCAL-OWNER',mode:'live',product:
 const order={...claim,state:'checkout_ready',checkoutId:'cks_LOCAL',paymentId:null};
 const catalog={product_id:'pdt_LOCAL_LIVE',business_id:'bus_LOCAL',brand_id:'brand_LOCAL',is_recurring:false,price:{type:'one_time_price',price:500,currency:'USD',tax_inclusive:false,pay_what_you_want:false,purchasing_power_parity:false,discount:0,discount_bps:0}};
 const original={payment_id:'pay_LOCAL',business_id:'bus_LOCAL',brand_id:'brand_LOCAL',metadata:{order_id:order.orderId,owner:order.owner,information_product:order.product},product_cart:[{product_id:catalog.product_id,quantity:1}],checkout_session_id:order.checkoutId,total_amount:550,tax:50,currency:'USD',subscription_id:null,subscription_ids:[],status:'succeeded',created_at:new Date(now-2000).toISOString(),updated_at:new Date(now+5000).toISOString(),refund_status:null,refunds:[],disputes:[],customer:{email:'SYNTHETIC_PRIVATE_CUSTOMER@example.com'}};
+let sessionSnapshot=null;
 let product=structuredClone(catalog),payment=structuredClone(original),checkoutURL='https://checkout.dodopayments.com/LOCAL',checkoutSession='cks_LOCAL',catalogStatus=200,postFails=false,postBody,calls=0,posts=0;
 const server=http.createServer(async(req,res)=>{
  calls++;assert.equal(req.headers.authorization,'Bearer '+env.DODO_INFORMATION_LIVE_API_KEY);
  if(req.url==='/products/pdt_LOCAL_LIVE'){assert.equal(req.method,'GET');res.writeHead(catalogStatus,{'content-type':'application/json',...(catalogStatus===302?{location:'https://untrusted.invalid'}:{})});res.end(JSON.stringify(product));return;}
  if(req.url==='/checkouts'){assert.equal(req.method,'POST');posts++;let body='';for await(const part of req)body+=part;postBody=JSON.parse(body);if(postFails){res.destroy();return;}res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({session_id:checkoutSession,checkout_url:checkoutURL}));return;}
+ if(req.url.startsWith('/checkouts/')){assert.equal(req.method,'GET');res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(sessionSnapshot));return;}
  assert(['/payments/pay_LOCAL','/payments/pay_HTTP'].includes(req.url));assert.equal(req.method,'GET');res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(payment));
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -180,8 +182,17 @@ try{
    payment={...payment,refunds:[{refund_id:'ref_HTTP',status:'failed'}]};
    const recoveredHTTP=await call('recover-refund',{method:'POST',headers:httpHeaders,body:JSON.stringify({orderId:createdOrder.orderId})});assert.equal(recoveredHTTP.status,200);assert.equal((await recoveredHTTP.json()).entitlement.expiresAt,expiry);
    assert.equal((await call('access',{headers:httpHeaders})).status,200);
+   clock=Date.parse(expiry);
+   sessionSnapshot={id:'cks_HTTP',created_at:new Date(now-4000).toISOString(),payment_id:'pay_HTTP',payment_status:'succeeded',customer_email:'SYNTHETIC_PRIVATE_EMAIL@example.com'};
+   checkoutSession='cks_REPURCHASE';checkoutURL='https://checkout.dodopayments.com/REPURCHASE';
+   const nextKey=crypto.randomUUID();
+   const repurchase=await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId:nextKey})});
+   assert.equal(repurchase.status,200);assert.notEqual((await repurchase.json()).order.orderId,createdOrder.orderId);
+   assert.equal((await call('access',{headers:httpHeaders})).status,403); // Checkout alone grants nothing.
+   assert.equal((await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId:crypto.randomUUID()})})).status,409);
+   clock=now;
    payment={...payment,refund_status:'full'};assert.equal((await notify('http-refunded','refund.succeeded')).status,200);assert.equal((await call('access',{headers:httpHeaders})).status,403);
-   console.log(JSON.stringify({result:'PASS',scope:'LOCAL actual HTTP + synthetic cookie sessions + SQLite',verified:['anonymous/spoofed identity header denied','method/origin/body limits','cross-owner order/recovery/access denied','safe order projection/no cache','webhook signature required without user session','late event does not unlock refunded content','HTTP create/resume checkout -> callback -> information -> pending refund -> failed recovery -> successful refund'],notProven:['hosted authentication gateway','production routes','real payment/customer']}));
+   console.log(JSON.stringify({result:'PASS',scope:'LOCAL actual HTTP + synthetic cookie sessions + SQLite',verified:['anonymous/spoofed identity header denied','method/origin/body limits','cross-owner order/recovery/access denied','safe order projection/no cache','webhook signature required without user session','late event does not unlock refunded content','HTTP create/resume checkout -> callback -> information -> pending refund -> failed recovery -> successful refund','expired paid access permits one fresh verified checkout without granting access'],notProven:['hosted authentication gateway','production routes','real payment/customer']}));
   } finally {await new Promise(resolve=>app.close(resolve));}
   console.log(JSON.stringify({result:'PASS',scope:'LOCAL loopback provider + SQLite + delivery reader',verified:['saved checkout -> signed success -> owner-bound persisted access -> information delivery','interrupted event write denies access and retry completes original order','duplicate event idempotency','reconstruction preserves expiry','cross-owner and unpaid do not read information','active access blocks repurchase','failed refund restores only remaining period with immutable source events','duplicate recovery/reconstruction preserve expiry','new pending refund invalidates recovery','atomic stale recovery insert denied','TEST recovery mode rejected in LIVE namespace','refund denies delivery','late success cannot override stored refund','invalid signature writes nothing'],notProven:['hosted routes/authentication/schema','actual live payment/refund/customer delivery','actual provider refund-failure recovery']}));
  } finally {db.close();}

@@ -55,6 +55,12 @@ export function createPreparedLiveInformationProvider({env,offer,fetcher}) {
    const {payment,flags}=await readValidated(paymentId,order);
    return {paymentId:payment.payment_id,status:payment.status,...flags,refundFailed:payment.refunds.some(r=>r.status==='failed')};
   },
+  async inspectCheckout(order){
+   if(!validSavedOrder(order)||!order.paymentId)throw Error('Bound saved live checkout required');
+   const session=await providerJSON('/checkouts/'+encodeURIComponent(order.checkoutId));
+   if(session.id!==order.checkoutId||!Number.isFinite(Date.parse(session.created_at))||!reference(session.payment_id,'pay_'))throw Error('Checkout session could not be matched');
+   return {checkoutId:session.id,createdAt:session.created_at,paymentId:session.payment_id,paymentStatus:session.payment_status};
+  },
   async inspectRefundEvidence(paymentId,order){
    const {payment,flags}=await readValidated(paymentId,order);
    // Sanitized authoritative snapshot for the internal recovery policy only.

@@ -1,5 +1,15 @@
 # QA and source audit
 
+## 2026-11-21 到期后复购核验（本地准备）
+
+当前官方依据：https://docs.dodopayments.com/developer-resources/checkout-session 明确链接单次使用、默认24小时过期；GET /checkouts/{id}给出id/created_at/payment_id/payment_status，付款字段为空不能推定结束。官方TypeScript SDK的CheckoutSessionStatus同样不包含独立closed字段：https://raw.githubusercontent.com/dodopayments/dodopayments-typescript/main/src/resources/checkout-sessions.ts 。这是文档依据，不是对本账户LIVE行为的实测。
+
+新增live-repurchase-preparation.mjs，通过保存订单的sessionID重读会话、重读完整匹配付款和原始成功事件，要求原168小时已结束、会话创建不晚于付款且已超过24小时加5分钟缓冲、付款仍成功且无待退款/成功退款/任何争议，再允许一个新请求。默认未注入核验仍关闭。没有把会话状态当授权来源。
+
+本地策略测试覆盖错误用户/mode、未决状态、错付款、未到期、非法时间、退款/争议、平台异常；真实loopback HTTP验证原到期后允许新订单，旧单不变、新单未付仍403、第二个新请求409。最新51次合成平台请求/9次POST。未付款放弃的旧订单、退款/争议订单仍人工处理，不声称所有复购已自动化。没有修改线上数据、Schema或公开v91。
+
+Dodo原线程最新重读仍5条消息，无人工准入/社媒字段豁免答复；没有追加发送。NOT_PROVEN：本账户LIVE会话不可复用/过期、真实复购、托管路由与完整商业闭环。
+
 ## 2026-11-21 隔离HTTP付款与交付接口
 
 新增 scripts/lib/live-http-preparation.mjs，仅由测试显式构造，不被部署Worker导入。固定HTTPS来源、必须注入服务端会话解析器，不直接相信浏览器owner字段或oai身份头。接口覆盖checkout/orders/status/access、签名webhook和按保存订单发起退款恢复。POST同源JSON、千字节业务请求/256KiB回调限制；响应no-store、不公开CORS、不返回内部owner或已付款收银台链接；数据库/平台错误不泄漏详情。

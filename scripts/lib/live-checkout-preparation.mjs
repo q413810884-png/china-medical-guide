@@ -10,8 +10,8 @@ export function createPreparedLiveCheckoutCoordinator({DB,provider,entitlementFo
   if(entitlement.active)throw stop('access_already_active','Access is active; use it instead of reopening a payment link');
   const conflict=informationCheckoutCreationConflict({orders,owner,requestId,entitlement});
   if(conflict)throw stop(conflict.code,'Use or review the existing access/order before another checkout');
-  // Until the final provider/session-closure reconciliation is implemented,
-  // never assume a previously bound payment/link is safe for a new purchase.
+  // The caller must reread the bound session/payment and original paid history.
+  // Missing review stays closed; never infer safety from local order age.
   const previous=orders.filter(o=>o.requestId!==requestId&&o.paymentId);
   if(previous.length&&await reviewPreviousPayments(previous,owner)!==true)throw stop('prior_payment_requires_review','Previous payment/session closure needs verified review');
   const order=await store.create({owner,requestId,providerProductId:provider.identity.providerProductId,providerBrandId:provider.identity.providerBrandId});
