@@ -17,5 +17,6 @@
     "material-scope-mismatch"
   ],
   "liveSalesApproved": false,
-  "launchTermsApproved": true
+  "launchTermsApproved": true,
+  "serviceScope": "information-only"
 }

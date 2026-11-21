@@ -1,6 +1,10 @@
 # Delivery workflow: implementation and launch boundaries
 
-## Implemented now (private preview)
+## 当前首发：付费信息查询，不提供人工医院对接
+
+用户2026-11-21明确收敛：医院资料面向海外用户查询，用户自行联系医院和预约；不把医院对接、代约、人工报告交付作为首发产品。服务交付就是服务端核实付款后开放168小时信息访问，客服仅处理信息更正、访问与退款问题。医院回复不是查询首发前提。以下草稿/人工处理流程是历史工程资产，不继续扩展或对外销售，不新增医院外联；已发邮件保留真实状态，不升级为院方确认。
+
+## Historical implementation (not the current launch offer)
 1. Search cited hospital records. Unknown costs stay unknown; dated fees expire into historical examples.
 2. Save a browser-local shortlist and download a research worksheet with source links and price scope.
 3. Select only a known hospital and allowlisted administrative questions. There are no medical free-text or upload fields.

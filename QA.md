@@ -1,5 +1,11 @@
 # QA and source audit
 
+## 2026-11-21 用户明确首发仅信息查询：范围收敛候选
+
+依最新指令移除首页LAYER2远程对接卡片/Prepare a request与公开TEST入口，站名改中国医疗指南/China Medical Guide、七天查询导航，两张价格卡；原疾病→科室→医院、搜索/筛选/收藏/对比/费用来源和官方联系方式保持。计划说明与offer强调用户自行联系医院，不提供医院对接/代约。商品配置serviceScope=information-only，价格/168h/不续费/live关闭未变。
+
+历史草稿生成及TEST代码/数据保留，主入口不再调用liaison；原模拟草稿测试改显式调用历史工具，保留旧资产回归。新增首页不提供对接服务与TEST入口的断言。完整npm test退出0（/tmp/careatlas-information-only-20261121.log）。无新Schema、凭据、医院外联或支付配置。医院回复不作为轻量查询首发的必要条件，信息缺项仍公开标注，不虚构补齐。
+
 ## 2026-11-21 v96外联状态说明已同步
 
 source d320a62f6ff7114ef6f71bad5a9c76757cc54068；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_c58e4a674d708191bb200f5577901cb5；deployment appgdep_6b012a4a90b881919dc651f850d993fb succeeded，2026-11-21T05:21:26.627942Z；环境revision4保持。仅联系人状态文字更正，无新Schema、支付配置或患者资料。
