@@ -1,5 +1,11 @@
 # QA and source audit
 
+## 2026-11-21 v95医院行政信息已发布
+
+source 3aa8a990103723fd92d936db86385dbe6a49f2a0；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_10605674f1c08191b0b1de4b774ccbc6；deployment appgdep_6b01282831a081918a4539bf268908e4 succeeded，2026-11-21T05:12:20.215745Z；环境revision4不变。
+
+Ego space8直接导航现网shchildren，三条分工电话/科室邮箱及语言非保证边界均存在，原费用19日保留；bch显示21日403重查失败、价格未知和北京材料独立链接；ruijin显示邮件已发/无答复且旧“未发邮件”错误语句不存在。methodology新地区材料段、2023-01-28发布日期、21日review/28日recheck、原始官方来源和医院适用性限制均实读；400px scrollWidth=clientWidth=385，截图v95-materials-mobile-20261121.png。无预约、电话、邮件发送或真实付款动作。
+
 ## 2026-11-21 医院行政信息复核候选
 
 Dodo原线程重读仍5条、瑞金仍只有1条发件，无新回复；未追加外联。纠正瑞金contactInfo中“No call or email sent”的过时事实：已发一次公开信息邮件，尚无答复，不能视为目录核实。公共详情模板改为“发布的渠道不证明当前服务或预约成功”，避免与实际邮件记录冲突。

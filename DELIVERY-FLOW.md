@@ -42,6 +42,10 @@ Test orders retain a source snapshot and owner-scoped request key. Retries canno
 The user may select a single test order and then explicitly confirm permanent deletion. Owner and revision are rechecked. D1 atomically inserts a minimal deletion receipt and deletes the order; the receipt contains only a SHA-256 pseudonymous owner/request fingerprint and deletion/expiry timestamps, not hospital, amount, order snapshot or plaintext owner ID. It is not anonymous data or a full financial audit trail. Receipt matching prevents creation retries from resurrecting deleted requests during its 90-day validity window. No real payments exist, and deletion is not a payment refund.
 Sample access expires 30 days after creation; expired orders remain available for owner-reviewed deletion. Automatic order deletion is NOT enabled. Receipts have a 90-day expiry target. A source-only, dry-run-by-default maintenance helper is tested locally; it is not bundled into the hosted Worker or scheduled, so physical scheduled receipt cleanup is NOT promised as active. Existing downloads and platform logs are outside this action. Permanent account erasure and legally reviewed retention remain launch work.
 
+## 上海市儿童医院特诊部核实草稿（未发送）
+
+2026-11-21新读院方特诊部页面确认公开tezhenbu@shchildren.com.cn及分院区门诊/住院电话、列示语言。为补外国儿童材料、海外号码、特诊预约和收费适用性，已准备.local-demo/shchildren-public-information-inquiry-20261121.txt。仅公开行政问题，不涉及患者、不代约、不作合作承诺，并询问答复可否摘要公开。此次医院未获外联授权，不发送；瑞金此前一次授权不能复用。
+
 ## 本地人工核实与交付演练
 
 2026-11-21外联：用户明确授权后，已从客服Gmail向瑞金国际部vip@rjh.com.cn发送一次公开行政资料核实邮件。完整授权稿保留在.local-demo/ruijin-public-information-inquiry-20261121.txt；message/thread 1a1fbc598b2d0501，01:43:13Z。重读SENT确认To、主题、正文精确一致、无附件。范围为预约、护照/监护材料、海外手机号、语言与收费来源及楼层冲突；不提交患者、不代约，并询问答复可否摘要公开。发出不证明送达或院方核实，未获追发授权。湘雅院方原站本次curl412、浏览器导航60秒超时，第三方预约材料不能作为已核实资料发布。
