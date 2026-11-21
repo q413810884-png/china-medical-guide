@@ -6,6 +6,8 @@ const offer=JSON.parse(fs.readFileSync('content/service-offer.json','utf8'));
 const source=fs.readFileSync('public/app.js','utf8');
 const hospitals=vm.runInNewContext(source.slice(0,source.indexOf('function chinaDay'))+';data');
 const pages=renderServicePages(offer,hospitals);
+assert.ok(serviceLaunchGaps(offer).some(g=>g.includes('legal operator identity')));
+assert.ok(!serviceLaunchGaps({...offer,operatorIdentityVerified:true}).some(g=>g.includes('legal operator identity')));
 assert.equal(Object.keys(pages).length,5);
 assert.match(pages['/offer.html'].body,/30 hospital records across 12 cities; 28 records with a separate booking guide; 9 hospitals with 58 selected fee evidence items/);
 assert.match(pages['/offer.html'].body,/USD 5/);
@@ -14,10 +16,24 @@ assert.match(pages['/refunds.html'].body,/two China business days/);
 assert.match(pages['/refunds.html'].body,/Revoking access does not prove money was returned/);
 assert.match(pages['/support.html'].body,/does not send a message automatically/);
 assert.match(pages['/support.html'].body,/mailto:/);
+assert.match(pages['/support.html'].body,/do not send requests or create website tickets/);
+assert.match(pages['/privacy.html'].body,/does not automatically delete records/);
+assert.match(pages['/privacy.html'].body,/account-linked records, not anonymous statistics/);
+assert.match(pages['/privacy.html'].body,/merchant-verification documents are not part/);
+assert.match(pages['/privacy.html'].body,/Live sales remain closed until these details are established/);
+for (const path of ['/support.html','/privacy.html','/refunds.html']) {
+  const links=[...pages[path].body.matchAll(/href="(mailto:[^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&'));
+  for(const link of links.filter(l=>l.includes('?'))) {
+    const parsed=new URL(link);
+    assert.equal(parsed.pathname,offer.supportEmail);
+    assert.match(parsed.searchParams.get('body'),/Do not include medical records/);
+    assert.ok(parsed.searchParams.get('subject').startsWith('China Medical Guide'));
+  }
+}
 assert.match(pages['/privacy.html'].body,/retention and processing terms must be confirmed/);
 assert.match(pages['/privacy.html'].body,/processed in browser memory/);
 assert.match(pages['/privacy.html'].body,/Leaving the page clears the entry/);
-assert.equal(serviceLaunchGaps(offer).length,4);
+assert.equal(serviceLaunchGaps(offer).length,5);
 for (const [path, page] of Object.entries(pages)) {
   assert.match(page.body,/SALES CLOSED/);
   assert.match(page.body,/noindex,nofollow/);

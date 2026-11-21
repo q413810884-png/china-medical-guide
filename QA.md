@@ -977,3 +977,22 @@ sourcef2d01518d903fd3ebee5d0d8ad4bbeeec05dbf88 / saved appgprj_6afa3f1f58648191b
 sourcef090b8c0233a2ba4866faa2d0fcd240bcf7e1ff2 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_9892c3a26a38819194c9d9b10fa68c4d / deployment appgdep_6b00f2ac2a94819198c3709c40931a29 succeeded，public/TEST环境修订3保持。新匿名浏览器1200/400px表格均逐行50+0=50、50+10=60、50+30=80、50+50=100，三个引用及“非医院报价/非床位”说明存在；documentWidth1185/385，不溢出。BCH仍No verified price available，实际点击北京普通诊查说明链接到目标anchor并显示标题。没有拨号/预约/付款，临时会话关闭。
 
 既有BCH四项交付稿保留，另生成regional-v2 review及delivery：费用partial只加区域参考，保留具体医院/国际部金额未知、语言unavailable，其余证据日期未刷新。验证器通过且实际读取输出，不宣称已送达/人工签字。当前维护清单198声明/97URL，3个区域来源进入同一元数据/回执体系；生成文件在.local-demo，不外发。
+# 2026-11-21：送审后纠错与售后入口，本地增量
+
+GitHub私有快照备份已完成：q413810884-png/china-medical-guide，main提交2877320933dd6a0ec814d5777c37eae8b96989e8，tree d8133830afbd949faae9536b6aaf3dcb995253b6，与隔离副本本地Git tree一致，共128受控文件。已扫描当前快照，密钥格式命中仅为明确合成测试值；不携带旧Git历史、忽略目录、数据库、证件或银行资料。Git HTTPS推送返回Empty reply且远端空，确认终止后改用已认证gh REST上传整棵树并比较哈希后更新main，非force。Sites仍是主源码来源，未改canonical配置。备份是预上线状态，不证明正式合规、收费或商业闭环。
+
+UI增量：客服四分类从长说明末尾移到标题下方；政策导航改为触控友好的链接区域，段落与标题宽度统一。实际Ego截图前/tmp/careatlas-support-before.png、后/tmp/careatlas-support-after.png、桌面/tmp/careatlas-support-desktop.png已查看。400px无横向溢出，四入口各58px高；1280px为两列，未见裁切。仍销售关闭，未发邮件。npm test完整通过（/tmp/careatlas-support-ui-20261121.log），git diff --check通过。最终审美待用户验收，尚未发布。
+
+隐私说明增量已对照0006订单/权限/退款恢复Schema：明确账号关联记录类别、平台登录/日志、拟用Dodo、Gmail客服和医院外链的分别处理范围；明确商户证件不得进入网站仓库。没有填写未经核实的留存期限、跨境处理地点或法律结论。npm test完整通过，日志/tmp/careatlas-policy-dataflow-20261121.log；git diff --check通过。本段仍属本地待发布政策准备，不等于正式合规验收。
+
+GitHub备份连接只读检查：gh已安装且当前账号有效，repo权限可用；尚未创建仓库或推送，未改变Sites canonical source。后续上传须先扫描待上传文件和历史，排除证件、银行资料、凭据及本地数据库。
+
+后续工程增量：scripts/preview.mjs支持显式选择隔离本地数据库，并将初始化迁移置于同一事务。acceptance-20261121.sqlite成功启动；旧test.sqlite启动仍因未知旧Schema失败，但回滚提示准确，失败前后SHA256一致。未清理旧库，未改线上Schema。完整npm test再次通过，日志/tmp/careatlas-five-workstreams-20261121.log。
+
+真实Ego本地浏览器走通白内障→成人Ophthalmology→匹配记录→复旦眼耳鼻喉医院详情，读取到tel入口与政府官方来源外链；400px viewport，scrollWidth385。未拨号、未发邮件、未代约，未证明官方预约实际接受外国证件或海外网络可达。正式政策/支付验收与GitHub私有备份仍未完成。
+
+Dodo银行与产品Recorded、个人身份Approved、整体reviewing已实际浏览器读取；只读View Submission银行字段锁定。用户授权一次更正询问，message 1a1fe92894a7a9b2在原线程发送并回读SENT及正文。尚无更正或准入批准。
+
+本地新增四类用户自行审阅发送的mailto草稿入口：访问故障、退款、来源纠错、隐私请求。不新增后台收件、删除执行或自动外发。完整npm test通过，日志/tmp/careatlas-support-readiness-20261121.log。真实Ego浏览器在400px读取四个分类及编码主题正确，页面scrollWidth385；仍SALES CLOSED。未点击邮件链接、未发送访客咨询、未证明外部邮件客户端或海外送达。
+
+常规preview启动遇到既有SQLite表与迁移记录不一致，已停止，未删除旧库或改迁移；改用无DB、无身份的临时HTTP预览完成页面检查，服务器已停止。当前改动尚未发布；LIVE支付、正式隐私留存政策、完整海外验收、UI升级及GitHub私有备份仍未完成。

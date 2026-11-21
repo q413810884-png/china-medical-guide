@@ -20,3 +20,19 @@
 .condition-start{padding:28px;border:1px solid var(--line);border-radius:16px;background:#edf0e5;margin:18px 0 38px}.condition-entry{display:flex;gap:12px;margin:10px 0}.condition-entry input{flex:1;min-width:0;padding:12px}.condition-start select{display:block;max-width:100%;padding:10px;margin:8px 0 16px}.condition-start button{padding:12px;border-radius:6px}.condition-start label{font-weight:650}.match-reason{padding:10px;background:#edf0e5;font-size:13px}[hidden]{display:none!important}@media(max-width:540px){.condition-entry{flex-direction:column}.condition-start{padding:20px}.condition-start button{width:100%;margin-bottom:10px}}
 
 .service-policy-nav{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.service-policy-nav a{display:inline-flex;align-items:center;min-height:44px;white-space:normal}.service-policy-footer{margin-top:24px}
+/* Policy and support reading surfaces: preserve the directory's existing palette. */
+.info-page{max-width:960px;margin-inline:auto;line-height:1.75}
+.info-page>h1{max-width:22ch;margin:30px 0 24px;letter-spacing:-.025em}
+.info-page>p,.info-page>ul{max-width:72ch}
+.info-page>h2{padding-top:12px;border-top:1px solid var(--line);font-size:25px;line-height:1.3}
+.info-page nav{display:flex;gap:8px;padding:12px 0;line-height:1.4}
+.info-page nav>a{padding:10px 13px;border:1px solid var(--line);border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.info-page nav>a:hover{background:#e6eccf}
+.service-requests{background:#edf0e5;border:1px solid var(--line);border-radius:16px;padding:24px;margin:24px 0 32px}
+.service-requests h2{margin:0 0 12px;font-size:25px}
+.service-requests p{font-size:14px;color:var(--muted);max-width:65ch}
+.service-requests ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:20px 0 0}
+.service-requests li{min-width:0}
+.service-requests a{display:flex;align-items:center;min-height:54px;padding:14px 18px;background:var(--paper);border:1px solid #abbba6;border-radius:8px;text-decoration:none;font-weight:650}
+.service-requests a:hover{background:#e6eccf}
+@media(max-width:540px){.info-page{padding-top:22px}.info-page>h1{font-size:32px}.info-page nav{gap:6px;font-size:12px}.info-page nav>a{padding:8px 11px}.service-requests{padding:20px}.service-requests ul{grid-template-columns:1fr}}
