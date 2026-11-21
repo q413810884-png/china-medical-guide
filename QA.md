@@ -1,5 +1,11 @@
 # QA and source audit
 
+## 2026-11-21 v96外联状态说明已同步
+
+source d320a62f6ff7114ef6f71bad5a9c76757cc54068；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_c58e4a674d708191bb200f5577901cb5；deployment appgdep_6b012a4a90b881919dc651f850d993fb succeeded，2026-11-21T05:21:26.627942Z；环境revision4保持。仅联系人状态文字更正，无新Schema、支付配置或患者资料。
+
+重建、页面与内容审计退出0；Ego space10现网确认询问已发/21日未记录回复、旧未发邮件错误说法消失、未确认预约/住院及原19日费用核查日期保留；正式status503/sales_closed。space10已finish。Gmail发件证据见下一节；不将其升级为院方回复或信息验证。
+
 ## 2026-11-21 上海市儿童医院特诊部一次外联已获授权并发送
 
 用户明确授权后，核对已连接Gmail为q413810884@gmail.com，in:sent收件人/主题查重为0。现成.local-demo/shchildren-public-information-inquiry-20261121.txt未改实质内容，以转义HTML发送一次至tezhenbu@shchildren.com.cn，无CC/BCC/附件、不涉患者、不代约、不承诺合作；披露独立目录与拟收费查询，并问答复可否摘要公开。message/thread 1a1fc8a4ab9778ec；重读SENT、To、主题和完整HTML正文精确匹配，无附件，目前线程1封。授权已用完，不重发/追发；不是送达、院方确认或四项验收完成。
