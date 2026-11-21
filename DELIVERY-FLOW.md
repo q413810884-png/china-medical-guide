@@ -9,6 +9,8 @@
 6. Source reviews older than 7 days show overdue. This is computed staleness, not an automated source refresh.
 
 ## Required before actual paid service
+
+2026-11-21退款失败决策尚待用户答复：拟在服务端核实原付款仍成功、退款失败且无成功退款/其他未决退款/争议时，只恢复原168小时内剩余时间；不重置起点，过期转人工。现有evaluateAccess把refund_pending/refunded/access_revoked全部作为持续撤权，不能用重放旧paid来实现恢复。尚未修改此语义、事件Contract或Schema；用户选择前不实施依赖变更。即使采用，先隔离本地设计/验证，重要数据库迁移须另按具体审查结果取得授权；不启用真实收费。
 - Owner-approved seller identity, jurisdiction, support channel, service scope, price, turnaround, refund/cancel terms.
 - Written processor eligibility for informational service and liaison scope; completed merchant verification.
 - Backend checkout, signature-verified/idempotent event processing, server-side payment status and entitlements.

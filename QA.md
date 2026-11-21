@@ -1,5 +1,11 @@
 # QA and source audit
 
+## 2026-11-21 09:49 商业关卡复核（未改线上）
+
+当前源码874da994cf458676fee39d6e40622ba970a9e9fe、工作区复查初始干净。复用careatlas-access的Dodo/verification：旧DOM最初有个人/PIF字段；重新加载后回到主体类型选择，产品字段不存在。没有点击选择/保存/继续，不据旧DOM声称商户或PIF已提交。PIF本地草稿补充已授权瑞金公开资料外联事实，不改发送时历史邮件。
+
+读取现有权限/对账实现，确认refund_pending后遇退款失败仍持续撤权，需人工处理；这不是一个测试已经证明的自动恢复分支。已向用户提出恢复原剩余期限规则，尚待答复。官方API目录本次提供Get Refund Detail /refunds/{refund_id}，本机读取原文包含refund_id/payment_id/status/created_at及succeeded/failed/pending/review；不据其认定已经有具体交易恢复证据。未调用退款写接口、改线上表/权限/真实收费。无代码变化，未重复跑上一轮已通过的全套测试。
+
 ## 2026-11-21 北京儿童医院语言来源与首次医院核实邮件
 
 v89已部署：source 3e370222c351845882663dc13169b9aeeef52a34，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_533d28715a5881919345543442cc02fc，deployment appgdep_6b00f7d448748191a8aa612a671138b1 succeeded，环境revision3不变。独立匿名浏览器详情200，新语言原文链接/医院层级边界/费用未知提示均存在，原国际部tel入口2处保留；1200px实际1185/1185、400px实际385/385无横向溢出。既有平台脚本CSP错误仍在，未放宽。没有支付配置或数据库变更。
