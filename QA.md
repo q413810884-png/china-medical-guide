@@ -1,5 +1,11 @@
 # QA and source audit
 
+## 2026-11-21 v94购买入口关闭态发布
+
+source 7e2e41ccf261dcad4276740f0daaa3e8b8f47780；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_26d9042b8c18819181e28448ef0b539c；deployment appgdep_6b01254504588191a1f1e029eefbef1f succeeded，2026-11-21T05:00:00.672978Z；环境revision4不变，public/active/v94。无新迁移、无LIVE商品/凭据操作。
+
+Ego space7现网access页：purchase区hidden=true、begin disabled=true、checkout链接0；显示free research preview；实际GET status与POST合成requestId创建收银台均503/sales_closed，没有订单写入。旧TEST登录orders200/3，omit凭据orders401。D1正式三表全为空。space7已finish，无本轮遗留测试服务。证明关闭态可用和旧TEST读路径，不证明开放购买/真实资金/正式交付。
+
 ## 2026-11-21 购买入口候选（关闭态准备）
 
 新增public/purchase.js与access.html默认hidden购买区。只有已认证、资格配置通过的服务端status返回固定USD5/168h/不续费及canCreateCheckout才可开放；勾选范围确认后才POST UUID，不自动跳转/扣款。保存同一requestId，现有未付/未知订单阻止另开；只允许https checkout.dodopayments.com链接，付款已关联或权限有效时不展示付款链接。请求超时不自动重试，禁止再次创建直到重新核实。status同时做只读旧付款复购核验，不把简单无权限等同于可重新付款。
