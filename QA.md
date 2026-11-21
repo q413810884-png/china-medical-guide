@@ -1,5 +1,11 @@
 # QA and source audit
 
+## 2026-11-21 v98公开服务名已同步
+
+source 7408f800c5e729eb8515e346e4a14456bc1d8414；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_d00e77c88c808191818079eefb845eae；deployment appgdep_6b0130d6191c81918ef9ec2a975ee588 succeeded，05:49:21.857202Z，环境revision4保持。只改展示信息及复验记录，没有正式收款配置。
+
+Ego space14现网terms/privacy实际读取到“中国医疗指南 / China Medical Guide”与个人运营说明、SALES CLOSED，正式status仍503/sales_closed。浏览器随后自动翻译了页面，截图/语义快照中的中文译名不是源码另做的本地化；未更改浏览器翻译设置。space14已finish。公开服务名配置不代表平台KYC/准入/真实收费已完成。
+
 ## 2026-11-21 公开服务名选择与展示候选
 
 用户将公开名称选择交给我，沿用“中国医疗指南 / China Medical Guide”，说明“个人运营的信息查询服务 / Individually operated information-query service”。operatorDisplayName由null配置为品牌，不公开或猜测个人姓名、公司登记资料；政策页明确标签为Public service name，不将品牌当作已验证法定主体。价格/168h/不续费/live关闭及个人主体决定不变。
