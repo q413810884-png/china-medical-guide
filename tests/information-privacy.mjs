@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {exportInformationRecords} from '../worker/information-privacy.mjs';
+const db=new DatabaseSync(':memory:');
+db.exec(fs.readFileSync('drizzle/0006_eager_mimic.sql','utf8'));
+const DB={prepare(sql){return {bind(owner){return {async all(){return {results:db.prepare(sql).all(owner)}}}}}}};
+for(const owner of ['SYNTHETIC-A','SYNTHETIC-B']){
+ db.prepare("INSERT INTO information_checkout_orders(id,owner,request_key,product,mode,provider_product_id,provider_brand_id,amount_minor,currency,state,created_at,updated_at) VALUES(?,?,?,'all-information-seven-days','live','pdt_SYNTHETIC','brand_SYNTHETIC',500,'USD','created','2026-11-21','2026-11-21')").run(owner,owner,'PRIVATE-RETRY-'+owner);
+ db.prepare("INSERT INTO information_access_events(event_id,payment_id,owner,product,status,paid_at) VALUES(?,?,?,'all-information-seven-days','paid','2026-11-21')").run(owner,'pay_'+owner,owner);
+}
+const before=JSON.stringify(db.prepare('SELECT * FROM information_checkout_orders').all());
+const result=await exportInformationRecords(DB,{owner:'SYNTHETIC-A',mode:'live'});
+assert.equal(result.orders.length,1);assert.equal(result.accessEvents.length,1);
+assert.equal(result.orders[0].id,'SYNTHETIC-A');
+assert.doesNotMatch(JSON.stringify(result),/SYNTHETIC-B|PRIVATE-RETRY/);
+assert.equal(result.deletionPerformed,false);
+assert.equal(JSON.stringify(db.prepare('SELECT * FROM information_checkout_orders').all()),before);
+await assert.rejects(exportInformationRecords(DB,{owner:'',mode:'live'}),/Verified/);
+await assert.rejects(exportInformationRecords(DB,{owner:'SYNTHETIC-A',mode:'live; DROP TABLE'}),/namespace/);
+await assert.rejects(exportInformationRecords({prepare(){throw Error('database unavailable')}},{owner:'SYNTHETIC-A',mode:'live'}),/unavailable/);
+assert.equal((await exportInformationRecords(DB,{owner:'NO-RECORDS',mode:'live'})).orders.length,0);
+const code=fs.readFileSync('dist/server/index.js','utf8');
+const worker=(await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))).default;
+const call=(owner,path='/api/privacy/export',method='GET',env={DB})=>worker.fetch(new Request('https://careatlas.example'+path,{method,headers:owner?{'oai-authenticated-user-id':owner}:{}}),env);
+assert.equal((await call(null)).status,401);
+assert.equal((await call('SYNTHETIC-A','/api/privacy/export?owner=SYNTHETIC-B')).status,400);
+assert.equal((await call('SYNTHETIC-A','/api/privacy/export','POST')).status,405);
+assert.equal((await call('SYNTHETIC-A','/api/privacy/export','GET',{})).status,503);
+const response=await call('SYNTHETIC-A');
+assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');
+assert.match(response.headers.get('content-disposition'),/attachment/);
+assert.doesNotMatch(await response.text(),/SYNTHETIC-B|PRIVATE-RETRY/);
+assert.equal((await call('SYNTHETIC-B')).status,200);
+db.close();
+console.log('PASS: local SQLite account export excludes other owners and retry secrets, preserves data and fails on unavailable storage. No hosted endpoint, verified requester or deletion flow proven.');

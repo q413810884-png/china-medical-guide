@@ -1,5 +1,5 @@
 // Private, authenticated TEST ONLY workflow. No provider SDKs, payment credentials or external calls.
-export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory){
+export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory,privacyExporter){
  const informationTestRoutes=informationTestRoutesFactory?.(hospitals);
  const informationLiveRoutes=informationLiveRoutesFactory?.(hospitals);
  const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com"};
@@ -11,6 +11,18 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
  const view=o=>({id:o.id,hospital:o.hospital,payment:o.payment,service:o.service,revision:o.revision,created:o.created,archived:!!o.archived,expiresAt:new Date(Date.parse(o.created)+30*86400000).toISOString(),retentionExpired:expired(o),mode:'TEST ONLY — no money moved',sku:'test-research-sample',amountMinor:500,currency:'USD',testAmountOnly:true});
  return {async fetch(req,env){try{
   const url=new URL(req.url),path=url.pathname;
+  if(path==='/api/privacy/export'){
+   if(req.method!=='GET')return json({error:'Method not allowed'},405);
+   const owner=req.headers.get('oai-authenticated-user-id');
+   if(!owner)return json({error:'Sign in to export your account records'},401);
+   // Account selection is exclusively platform-controlled, never a query value.
+   if(url.search)return json({error:'Account selectors are not accepted'},400);
+   if(!env.DB||!privacyExporter)return json({error:'Account export unavailable'},503);
+   try{
+    const records=await privacyExporter(env.DB,{owner,mode:'live'});
+    return new Response(JSON.stringify(records,null,2),{headers:{...security,'Content-Type':'application/json;charset=utf-8','Cache-Control':'no-store','Content-Disposition':'attachment; filename="china-medical-guide-account.json"'}});
+   }catch{return json({error:'Account export unavailable; no records were deleted'},503);}
+  }
   // LIVE access always uses the same refund-aware store as payment delivery.
   // A flag/configuration failure must not silently fall back to legacy grants.
   const liveAccess=env.DODO_INFORMATION_LIVE_ENABLED==='true';
