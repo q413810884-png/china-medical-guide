@@ -55,6 +55,11 @@ export function createPreparedLiveInformationProvider({env,offer,fetcher}) {
    const {payment,flags}=await readValidated(paymentId,order);
    return {paymentId:payment.payment_id,status:payment.status,...flags,refundFailed:payment.refunds.some(r=>r.status==='failed')};
   },
+  async inspectRefundEvidence(paymentId,order){
+   const {payment,flags}=await readValidated(paymentId,order);
+   // Sanitized authoritative snapshot for the internal recovery policy only.
+   return {provider:{status:payment.status,...flags,refundFailed:payment.refunds.some(r=>r.status==='failed')},payment:{created_at:payment.created_at,refunds:payment.refunds.map(r=>({refund_id:r.refund_id,status:r.status})),disputes:payment.disputes.map(r=>({dispute_status:r.dispute_status}))}};
+  },
   async reconcileWebhook({raw,headers,loadOrder,findPaidAt,now=Date.now()}){
    const event=await verifyInformationDodoWebhook(raw,headers,env.DODO_INFORMATION_LIVE_WEBHOOK_SECRET,now);
    if(event.business_id!==cfg.businessId)throw Error('Live webhook business mismatch');
@@ -70,7 +75,9 @@ export function createPreparedLiveInformationProvider({env,offer,fetcher}) {
    if(!paidAt&&event.type==='payment.succeeded')paidAt=event.timestamp;
    const start=Date.parse(paidAt),created=Date.parse(payment.created_at);
    if(!Number.isFinite(start)||!Number.isFinite(created)||start<created||start>now)return {eventId:event.webhookId,reviewRequired:true};
-   return {eventId:event.webhookId,orderId:order.orderId,record:matchInformationPayment({paymentId:payment.payment_id,orderId:order.orderId,owner:order.owner,providerProductId:cfg.productId,checkoutId:order.checkoutId,amountMinor:payment.total_amount-(payment.tax??0),currency:payment.currency,mode:'live',recurring:false,status:payment.status,paidAt,...flags},order)};
+   const pending=payment.refunds.filter(r=>r.status==='pending');
+   const refundId=pending.length===1&&reference(pending[0].refund_id,'')?pending[0].refund_id:null;
+   return {eventId:event.webhookId,orderId:order.orderId,refundId,record:matchInformationPayment({paymentId:payment.payment_id,orderId:order.orderId,owner:order.owner,providerProductId:cfg.productId,checkoutId:order.checkoutId,amountMinor:payment.total_amount-(payment.tax??0),currency:payment.currency,mode:'live',recurring:false,status:payment.status,paidAt,...flags},order)};
   }
  };
 }

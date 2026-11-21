@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
+import {createInformationRefundStore} from '../worker/information-refund-store.mjs';
+import {prepareVerifiedInformationRefundRecovery,evaluateInformationRecoveredAccess} from '../worker/information-refund-recovery.mjs';
 import {createPreparedLiveDelivery} from '../scripts/lib/live-delivery-preparation.mjs';
 import {createPreparedLiveCheckoutCoordinator} from '../scripts/lib/live-checkout-preparation.mjs';
 import {createPreparedLiveInformationProvider} from '../scripts/lib/live-provider-preparation.mjs';
@@ -60,6 +62,8 @@ try{
  try {
   db.exec(fs.readFileSync('db/information-checkouts.sql','utf8').replaceAll('information_test_checkout','information_checkout').replace("mode = 'test'","mode = 'live'"));
   db.exec(fs.readFileSync('db/information-access.sql','utf8'));
+  // LIVE schema is a disposable fixture, never a production migration.
+  db.exec(fs.readFileSync('drizzle/0005_useful_groot.sql','utf8').replaceAll('information_test_','information_').replaceAll('TEST_REFUND_RECOVERY_V1','LIVE_REFUND_RECOVERY_V1'));
   let failEventWrite=false;
   const DB={prepare(sql){return {bind(...args){return {async first(){return db.prepare(sql).get(...args)||null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){if(failEventWrite&&sql.startsWith('INSERT INTO information_access_events')){failEventWrite=false;throw Error('SYNTHETIC event storage interruption');}return {meta:{changes:db.prepare(sql).run(...args).changes}};}};}};}};
   let clock=now,reads=0;
@@ -81,17 +85,52 @@ try{
   service=delivery();assert.equal((await service.status('LOCAL-OWNER')).expiresAt,expiry);
   assert.equal((await service.deliver('OTHER-OWNER')).status,403);assert.equal(reads,1);
   await assert.rejects(()=>coordinator.begin({owner:'LOCAL-OWNER',requestId:crypto.randomUUID()}),e=>e.code==='access_already_active');
-  payment={...payment,refund_status:'full'};await service.receive(await signed('delivery-refund','refund.succeeded'));
+  const originalEvents=()=>db.prepare('SELECT * FROM information_access_events ORDER BY event_id').all();
+  payment={...payment,refunds:[{refund_id:'ref_LOCAL',status:'pending'}]};
+  await service.receive(await signed('delivery-pending'));
   assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,1);
+  const oldEvents=JSON.stringify(originalEvents());
+  assert.equal((await service.recoverRefund({owner:'LOCAL-OWNER',orderId:checkout.order.orderId})).outcome,'manual_review');
+  payment={...payment,refunds:[{refund_id:'ref_LOCAL',status:'failed'}]};
+  const restored=await service.recoverRefund({owner:'LOCAL-OWNER',orderId:checkout.order.orderId});
+  assert.equal(restored.outcome,'remaining_access_restored');assert.equal(restored.entitlement.expiresAt,expiry);
+  assert.equal(JSON.stringify(originalEvents()),oldEvents);
+  assert.equal((await service.recoverRefund({owner:'LOCAL-OWNER',orderId:checkout.order.orderId})).writesPerformed,false);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_refund_recoveries').get().n,1);
+  service=delivery();assert.equal((await service.status('LOCAL-OWNER')).expiresAt,expiry);
+  assert.equal((await service.deliver('LOCAL-OWNER')).status,200);assert.equal(reads,2);
+  await assert.rejects(()=>service.recoverRefund({owner:'OTHER-OWNER',orderId:checkout.order.orderId}),/owned/);
+  clock=Date.parse(expiry);assert.equal((await service.deliver('LOCAL-OWNER')).status,403);clock=now;
+  // A newly observed pending refund invalidates the prior recovery immediately.
+  payment={...payment,refunds:[{refund_id:'ref_LOCAL',status:'failed'},{refund_id:'ref_NEW',status:'pending'}]};
+  await service.receive(await signed('delivery-new-pending'));
+  assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,2);
+  const refundStore=createInformationRefundStore(DB,{mode:'live'});
+  const snapshot=await refundStore.forOwner('LOCAL-OWNER');
+  assert.equal(snapshot.recoveries[0].mode,'LIVE_REFUND_RECOVERY_V1');
+  assert.equal(evaluateInformationRecoveredAccess(snapshot.events,snapshot.recoveries,'LOCAL-OWNER',now).active,false);
+  await assert.rejects(()=>refundStore.append({...snapshot.recoveries[0],mode:'TEST_REFUND_RECOVERY_V1'},snapshot.events),/scoped/);
+  assert.throws(()=>createInformationRefundStore(DB,{mode:"live;DROP TABLE"}),/namespace/);
+  payment={...payment,refunds:[{refund_id:'ref_LOCAL',status:'failed'},{refund_id:'ref_NEW',status:'failed'}]};
+  const boundOrder=await coordinator.store.forOwner(checkout.order.orderId,'LOCAL-OWNER');
+  const prepared=await prepareVerifiedInformationRefundRecovery({order:boundOrder,events:snapshot.events,paymentId:'pay_LOCAL',...await adapter.inspectRefundEvidence('pay_LOCAL',boundOrder),now,mode:'live'});
+  assert.equal(prepared.outcome,'restore_remaining');
+  payment={...payment,refunds:[...payment.refunds,{refund_id:'ref_THIRD',status:'pending'}]};
+  await service.receive(await signed('delivery-third-pending'));
+  assert.equal((await refundStore.append(prepared.recovery,snapshot.events)).inserted,false);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_refund_recoveries').get().n,1);
+  assert.equal((await service.status('LOCAL-OWNER')).active,false);
+  payment={...payment,refund_status:'full'};await service.receive(await signed('delivery-refund','refund.succeeded'));
+  assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,2);
   // Even if an old succeeded notification is delivered, stored refund wins.
   payment={...payment,refund_status:null};await service.receive(await signed('delivery-late-success'));
-  assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,1);
+  assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,2);
   assert.equal((await service.status('LOCAL-OWNER')).active,false);
   clock=Date.parse(expiry);assert.equal((await service.deliver('LOCAL-OWNER')).status,403);clock=now;
   const count=db.prepare('SELECT COUNT(*) AS n FROM information_access_events').get().n;
   await assert.rejects(()=>service.receive({...success,raw:success.raw+' '}),/signature/);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_access_events').get().n,count);
-  console.log(JSON.stringify({result:'PASS',scope:'LOCAL loopback provider + SQLite + delivery reader',verified:['saved checkout -> signed success -> owner-bound persisted access -> information delivery','interrupted event write denies access and retry completes original order','duplicate event idempotency','reconstruction preserves expiry','cross-owner and unpaid do not read information','active access blocks repurchase','refund denies delivery','late success cannot override stored refund','invalid signature writes nothing'],notProven:['hosted routes/authentication/schema','actual live payment/refund/customer delivery','failed refund recovery in live storage']}));
+  console.log(JSON.stringify({result:'PASS',scope:'LOCAL loopback provider + SQLite + delivery reader',verified:['saved checkout -> signed success -> owner-bound persisted access -> information delivery','interrupted event write denies access and retry completes original order','duplicate event idempotency','reconstruction preserves expiry','cross-owner and unpaid do not read information','active access blocks repurchase','failed refund restores only remaining period with immutable source events','duplicate recovery/reconstruction preserve expiry','new pending refund invalidates recovery','atomic stale recovery insert denied','TEST recovery mode rejected in LIVE namespace','refund denies delivery','late success cannot override stored refund','invalid signature writes nothing'],notProven:['hosted routes/authentication/schema','actual live payment/refund/customer delivery','actual provider refund-failure recovery']}));
  } finally {db.close();}
  console.log(JSON.stringify({result:'PASS',scope:'OFFLINE LIVE-shape adapter + loopback HTTP only',providerReadsAndPosts:calls,syntheticCheckoutPosts:posts,verified:['launch/config gates before network','TEST/live key and product isolation','approved USD5 catalog before POST','strict live checkout host','no patient/customer details returned','signature and authoritative payment checks','original success time preserved','failure/refund/dispute/late-event exclusion'],notProven:['merchant approval','live keys/product','production storage/idempotent coordinator/routes','real checkout/payment/refund/delivery']}));
 }finally{await new Promise(resolve=>server.close(resolve));}

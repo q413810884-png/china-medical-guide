@@ -1,8 +1,7 @@
-// TEST namespace only. Feature-gated separately from existing sandbox access.
+// Shared recovery policy. TEST callers remain default and separately gated.
 // Recovery records are server/operator-owned evidence, never browser input.
 import {inspectInformationDodoPayment} from './dodo-provider.mjs';
 import {evaluateAccess, ACCESS_DURATION_MS} from './access.mjs';
-const recoveryMode='TEST_REFUND_RECOVERY_V1';
 async function recoveryDigest(value){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)));return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');}
 const bound=(events,owner,paymentId)=>events.filter(e=>e.owner===owner&&e.paymentId===paymentId&&e.product==='all-information-seven-days').sort((a,b)=>String(a.eventId).localeCompare(String(b.eventId)));
 export function informationRecoverySnapshot(events,owner,paymentId){
@@ -24,6 +23,13 @@ export async function prepareInformationRefundRecovery({order,events,paymentId,e
   return new Response(text,{status:response.status,headers:response.headers});
  };
  const provider=await inspectInformationDodoPayment({order,paymentId,env,fetcher:capture});
+ return prepareVerifiedInformationRefundRecovery({order,events,paymentId,provider,payment,now});
+}
+
+// Internal only: caller must verify provider snapshot against the saved order.
+export async function prepareVerifiedInformationRefundRecovery({order,events,paymentId,provider,payment,now=Date.now(),mode='test'}) {
+ if(!['test','live'].includes(mode)||order?.mode!==mode||order.paymentId!==paymentId||!Array.isArray(events)||!Number.isFinite(now))throw Error('Invalid recovery namespace or payment binding');
+ const recoveryMode=mode==='test'?'TEST_REFUND_RECOVERY_V1':'LIVE_REFUND_RECOVERY_V1';
  const manual=reason=>({mode:recoveryMode,outcome:'manual_review',reason,writesPerformed:false});
  if(provider.status!=='succeeded'||provider.refunded||provider.refundPending||!provider.refundFailed||payment.disputes.length)return manual('Payment/refund/dispute conditions do not permit recovery');
  const records=bound(events,order.owner,paymentId),paid=records.filter(e=>e.status==='paid'),pending=records.filter(e=>e.status==='refund_pending');
@@ -43,13 +49,15 @@ export async function prepareInformationRefundRecovery({order,events,paymentId,e
  const snapshot=informationRecoverySnapshot(events,order.owner,paymentId);
  const identity={owner:order.owner,paymentId,orderId:order.orderId,snapshot};
  return {mode:recoveryMode,outcome:'restore_remaining',writesPerformed:false,recovery:{
-  ...identity,id:'test_recovery_'+await recoveryDigest(identity),mode:recoveryMode,
+  ...identity,id:mode+'_recovery_'+await recoveryDigest(identity),mode:recoveryMode,
   paidAt:new Date(start).toISOString(),expiresAt,verifiedAt:new Date(now).toISOString(),
   pendingEventIds:pending.map(e=>e.eventId).sort(),refundIds:[...new Set(pending.map(e=>e.refundId))].sort()
  }};
 }
 
-export function evaluateInformationRecoveredAccess(events,recoveries,owner,now=Date.now()) {
+export function evaluateInformationRecoveredAccess(events,recoveries,owner,now=Date.now(),mode='test') {
+ if(!['test','live'].includes(mode))throw Error('Invalid recovery namespace');
+ const recoveryMode=mode==='test'?'TEST_REFUND_RECOVERY_V1':'LIVE_REFUND_RECOVERY_V1';
  const suppressed=new Set();
  for(const r of recoveries){
   if(r.mode!==recoveryMode||r.owner!==owner||!Array.isArray(r.pendingEventIds)||!r.pendingEventIds.length||!Number.isFinite(Date.parse(r.verifiedAt))||Date.parse(r.verifiedAt)>now)continue;
