@@ -11,6 +11,11 @@
   "operatorDisplayName": null,
   "supportEmail": "q413810884@gmail.com",
   "humanSupportOwnerConfirmed": true,
-  "refundReasons": ["duplicate-payment", "paid-without-access", "material-scope-mismatch"],
-  "liveSalesApproved": false
+  "refundReasons": [
+    "duplicate-payment",
+    "paid-without-access",
+    "material-scope-mismatch"
+  ],
+  "liveSalesApproved": false,
+  "launchTermsApproved": true
 }

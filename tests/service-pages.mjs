@@ -56,3 +56,10 @@ for (const env of [{},{INFORMATION_PAYWALL:'enabled'}]) {
   }
 }
 console.log('PASS: preview offer/policies match approved test terms and actual coverage, reject live mode, disclose missing support, escape text and remain accessible before authentication/payment. No live sale or legal clearance.');
+
+assert.match(pages["/offer.html"].body,/Owner-approved planned launch price/);
+assert.match(pages["/offer.html"].body,/Applicable taxes will be shown before payment/);
+assert.match(pages["/refunds.html"].body,/restore only the original 168-hour period remaining/);
+assert.match(pages["/refunds.html"].body,/currently TEST-only/);
+const previewOffer=renderServicePages({...offer,launchTermsApproved:false},hospitals);
+assert.match(previewOffer["/offer.html"].body,/approved for preview and testing only/);

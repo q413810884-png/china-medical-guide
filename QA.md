@@ -1,5 +1,21 @@
 # QA and source audit
 
+## 2026-11-21 首发方案确认与产品审核草稿持久性
+
+用户明确采用正式首发USD5/168小时/不续费，税前基础价、税费付款前显示；仍使用个人主体，不使用公司社媒。新增launchTermsApproved与对应公开文案，保留preview模式、liveSalesApproved=false和所有收款关闭保护。最新npm test退出0（/tmp/careatlas-launch-final-20261121.log），原收费关闭与匿名/权限回归保持，新断言覆盖已批准拟首发价、税费说明与仅TEST退款恢复边界；不是实际付款。
+
+Dodo保存草稿后界面显示草稿，刷新却显示主体选择。没有把它直接判为保存失败：监听正常页面加载的特定GET响应确认business_type=Individual，产品草稿200且包含准确网址、已批准拟首发价格与“不提供社媒”的说明；social_media_links=[""]。不读取任何认证头/密钥，不使用内部API绕过网页提交。前端回初始的根因仍INCONCLUSIVE，草稿持久保存已取得后台响应证据。实际未勾准确性确认、未正式提交；0/3不升级为通过。官网当前文档说明账户类型和验证资料跨test/live共享，这不是独立TEST merchant申请。
+
+## 2026-11-21 v90托管TEST迁移与保护实测
+
+用户明确授权0005迁移/TEST开关/部署后执行。源码99ca0f64ff9aab0605c5ebfc4d34b45336155536；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_13569e1cf360819187ed082ef44c001c；deployment appgdep_6b010bda57748191a7acbef80dc70040 succeeded（03:11:34Z）。只新增DODO_INFORMATION_TEST_REFUND_RECOVERY_ENABLED，保留既有8个配置键，环境revision3→4；真实支付开关及正式权限表未建立/启用。
+
+原托管DB表4→5，新恢复表0行；旧TEST订单3行/事件3行旧字段逐项相同，新增refund_id全NULL，不猜旧关联。旧demo2行可读取投影一致，1条snapshot被工具截断，不能声称完整blob逐字不变。证据.local-demo/evidence/refund-migration-before-20261121.json及after同名文件。既有迁移0000–0004未改，无删除/更新旧列SQL。
+
+在本站新标签、原实际登录会话：订单200、3条、refundRecoveryEnabled=true；初次UI等待超时后未判业务失败，改为同时捕获按钮POST响应核实：原已成功退款订单恢复返回409/manual_review/writesPerformed=false，界面显示不允许恢复，访问仍403且不含医院资料；新增审计表复查仍0行。另独立匿名浏览器页面实际200，订单GET和恢复POST均401。没有伪造托管付款、插入合成paid事件或生成新Dodo订单来冒充正向测试。
+
+正向退款失败恢复与原期限保持：本地完整请求/loopback支付替身/SQLite及Chromium已验；真实Dodo失败退款、托管恢复INSERT及并发、海外真实用户购买仍NOT_PROVEN。共享浏览器会话中其他项目正在使用，后续按精确URL定位本站/Dodo页，不关闭其他页面。未作额外医院/支付邮件发送。
+
 ## 2026-11-21 11:05 CST：退款恢复接入TEST流程，本地验收完成、待线上迁移授权
 
 将单一规则移入Worker兼容模块，新增TEST恢复审计适配器和受原账号/同源限制的恢复入口；由独立默认关闭开关控制。原正式权限表和授权策略未改。迁移0005_useful_groot.sql由Drizzle生成：只给information_test_access_events加可空refund_id，新增information_test_refund_recoveries及索引；旧迁移不改。用单条条件INSERT比较原事件元组，避免分离预查的竞态；成功退款、新未决退款或撤权保持关闭，重复旧成功不续期也不无故撤销恢复。
