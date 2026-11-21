@@ -701,3 +701,9 @@ source5ec8f40b35c53e000659cf2e5f307c436b0868f7 / saved appgprj_6afa3f1f58648191b
 原生get_site读当前public/v85/active；实际Dodo /verification快照仍TEST/DuoStage，Individual/Entity都未选、Continue禁用。只读，无提交或选择。content/service-offer.json仍liveSalesApproved=false、preview-and-test-only；现有沙箱/隔离证据不能据此跨越正式准入。已请求一次更新后的原线程人工补充询问授权，PAYMENTS.md为具体可审阅稿；未执行发送。额外外发确认源于用户明确边界，而非技能新增审批。
 
 本轮仅审计与决策收敛，无产品实现进展，不发布新版、不运行无关全量测试。执行证据核查收据为escalate并验证accepted；它仅确认记录结构，不表示商户批准、业务完成或自动定时任务。证据.local-demo/evidence/commercial-authority-audit-20261121.json；未来检查时间只是该本地收据字段，未创建后台定时任务。
+
+## 获授权追加一次人工准入询问（2026-11-21）
+
+先读取PAYMENTS.md现成草稿，Gmail profile确认为已公开客服账号，原线程仍只有初始询问及AI答复，未有重复补充。按用户本次明确授权，以reply_message_id=1a1f68a86818c859追加至compliance@dodopayments.com，subject保持原线程。send返回message1a1fba65610cead9/thread1a1f688d0abbe764/SENT；重新读取原线程找到第三封，To/Subject/SENT符合，授权正文为消息前缀。初次整封HTML比较false，实际读取发现Gmail自动附原AI答复引文，非授权正文变更，未重复发送。
+
+仅包含网站/大陆个人/30院14主题/USD5与168小时仅测试/未开放人工对接/准入品牌结算询问，无证件/银行卡/凭据或附件。未提交正式表单、开启收费或修改DUO。此证据只证明发件箱存在，不证明收件/人工阅读或批准。此次单封追加授权已用完。
