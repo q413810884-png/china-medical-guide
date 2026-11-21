@@ -1,0 +1,41 @@
+// DOM simulation for failures/idempotency only. Browser evidence is separate.
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+const source=fs.readFileSync('public/purchase.js','utf8');
+class Element{
+ constructor(){this.children=[];this.events={};this.hidden=false;this.disabled=false;this.checked=false;this.textContent='';}
+ addEventListener(name,fn){this.events[name]=fn;}
+ append(...items){this.children.push(...items);}
+ replaceChildren(...items){this.children=items;}
+ async trigger(name){return this.events[name]?.();}
+}
+const flush=async()=>{for(let i=0;i<4;i++)await new Promise(resolve=>setImmediate(resolve));};
+function fixture({status=200,amount=500,initialOrders=[],active=false,transportFails=false,storage=new Map()}={}){
+ const ids=['purchaseAccess','purchaseConfirm','purchaseBegin','purchaseStatus','purchaseOrders','accessSalesStatus','purchaseTerms'];
+ const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));nodes.purchaseAccess.hidden=true;
+ const state={status,amount,orders:initialOrders,active,transportFails,posts:[],storage};const events={};
+ const fetcher=async(path,options)=>{
+  const response=(status,data)=>({status,headers:{get:()=> 'application/json'},json:async()=>structuredClone(data)});
+  if(path.endsWith('/status'))return response(state.status,state.status===503?{code:'sales_closed'}:{purchaseAvailable:true,canCreateCheckout:!state.active&&!state.orders.length,entitlement:{active:state.active,expiresAt:new Date(Date.now()+3600000).toISOString()},offer:{product:'all-information-seven-days',currency:'USD',amountMinor:state.amount,durationHours:168,autoRenew:false}});
+  if(path.endsWith('/orders'))return response(200,{orders:state.orders});
+  assert(path.endsWith('/checkouts'));state.posts.push(JSON.parse(options.body));if(state.transportFails)throw Error('SYNTHETIC network interruption');
+  const order={orderId:crypto.randomUUID(),requestId:state.posts.at(-1).requestId,state:'checkout_ready',checkoutURL:'https://checkout.dodopayments.com/SYNTHETIC',paymentLinked:false};state.orders=[order];return response(200,{order});
+ };
+ vm.runInNewContext(source,{document:{visibilityState:'visible',getElementById:id=>nodes[id],createElement:()=>new Element(),addEventListener(name,fn){events[name]=fn;}},sessionStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},AbortController,setTimeout,clearTimeout,crypto,URL,Date,fetch:fetcher});
+ return {nodes,state,events};
+}
+const f=fixture();await flush();assert.equal(f.nodes.purchaseAccess.hidden,false);assert.equal(f.nodes.purchaseBegin.disabled,true);assert.equal(f.state.posts.length,0);
+await f.nodes.purchaseBegin.trigger('click');assert.equal(f.state.posts.length,0);
+f.nodes.purchaseConfirm.checked=true;await f.nodes.purchaseConfirm.trigger('change');assert.equal(f.nodes.purchaseBegin.disabled,false);
+await Promise.all([f.nodes.purchaseBegin.trigger('click'),f.nodes.purchaseBegin.trigger('click')]);assert.equal(f.state.posts.length,1);assert.equal(f.nodes.purchaseBegin.disabled,true);
+assert.equal(f.state.posts[0].requestId,f.state.orders[0].requestId);
+const link=f.nodes.purchaseOrders.children[0].children.find(e=>e.href);assert.equal(link.href,'https://checkout.dodopayments.com/SYNTHETIC');
+const reloaded=fixture({initialOrders:f.state.orders,storage:f.state.storage});await flush();assert.equal(reloaded.nodes.purchaseBegin.disabled,true);assert.equal(reloaded.state.posts.length,0);
+const paid=fixture({active:true,initialOrders:[{...f.state.orders[0],paymentLinked:true}]});await flush();assert.equal(paid.nodes.purchaseBegin.disabled,true);assert(!paid.nodes.purchaseOrders.children[0].children.some(e=>e.href));
+const interrupted=fixture({transportFails:true});await flush();interrupted.nodes.purchaseConfirm.checked=true;await interrupted.nodes.purchaseConfirm.trigger('change');await interrupted.nodes.purchaseBegin.trigger('click');
+assert.equal(interrupted.state.posts.length,1);assert.equal(interrupted.nodes.purchaseBegin.disabled,true);assert(interrupted.state.storage.size);assert.match(interrupted.nodes.purchaseStatus.textContent,/do not pay again/);
+await interrupted.nodes.purchaseBegin.trigger('click');assert.equal(interrupted.state.posts.length,1);
+for(const config of [{status:503},{status:401},{amount:590}]){const x=fixture(config);await flush();assert.equal(x.nodes.purchaseAccess.hidden,true);assert.equal(x.nodes.purchaseBegin.disabled,true);assert.equal(x.state.posts.length,0);}
+const hostile=fixture({initialOrders:[{...f.state.orders[0],checkoutURL:'https://untrusted.invalid'}]});await flush();assert(!hostile.nodes.purchaseOrders.children[0].children.some(e=>e.href));
+console.log(JSON.stringify({result:'PASS',scope:'DOM simulation only',verified:['no automatic checkout','scope confirmation required','double click one request','saved checkout reload does not create another order','paid access hides payment link','network uncertainty preserves request and blocks retry','closed/anonymous/wrong-price/unsafe-link fail closed'],notProven:['browser pointer interaction','real checkout/payment']}));

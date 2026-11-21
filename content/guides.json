@@ -1,0 +1,191 @@
+[
+  {
+    "id": "shanghai-appointments",
+    "name": "Shanghai Government: local-hospital visit guide",
+    "source": "https://english.shanghai.gov.cn/en-Individuals-Healthcare-Medicalservices/20260805/d57788398d424f318a5d18610ee035db.html",
+    "scope": "General Shanghai registration and Suishenban steps. Hospital-specific eligibility, overseas SMS and English availability require confirmation.",
+    "checked": "2026-11-16",
+    "publishedDate": "2026-05-26",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "visa-confirmation",
+    "name": "Chinese Consular Service: visa application instructions",
+    "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/qzxz/202608/t20260806_11999100.html",
+    "scope": "General application guidance. The relevant Chinese embassy or consulate must confirm the route for an individual medical or companion trip.",
+    "checked": "2026-11-16",
+    "publishedDate": null,
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-purpose",
+    "name": "NIA: Hainan permitted purposes and regional limits",
+    "source": "https://en.nia.gov.cn/n147418/n147468/c158012/content.html",
+    "scope": "Hainan regional exemption only; nationality, purpose, port and individual admission require confirmation.",
+    "checked": "2026-11-19",
+    "publishedDate": "2024-02-09",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-expansion",
+    "name": "NIA: 2026 nationality expansion",
+    "source": "https://www.nia.gov.cn/n794014/n794021/c1796264/content.html",
+    "scope": "Kyrgyzstan and Vietnam added from 20 August 2026. Does not establish all other conditions of either exemption route.",
+    "checked": "2026-11-19",
+    "publishedDate": null,
+    "pendingConfirmation": true
+  },
+  {
+    "id": "records-preparation",
+    "name": "Peking University International Hospital: referral preparation",
+    "source": "https://www.pkuih.edu.cn/en/care/referral.html",
+    "scope": "Hospital-specific clinician referral and document preparation. Required records, translation, secure transfer and individual acceptance must be confirmed with the receiving hospital.",
+    "checked": "2026-11-19",
+    "publishedDate": null,
+    "pendingConfirmation": true
+  },
+  {
+    "id": "transit-country-list",
+    "name": "NIA: 240-hour transit policy and 57-country list",
+    "source": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+    "scope": "Country and 65-port table lookup only, with row-specific permitted areas. Ordinary passport, onward ticket, purpose, all destinations, exit port and individual admission require separate confirmation.",
+    "checked": "2026-11-19",
+    "publishedDate": "2026-08-20",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "visa-care-capetown",
+    "name": "Chinese Consulate in Cape Town: medical/companion S2 documents",
+    "source": "https://capetown.china-consulate.gov.cn/lsfw_0/lszj_138484/cpt/202611/t20261109_12056341.htm",
+    "publishedDate": "2026-11-09",
+    "scope": "Cape Town application instructions only; not a complete application checklist or worldwide rule. Confirm with the mission responsible for the applicant.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "visa-care-iran",
+    "name": "Chinese Embassy in Iran: medical-purpose S2 requirements",
+    "source": "https://ir.china-embassy.gov.cn/lsfw_1/LSZJ/LHQZ/202506/t20250612_11647077.htm",
+    "publishedDate": "2025-06-12",
+    "scope": "Iran mission example only. Financial evidence and companion limits are not generalized to other locations or individual approval.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "visa-care-residence",
+    "name": "NIA: private-affairs residence documents for medical services",
+    "source": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792630/content.html",
+    "publishedDate": "2019-03-19",
+    "scope": "Conditional residence application route; local exit-entry authority must confirm current eligibility, documentation, duration and timing. Not automatic S2 conversion.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hospital-payment",
+    "name": "State Council: payment service guide for overseas visitors",
+    "source": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+    "scope": "General visitor-payment background published in 2024, not proof of current provider terms, individual limits or any hospital acceptance. Confirm with the hospital cashier and payment issuer.",
+    "checked": "2026-11-19",
+    "publishedDate": "2024-04-11",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-lecheng-framework",
+    "name": "Hainan government: Lecheng clinically needed import framework",
+    "source": "https://jdxq.haikou.gov.cn/xinwen/2025/show-9634.html",
+    "publishedDate": "2025-08-26",
+    "scope": "Government repost dated 2025 of rules issued 25 March 2023; designated-institution clinical-access framework, not individual eligibility or current product availability.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-lecheng-applications",
+    "name": "Hainan review center: first-application FAQ",
+    "source": "https://amr.hainan.gov.cn/himpa/HICDME/xwdt/202606/t20260618_4095466.html",
+    "publishedDate": "2026-06-18",
+    "scope": "Institution and product application background only; no individual clinical suitability, application approval, stock or price verified.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-lecheng-carryout",
+    "name": "Hainan regulators: 2023 conditional carry-out rules",
+    "source": "https://amr.hainan.gov.cn/himpa/xxgk/zfwj/bmwj/202311/t20231129_3537640.html",
+    "publishedDate": "2023-10-09",
+    "scope": "Conditional personal-use carry-out framework; read with the 2025 monitoring adjustment. Does not establish international export/import permission.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hainan-lecheng-monitoring",
+    "name": "Hainan regulators: July 2025 carry-out monitoring adjustment",
+    "source": "https://amr.hainan.gov.cn/himpa/xxgk/0200/0202/202507/t20250715_3896841.html",
+    "publishedDate": "2025-07-11",
+    "scope": "Institution-specific graded monitoring requirements; current individual filing and follow-up arrangements require confirmation.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "hospital-insurance",
+    "name": "Cigna & CMB: direct-billing and plan-specific provider lists",
+    "source": "https://www.cignacmb.com/service/network.html",
+    "scope": "One insurer’s public directory and list definitions only. Inclusion is not individual coverage, an active clinic, prior authorization, lower prices or a guarantee of cashless settlement. Check the relevant plan, effective policy date and exclusions.",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true,
+    "publishedDate": null
+  },
+  {
+    "id": "visa-care-unilateral-list",
+    "name": "NIA: unilateral visa-exemption country list",
+    "source": "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
+    "publishedDate": "2026-02-17",
+    "checked": "2026-11-19",
+    "pendingConfirmation": true,
+    "scope": "50-country ordinary-passport list snapshot; membership alone does not establish medical-purpose eligibility, current policy or admission."
+  },
+  {
+    "id": "visa-care-unilateral-faq",
+    "name": "MFA consular service: unilateral visa-free entry FAQ",
+    "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
+    "publishedDate": null,
+    "checked": "2026-11-19",
+    "pendingConfirmation": true,
+    "scope": "Separately checked policy end dates: Russia 31 December 2027, other 48 countries 31 December 2026, Brunei no fixed end date stated. Confirm purpose and current rules; no individual entry decision."
+  },
+  {
+    "id": "beijing-general-fees",
+    "name": "Beijing official price schedule: general outpatient and inpatient consultation",
+    "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/W020260415568747812838.pdf",
+    "scope": "Regional government-guided ceilings for ordinary public-hospital consultation services. Not a named hospital, special/international clinic or complete treatment quote; hospital applicability and current charge need confirmation.",
+    "checked": "2026-11-21",
+    "publishedDate": null,
+    "pendingConfirmation": true
+  },
+  {
+    "id": "beijing-fee-policy",
+    "name": "Beijing Healthcare Security Administration: price policy notice",
+    "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/t20260415_4582642.html",
+    "scope": "The notice describes maximum guided prices and permitted downward pricing; market-priced projects have separate hospital pricing. It does not establish an individual hospital bill.",
+    "checked": "2026-11-21",
+    "publishedDate": "2026-01-23",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "beijing-fee-implementation",
+    "name": "Beijing Healthcare Security Administration: subsequent implementation clarification",
+    "source": "https://ybj.beijing.gov.cn/zwgk/2024zcjd/202606/t20260624_4713736.html",
+    "scope": "The later explanation states that the price notice and reimbursement notice take effect together on 11 July 2026. Reimbursement conditions concern eligible insured people, not automatic coverage for overseas visitors.",
+    "checked": "2026-11-21",
+    "publishedDate": "2026-06-24",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "beijing-booking-materials",
+    "name": "Beijing municipal outpatient appointment standard, Article 15 and 21",
+    "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202301/t20230131_2909194.html",
+    "scope": "Regional outpatient registration information only. Hospital-specific foreign-child documents, guardian evidence and international-clinic eligibility remain unconfirmed.",
+    "checked": "2026-11-21",
+    "publishedDate": "2023-01-28",
+    "pendingConfirmation": true
+  }
+]

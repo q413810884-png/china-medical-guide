@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.env*
+.local-demo/
+.playwright-cli/
+output/playwright/

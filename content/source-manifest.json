@@ -1,0 +1,2794 @@
+{
+  "schemaVersion": 2,
+  "generatedAtUTC": "2026-11-21T15:02:24.835Z",
+  "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
+  "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
+  "errors": [],
+  "records": [
+    {
+      "id": "pumch",
+      "name": "Peking Union Medical College Hospital",
+      "sha256": "06096100a2b63a279e268495108a8e63050e940efef0ed8ee63ccea5e7a45c84",
+      "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
+      "reviewedUTC": "2026-11-15",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": "2026-11-17",
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official appointment guide",
+        "source": "https://www.pumch.cn/department_ims/detail/45221.html",
+        "instructions": "Use the hospital’s own channels. Foreign-patient phone line and its hours are documented separately below. This link is a guide, not a reserved slot.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Named specialist visit; doctor title not separately verified",
+          "value": "CNY 900",
+          "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
+          "checked": "2026-11-15",
+          "effectiveDate": "2026-11-17",
+          "scope": "One listed consultation: Dr Zhang Taiping, General Surgery, West Campus International Medical Services, 17 Nov 2026. Not a general hospital fee or treatment total."
+        }
+      ],
+      "contactSource": {
+        "url": "https://www.pumch.cn/department_ims/detail/45221.html",
+        "reviewedUTC": "2026-11-16",
+        "published": "2026-04-07",
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861069156699",
+            "label": "Foreign-patient appointment line; follow voice menu"
+          }
+        ]
+      },
+      "flags": [
+        "dated_price_historical"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "huashan",
+      "name": "Huashan Hospital",
+      "sha256": "f41141087c7a6e76ed5f979877ce542bfb4221b18cfd9fb1c11d5a0ca1e44c93",
+      "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official general outpatient appointment guide",
+        "source": "https://www.huashan.org.cn/mzdh/yygh.htm",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "General outpatient scope: the hospital lists its 华山医院门诊微信服务号, Shanghai municipal platform, telephone and on-site routes; expert clinics require advance booking. The guide asks for real-name identification and appointment confirmation. It does not establish foreign-passport acceptance, guardian documents, an overseas SMS pathway or interpreter availability for each route. Ask the international center before travel. The hospital says appointment reservation itself has no service charge; that is not a zero consultation, registration or treatment price. The guide includes older timing references, so use the selected official platform for current release and cancellation rules. No app launch, account creation, phone call, live slot, queue or booking tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862162483986",
+            "label": "Government-listed contact"
+          },
+          {
+            "type": "phone",
+            "value": "+862152889998",
+            "label": "Government-listed contact"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "zhongshan",
+      "name": "Zhongshan Hospital",
+      "sha256": "ec36effc146e889c48f475073addba70b91db1e5f69bcbc5f44464bb969e61d3",
+      "source": "https://www.zs-hospital.sh.cn/guoji/channel/5327.html",
+      "reviewedUTC": "2026-11-20",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.zs-hospital.sh.cn/guoji",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official international-department booking and materials guide",
+        "source": "https://www.zs-hospital.sh.cn/guoji/channel/5327.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "International department: reserve by the hospital-listed telephone or customer.service@zs-hospital.sh.cn, or follow the WeChat channel shown on its page; insured clients may also ask their insurer. The page lists valid identification, including passport, previous clinical records/reports if available, and a direct-billing card for commercial-insurance clients. These documents belong only in a hospital-confirmed channel, never this website. It describes SMS confirmation and asks for changes/cancellations at least one working day ahead. Overseas SMS, child/guardian documents, named languages/interpreters and their charges remain unverified. Confirm the campus, clinic and actual slot before travel. No message, document transfer, app launch or booking tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.zs-hospital.sh.cn/guoji/channel/5327.html",
+        "reviewedUTC": "2026-11-20",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "4006260121",
+            "label": "Hospital-listed international department; domestic 400 line"
+          },
+          {
+            "type": "email",
+            "value": "customer.service@zs-hospital.sh.cn",
+            "label": "Hospital-listed international-department booking email"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "ruijin",
+      "name": "Ruijin Hospital",
+      "sha256": "54bfe1fed89f0322d2bf2bfc93e28a3957e610c1f74d8bf1f6875c8940009eb0",
+      "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://french.shanghai.gov.cn/fr-Healthcare/20250815/a77394075c10491982a88d11bad4d81f.html",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/c1033495f786489db7adbad3a62c3ecf.html",
+        "reviewedUTC": "2026-11-20",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862164678970",
+            "label": "Government-listed international medical service contact; hours in China time"
+          },
+          {
+            "type": "email",
+            "value": "vip@rjh.com.cn",
+            "label": "Government-listed international medical service email; response unverified"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "sysucc",
+      "name": "Sun Yat-sen University Cancer Center",
+      "sha256": "e40c8c48d7934421fb09c95b4a0de1653ff0e3e90a44fda5d865db5141ddcd0a",
+      "source": "https://english.sysucc.org.cn/index_24.aspx",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Oncology"
+      ],
+      "bookingSource": {
+        "source": "https://english.sysucc.org.cn/index_24.aspx",
+        "label": "Official international-patient appointment guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The guide describes appointment-based outpatient care, the 中肿掌上就医 app and hospital WeChat account. Both online registration routes require a Chinese phone number and accept WeChat Pay or Alipay. It also lists hospital self-service appointment registration using a medical card; this does not guarantee same-day care. Ask the international center about your passport and phone situation before travel. Medical documents are Chinese-only and the hospital does not translate them. No app registration, payment or booking tested."
+      },
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Special-service associate-senior outpatient consultation",
+          "value": "CNY 200 / visit",
+          "code": "110200002T",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service senior outpatient consultation",
+          "value": "CNY 300 / visit",
+          "code": "110200002T",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient consultation",
+          "value": "CNY 1,500 / day",
+          "code": "110200005T",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "ward",
+          "label": "Special-service beds 01–21",
+          "value": "CNY 1,600 / bed-day",
+          "code": "110900001-1aT",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "ward",
+          "label": "Special-service beds 23–26",
+          "value": "CNY 1,030 / bed-day",
+          "code": "110900001-1aT",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service level-I nursing",
+          "value": "CNY 480 / day",
+          "code": "011301000020000T",
+          "source": "https://www.sysucc.org.cn/sites/cc.prod.sysucloud2.sysu.edu.cn/files/2025-05/%E9%99%84%E4%BB%B6%EF%BC%9A%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%A6%E8%82%BF%E7%98%A4%E9%98%B2%E6%B2%BB%E4%B8%AD%E5%BF%83%E7%89%B9%E9%9C%80%E5%8C%BB%E7%96%97%E6%9C%8D%E5%8A%A1%E9%A1%B9%E7%9B%AE%E4%BB%B7%E6%A0%BC%E5%85%AC%E7%A4%BA%E8%A1%A8%282%29.pdf",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Selected special-service tariff from the hospital PDF, not ordinary-clinic or complete international-treatment pricing. Exact doctor, campus/room, current tariff and acceptance require confirmation; each fee is separate. Publication and effective dates not established from the document."
+        }
+      ],
+      "contactSource": {
+        "url": "https://english.sysucc.org.cn/index_79.aspx",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862087342620",
+            "label": "International outpatient — Building 1"
+          },
+          {
+            "type": "phone",
+            "value": "+862087341976",
+            "label": "International outpatient — Building 2"
+          },
+          {
+            "type": "phone",
+            "value": "+862087342525",
+            "label": "International inpatient inquiries"
+          },
+          {
+            "type": "email",
+            "value": "gjylb@sysucc.org.cn",
+            "label": "International Medical Center email"
+          }
+        ]
+      },
+      "flags": [
+        "no_total_quote"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "hku",
+      "name": "The University of Hong Kong–Shenzhen Hospital",
+      "sha256": "96bb609d4f251ddd6739137f7491a55044b6dcfe78ec5c3bbc2f36fba29ee862",
+      "source": "https://www.hku-szh.org/xgdxszyy/jyzn/ybwj/sfbz/",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.hku-szh.org/xgdxszyy/ftlstd/sfbz/",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "source": "https://www.hku-szh.org/xgdxszyy/jyzn/yygh/yyghylb/content/post_776789.html",
+        "label": "Official ordinary and international appointment channels",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Official page dated 2026-03-11 lists hospital WeChat hkuszh, 深圳健康云 and 腾讯健康 mini programs, Alipay hospital search, the hospital appointment website and 160. Online scope is ordinary outpatient initial/follow-up appointments; some specialties are unavailable online. International Medical Center uses separate Shenzhen and Hong Kong telephone contacts shown below. On-site booking does not guarantee same-day consultation. Foreign-passport registration, overseas phone access, mini-program launch, live slots and completed bookings have not been tested."
+      },
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Special-service renowned-expert outpatient consultation — tier 1",
+          "value": "CNY 1,000 / visit",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only selected rows on pages 1–3 were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service renowned-expert outpatient consultation — tier 2",
+          "value": "CNY 600 / visit",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only selected rows on pages 1–3 were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service renowned-expert outpatient consultation — tier 3",
+          "value": "CNY 400 / visit",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only selected rows on pages 1–3 were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service renowned-expert outpatient consultation — senior consultant",
+          "value": "CNY 2,000 / visit",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only selected rows on pages 1–3 were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient consultation — infant",
+          "value": "CNY 500 / day",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only selected rows on pages 1–3 were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient consultation — tier 2",
+          "value": "CNY 1,000 / day",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only selected rows on pages 1–3 were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient consultation — tier 1",
+          "value": "CNY 1,500 / day",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected row on page 1 of the hospital special-service tariff PDF, second edition, linked from a page published 2025-06-04. This is not an ordinary-clinic price, a current quote, a named doctor fee or a complete treatment total. Tier is the hospital tariff category, not a verified physician job title. Inpatient consultation is a clinician service charge, not a bed/room charge; medicines, tests and other charges are not established here. Current applicability, included services and effective date require hospital confirmation. Only selected rows on pages 1–3 were transcribed; not the full 13-page tariff."
+        },
+        {
+          "kind": "ward",
+          "label": "Suite bed fee — day room",
+          "value": "CNY 2,400 / bed-day",
+          "code": "110700002FT/2",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 2. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Suite bed fee — obstetric premium suite",
+          "value": "CNY 3,500 / bed-day",
+          "code": "110700002FT/3",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 2. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Suite bed fee — premium suite",
+          "value": "CNY 4,800 / bed-day",
+          "code": "110700002FT/4",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 2. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Suite bed fee — special-grade suite",
+          "value": "CNY 9,800 / bed-day",
+          "code": "110700002FT/6",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 2. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Grade-A single room — institutional ward standard room",
+          "value": "CNY 400 / bed-day",
+          "code": "110900001-1aT/1",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 3. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Grade-A single room — institutional ward small balcony",
+          "value": "CNY 800 / bed-day",
+          "code": "110900001-1aT/2",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 3. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Grade-A single room — institutional ward large balcony",
+          "value": "CNY 1,200 / bed-day",
+          "code": "110900001-1aT/3",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 3. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Grade-A single room — standard room 1",
+          "value": "CNY 1,200 / bed-day",
+          "code": "110900001-1aT/4a",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 3. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Grade-A single room — standard room 2",
+          "value": "CNY 1,480 / bed-day",
+          "code": "110900001-1aT/4b",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 3. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Grade-A single room — refined room 1",
+          "value": "CNY 1,500 / bed-day",
+          "code": "110900001-1aT/5a",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 3. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Grade-A single room — refined room 2",
+          "value": "CNY 1,780 / bed-day",
+          "code": "110900001-1aT/5b",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 3. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Grade-A single room — category a",
+          "value": "CNY 2,000 / bed-day",
+          "code": "110900001-1aT/6a",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 3. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        },
+        {
+          "kind": "ward",
+          "label": "Grade-A single room — category b",
+          "value": "CNY 2,280 / bed-day",
+          "code": "110900001-1aT/6b",
+          "source": "https://www.hku-szh.org/attachment/0/73/73266/1560208.pdf",
+          "checked": "2026-11-19",
+          "publishedDate": "2025-06-04",
+          "effectiveDate": null,
+          "scope": "Selected special-service bed tariff, second-edition PDF page 3. Distinct room/ward categories must not be combined into a general price range or treated as interchangeable. Institutional-ward eligibility, exact room, current availability, occupancy/billing rules, included services and current price require hospital confirmation. This is not a complete inpatient bill or an alternative to clinician, nursing, procedure, medicine or examination charges. Publication page dated 2025-06-04; execution date not established."
+        }
+      ],
+      "contactSource": {
+        "url": "https://www.hku-szh.org/xgdxszyy/jyzn/yygh/yyghylb/content/post_776789.html",
+        "reviewedUTC": "2026-11-19",
+        "published": "2026-03-11",
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8675586913388",
+            "label": "International Medical Center — Shenzhen"
+          },
+          {
+            "type": "phone",
+            "value": "+85267053932",
+            "label": "International Medical Center — Hong Kong"
+          },
+          {
+            "type": "phone",
+            "value": "+8675586913366",
+            "label": "Ordinary outpatient English service"
+          }
+        ]
+      },
+      "flags": [
+        "no_total_quote"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "pkuph",
+      "name": "Peking University People's Hospital",
+      "sha256": "51ad4afc187502b022e8b7cb73035135e73563d769a0b3f7e0835372ad6d10bc",
+      "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official international-patient registration guide",
+        "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "For the international department, the hospital lists telephone registration (+86 10 8832 4190), email (pkuphims@163.com) and on-site registration. It names a passport or other valid identification for the third-floor reception. First visits may use the 北京大学人民医院服务号 WeChat account or register on site. Confirm receiving clinician, guardian documents, language and overseas SMS directly. This is a webpage guide, not a completed booking; do not assume the hospital’s visa suggestion establishes immigration eligibility."
+      },
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Expert visit range; not a chief-physician tariff",
+          "value": "CNY 1,000–4,000 / expert visit",
+          "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "scope": "Expert consultation: CNY 1,000–4,000 per visit. Inpatient ward: CNY 1,000–1,500 per day. Examination and treatment charges are additional. Published references, not a current-price guarantee or total treatment estimate."
+        },
+        {
+          "kind": "ward",
+          "label": "International-patient ward reference",
+          "value": "CNY 1,000–1,500 / day",
+          "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "scope": "Published ward reference, not the complete daily inpatient bill. Additional examination and treatment costs are separate; current room availability and inclusions need confirmation."
+        }
+      ],
+      "contactSource": {
+        "url": "https://english.pkuph.cn/care/overview_g7yU_57.html",
+        "reviewedUTC": "2026-11-16",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861088324190",
+            "label": "International Medical Services"
+          },
+          {
+            "type": "email",
+            "value": "pkuphims@163.com",
+            "label": "International Medical Services email"
+          }
+        ]
+      },
+      "flags": [
+        "price_effective_date_unknown"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "friendship",
+      "name": "Beijing Friendship Hospital — International Medical Center",
+      "sha256": "d043029a302dd6476e4c8a28fdc356efef2ca5fe0d8b0691a4d7818813375c00",
+      "source": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "source": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
+        "label": "Government international-center appointment guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Choose Xicheng, Tongzhou or Shunyi and confirm its phone, official WeChat or front-desk pathway. No live slot, passport registration, language availability or completed booking tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861063137608",
+            "label": "Xicheng international-center appointments"
+          },
+          {
+            "type": "phone",
+            "value": "+861080838436",
+            "label": "Tongzhou international-center appointments"
+          },
+          {
+            "type": "phone",
+            "value": "+861081608592",
+            "label": "Shunyi international-center appointments"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "shufh",
+      "name": "Shanghai United Family Hospital",
+      "sha256": "cbe5292620a5c71addf049252b69ab3af93ad8d44fe843b91792eb3ef8a933e9",
+      "source": "https://psh.ufh.com.cn/en/dental/",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://shanghai.ufh.com.cn/?lang=en",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official Shanghai United Family ENT appointment guidance",
+        "source": "https://shanghai.ufh.com.cn/department_city/ent-clinic-ear-nose-throat?lang=en",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital ENT page directs appointment requests to its appointment center 400 639 3900. This is not a direct ENT line. Confirm the correct campus and clinician, adult/child acceptance, service language, appointment fee and current slot with the hospital. This link describes the service; it does not show live slots or reserve an appointment. Overseas calling and booking have not been tested."
+      },
+      "feeItems": [
+        {
+          "kind": "procedure",
+          "label": "Adult dental cleaning reference",
+          "value": "CNY 680–1,155 / adult cleaning",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
+        },
+        {
+          "kind": "procedure",
+          "label": "Child dental cleaning reference",
+          "value": "CNY 435 / child cleaning",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
+        },
+        {
+          "kind": "procedure",
+          "label": "Adult dental fluoride reference",
+          "value": "CNY 235 / procedure",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
+        },
+        {
+          "kind": "procedure",
+          "label": "Child dental fluoride reference",
+          "value": "CNY 225 / procedure",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
+        },
+        {
+          "kind": "procedure",
+          "label": "Dental X-ray reference",
+          "value": "CNY 200–900 / procedure",
+          "source": "https://psh.ufh.com.cn/en/dental/",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": null,
+          "scope": "Reference list/average fee from the dental pricing page linked by the Shanghai hospital website. Discounts, current effective date, exact campus and individual treatment-plan inclusions are not established. A standalone procedure price is not a complete treatment bill; reconfirm with the hospital before booking."
+        }
+      ],
+      "contactSource": {
+        "url": "https://shanghai.ufh.com.cn/department_city/ent-clinic-ear-nose-throat?lang=en",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "4006393900",
+            "label": "Domestic appointment center; overseas reachability untested"
+          }
+        ]
+      },
+      "flags": [
+        "price_effective_date_unknown"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "qhtk",
+      "name": "Shenzhen Qianhai Taikang Hospital — International Medical Center",
+      "sha256": "38433013b008cb5a6acbf8e3a914ce867baec2b8bf45d7cd27a83fe0c79d3ae3",
+      "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.szqhtkyy.com/szqh/176587/index.html",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official international-center appointment and foreign-patient guide",
+        "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital lists international outpatient telephone +86 755 32899122 and the 深圳前海泰康医院 WeChat mini-program for self-paying clients. Its foreign-patient section names a passport; insured clients should confirm the required policy/card and preauthorization with the hospital. Clinical records and any visa-support documents belong only in a hospital-confirmed channel, never this site. Language, overseas phone registration, child/guardian requirements, current availability and mini-program launch remain untested. No call, document transfer or booking made."
+      },
+      "feeItems": [
+        {
+          "kind": "deposit",
+          "label": "Inpatient deposit, not consultation or treatment price",
+          "value": "Deposit: A17 CNY 15,000 / A18 CNY 50,000",
+          "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "scope": "The foreign-patient inpatient pathway lists a deposit of CNY 15,000 for ward A17 or CNY 50,000 for ward A18. This is an advance deposit, not a daily ward fee or a treatment estimate. Final settlement may require extra payment or return a surplus. Effective date not published; reconfirm current requirements."
+        }
+      ],
+      "contactSource": {
+        "url": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8675532899122",
+            "label": "International outpatient inquiries"
+          },
+          {
+            "type": "phone",
+            "value": "+8675532899199",
+            "label": "Commercial insurance; extension 9371"
+          }
+        ]
+      },
+      "flags": [
+        "price_effective_date_unknown"
+      ],
+      "insuranceSource": {
+        "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
+        "published": null,
+        "checked": "2026-11-19",
+        "text": "The hospital describes inpatient insurance preauthorization taking 3–7 days, except emergencies. Eligibility and patient cost-sharing depend on the policy and authorization. Foreign self-pay admission lists deposits of CNY 15,000 (A17) or CNY 50,000 (A18); deposits are adjusted against the final bill, not treatment estimates. Ask hospital and insurer about exclusions, guarantees and reimbursement documents. No insurer contacted; no individual coverage, payment acceptance or refund timing verified."
+      }
+    },
+    {
+      "id": "gzufh",
+      "name": "Guangzhou United Family Hospital",
+      "sha256": "56c3bbc69f866e7a1cccca0743b06f7bbd7ef0e04e98309d6e4f5bba6c49bee4",
+      "source": "https://guangzhou.ufh.com.cn/department_city/健康体检中心",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official Guangzhou United Family appointment page",
+        "source": "https://guangzhou.ufh.com.cn/make-an-appointment",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The official page offers a telephone appointment through the 24-hour service center 4008-919191 and a link to an appointment email form. Confirm the requested department, campus, language and passport requirements before submitting documents. A form request is not a confirmed appointment; form submission, email delivery and overseas calling have not been tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://guangzhou.ufh.com.cn/make-an-appointment",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "4008919191",
+            "label": "Domestic service center; overseas reachability untested"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": {
+        "source": "https://guangzhou.ufh.com.cn/patient-visitor-info/insurance-direct-billing",
+        "checked": "2026-11-19",
+        "published": null,
+        "text": "The hospital describes direct billing, with patient cost-sharing determined by the individual insurance plan, and states it provides direct settlement with one insurer per patient. Confirm your exact policy, planned service, exclusions, authorization and any deposit directly with the insurer and hospital before treatment. The page lists cheque, debit card and credit card payment; acceptance of any particular foreign card is not verified. No current insurer-by-insurer eligibility, price discount or self-pay/insured price difference was verified. Publication date unstated; webpage read, no insurer or hospital contacted."
+      }
+    },
+    {
+      "id": "pkuih",
+      "name": "Peking University International Hospital",
+      "sha256": "5940a9abf9baec33d85ce91d75ed66bb08ea63ba17af385b5d23a9d4f23efffe",
+      "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "label": "Official appointment request guide",
+        "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
+        "instructions": "Follow the hospital’s request process. Acknowledgment is not an Appointment Confirmation Letter.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.pkuih.edu.cn/en/care/appointments.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861069006999",
+            "label": "International patient appointment inquiries"
+          },
+          {
+            "type": "email",
+            "value": "pub-gjyygjylzx-gw@pkucare.com",
+            "label": "International patient appointment email"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "tiantan",
+      "name": "Beijing Tiantan Hospital",
+      "sha256": "200f7db1dfbfeaf8b5d9c7298586eefecccef25444328f28346cd3aa8c33777e",
+      "source": "https://www.bjtth.cn/Html/News/Articles/210480.html",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505714.html",
+      "secondaryReview": {
+        "checked": "2026-11-16",
+        "status": "unavailable"
+      },
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "source": "https://www.bjtth.cn/Html/News/Articles/210480.html",
+        "label": "Official general hospital appointment guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital describes 北京天坛医院服务号 WeChat, (010)114, on-site/self-service and clinician-arranged follow-up routes. This is a general guide, not proof of an international-clinic or foreign-passport pathway. Confirm the correct clinic, documents and language. No app, phone booking or live queue tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.bjtth.cn/Html/News/Articles/210480.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861059976611",
+            "label": "General hospital contact; request the appropriate department"
+          }
+        ]
+      },
+      "flags": [
+        "secondary_source_unresolved",
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "eent",
+      "name": "Eye & ENT Hospital of Fudan University",
+      "sha256": "ac49a4658427507420baeb860fc6347206be09ed85b8ca09b77170488f8b78de",
+      "source": "https://english.shanghai.gov.cn/en-FindaHospital/20261116/4f5ea57c696046eca791b8186a189128.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "ENT",
+        "Ophthalmology"
+      ],
+      "bookingSource": {
+        "label": "Government contact and campus guide",
+        "source": "https://english.shanghai.gov.cn/en-FindaHospital/20261116/4f5ea57c696046eca791b8186a189128.html",
+        "instructions": "Use the listed hospital contact to confirm clinic, campus, channel and language support. No verified one-click mini-program link.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://english.shanghai.gov.cn/en-IntlMedicalServices/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862164377134",
+            "label": "Fenyang Road directory contact"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "zoc",
+      "name": "Zhongshan Ophthalmic Center, Sun Yat-sen University",
+      "sha256": "9c3c10a4e85a524bfff29e9bb425a2fc8a19a062f510166adc7936c814f6bfb1",
+      "source": "https://www.gzzoc.org.cn/gjylmz",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Ophthalmology"
+      ],
+      "bookingSource": {
+        "label": "Official International Eye Care guide",
+        "source": "https://www.gzzoc.org.cn/gjylmz",
+        "instructions": "The hospital lists phone/email requests. Confirm campus and acceptance directly; this is not an instant web booking.",
+        "checked": "2026-11-16",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.gzzoc.org.cn/gjylmz",
+        "reviewedUTC": "2026-11-16",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8618922106862",
+            "label": "International Eye Care inquiries"
+          },
+          {
+            "type": "phone",
+            "value": "+8618922102338",
+            "label": "International Eye Care inquiries"
+          },
+          {
+            "type": "email",
+            "value": "premiercare@gzzoc.com",
+            "label": "International Eye Care email"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "szthird",
+      "name": "Shenzhen Third People's Hospital",
+      "sha256": "d0a62be11e9d79762c994bfb518e4eadc7d28e5a681094fe02c9f3f1e88f9c44",
+      "source": "https://www.szsdsrmyy.com/xxgk/xwzx/xwdt/content/post_1668321.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": "2026-04-03",
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.szsdsrmyy.com/hzfw/jyxz/zyfw/zyxz/content/post_696811.html",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Infectious diseases"
+      ],
+      "bookingSource": {
+        "label": "Official telephone / WeChat appointment guide (published 2021)",
+        "source": "https://www.szsdsrmyy.com/hzfw/ghjz/dhwxyy/content/post_699861.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital’s 9 March 2021 guide describes its 深圳市第三人民医院 WeChat account: 就诊服务 → 预约挂号 → department and doctor → sign in → time slot → confirmation SMS. It separately lists outpatient telephone +86 755 61238901, daily 08:00–12:00 and 14:00–17:00 China time. The guide is dated; current hours and channel screens require confirmation. It does not verify foreign-passport registration, overseas SMS, child/guardian materials or language service. This general guide does not prove that the international/special outpatient service announced in April 2026 has opened. No phone call, app launch, queue, live slot or appointment tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.szsdsrmyy.com/hzfw/lxwm/index.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8675561222333",
+            "label": "General hospital contact; request the intended department"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "bch",
+      "name": "Beijing Children's Hospital",
+      "sha256": "c64c02056874ff3a55fcd0c174c31f8d1bdff00b766f015ff568e20aa7933ab6",
+      "source": "https://www.bch.com.cn/Html/Hospitals/Departments/Index56.html",
+      "reviewedUTC": "2026-11-20",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": {
+        "date": "2026-11-21",
+        "outcome": "unavailable"
+      },
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://english.beijing.gov.cn/quickguideservices/medicalguide/othermedicalinstitutions/202312/t20231220_3505780.html",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Pediatrics",
+        "ENT"
+      ],
+      "bookingSource": {
+        "source": "https://www.bch.com.cn/Html/News/Articles/6737.html",
+        "label": "Official general outpatient visit and booking guide",
+        "checked": "2026-11-20",
+        "status": "unavailable",
+        "verification": "guide_only",
+        "instructions": "First visits need a real-name hospital QR code before registration. The general outpatient guide lists the Beijing Children’s Hospital APP, WeChat/Alipay mini-programs, 010-114 and 114yygh.com; booked visits receive SMS instructions. It describes same-day and advance routes, check-in and cancellation through the original booking channel. Page header is dated 28 March 2024, while the body ends 13 May 2026; current screens and release rules require confirmation. The code-registration checklist could not be retrieved in this review, so foreign-passport/guardian documents and overseas SMS acceptance remain unverified. These ordinary outpatient steps do not establish an international-department appointment. Ask the international service desk for the applicable route. No app launch, live slot, queue or booking tested. Latest recheck on 2026-11-21 returned HTTP 403 in the browser; the earlier successful guide review has not been refreshed."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.bch.com.cn/Html/Hospitals/Departments/Index56.html",
+        "reviewedUTC": "2026-11-20",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+861059616263",
+            "label": "Hospital-listed international medical department service desk"
+          },
+          {
+            "type": "phone",
+            "value": "+861059612345",
+            "label": "Hospital footer general contact; not a dedicated international booking line"
+          }
+        ]
+      },
+      "flags": [
+        "booking_source_unresolved",
+        "latest_review_unresolved",
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "chfu",
+      "name": "Children’s Hospital of Fudan University",
+      "sha256": "db2982584cd51c432c609ff1573e27bf72ffcf870a801479151d333fa388b48e",
+      "source": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Pediatrics"
+      ],
+      "bookingSource": {
+        "label": "Official overseas-patient email appointment guide",
+        "source": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
+        "instructions": "The retrieved hospital page requests its Chinese/English 2025 overseas-patient appointment form and attachments by the appropriate first-consultation or follow-up email shown below. Rare complex cases have a separate consultation-hall email. The hospital says it will reply by email, but response time, acceptance, fees and appointments have not been verified. Read its submission/privacy requirements directly; do not upload records here.",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "email",
+            "value": "appointment_chfu@fudan.edu.cn",
+            "label": "Overseas first consultation"
+          },
+          {
+            "type": "email",
+            "value": "texu64931121@163.com",
+            "label": "Follow-up appointment"
+          },
+          {
+            "type": "email",
+            "value": "SHICHvip@163.com",
+            "label": "Rare complex case consultation inquiries"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "gzwch",
+      "name": "Guangzhou Women and Children’s Medical Center",
+      "sha256": "e9a1fb6d01f4947db3243ec512639ff76f760e243ba76fbc6d4559ef5d87b128",
+      "source": "https://ihis.gzfezx.com/fyfwh-web/public/category_7.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Pediatrics"
+      ],
+      "bookingSource": {
+        "label": "Official appointment portal — live availability unverified",
+        "source": "https://ihis.gzfezx.com/fyfwh-web/public/category_7.html",
+        "instructions": "The portal lists international clinics, campus selection and a release schedule of 20:00 fourteen days ahead. Its international-clinic link retrieved a doctor-list shell with August date labels inconsistent with the review date and a no-doctor-data message. This does not establish current availability or an available doctor. Confirm the intended campus, clinic, current schedule, fees and foreign-passport/guardian pathway directly. No live session, registration or completed booking tested.",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only"
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://ihis.gzfezx.com/fyfwh-web/public/category_7.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862081886332",
+            "label": "General switchboard; not a verified international booking line"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "szch",
+      "name": "Shenzhen Children’s Hospital",
+      "sha256": "0e7331dc8c2e57a744f4911b0bee109b26f22b7947a6e71c4c9fff6cb9273bd7",
+      "source": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Pediatrics"
+      ],
+      "bookingSource": {
+        "label": "Government-published WeChat, telephone and app appointment guide",
+        "source": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Published route: 深圳市儿童医院 WeChat account → 智慧医院 or 就诊服务 → 预约挂号. The same guide lists telephone 0755-83936101 and 健康160 / 健康深圳 apps. Confirm current menus, campus, pediatric age/guardian and foreign-passport requirements with the hospital. No verified app launch URL, live slot, queue or completed appointment is provided here."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8675583936101",
+            "label": "Hospital switchboard / booking; not an international specialty line"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "shchildren",
+      "name": "Shanghai Children’s Hospital",
+      "sha256": "0c41d4e11a23bedbd844374421547c5b0e7e3d78095ed3f1e20c48ba172484a8",
+      "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+      "reviewedUTC": "2026-11-16",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": "2026-06-30",
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Pediatrics"
+      ],
+      "bookingSource": {
+        "label": "Official appointment guide by campus",
+        "source": "https://www.shchildren.com.cn/contents/19/2240.html",
+        "checked": "2026-11-20",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Choose Luding Road or Beijing West Road before booking. The hospital guide lists the Shanghai municipal appointment platform, its 上海市儿童医院 WeChat service account (shchildren1), telephone and on-site routes. The WeChat route requires a linked hospital card; self-service booking is described for returning patients. First visits require confirmation at the service center. Passport/guardian documents, overseas phone acceptance and language service are not established by this general guide: ask the receiving campus before travel. No card creation, app launch, slot, phone call or appointment tested."
+      },
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Ordinary outpatient base consultation",
+          "value": "CNY 25 / visit",
+          "code": "011102020010000",
+          "scope": "Base consultation item. International pathway applicability unconfirmed.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "consultation",
+          "label": "Associate-chief physician surcharge",
+          "value": "CNY 15 additional / visit",
+          "code": "011102020010001",
+          "scope": "ADD-ON to the applicable base item; not the total appointment fee.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "consultation",
+          "label": "Chief physician surcharge",
+          "value": "CNY 25 additional / visit",
+          "code": "011102020010002",
+          "scope": "ADD-ON to the applicable base item; not a named-doctor quote.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service associate-chief consultation",
+          "value": "CNY 108 / 368 / 568 / 868 / 1,068 per visit",
+          "code": "T40000001",
+          "scope": "Multiple separate tiers in the list. Which tier applies to a doctor or clinic is not explained here; do not select the lowest as a quote.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "consultation",
+          "label": "Special-service chief consultation",
+          "value": "CNY 108 / 468 / 568 / 868 / 1,068 per visit",
+          "code": "T40000001 / T40000002",
+          "scope": "Multiple separate tiers. Exact clinician, campus and tier require hospital confirmation.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Ordinary inpatient consultation",
+          "value": "CNY 50 / day",
+          "code": "011102030010000",
+          "scope": "Consultation only; separate from bed, nursing, tests, procedures and medicines.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "ward",
+          "label": "Three-bed room",
+          "value": "CNY 68 / bed-day",
+          "code": "011105000030000",
+          "scope": "Bed charge only; not a daily hospital total. Admission and room availability unconfirmed.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "ward",
+          "label": "Special-service single room",
+          "value": "CNY 1,200 / day",
+          "code": "T10000002",
+          "scope": "Special-service bed charge only. Other service schedules cannot be assumed interchangeable.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "ward",
+          "label": "Special-service suite",
+          "value": "CNY 2,200 / day",
+          "code": "T10000001",
+          "scope": "Room charge only; does not include all care or accompanying-person costs.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service inpatient medical consultation",
+          "value": "CNY 1,000 / day",
+          "code": "T20000001",
+          "scope": "Internal-medicine ward consultation item, separate from bed and nursing.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Special-service level-I nursing",
+          "value": "CNY 700 / day",
+          "code": "T30000001",
+          "scope": "Nursing item only. Level and clinical need are determined by the hospital.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-19",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        },
+        {
+          "kind": "procedure",
+          "label": "Nebulized inhalation service, excluding nebulizer",
+          "value": "CNY 10 / session",
+          "code": "013106000030000",
+          "scope": "Listed service item; medicines, equipment and other additions must be checked. Not a recommendation or treatment package.",
+          "source": "https://www.shchildren.com.cn/contents/94/4224.html",
+          "checked": "2026-11-16",
+          "effectiveDate": null,
+          "publishedDate": "2026-06-30"
+        }
+      ],
+      "contactSource": {
+        "url": "https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html",
+        "reviewedUTC": "2026-11-21",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862152976386",
+            "label": "Luding Road special outpatient appointments"
+          },
+          {
+            "type": "phone",
+            "value": "+862152976370",
+            "label": "Luding Road inpatient inquiries"
+          },
+          {
+            "type": "phone",
+            "value": "+862162793211",
+            "label": "Beijing West Road special outpatient appointments"
+          },
+          {
+            "type": "email",
+            "value": "tezhenbu@shchildren.com.cn",
+            "label": "Hospital special-services email"
+          }
+        ]
+      },
+      "flags": [
+        "price_effective_date_unknown"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "westchina",
+      "name": "West China Hospital, Sichuan University",
+      "sha256": "f3df9305bdb55311cab069c729d54167c79a84fc53e2ad3038ea2c6f8cc99398",
+      "source": "https://www.wchscu.cn/en/interna_heal.html",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "ENT",
+        "Ophthalmology",
+        "Pediatric surgery",
+        "Cardiology"
+      ],
+      "bookingSource": {
+        "source": "https://www.wchscu.cn/en/singlePages/96243.html",
+        "label": "Official Huayitong and international-center appointment guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Four official guide images describe: set phone language to English, obtain Huayitong (华医通) from an official domestic app store, register by email/code, apply for an electronic health card using a valid passport, then retain the registration number. For International Medical Center outpatient requests, the guide lists +86 28 85422408 or wchscuimc@163.com. Confirm the secure channel before sharing personal information. The images describe Google Play availability as future; current overseas availability, app registration, guardian rules and appointment completion remain untested. Follow the hospital’s current instructions; this website does not collect passports or reserve slots."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.wchscu.cn/en/singlePages/91373.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862885422788",
+            "label": "International center visa-support inquiries"
+          },
+          {
+            "type": "email",
+            "value": "wchscuimc@163.com",
+            "label": "International center support email"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "jiahui",
+      "name": "Shanghai Jiahui International Hospital",
+      "sha256": "7f5b4a3cc0dc43d750842e24a3e1bc9f5ba68c6675d3ee4eb3543fd7e16e0dc7",
+      "source": "https://www.jiahui.com/en/service/36",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.jiahui.com/en/locations/JIH",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Oncology",
+        "Orthopedics"
+      ],
+      "bookingSource": {
+        "label": "Hospital-published international-office coordination pathway",
+        "source": "https://www.jiahui.com/en/service/36",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital international office describes pre-arrival written/video second opinions, physician teleconsultation, itemized estimates, interpreter support, medical reports, airport reception, accommodation advice and ongoing follow-up. Contact its international office to confirm the exact service, receiving campus, clinician eligibility to consult across borders, appointment, fee, cancellation/refund terms and any assistance charges before travel. For follow-up after returning home, ask who will respond, by which channel, at what price, which time zone and how your local clinician receives the agreed records. These are hospital-published service descriptions, not verified current availability or included benefits, and no consultation, booking, transfer or follow-up was performed. This website does not collect or forward your records."
+      },
+      "feeItems": [
+        {
+          "kind": "consultation",
+          "label": "Historical 2024 outpatient physician consultation",
+          "value": "CNY 500–1,500 / visit",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. General/specialist physician visit; no named-doctor or chief-physician tier verified.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        },
+        {
+          "kind": "procedure",
+          "label": "Historical 2024 cervical-spine CT without contrast",
+          "value": "CNY 1,800 / scan",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. Cervical spine without contrast only; not all CT examinations.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        },
+        {
+          "kind": "procedure",
+          "label": "Historical 2024 brain-stem MRI without contrast",
+          "value": "CNY 3,000 / scan",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. The English row says brain stem while the Chinese row says 颅脑; confirm the intended body region and protocol. Not a general MRI quote.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        },
+        {
+          "kind": "procedure",
+          "label": "Historical 2024 acupuncture base charge",
+          "value": "CNY 700 / visit",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. Base item only; no treatment suitability, course length or full-session inclusion verified.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        },
+        {
+          "kind": "inpatient_care",
+          "label": "Historical 2024 standard-ward daily service charge",
+          "value": "CNY 4,000 / day",
+          "scope": "For reference only, table updated 15 January 2024. Not a current-price guarantee. Standard-ward daily service charge; inclusions are not itemized, so do not equate to bed-only cost or a complete inpatient bill.",
+          "source": "https://static.jiahui.com/web-front/public/other/jiahui_web/Fee-Schedule-for-Shanghai-Region-15-Jan-2024.jpg",
+          "checked": "2026-11-19",
+          "publishedDate": "2024-01-15",
+          "effectiveDate": null
+        }
+      ],
+      "contactSource": {
+        "url": "https://www.jiahui.com/en/service/36",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862153393393",
+            "label": "International patient office page contact"
+          },
+          {
+            "type": "email",
+            "value": "Internationaloffice@jiahui.com",
+            "label": "International patient office email"
+          }
+        ]
+      },
+      "flags": [
+        "no_total_quote"
+      ],
+      "insuranceSource": {
+        "source": "https://jiahui.com/en/insurance",
+        "published": null,
+        "checked": "2026-11-19",
+        "text": "The hospital publishes direct-billing partner information. A listed insurer does not establish coverage for a particular policy, service or campus. Confirm authorization, exclusions and patient cost-sharing with hospital and insurer. Social-insurance statements do not establish eligibility for an overseas visitor. No insurer contacted; no insured/self-pay price difference verified."
+      }
+    },
+    {
+      "id": "whtongji",
+      "name": "Tongji Hospital, Tongji Medical College, HUST — Wuhan",
+      "sha256": "521d396b584d56d7d7410339d7a92043cff4c6700f77d60cc041d980641ca749",
+      "source": "https://www.tjh.com.cn/contents/1423/50696.html",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": null,
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "source": "https://www.tjh.com.cn/contents/1423/50696.html",
+        "label": "Official campus-specific international department inquiries",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Choose the receiving campus before inquiry. Confirm secure document transfer, passport/guardian registration, language, clinician, fees and written appointment acceptance directly. No live slot or verified app launch provided."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.tjh.com.cn/contents/1423/50696.html",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "email",
+            "value": "ims@tjh.tjmu.edu.cn",
+            "label": "Hankou international department"
+          },
+          {
+            "type": "email",
+            "value": "ggims@tjh.tjmu.edu.cn",
+            "label": "Optical Valley international department"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": {
+        "source": "https://www.tjh.com.cn/contents/1423/50696.html",
+        "published": null,
+        "checked": "2026-11-19",
+        "text": "The department describes international payment and insurance direct billing, without establishing eligibility for a specific policy or service. Confirm insurer, authorization, exclusions, patient cost-sharing and deposits. No particular overseas card, coverage or insured/self-pay price difference verified."
+      }
+    },
+    {
+      "id": "tjmuch",
+      "name": "Tianjin Medical University Cancer Institute and Hospital",
+      "sha256": "da57b2dbd111a44f3e31e3650b0f8c7e198c917ba2cae4e329cabfce451a143a",
+      "source": "https://www.tjmuch.com/gjylb/index.shtml",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.tjmuch.com/system/2026/07/30/030323790.shtml",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Oncology"
+      ],
+      "bookingSource": {
+        "source": "https://www.tjmuch.com/system/2026/07/30/030323789.shtml",
+        "label": "Official international-department appointment contacts",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "Contact the department to confirm clinic, clinician, date, campus and passport/guardian requirements. A phone number or email is not a confirmed appointment. No live slot, app launch or completed booking tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.tjmuch.com/system/2026/07/30/030323789.shtml",
+        "reviewedUTC": "2026-11-19",
+        "published": "2026-07-30",
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862223359010",
+            "label": "International outpatient inquiries"
+          },
+          {
+            "type": "phone",
+            "value": "+862223340123",
+            "label": "Outpatient extension 6699 / inpatient nurse station extension 3240"
+          },
+          {
+            "type": "email",
+            "value": "ims@tjmuch.com",
+            "label": "International medical department email"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": {
+        "source": "https://www.tjmuch.com/system/2026/07/30/030323754.shtml",
+        "published": "2026-07-30",
+        "checked": "2026-11-19",
+        "text": "The department describes self-pay settlement and outpatient/inpatient direct billing for contracted commercial insurers. Published payment methods include RMB cash, bank/credit cards, designated WeChat/Alipay channels and overseas-card payment by mobile POS. This does not verify acceptance of every foreign card, transaction limits or fees. Confirm policy-specific authorization, cost-sharing, deposits and refunds; no transaction or insurer contact made."
+      }
+    },
+    {
+      "id": "xiangya",
+      "name": "Xiangya Hospital, Central South University",
+      "sha256": "a8583d6eaf630cf24a0c7d420cbe1d8e40679af277075a424303bb2370016048",
+      "source": "https://www.wheto.gov.hk/filemanager/content/pdf/practical_guide_changsha_sc.pdf",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.xiangya.com.cn/",
+      "secondaryReview": {
+        "checked": "2026-11-19",
+        "status": "unavailable"
+      },
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": null,
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.wheto.gov.hk/filemanager/content/pdf/practical_guide_changsha_sc.pdf",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8673189752088",
+            "label": "Government-listed international department; reconfirm before use"
+          },
+          {
+            "type": "phone",
+            "value": "+8673184328888",
+            "label": "Government-listed general hospital telephone"
+          }
+        ]
+      },
+      "flags": [
+        "secondary_source_unresolved",
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "cqmu-jinshan",
+      "name": "First Affiliated Hospital of Chongqing Medical University — Jinshan Campus",
+      "sha256": "ae8ce7c80541cf5082ec7f73801002b5627d726a0ea3fba36dba03d38f798f20",
+      "source": "https://www.fahcqmu.cn/js/yygk/ksjj1/nkxt1/gjylb.htm",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.fahcqmu.cn/js/hzfw/jggs.htm",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [],
+      "bookingSource": {
+        "source": "https://www.fahcqmu.cn/js/hzfw/yygh.htm",
+        "label": "Official Jinshan Campus appointment guide",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The campus guide lists 重医一院 WeChat/mini program, 医事通, 重庆12320, self-service machines and domestic telephone appointment channels. These are general campus routes, not a verified foreign-passport or international-department pathway. It generally excludes patients under 14 unless the relevant department confirms an exception. Confirm identity documents, child age/guardian requirements, service type, clinician and current appointment rules with the hospital. Do not assume same-day care or international slots. No phone booking, mini-program launch, registration, queue or completed appointment tested. The official booking-page footer also lists Jinshan campus contact +86 23 88955500 for working days 08:00–17:00 and +86 23 88955777 outside working hours. These are campus contact numbers, not verified international-department booking or emergency lines. No call, language availability, passport registration or appointment was tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://wsjkw.cq.gov.cn/zwgk_242/zxgk/202411/t20241114_13796451_wap.html",
+        "reviewedUTC": "2026-11-19",
+        "published": "2024-11-14",
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8618623389261",
+            "label": "Government-listed bilingual consultation; confirm Jinshan routing"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "njgulou",
+      "name": "Nanjing Drum Tower Hospital",
+      "sha256": "7d388d167bcc831c1314887532cf7563e35d616e21b1e89afa1f22f115480faa",
+      "source": "https://www.njglyy.com/yygh/yygh.aspx",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.njglyy.com/ksdh/ksdh.aspx?id=1",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Rheumatology"
+      ],
+      "bookingSource": {
+        "label": "Official general hospital passport and appointment guidance",
+        "source": "https://www.njglyy.com/yygh/yygh.aspx",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The guide requires the patient’s own name, ID/passport number and correct phone number; do not enter them here. It lists 南京鼓楼医院互联网医院 mini program and hospital official WeChat accounts, telephone and on-site routes. It describes seven-day advance release at 08:00, with separate two-week arrangements for discharge/community referrals; current release rules and appointment availability need confirmation. Payment/number collection is described for the visit day using the booking proof and identity document. Cancellation deadline is stated as midnight before the visit. No passport registration, overseas phone/SMS, mini-program launch, international-clinic slot or completed appointment tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.njglyy.com/yygh/yygh.aspx",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862583106666",
+            "label": "General hospital switchboard; confirm intended clinic"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "nantong-ahnmc",
+      "name": "Affiliated Hospital of Nantong University",
+      "sha256": "adc31334361d20e3af9a2fb0c850ea499172407fe883394bf0d07508e5f88cd3",
+      "source": "https://www.ahnmc.com/shownews.asp?id=21859",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": "2026-09-21",
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.ahnmc.com/ksebyhk.asp",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "ENT"
+      ],
+      "bookingSource": {
+        "label": "Official general hospital appointment channels",
+        "source": "https://www.ahnmc.com/jyzn1.asp",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The general guide links hospital WeChat accounts, Jiangsu Yibaoyun mini programs, on-site channels and https://wechat.ahnmc.com/#/pc/index. It requires real-name booking and describes a 30-day window. Its ID/insurance-card collection instructions do not establish passport, overseas SMS or foreign-child registration eligibility. Confirm international appointment arrangements separately. No app launch, registration, live slot, queue or booking tested; do not enter identity documents here."
+      },
+      "feeItems": [
+        {
+          "kind": "procedure",
+          "code": "012301020010000",
+          "label": "CT without contrast — unit example",
+          "value": "CNY 190 / region",
+          "source": "https://www.ahnmc.com/jyzn2-3.asp",
+          "checked": "2026-11-19",
+          "publishedDate": null,
+          "effectiveDate": null,
+          "scope": "Hospital-wide unit tariff, not international quote or full examination bill. Confirm current scope, contrast, medicines and add-ons."
+        },
+        {
+          "kind": "procedure",
+          "code": "012301020020000",
+          "label": "Contrast-enhanced CT — unit example",
+          "value": "CNY 255 / region",
+          "source": "https://www.ahnmc.com/jyzn2-3.asp",
+          "checked": "2026-11-19",
+          "publishedDate": null,
+          "effectiveDate": null,
+          "scope": "Hospital-wide unit tariff, not international quote or full examination bill. Confirm current scope, contrast, medicines and add-ons."
+        },
+        {
+          "kind": "procedure",
+          "code": "012301030010000",
+          "label": "MR without contrast — unit example",
+          "value": "CNY 440 / region",
+          "source": "https://www.ahnmc.com/jyzn2-3.asp",
+          "checked": "2026-11-19",
+          "publishedDate": null,
+          "effectiveDate": null,
+          "scope": "Hospital-wide unit tariff, not international quote or full examination bill. Confirm current scope, contrast, medicines and add-ons."
+        },
+        {
+          "kind": "procedure",
+          "code": "012301030020000",
+          "label": "Contrast-enhanced MR — unit example",
+          "value": "CNY 495 / region",
+          "source": "https://www.ahnmc.com/jyzn2-3.asp",
+          "checked": "2026-11-19",
+          "publishedDate": null,
+          "effectiveDate": null,
+          "scope": "Hospital-wide unit tariff, not international quote or full examination bill. Confirm current scope, contrast, medicines and add-ons."
+        },
+        {
+          "kind": "procedure",
+          "code": "012303030010000",
+          "label": "PET/CT local region — unit example",
+          "value": "CNY 2,455 / region",
+          "source": "https://www.ahnmc.com/jyzn2-3.asp",
+          "checked": "2026-11-19",
+          "publishedDate": null,
+          "effectiveDate": null,
+          "scope": "Hospital-wide unit tariff, not international quote or full examination bill. Confirm current scope, contrast, medicines and add-ons."
+        },
+        {
+          "kind": "procedure",
+          "code": "012303030020000",
+          "label": "PET/CT trunk — unit example",
+          "value": "CNY 4,000 / region",
+          "source": "https://www.ahnmc.com/jyzn2-3.asp",
+          "checked": "2026-11-19",
+          "publishedDate": null,
+          "effectiveDate": null,
+          "scope": "Hospital-wide unit tariff, not international quote or full examination bill. Confirm current scope, contrast, medicines and add-ons."
+        }
+      ],
+      "contactSource": {
+        "url": "https://www.ahnmc.com/jyzn1.asp",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+8651359985006",
+            "label": "East campus general outpatient one-stop queries"
+          },
+          {
+            "type": "phone",
+            "value": "+8651385052213",
+            "label": "West campus general outpatient one-stop queries"
+          }
+        ]
+      },
+      "flags": [
+        "no_total_quote"
+      ],
+      "insuranceSource": null
+    },
+    {
+      "id": "xian-gaoxin",
+      "name": "Xi'an Gaoxin Hospital",
+      "sha256": "4a1e365c3b316d5c33a9b20e2cf14008c981fc4cf304f1690476d07799759c5c",
+      "source": "https://www.gxyy.cn/single-150.aspx",
+      "reviewedUTC": "2026-11-19",
+      "retrievalStatus": "retrieved",
+      "lastReviewAttempt": null,
+      "publicationDate": null,
+      "priceEffectiveDate": null,
+      "appointmentDate": null,
+      "secondarySource": "https://www.gxyy.cn/single-41.aspx",
+      "secondaryReview": null,
+      "specialtySources": [],
+      "serviceCategories": [
+        "Cardiology"
+      ],
+      "bookingSource": {
+        "label": "Officially linked Gaoxin hospital general appointment portal",
+        "source": "https://wechat.imc-xa.cn/gxhtml/",
+        "checked": "2026-11-19",
+        "status": "retrieved",
+        "verification": "guide_only",
+        "instructions": "The hospital website links this portal, which identifies itself as Xi’an Gaoxin Hospital’s appointment platform. Its general notice describes patient-information matching, visit-card balance and advance arrival for check-in. Confirm the selected hospital, international clinic, passport or guardian registration, phone/SMS, languages and current rules directly. Do not assume every hospital on the shared domain uses this pathway. No registration, app launch, live slot, queue, payment or booking tested."
+      },
+      "feeItems": [],
+      "contactSource": {
+        "url": "https://www.gxyy.cn/single-150.aspx",
+        "reviewedUTC": "2026-11-19",
+        "published": null,
+        "channels": [
+          {
+            "type": "phone",
+            "value": "+862988330088",
+            "label": "Hospital-listed international outpatient contact"
+          },
+          {
+            "type": "phone",
+            "value": "+862988335088",
+            "label": "General outpatient queries"
+          },
+          {
+            "type": "phone",
+            "value": "+862988330239",
+            "label": "Cardiology outpatient queries; international access unconfirmed"
+          }
+        ]
+      },
+      "flags": [
+        "no_verified_price"
+      ],
+      "insuranceSource": null
+    }
+  ],
+  "guides": [
+    {
+      "id": "shanghai-appointments",
+      "name": "Shanghai Government: local-hospital visit guide",
+      "source": "https://english.shanghai.gov.cn/en-Individuals-Healthcare-Medicalservices/20260805/d57788398d424f318a5d18610ee035db.html",
+      "scope": "General Shanghai registration and Suishenban steps. Hospital-specific eligibility, overseas SMS and English availability require confirmation.",
+      "reviewedUTC": "2026-11-16",
+      "publicationDate": "2026-05-26",
+      "sha256": "7b374bd2043a1ad7d6c8af477f8947f033d4161e5d7330120c51cd7021a8ea69",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-confirmation",
+      "name": "Chinese Consular Service: visa application instructions",
+      "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/qzxz/202608/t20260806_11999100.html",
+      "scope": "General application guidance. The relevant Chinese embassy or consulate must confirm the route for an individual medical or companion trip.",
+      "reviewedUTC": "2026-11-16",
+      "publicationDate": null,
+      "sha256": "28057b4e489e90a7fa3d9c762a3168a51c08b19376fc62666465498fa284d9b6",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-purpose",
+      "name": "NIA: Hainan permitted purposes and regional limits",
+      "source": "https://en.nia.gov.cn/n147418/n147468/c158012/content.html",
+      "scope": "Hainan regional exemption only; nationality, purpose, port and individual admission require confirmation.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2024-02-09",
+      "sha256": "ffdb5694a8f9a8f9fc5e799888a1bb910c9da9562ab46ffa51c0b1ff3906b3cb",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-expansion",
+      "name": "NIA: 2026 nationality expansion",
+      "source": "https://www.nia.gov.cn/n794014/n794021/c1796264/content.html",
+      "scope": "Kyrgyzstan and Vietnam added from 20 August 2026. Does not establish all other conditions of either exemption route.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": null,
+      "sha256": "c4edb3c0076afab8a863c3cc1f8ba33aa47fb2f3e4c0a7bcc0685fc4f3946251",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "records-preparation",
+      "name": "Peking University International Hospital: referral preparation",
+      "source": "https://www.pkuih.edu.cn/en/care/referral.html",
+      "scope": "Hospital-specific clinician referral and document preparation. Required records, translation, secure transfer and individual acceptance must be confirmed with the receiving hospital.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": null,
+      "sha256": "0fbfaaa4a43364b28e0933e0e3eac742e6eb5274f717c5841e7c7889fb6f3e5c",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "transit-country-list",
+      "name": "NIA: 240-hour transit policy and 57-country list",
+      "source": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+      "scope": "Country and 65-port table lookup only, with row-specific permitted areas. Ordinary passport, onward ticket, purpose, all destinations, exit port and individual admission require separate confirmation.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2026-08-20",
+      "sha256": "09abaf5d3dbd1fcbb8acef146133476ad21a37d3e94de4db8ccfadec034e7345",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-capetown",
+      "name": "Chinese Consulate in Cape Town: medical/companion S2 documents",
+      "source": "https://capetown.china-consulate.gov.cn/lsfw_0/lszj_138484/cpt/202611/t20261109_12056341.htm",
+      "scope": "Cape Town application instructions only; not a complete application checklist or worldwide rule. Confirm with the mission responsible for the applicant.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2026-11-09",
+      "sha256": "2681ad30fcd39375b98e136234748f99edc8a62aa5c7a2c1e83e5d838e48ba65",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-iran",
+      "name": "Chinese Embassy in Iran: medical-purpose S2 requirements",
+      "source": "https://ir.china-embassy.gov.cn/lsfw_1/LSZJ/LHQZ/202506/t20250612_11647077.htm",
+      "scope": "Iran mission example only. Financial evidence and companion limits are not generalized to other locations or individual approval.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2025-06-12",
+      "sha256": "614e5da8b5d98898d4e90de12cd8a73fb06ef60245e85dcc5f8d86fe099d41fc",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-residence",
+      "name": "NIA: private-affairs residence documents for medical services",
+      "source": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792630/content.html",
+      "scope": "Conditional residence application route; local exit-entry authority must confirm current eligibility, documentation, duration and timing. Not automatic S2 conversion.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2019-03-19",
+      "sha256": "b0b1bc73e3ad5570852a0555f548b3acd6857204c644c475f0cb6e7adf4e7b6d",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hospital-payment",
+      "name": "State Council: payment service guide for overseas visitors",
+      "source": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+      "scope": "General visitor-payment background published in 2024, not proof of current provider terms, individual limits or any hospital acceptance. Confirm with the hospital cashier and payment issuer.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2024-04-11",
+      "sha256": "3f88aed534aa96da34e8d815a6c04bfbab54d322494fddbe3e5f514e90d19d63",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-framework",
+      "name": "Hainan government: Lecheng clinically needed import framework",
+      "source": "https://jdxq.haikou.gov.cn/xinwen/2025/show-9634.html",
+      "scope": "Government repost dated 2025 of rules issued 25 March 2023; designated-institution clinical-access framework, not individual eligibility or current product availability.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2025-08-26",
+      "sha256": "a41d8817fd8b2bba480581a8c1674b2c69d1bd380e8d9fd62b6d6411d6e7a6d1",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-applications",
+      "name": "Hainan review center: first-application FAQ",
+      "source": "https://amr.hainan.gov.cn/himpa/HICDME/xwdt/202606/t20260618_4095466.html",
+      "scope": "Institution and product application background only; no individual clinical suitability, application approval, stock or price verified.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2026-06-18",
+      "sha256": "723c5f91fd48fd780f598259816da3cb50fe8fb2e973e544c91c81bc5d619c0e",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-carryout",
+      "name": "Hainan regulators: 2023 conditional carry-out rules",
+      "source": "https://amr.hainan.gov.cn/himpa/xxgk/zfwj/bmwj/202311/t20231129_3537640.html",
+      "scope": "Conditional personal-use carry-out framework; read with the 2025 monitoring adjustment. Does not establish international export/import permission.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2023-10-09",
+      "sha256": "2572bb0d119e805cd58fdd8923f9a8269b8c433e1a27fcf440e9b66d36ee58f8",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-monitoring",
+      "name": "Hainan regulators: July 2025 carry-out monitoring adjustment",
+      "source": "https://amr.hainan.gov.cn/himpa/xxgk/0200/0202/202507/t20250715_3896841.html",
+      "scope": "Institution-specific graded monitoring requirements; current individual filing and follow-up arrangements require confirmation.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2025-07-11",
+      "sha256": "b077ab1ff70d967d41cffd2f72cce73d14afc24e531be71fcf4d9ec92262719c",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hospital-insurance",
+      "name": "Cigna & CMB: direct-billing and plan-specific provider lists",
+      "source": "https://www.cignacmb.com/service/network.html",
+      "scope": "One insurer’s public directory and list definitions only. Inclusion is not individual coverage, an active clinic, prior authorization, lower prices or a guarantee of cashless settlement. Check the relevant plan, effective policy date and exclusions.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": null,
+      "sha256": "0581e13198d930af26d63666256e03d04ad313dc597efbfce5063883e77b3f2b",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-unilateral-list",
+      "name": "NIA: unilateral visa-exemption country list",
+      "source": "https://en.nia.gov.cn/n147418/n147463/c183390/content.html",
+      "scope": "50-country ordinary-passport list snapshot; membership alone does not establish medical-purpose eligibility, current policy or admission.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": "2026-02-17",
+      "sha256": "b9d4c8a0c85e77fb6c5ecb3303dd41082847c232d43e1191ceaa1b4c35564827",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-unilateral-faq",
+      "name": "MFA consular service: unilateral visa-free entry FAQ",
+      "source": "https://cs.mfa.gov.cn/lh/lhqz_149493/cjwd/",
+      "scope": "Separately checked policy end dates: Russia 31 December 2027, other 48 countries 31 December 2026, Brunei no fixed end date stated. Confirm purpose and current rules; no individual entry decision.",
+      "reviewedUTC": "2026-11-19",
+      "publicationDate": null,
+      "sha256": "9ed354a05ea42caea6738eb112b50c466ce2dad84c5f2b48a569d3cdb3def487",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-general-fees",
+      "name": "Beijing official price schedule: general outpatient and inpatient consultation",
+      "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/W020260415568747812838.pdf",
+      "scope": "Regional government-guided ceilings for ordinary public-hospital consultation services. Not a named hospital, special/international clinic or complete treatment quote; hospital applicability and current charge need confirmation.",
+      "reviewedUTC": "2026-11-21",
+      "publicationDate": null,
+      "sha256": "9928a6bdc3d76d982635e8a647fc5f7c214ca3f79a4d7b8113ce1cc064cdf152",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-fee-policy",
+      "name": "Beijing Healthcare Security Administration: price policy notice",
+      "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/t20260415_4582642.html",
+      "scope": "The notice describes maximum guided prices and permitted downward pricing; market-priced projects have separate hospital pricing. It does not establish an individual hospital bill.",
+      "reviewedUTC": "2026-11-21",
+      "publicationDate": "2026-01-23",
+      "sha256": "4216e42c5906a283036f16044b2f0c9b73785f3e4c6eabfeeffccd5bb8ef4692",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-fee-implementation",
+      "name": "Beijing Healthcare Security Administration: subsequent implementation clarification",
+      "source": "https://ybj.beijing.gov.cn/zwgk/2024zcjd/202606/t20260624_4713736.html",
+      "scope": "The later explanation states that the price notice and reimbursement notice take effect together on 11 July 2026. Reimbursement conditions concern eligible insured people, not automatic coverage for overseas visitors.",
+      "reviewedUTC": "2026-11-21",
+      "publicationDate": "2026-06-24",
+      "sha256": "615c98ec52c0a9647f64d24b625c03aee5a30dab448b58f35317ddb18815d5c0",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-booking-materials",
+      "name": "Beijing municipal outpatient appointment standard, Article 15 and 21",
+      "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202301/t20230131_2909194.html",
+      "scope": "Regional outpatient registration information only. Hospital-specific foreign-child documents, guardian evidence and international-clinic eligibility remain unconfirmed.",
+      "reviewedUTC": "2026-11-21",
+      "publicationDate": "2023-01-28",
+      "sha256": "6d01e5a24fec87060c0e50b8b8495fd1803c1aac267d721a04247f5f5fa6e242",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    }
+  ],
+  "reviewQueue": [
+    {
+      "id": "pumch",
+      "flags": [
+        "dated_price_historical"
+      ]
+    },
+    {
+      "id": "huashan",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "zhongshan",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "ruijin",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "sysucc",
+      "flags": [
+        "no_total_quote"
+      ]
+    },
+    {
+      "id": "hku",
+      "flags": [
+        "no_total_quote"
+      ]
+    },
+    {
+      "id": "pkuph",
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "friendship",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "shufh",
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "qhtk",
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "gzufh",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "pkuih",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "tiantan",
+      "flags": [
+        "secondary_source_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "eent",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "zoc",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "szthird",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "bch",
+      "flags": [
+        "booking_source_unresolved",
+        "latest_review_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "chfu",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "gzwch",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "szch",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "shchildren",
+      "flags": [
+        "price_effective_date_unknown"
+      ]
+    },
+    {
+      "id": "westchina",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "jiahui",
+      "flags": [
+        "no_total_quote"
+      ]
+    },
+    {
+      "id": "whtongji",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "tjmuch",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "xiangya",
+      "flags": [
+        "secondary_source_unresolved",
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "cqmu-jinshan",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "njgulou",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "nantong-ahnmc",
+      "flags": [
+        "no_total_quote"
+      ]
+    },
+    {
+      "id": "xian-gaoxin",
+      "flags": [
+        "no_verified_price"
+      ]
+    },
+    {
+      "id": "shanghai-appointments",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-confirmation",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-purpose",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-expansion",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "records-preparation",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "transit-country-list",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-capetown",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-iran",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-residence",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hospital-payment",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-framework",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-applications",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-carryout",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hainan-lecheng-monitoring",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "hospital-insurance",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-unilateral-list",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "visa-care-unilateral-faq",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-general-fees",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-fee-policy",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-fee-implementation",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-booking-materials",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    }
+  ],
+  "conditionNavigation": [
+    {
+      "id": "cancer",
+      "label": "Cancer / 癌症",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "lung-cancer",
+      "label": "Lung cancer / 肺癌",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "breast-cancer",
+      "label": "Breast cancer / 乳腺癌",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "colorectal-cancer",
+      "label": "Colorectal cancer / 结直肠癌",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "liver-cancer",
+      "label": "Liver cancer / 肝癌",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "lymphoma",
+      "label": "Lymphoma / 淋巴瘤",
+      "departments": [
+        "Oncology"
+      ],
+      "source": "https://www.cancer.gov/about-cancer/managing-care/finding-cancer-care",
+      "sourceName": "NCI: finding cancer care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "cataract",
+      "label": "Cataract / 白内障",
+      "departments": [
+        "Ophthalmology"
+      ],
+      "source": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/cataracts",
+      "sourceName": "NEI: cataracts and eye care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "glaucoma",
+      "label": "Glaucoma / 青光眼",
+      "departments": [
+        "Ophthalmology"
+      ],
+      "source": "https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor",
+      "sourceName": "NEI: eye doctors and specialist eye care",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "hearing-loss",
+      "label": "Hearing loss / 听力损失",
+      "departments": [
+        "ENT"
+      ],
+      "source": "https://www.nidcd.nih.gov/health/who-can-i-turn-help-my-hearing-loss",
+      "sourceName": "NIDCD: hearing professionals, including ENT and audiology",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "rheumatoid-arthritis",
+      "label": "Rheumatoid arthritis / 类风湿关节炎",
+      "departments": [
+        "Rheumatology"
+      ],
+      "source": "https://www.niams.nih.gov/health-topics/rheumatoid-arthritis/diagnosis-treatment-and-steps-to-take",
+      "sourceName": "NIAMS: rheumatoid arthritis care team",
+      "checked": "2026-11-20",
+      "scope": "Broad department navigation only; not a complete care team, clinical referral or evidence that a listed hospital treats this condition."
+    },
+    {
+      "id": "chronic-sinusitis",
+      "label": "Chronic sinusitis / 慢性鼻窦炎",
+      "departments": [
+        "ENT"
+      ],
+      "source": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+      "sourceName": "NHS: sinusitis and ENT referral",
+      "scope": "Broad specialty information only. The NHS guide describes ENT referral for persistent or recurring sinusitis after primary-care assessment; this is not advice that every sinus infection needs a specialist, surgery or travel.",
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "osteoarthritis",
+      "label": "Osteoarthritis / 骨关节炎",
+      "departments": [
+        "Rheumatology",
+        "Orthopedics"
+      ],
+      "source": "https://www.niams.nih.gov/health-topics/osteoarthritis/diagnosis-treatment-and-steps-to-take",
+      "sourceName": "NIAMS: osteoarthritis care team",
+      "scope": "The source describes a care team including primary care, rheumatology, orthopaedics and rehabilitation. Choose a department to research with your clinician; showing orthopaedics does not imply that surgery is needed.",
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "heart-failure",
+      "label": "Heart failure / 心力衰竭",
+      "departments": [
+        "Cardiology"
+      ],
+      "source": "https://www.nhlbi.nih.gov/health/heart-failure/diagnosis",
+      "sourceName": "NHLBI: heart failure and cardiology",
+      "scope": "For an existing diagnosis only: the source describes possible cardiology referral for tests and care. This index does not assess symptoms, urgency, fitness to fly or the suitability of travel or a hospital.",
+      "checked": "2026-11-20"
+    },
+    {
+      "id": "tinnitus",
+      "label": "Tinnitus / 耳鸣",
+      "departments": [
+        "ENT"
+      ],
+      "source": "https://www.nidcd.nih.gov/health/tinnitus",
+      "sourceName": "NIDCD: tinnitus and related professionals",
+      "scope": "The source describes primary-care assessment followed, when appropriate, by ENT and audiology. This topic is information navigation, not an explanation of the cause, a diagnosis or a guarantee that an ENT clinic is the appropriate first step.",
+      "checked": "2026-11-20"
+    }
+  ]
+}

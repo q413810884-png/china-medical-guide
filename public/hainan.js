@@ -1,0 +1,8 @@
+// NIA 2024 base list plus Kyrgyzstan/Vietnam, effective 20 August 2026.
+const hainanCountries=['Albania','Argentina','Australia','Austria','Belarus','Belgium','Bosnia and Herzegovina','Brazil','Brunei','Bulgaria','Canada','Chile','Croatia','Cyprus','Czech Republic','Denmark','Estonia','Finland','France','Germany','Greece','Hungary','Iceland','Indonesia','Ireland','Italy','Japan','Kazakhstan','South Korea','Latvia','Lithuania','Luxembourg','Malaysia','Malta','Mexico','Monaco','Montenegro','Netherlands','New Zealand','North Macedonia','Norway','Philippines','Poland','Portugal','Qatar','Romania','Russia','Serbia','Singapore','Slovakia','Slovenia','Spain','Sweden','Switzerland','Thailand','United Arab Emirates','United Kingdom','United States','Ukraine','Kyrgyzstan','Vietnam'];
+const label=document.createElement('label');label.textContent='Find a passport-issuing country in the published Hainan list: ';
+const select=document.createElement('select');
+for(const name of ['',...hainanCountries.sort(),'Other / not listed']){const option=document.createElement('option');option.value=name;option.textContent=name||'Choose a country';select.append(option);}
+label.append(select);const result=document.createElement('p');result.setAttribute('role','status');
+document.querySelector('h1').after(label,result);
+select.addEventListener('change',()=>{result.textContent=!select.value?'':hainanCountries.includes(select.value)?select.value+' appears in the sourced Hainan policy list. This is not entry approval: confirm passport type, purpose, arrival port, Hainan-only itinerary and stay with the authorities.':'No match in this policy list. This does not mean you cannot enter China; ask the authorities about other visa or exemption routes.';});
