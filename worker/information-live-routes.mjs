@@ -1,15 +1,25 @@
 // Proposed hosted integration. Disabled before any DB/provider/session access.
 // Deployment, LIVE schema and activation require separate explicit approval.
 import {createPreparedLiveInformationProvider} from '../scripts/lib/live-provider-preparation.mjs';
+import {createPreparedLiveDelivery} from '../scripts/lib/live-delivery-preparation.mjs';
 import {createPreparedLiveHTTP} from '../scripts/lib/live-http-preparation.mjs';
 export function createInformationLiveRoutes(hospitals,offer,{fetcher=fetch,now=()=>Date.now()}={}){
  const unavailable=()=>new Response(JSON.stringify({error:'Live sales are not enabled'}),{status:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
- return {async fetch(request,env){
+ const configuredProvider=env=>{
+  if(env.DODO_INFORMATION_LIVE_ENABLED!=='true'||env.INFORMATION_PAYWALL!=='enabled'||!env.DB)throw Error('Live access configuration incomplete');
+  return createPreparedLiveInformationProvider({env,offer,fetcher});
+ };
+ return {
+ async entitlementFor(owner,env){
+  const provider=configuredProvider(env);
+  return createPreparedLiveDelivery({DB:env.DB,provider,readInformation:async()=>hospitals,now}).status(owner);
+ },
+ async fetch(request,env){
   if(env.DODO_INFORMATION_LIVE_ENABLED!=='true')return unavailable();
   try{
    // Provider constructor validates merchant approval, exact offer and dedicated
    // LIVE credentials BEFORE requests. Current public offer cannot pass.
-   const provider=createPreparedLiveInformationProvider({env,offer,fetcher});
+   const provider=configuredProvider(env);
    if(!env.DB)return unavailable();
    const routes=createPreparedLiveHTTP({DB:env.DB,provider,readInformation:async()=>hospitals,now,
     origin:'https://careatlas-china-liyue.exquisitegem1.chatgpt.site',

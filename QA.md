@@ -1,5 +1,15 @@
 # QA and source audit
 
+## 2026-11-21 付费页面统一权限候选（本地验收）
+
+发现旧/api/access接口与首页/医院详情仍使用旧事件评估器，不能读取LIVE退款恢复审计。改为LIVE启用时统一通过information-live-routes.entitlementFor读取同一refund-aware存储；不允许回退到旧ACCESS_STORE授权。LIVE开关为true时自动保护资料路由，即使遗漏paywall配置也关闭并503；provider配置还要求明确paywall enabled。当前offer/live开关未变，未开启收费，没有新Schema。
+
+新tests/live-paywall.mjs使用实际0006及合成批准配置/事件，验证首页、app.js、医院详情、旧/new access接口在付款、待退款、恢复、到期、成功退款、其他用户、缺DB/缺paywall配置时一致；旧ACCESS_STORE不能绕过LIVE规则。付款返回URL中的邮箱/状态/payment_id等会清除为?returned=1，参数不授予权限。
+
+完整npm test退出0（/tmp/careatlas-live-paywall-20261121.log）。实际Ego space4 + loopback真实handler/SQLite合成会话：访问页原生按钮点击显示1条合成资料→待退款0条→失败恢复1条且原到期2026-11-28 11:59:59本地显示未变→到期0条；400px scrollWidth=clientWidth=385；截图.local-demo/evidence/live-access-recovered-local-20261121.png。原生浏览器真实页面路径通过，但资金/会话/平台批准全是fixture，不能称真实业务打通。space4和fixture服务已关闭。
+
+NOT_PROVEN：正式平台准入、LIVE网关真实性、真实付款/退款交付；service-pages当前仍刻意拒绝liveSalesApproved=true的发布，正式商品文案/购买入口/上架激活仍有工作，不宣称现在可收费。下一步以默认关闭状态发布接入修复，不改环境、0006或线上订单。
+
 ## 2026-11-21 v92已授权追加正式空表与关闭态部署
 
 用户明确授权0006三张空表/索引、关闭态部署及回归。source 5b1b2a0576acae99f765fc215276ad7b83747de5；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_45ea6c430c88819187017d6172490c65；deployment appgdep_6b011e69f5608191a8d123fd01fc1de5 succeeded，2026-11-21T04:30:46.407653Z。环境revision4未改，仍public/active，最新v92。

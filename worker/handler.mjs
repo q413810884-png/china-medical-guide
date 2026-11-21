@@ -11,14 +11,23 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
  const view=o=>({id:o.id,hospital:o.hospital,payment:o.payment,service:o.service,revision:o.revision,created:o.created,archived:!!o.archived,expiresAt:new Date(Date.parse(o.created)+30*86400000).toISOString(),retentionExpired:expired(o),mode:'TEST ONLY — no money moved',sku:'test-research-sample',amountMinor:500,currency:'USD',testAmountOnly:true});
  return {async fetch(req,env){try{
   const url=new URL(req.url),path=url.pathname;
+  // LIVE access always uses the same refund-aware store as payment delivery.
+  // A flag/configuration failure must not silently fall back to legacy grants.
+  const liveAccess=env.DODO_INFORMATION_LIVE_ENABLED==='true';
+  const paywalled=env.INFORMATION_PAYWALL==='enabled'||liveAccess;
+  const entitlementFor=async owner=>{
+   if(liveAccess){if(!informationLiveRoutes?.entitlementFor)throw Error('Live access unavailable');return informationLiveRoutes.entitlementFor(owner,env);}
+   const store=env.ACCESS_STORE||(env.INFORMATION_ACCESS_DB&&accessStoreFactory?accessStoreFactory(env.INFORMATION_ACCESS_DB):null);
+   return store&&accessPolicy?accessPolicy(await store.forOwner(owner),owner):null;
+  };
   if(path.startsWith('/api/information/'))return informationLiveRoutes?await informationLiveRoutes.fetch(req,env):json({error:'Live sales are not enabled'},503);
   if(path.startsWith('/api/information-test/'))return informationTestRoutes?await informationTestRoutes.fetch(req,env):json({error:'Information payment sandbox is unavailable'},503);
-  if(env.INFORMATION_PAYWALL==='enabled'&&['/','/index.html'].includes(path)){
+  if(paywalled&&['/','/index.html'].includes(path)){
    const owner=req.headers.get('oai-authenticated-user-id');
    if(owner){
-    const store=env.ACCESS_STORE||(env.INFORMATION_ACCESS_DB&&accessStoreFactory?accessStoreFactory(env.INFORMATION_ACCESS_DB):null);
-    if(!store||!accessPolicy)return json({error:'Information access is not configured'},503);
-    if(accessPolicy(await store.forOwner(owner),owner).active){
+    const entitlement=await entitlementFor(owner);
+    if(!entitlement)return json({error:'Information access is not configured'},503);
+    if(entitlement.active){
      const asset=assets['/index.html'];
      if(!asset)return json({error:'Information page is unavailable'},503);
      return new Response(guardedHTML(asset.body),{headers:{...security,'Content-Type':asset.type,'Cache-Control':'no-store'}});
@@ -28,7 +37,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    const items=hospitals.map(h=>'<li>'+escape(h.name)+' — '+escape(h.city)+'</li>').join('');
    return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>China Medical Guide · Hospital information</title><meta name="description" content="Explore Chinese hospital information, official sources and practical administrative preparation."><link rel="canonical" href="https://careatlas-china-liyue.exquisitegem1.chatgpt.site/"><link rel="stylesheet" href="/style.css"></head><body><main><h1>China Medical Guide</h1><p>Find hospital departments, published fees, official contacts and appointment guidance. Sources and review dates accompany the information; current availability requires hospital confirmation.</p><h2>Seven-day information access</h2><p>One purchase is intended to unlock all site information for seven days from payment. Sales are not open yet. Price and payment are unavailable.</p><p><a href="/access.html">Check your information access</a></p><h2>Hospital coverage</h2><ul>'+items+'</ul><p>Information and administrative preparation only. No diagnosis, treatment recommendation, appointment guarantee or hospital liaison has been provided.</p></main></body></html>',{headers:{...security,'X-Robots-Tag':'index, follow','Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
   }
-  const gatedInformation=env.INFORMATION_PAYWALL==='enabled'&&(
+  const gatedInformation=paywalled&&(
    ['/app.js','/methodology.html','/journey.html','/journey.js','/budget.html','/budget.js','/hainan.js','/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt','/source-manifest.json'].includes(path)||path.startsWith('/hospitals/')||path.startsWith('/api/demo'));
   if(gatedInformation){
    const denied=(message,status)=>{
@@ -37,17 +46,16 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    };
    const owner=req.headers.get('oai-authenticated-user-id');
    if(!owner)return denied('Sign in to access information',401);
-   const store=env.ACCESS_STORE||(env.INFORMATION_ACCESS_DB&&accessStoreFactory?accessStoreFactory(env.INFORMATION_ACCESS_DB):null);
-   if(!store||!accessPolicy)return denied('Information access is not configured',503);
-   if(!accessPolicy(await store.forOwner(owner),owner).active)return denied('Seven-day information access required',403);
+   const entitlement=await entitlementFor(owner);
+   if(!entitlement)return denied('Information access is not configured',503);
+   if(!entitlement.active)return denied('Seven-day information access required',403);
   }
   if(['/api/access/information','/api/access/status'].includes(path)){
    if(req.method!=='GET')return json({error:'Method not allowed'},405);
    const owner=req.headers.get('oai-authenticated-user-id');
    if(!owner)return json({error:'Sign in to check access'},401);
-   const store=env.ACCESS_STORE||(env.INFORMATION_ACCESS_DB&&accessStoreFactory?accessStoreFactory(env.INFORMATION_ACCESS_DB):null);
-   if(!accessPolicy||!store)return json({error:'Information access is not configured'},503);
-   const entitlement=accessPolicy(await store.forOwner(owner),owner);
+   const entitlement=await entitlementFor(owner);
+   if(!entitlement)return json({error:'Information access is not configured'},503);
    if(!entitlement.active)return json({error:'No active seven-day access'},403);
    return path==='/api/access/status'?json({entitlement,serverNow:new Date().toISOString()}):json({entitlement,hospitals});
   }

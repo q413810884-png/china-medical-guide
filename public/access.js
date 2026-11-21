@@ -1,3 +1,8 @@
+// A provider return is navigation only, never payment/entitlement evidence.
+if(typeof location!=='undefined'&&typeof history!=='undefined'){
+ const returnedURL=new URL(location.href);
+ if([...returnedURL.searchParams].some(([key])=>['returned','payment_id','status','email','license_key','subscription_id'].includes(key)))history.replaceState(null,'',returnedURL.pathname+'?returned=1');
+}
 const accessButton=document.getElementById('checkAccess');
 const accessStatus=document.getElementById('accessStatus');
 const accessInformation=document.getElementById('accessInformation');
