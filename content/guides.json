@@ -151,5 +151,32 @@
     "checked": "2026-11-19",
     "pendingConfirmation": true,
     "scope": "Separately checked policy end dates: Russia 31 December 2027, other 48 countries 31 December 2026, Brunei no fixed end date stated. Confirm purpose and current rules; no individual entry decision."
+  },
+  {
+    "id": "beijing-general-fees",
+    "name": "Beijing official price schedule: general outpatient and inpatient consultation",
+    "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/W020260415568747812838.pdf",
+    "scope": "Regional government-guided ceilings for ordinary public-hospital consultation services. Not a named hospital, special/international clinic or complete treatment quote; hospital applicability and current charge need confirmation.",
+    "checked": "2026-11-21",
+    "publishedDate": null,
+    "pendingConfirmation": true
+  },
+  {
+    "id": "beijing-fee-policy",
+    "name": "Beijing Healthcare Security Administration: price policy notice",
+    "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/t20260415_4582642.html",
+    "scope": "The notice describes maximum guided prices and permitted downward pricing; market-priced projects have separate hospital pricing. It does not establish an individual hospital bill.",
+    "checked": "2026-11-21",
+    "publishedDate": "2026-01-23",
+    "pendingConfirmation": true
+  },
+  {
+    "id": "beijing-fee-implementation",
+    "name": "Beijing Healthcare Security Administration: subsequent implementation clarification",
+    "source": "https://ybj.beijing.gov.cn/zwgk/2024zcjd/202606/t20260624_4713736.html",
+    "scope": "The later explanation states that the price notice and reimbursement notice take effect together on 11 July 2026. Reimbursement conditions concern eligible insured people, not automatic coverage for overseas visitors.",
+    "checked": "2026-11-21",
+    "publishedDate": "2026-06-24",
+    "pendingConfirmation": true
   }
 ]

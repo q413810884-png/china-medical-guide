@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-21T01:15:09.853Z",
+  "generatedAtUTC": "2026-11-21T01:22:18.361Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -2257,6 +2257,42 @@
       "flags": [
         "applicability_unconfirmed"
       ]
+    },
+    {
+      "id": "beijing-general-fees",
+      "name": "Beijing official price schedule: general outpatient and inpatient consultation",
+      "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/W020260415568747812838.pdf",
+      "scope": "Regional government-guided ceilings for ordinary public-hospital consultation services. Not a named hospital, special/international clinic or complete treatment quote; hospital applicability and current charge need confirmation.",
+      "reviewedUTC": "2026-11-21",
+      "publicationDate": null,
+      "sha256": "9928a6bdc3d76d982635e8a647fc5f7c214ca3f79a4d7b8113ce1cc064cdf152",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-fee-policy",
+      "name": "Beijing Healthcare Security Administration: price policy notice",
+      "source": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202604/t20260415_4582642.html",
+      "scope": "The notice describes maximum guided prices and permitted downward pricing; market-priced projects have separate hospital pricing. It does not establish an individual hospital bill.",
+      "reviewedUTC": "2026-11-21",
+      "publicationDate": "2026-01-23",
+      "sha256": "4216e42c5906a283036f16044b2f0c9b73785f3e4c6eabfeeffccd5bb8ef4692",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-fee-implementation",
+      "name": "Beijing Healthcare Security Administration: subsequent implementation clarification",
+      "source": "https://ybj.beijing.gov.cn/zwgk/2024zcjd/202606/t20260624_4713736.html",
+      "scope": "The later explanation states that the price notice and reimbursement notice take effect together on 11 July 2026. Reimbursement conditions concern eligible insured people, not automatic coverage for overseas visitors.",
+      "reviewedUTC": "2026-11-21",
+      "publicationDate": "2026-06-24",
+      "sha256": "615c98ec52c0a9647f64d24b625c03aee5a30dab448b58f35317ddb18815d5c0",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
     }
   ],
   "reviewQueue": [
@@ -2540,6 +2576,24 @@
     },
     {
       "id": "visa-care-unilateral-faq",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-general-fees",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-fee-policy",
+      "flags": [
+        "applicability_unconfirmed"
+      ]
+    },
+    {
+      "id": "beijing-fee-implementation",
       "flags": [
         "applicability_unconfirmed"
       ]

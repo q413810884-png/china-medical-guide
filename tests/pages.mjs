@@ -27,7 +27,7 @@ for (const entry of manifest.guides) {
  assert(rendered.includes('href="' + entry.source + '"'));
  assert(rendered.includes(entry.scope));
 }
-assert.equal(manifest.guides.length, 17);
+assert.equal(manifest.guides.length, 20);
 const sitemap=await (await handler.fetch(new Request(origin+'/sitemap.xml'),{})).text();
 for(const path of ['/preparation.html','/hainan.html']){
  const response=await handler.fetch(new Request(origin+path),{}),body=await response.text();
@@ -143,3 +143,7 @@ for(const [,link] of links){
  assert.match(practical,/(tel:|mailto:)/,link+' actionable contact');
 }
 console.log('PASS: every hospital has contact-first practical information, official booking/fee anchors and a clearly unconfirmed foreign-patient question list. Local rendering, not hospital confirmation.');
+
+for(const term of ['id="beijing-general-fees"','50 + 10','50 + 30','50 + 50','AAAA0005JSX01','AAAA0011','not a bed/room price','gross reference ceilings','27 June 2026','11 July 2026'])assert(guide.includes(term),term);
+for(const id of ['bch','pumch']){const body=await(await handler.fetch(new Request(origin+'/hospitals/'+id),{})).text();assert(body.includes('/methodology.html#beijing-general-fees'));}
+const bchRegional=manifest.records.find(r=>r.id==='bch');assert.equal(bchRegional.feeItems.length,0);assert.equal(manifest.records.reduce((n,r)=>n+r.feeItems.length,0),58);

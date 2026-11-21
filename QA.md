@@ -719,3 +719,11 @@ Gmail只读原线程新增1a1fba6eaf454db7（2026-11-21 09:09:39 CST），仅表
 ### v86现网账号入口验收
 
 sourcef2d01518d903fd3ebee5d0d8ad4bbeeec05dbf88 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_024bc07a0604819197dd7339edea9934 / deployment appgdep_6b00f0ee66288191a4feef4bb42bf552 succeeded，public/TEST环境修订3保持。新匿名careatlas-account86-qa：access页有登录入口；Check my access收到401后显示具体登录/不要重付说明，医院展示0条；五政策页fetch均200/Sales closed，offer包含同一ChatGPT账号限制，support邮箱匹配。实际点击Sign in with ChatGPT到https://auth.openai.com/log-in（OpenAI登录页），未填写账户或提交。此证明真实登录跳转，不证明完成登录、回跳、跨设备恢复、付费授权或特定海外地区可用。临时会话关闭，既有careatlas-access及Huda会话未关闭。没有DB/凭据/支付或商户资料变更。
+
+## v87候选：北京普通门诊/住院诊查官方区域证据（2026-11-21）
+
+读取京医保发〔2025〕23号通知（官方元数据发布2026-01-23、正文原写6月27日起）及2026-06-24后续官方解读（明确两通知同于7月11日起）。下载其393页PDF，只按检索定位读取页114/118（印刷117/121），pdftoppm截图逐列核对；没有读完整PDF。普通门诊AAAA0005三级基础50，副主任JSX01加10/主任JSX02加30/知名专家JSX03加50；显示算术上限50/60/80/100。AAAA0011住院诊查为三级100/二级60/一级50每天，明确不是床位费。
+
+官网通知说明最高指导价、下浮不限及市场调节价项目另行定价；不展示医保自付列，不给海外访客自动套报销。methodology新增区域指南及3个独立来源元数据，首页/北京院页可达。与医院feeItems隔离，仍9院58项，BCH具体费用仍0；不把地区上限当国际/特需/专家实际排班报价，适用性须院方确认。资料表有效期/执行日期/来源复核分别说明，不新建医院价目。
+
+完整npm test退出0（/tmp/careatlas-beijing-regional-fees-tests.log），新增代码/基数与加收/执行时间边界、北京详情链接及费用计数不膨胀检查；既有支付/权限/目录回归通过。截图证据.local-demo/evidence/beijing-fees-{outpatient,inpatient}-20261121.png。候选尚未部署/线上窄屏验收，不称完整收费或真实报价。无DB/外发/支付/权限配置变化。
