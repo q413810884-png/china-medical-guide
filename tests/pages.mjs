@@ -5,6 +5,8 @@ for(const [,link] of links){const r=await handler.fetch(new Request(origin+link)
 const bad=await handler.fetch(new Request(origin+'/hospitals/nonexistent'),{});assert.equal(bad.status,404);const robots=await handler.fetch(new Request(origin+'/robots.txt'),{});assert.match(await robots.text(),/Disallow: \//);
 const fake={id:'dated',name:'Test',city:'City',service:'Service',validOn:'2026-11-17',price:'CNY 900',checked:'2026-11-15',note:'Example',scope:'Single visit',source:'https://example.com',sourceName:'Official example'};assert.match(renderInfoPage(fake,new Date('2026-11-17T16:00:00Z')),/Historical example/);assert.doesNotMatch(renderInfoPage(fake,new Date('2026-11-17T15:00:00Z')),/Historical example/);assert.match(renderInfoPage(fake,new Date('2026-11-23T01:00:00Z')),/Review overdue/);
 console.log('PASS: 30 server-rendered source pages, canonical and unique headings, source dates, public indexing headers, robots API exclusion, CSP, missing record 404, dated-price/freshness boundaries.');
+const ruijinSourceReview=await (await handler.fetch(new Request(origin+'/hospitals/ruijin'),{})).text();
+for(const text of ['French, Japanese, Korean and Nepali','differing from the older English directory','Confirm the assigned ward directly','passport/guardian materials','2026-11-21 UTC','french.shanghai.gov.cn/fr-Healthcare/20250815/a77394075c10491982a88d11bad4d81f.html'])assert(ruijinSourceReview.includes(text),text);
 
 const pkuih=await (await handler.fetch(new Request(origin+'/hospitals/pkuih'),{})).text();assert.match(pkuih,/Appointment Confirmation Letter/);assert.match(pkuih,/not other Peking University hospitals/);assert.match(pkuih,/never to this preview/);
 const guide=await (await handler.fetch(new Request(origin+'/methodology.html'),{})).text();

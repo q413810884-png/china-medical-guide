@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-21T01:22:18.361Z",
+  "generatedAtUTC": "2026-11-21T01:35:59.056Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -151,7 +151,7 @@
     {
       "id": "ruijin",
       "name": "Ruijin Hospital",
-      "sha256": "6d6313dee9c39eb1e0fefbd1a10bf2a979fef4b630765d79a3d8484a7de6b455",
+      "sha256": "de87466eae965d55927bf1aed3ecd2a27239c5c8c4e2a408934412c346b9a9d9",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -159,7 +159,7 @@
       "publicationDate": null,
       "priceEffectiveDate": null,
       "appointmentDate": null,
-      "secondarySource": null,
+      "secondarySource": "https://french.shanghai.gov.cn/fr-Healthcare/20250815/a77394075c10491982a88d11bad4d81f.html",
       "secondaryReview": null,
       "specialtySources": [],
       "serviceCategories": [],

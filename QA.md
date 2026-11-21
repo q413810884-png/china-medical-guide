@@ -1,5 +1,21 @@
 # QA and source audit
 
+## 2026-11-21 瑞金服务语言与来源冲突纠正（本地验证）
+
+直接读取上海市政府法文目录 https://french.shanghai.gov.cn/fr-Healthcare/20250815/a77394075c10491982a88d11bad4d81f.html ，原文来源署名上海市卫健委。新增其独立外链、2026-11-21 UTC网页复核日期及五种列示服务语言。新版目录住院楼层与旧英文目录不一致，两组均列出并要求向院方确认，不选择性宣称某组已核实为当前病区。原电话/时段复核日期保留，不借此更新其他医院、费用或预约核实日期。
+
+院方主页及国际部联系页：网页检索/curl403，实际浏览器出现ERR_EMPTY_RESPONSE/ERR_SSL_PROTOCOL_ERROR；未绕过认证或削弱TLS。通过其他目录只定位院方URL，不采用其材料、费用或预约说法。独立预约仍28/30、费用仍9院58项；护照/监护材料、翻译可用性及报价未知，没有电话/邮件外联。
+
+最新npm test退出0，输出 /tmp/careatlas-ruijin-source-review-tests.log；新增服务端详情断言覆盖语言、两来源差异、材料未知及原文链接。自动测试不证明实际预约、语言服务履约或收费。
+
+## 2026-11-21 09:30 搜索入口复查（v87，PARTIAL）
+
+复用已登录的 careatlas-access Google Search Console，会话资源确认为本站。站点地图表仍显示成功、上次读取11月19日、已发现24页；不是全站收录数。检查 /methodology.html：Google索引记录为“网址尚未收录”“Google无法识别此网址”，无上次抓取记录；实际网址测试09:30通过“网址可编入Google索引”。随后只点击一次请求编入索引，返回“提交您的索引编制请求时出现了问题。请稍后重试。”没有成功提交确认，不记为已提交或已收录，也未连续重试。
+
+独立匿名浏览器 careatlas-acceptance-20261121 实际导航：首页、/methodology.html、/sitemap.xml、/robots.txt 均200；说明页canonical正确、北京区域费用锚点存在；实际站点地图36条且含说明页，robots允许公开路径并禁止/api/。Node fetch及Playwright APIRequestContext对相同公开路径返回403，浏览器页面导航200；属于客户端访问差异，根因INCONCLUSIVE，不能将其解释为全站故障，也不能据此承诺所有地区/爬虫均可访问。现有平台脚本CSP控制台错误仍存在，未放宽策略。
+
+失败截图：.local-demo/evidence/gsc-methodology-request-error-20261121.png。本轮未修改线上代码、访问权限、订单或支付配置，未再发邮件。关键词搜索排名、说明页实际收录、海外访问及真实商业闭环仍NOT_PROVEN。
+
 ## 2026-11-16 七天收费产品遗漏复查
 
 本次读取当前代码、结构化医院记录、支付准备及历史验收证据；未逐条重新访问医院来源，不更新医院核实日期。保留原有 README/PAYMENTS 未提交工作，修改前备份首页、app.js 和上线清单至 .local-demo/baselines/before-paid-access-audit/。
