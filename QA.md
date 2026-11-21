@@ -707,3 +707,11 @@ source5ec8f40b35c53e000659cf2e5f307c436b0868f7 / saved appgprj_6afa3f1f58648191b
 先读取PAYMENTS.md现成草稿，Gmail profile确认为已公开客服账号，原线程仍只有初始询问及AI答复，未有重复补充。按用户本次明确授权，以reply_message_id=1a1f68a86818c859追加至compliance@dodopayments.com，subject保持原线程。send返回message1a1fba65610cead9/thread1a1f688d0abbe764/SENT；重新读取原线程找到第三封，To/Subject/SENT符合，授权正文为消息前缀。初次整封HTML比较false，实际读取发现Gmail自动附原AI答复引文，非授权正文变更，未重复发送。
 
 仅包含网站/大陆个人/30院14主题/USD5与168小时仅测试/未开放人工对接/准入品牌结算询问，无证件/银行卡/凭据或附件。未提交正式表单、开启收费或修改DUO。此证据只证明发件箱存在，不证明收件/人工阅读或批准。此次单封追加授权已用完。
+
+## v86候选：账号入口与审核资料一致性（2026-11-21）
+
+Gmail只读原线程新增1a1fba6eaf454db7（2026-11-21 09:09:39 CST），仅表示转交团队处理，无具体人工准入判断/批准；未再发信或提交表单。更新PAYMENTS顶部及PIF草稿漏改的10主题为14，并如实写当前ChatGPT账号依赖。
+
+发现access页收到401后只有“登录”文案而无直接入口，售前offer也未具体说明账号体系。新增既有平台/signin-with-chatgpt?return_to=%2Faccess.html链接及同一账号说明；401提示指向该入口，不让用户重付。明确地区、移动登录/恢复及无账号访问尚未商业验收。不改认证实现、owner来源、路由基础设施、访问权限、DB/凭据/支付开关。
+
+最新完整npm test退出0（/tmp/careatlas-account-entry-tests.log），包含生成页面的准确登录返回路径、售前披露和既有权限/退款/隔离回归。候选尚未部署/匿名浏览器实际登录跳转验证，不声称恢复链路或无ChatGPT账号购买已可用。

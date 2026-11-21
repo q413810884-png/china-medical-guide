@@ -31,7 +31,7 @@ accessButton.addEventListener('click',async()=>{
  accessStatus.textContent='Checking your access…';
  try {
   const response=await fetch('/api/access/information',{credentials:'same-origin',cache:'no-store'});
-  if(response.status===401){accessStatus.textContent='Your signed-in account was not received. Open this site in your signed-in session and try again.';return;}
+  if(response.status===401){accessStatus.textContent='Your signed-in account was not received. Use the ChatGPT sign-in link above, then check again with the account associated with your order. Do not purchase again to resolve a sign-in problem.';return;}
   if(response.status===403){accessStatus.textContent='No active seven-day access. Your access may have expired or been refunded. Sales are not open yet.';return;}
   if(!response.ok)throw Error('unavailable');
   const result=await response.json();
