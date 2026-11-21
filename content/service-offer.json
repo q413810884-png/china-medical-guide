@@ -8,7 +8,7 @@
   "responseBusinessDays": 2,
   "responseTimezone": "Asia/Shanghai",
   "approvedUse": "preview-and-test-only",
-  "operatorDisplayName": null,
+  "operatorDisplayName": "中国医疗指南 / China Medical Guide",
   "supportEmail": "q413810884@gmail.com",
   "humanSupportOwnerConfirmed": true,
   "refundReasons": [
@@ -18,5 +18,6 @@
   ],
   "liveSalesApproved": false,
   "launchTermsApproved": true,
-  "serviceScope": "information-only"
+  "serviceScope": "information-only",
+  "operatorDisclosure": "个人运营的信息查询服务 / Individually operated information-query service"
 }

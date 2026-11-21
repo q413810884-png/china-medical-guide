@@ -17,7 +17,7 @@ assert.match(pages['/support.html'].body,/mailto:/);
 assert.match(pages['/privacy.html'].body,/retention and processing terms must be confirmed/);
 assert.match(pages['/privacy.html'].body,/processed in browser memory/);
 assert.match(pages['/privacy.html'].body,/Leaving the page clears the entry/);
-assert.equal(serviceLaunchGaps(offer).length,5);
+assert.equal(serviceLaunchGaps(offer).length,4);
 for (const [path, page] of Object.entries(pages)) {
   assert.match(page.body,/SALES CLOSED/);
   assert.match(page.body,/noindex,nofollow/);
@@ -63,3 +63,5 @@ assert.match(pages["/refunds.html"].body,/restore only the original 168-hour per
 assert.match(pages["/refunds.html"].body,/currently TEST-only/);
 const previewOffer=renderServicePages({...offer,launchTermsApproved:false},hospitals);
 assert.match(previewOffer["/offer.html"].body,/approved for preview and testing only/);
+
+assert.match(pages['/privacy.html'].body,/Public service name: 中国医疗指南 \/ China Medical Guide/);assert.match(pages['/terms.html'].body,/Individually operated information-query service/);

@@ -1,5 +1,17 @@
 # QA and source audit
 
+## 2026-11-21 公开服务名选择与展示候选
+
+用户将公开名称选择交给我，沿用“中国医疗指南 / China Medical Guide”，说明“个人运营的信息查询服务 / Individually operated information-query service”。operatorDisplayName由null配置为品牌，不公开或猜测个人姓名、公司登记资料；政策页明确标签为Public service name，不将品牌当作已验证法定主体。价格/168h/不续费/live关闭及个人主体决定不变。
+
+完整npm test退出0（/tmp/careatlas-public-service-name-20261121.log）；服务名/说明、HTML转义、旧查询及支付关闭态回归通过。运行环境只读核对revision4、9个原配置键，无LIVE前缀键和paywall键，不读取/输出密钥值。下一步仅发布显示字段，不开收费。
+
+## 2026-11-21 v97托管身份头边界只读实测
+
+以Ego space13复用真实登录访问本站，针对同一只读/api/information-test/orders实际fetch：正常登录200/3单；omit凭据401；omit凭据并提交合成oai用户ID与公开白名单邮箱仍401；携带登录凭据同时伪造合成用户ID/其他邮箱仍200/原3单。由此证明本次公开域名/TEST读取路径不采用这些客户端伪造头，未读其他账号、未写订单、未新建认证系统。不得扩大为所有目标国家/所有账号恢复/正式LIVE购买已验证。space13已finish。
+
+Dodo人工原线程再次重读仍5条、无新消息；未追发。已向用户询问愿意公开的名称；用户授权我选择，选用既有品牌“中国医疗指南 / China Medical Guide”，经营说明“个人运营的信息查询服务”。只配置对外服务名，不从Gmail显示名猜测/公开个人姓名，也不把品牌写成已验证法定主体。真实收费保持关闭；本轮仅只读验证，无网站发布。
+
 ## 2026-11-21 v97首发信息查询范围已发布
 
 source 1390c88b139de2f26c6331eed09741b92e5ce073；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_1dfb696dbaec819183e2dbb6306557f2；deployment appgdep_6b012cc041cc8191b3ad7119a42f3cae succeeded，05:31:56.360034Z，环境revision4未改。Sites管理标题同步“中国医疗指南 · China Medical Guide”，URL不变。
