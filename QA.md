@@ -2,6 +2,8 @@
 
 ## 2026-11-21 北京儿童医院语言来源与首次医院核实邮件
 
+v89已部署：source 3e370222c351845882663dc13169b9aeeef52a34，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_533d28715a5881919345543442cc02fc，deployment appgdep_6b00f7d448748191a8aa612a671138b1 succeeded，环境revision3不变。独立匿名浏览器详情200，新语言原文链接/医院层级边界/费用未知提示均存在，原国际部tel入口2处保留；1200px实际1185/1185、400px实际385/385无横向溢出。既有平台脚本CSP错误仍在，未放宽。没有支付配置或数据库变更。
+
 读取北京市政府Medical Guide外语服务附表，原文明确列北京儿童医院（首都医科大学）English。网站增加该独立来源、2026-11-21 UTC复核日期及范围；原文更新日期未捕获，不把URL年份当现行有效期限。仅医院层级语言列示，不能证明指定医生、翻译预约/价格或病历翻译要求；未刷新院方联系方式/价格复核日期、增加费用或预约计数。
 
 本地合成交付v3保留v2原始医院快照，仅新增语言证据并将language由unavailable改partial；其余项目仍partial，不是四项全部已确认。文件.local-demo/bch-four-areas-review-20261121-language-v3.json与对应delivery.txt，脚本独占创建成功；未关联真实订单、未发送客户。最新npm test退出0，日志/tmp/careatlas-bch-language-review-tests.log；新增服务端断言检查原文链接、英语列示及未知边界。
