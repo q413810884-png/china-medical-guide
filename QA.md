@@ -8,6 +8,8 @@
 
 源码验收记录备份初次失败原因为系统/usr/bin/git受新出现的Xcode license提示阻止，不是.git丢失。独立已安装/Users/liyue/.brew/bin/git 2.54.0可正常读取同一HEAD和两项文档改动，未重建/覆盖仓库、未接受系统许可、未装依赖。后续源助手用该Git的PATH继续。
 
+后续验证发现Homebrew Git仅本地命令可用，HTTPS remote helper仍缺/opt/homebrew路径的libintl。保留已生成本地af892125d9e4ba7722fe10145976229bf3fc5dcf提交，改用现成Codex bundled Git 2.56（PATH首项/Users/liyue/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/fallback）运行相同源助手，实际push/package退出0并保留同一提交。没有改系统库、装依赖、重建仓库、重置或强推。后续本机源操作优先复核该独立Git，不能因/usr/bin/git或Homebrew remote报错就判断源码丢失。
+
 ## 2026-11-21 v91拟首发价格与政策现网验收
 
 source 90ab6fc29d7049eb417a270a555a181423b8cdbe；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_c2da323580808191916137b7c20c58fc；deployment appgdep_6b01102724608191994de7e2af80376d succeeded（03:29:47Z），环境revision4不变。用户批准正式首发条款后发布，未配置live商品/密钥/收款开关。
