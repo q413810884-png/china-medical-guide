@@ -63,10 +63,8 @@ try{
  // Joined protocol/storage/delivery path: all provider requests still loopback.
  const db=new DatabaseSync(':memory:');
  try {
-  db.exec(fs.readFileSync('db/information-checkouts.sql','utf8').replaceAll('information_test_checkout','information_checkout').replace("mode = 'test'","mode = 'live'"));
-  db.exec(fs.readFileSync('db/information-access.sql','utf8'));
-  // LIVE schema is a disposable fixture, never a production migration.
-  db.exec(fs.readFileSync('drizzle/0005_useful_groot.sql','utf8').replaceAll('information_test_','information_').replaceAll('TEST_REFUND_RECOVERY_V1','LIVE_REFUND_RECOVERY_V1'));
+  // Exact proposed generated migration in disposable SQLite, never hosted.
+  db.exec(fs.readFileSync('drizzle/0006_eager_mimic.sql','utf8'));
   let failEventWrite=false;
   const DB={prepare(sql){return {bind(...args){return {async first(){return db.prepare(sql).get(...args)||null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){if(failEventWrite&&sql.startsWith('INSERT INTO information_access_events')){failEventWrite=false;throw Error('SYNTHETIC event storage interruption');}return {meta:{changes:db.prepare(sql).run(...args).changes}};}};}};}};
   let clock=now,reads=0;

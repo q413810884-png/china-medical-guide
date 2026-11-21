@@ -6,8 +6,8 @@ import {createPreparedLiveCheckoutCoordinator} from '../scripts/lib/live-checkou
 import {createInformationOrderStore} from '../worker/information-orders.mjs';
 const db=new DatabaseSync(':memory:');
 const testSchema=fs.readFileSync('db/information-checkouts.sql','utf8');db.exec(testSchema);
-// LIVE-shape schema exists only in this disposable fixture. No Drizzle migration.
-db.exec(testSchema.replaceAll('information_test_checkout','information_checkout').replace("mode = 'test'","mode = 'live'"));
+// Exact proposed migration, applied only to disposable local SQLite.
+db.exec(fs.readFileSync('drizzle/0006_eager_mimic.sql','utf8'));
 const DB={prepare(sql){return {bind(...args){return {async first(){return db.prepare(sql).get(...args)||null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){return {meta:{changes:db.prepare(sql).run(...args).changes}};}};}};}};
 let calls=0,failure=null,active=false;
 const provider={identity:{mode:'live',providerProductId:'pdt_SYNTHETIC_LIVE',providerBrandId:'brand_SYNTHETIC'},async createClaimedCheckout(order){calls++;assert.equal(order.mode,'live');if(failure)throw failure;return {checkoutId:'cks_'+order.orderId,checkoutURL:'https://checkout.dodopayments.com/'+order.orderId};}};

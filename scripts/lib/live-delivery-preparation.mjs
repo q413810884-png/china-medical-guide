@@ -1,4 +1,4 @@
-// OFFLINE ONLY: no route, authentication integration, migration or live activation.
+// PREPARATION ONLY: candidate build remains closed; hosted activation not approved.
 import {createInformationOrderStore} from '../../worker/information-orders.mjs';
 import {createAccessStore,saveVerifiedAccessEvent} from '../../worker/access-store.mjs';
 import {createInformationRefundStore} from '../../worker/information-refund-store.mjs';

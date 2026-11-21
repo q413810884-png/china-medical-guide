@@ -1,6 +1,7 @@
 // Private, authenticated TEST ONLY workflow. No provider SDKs, payment credentials or external calls.
-export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory){
+export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory){
  const informationTestRoutes=informationTestRoutesFactory?.(hospitals);
+ const informationLiveRoutes=informationLiveRoutesFactory?.(hospitals);
  const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com"};
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...security,'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
  const guardedHTML=html=>html.includes('</head>')?html.replace('</head>','<script src="/access-guard.js" defer></script></head>'):html+'<script src="/access-guard.js" defer></script>';
@@ -10,6 +11,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
  const view=o=>({id:o.id,hospital:o.hospital,payment:o.payment,service:o.service,revision:o.revision,created:o.created,archived:!!o.archived,expiresAt:new Date(Date.parse(o.created)+30*86400000).toISOString(),retentionExpired:expired(o),mode:'TEST ONLY — no money moved',sku:'test-research-sample',amountMinor:500,currency:'USD',testAmountOnly:true});
  return {async fetch(req,env){try{
   const url=new URL(req.url),path=url.pathname;
+  if(path.startsWith('/api/information/'))return informationLiveRoutes?await informationLiveRoutes.fetch(req,env):json({error:'Live sales are not enabled'},503);
   if(path.startsWith('/api/information-test/'))return informationTestRoutes?await informationTestRoutes.fetch(req,env):json({error:'Information payment sandbox is unavailable'},503);
   if(env.INFORMATION_PAYWALL==='enabled'&&['/','/index.html'].includes(path)){
    const owner=req.headers.get('oai-authenticated-user-id');

@@ -1,5 +1,5 @@
-// OFFLINE PREPARATION ONLY. Not bundled in the Worker or exposed by a route.
-// No default fetch: tests must supply their loopback transport. This is not a
+// PREPARATION ONLY: candidate build remains closed; hosted activation not approved.
+// No default fetch: caller must provide transport. This is not a
 // checkout order store, live launch switch, or evidence of merchant approval.
 import {informationDodoCatalogMatches} from '../../worker/dodo-checkout.mjs';
 import {validateInformationDodoPayment,verifyInformationDodoWebhook} from '../../worker/dodo-provider.mjs';

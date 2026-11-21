@@ -1,4 +1,4 @@
-// OFFLINE preparation. No route, schema migration, or live transport is enabled.
+// PREPARATION ONLY: candidate build remains closed; hosted activation not approved.
 import {createInformationOrderStore,informationCheckoutCreationConflict} from '../../worker/information-orders.mjs';
 export function createPreparedLiveCheckoutCoordinator({DB,provider,entitlementForOwner,reviewPreviousPayments=async()=>false}) {
  if(provider?.identity?.mode!=='live'||typeof entitlementForOwner!=='function')throw Error('Approved live provider and verified access reader required');

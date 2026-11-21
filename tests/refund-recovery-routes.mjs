@@ -7,14 +7,16 @@ import {createInformationTestRoutes} from '../worker/information-test-routes.mjs
 import {createInformationRefundStore} from '../worker/information-refund-store.mjs';
 import {prepareInformationRefundRecovery} from '../worker/information-refund-recovery.mjs';
 const db=new DatabaseSync(':memory:');
+// This regression audits the specifically authorized TEST change, not latest.
+const migrationTarget='0005_useful_groot.sql';
 const migrationFiles=fs.readdirSync('drizzle').filter(n=>n.endsWith('.sql')).sort();
-assert.equal(migrationFiles.at(-1),'0005_useful_groot.sql');
-for(const name of migrationFiles.slice(0,-1))db.exec(fs.readFileSync('drizzle/'+name,'utf8'));
+assert(migrationFiles.includes(migrationTarget));
+for(const name of migrationFiles.filter(name=>name<migrationTarget))db.exec(fs.readFileSync('drizzle/'+name,'utf8'));
 db.prepare('INSERT INTO demo_orders(id,owner,hospital,payment,service,revision,created) VALUES (?,?,?,?,?,?,?)').run('LEGACY-DEMO','legacy-owner','pumch','unpaid','not_started',0,'2026-11-20');
 for(const [id,status] of [['legacy-paid','paid'],['legacy-pending','refund_pending'],['legacy-revoked','access_revoked']])db.prepare('INSERT INTO information_test_access_events VALUES (?,?,?,?,?,?)').run(id,'pay_LEGACY','legacy-owner','all-information-seven-days',status,'2026-11-20T10:00:00.000Z');
 const legacyColumns='event_id,payment_id,owner,product,status,paid_at';
 const legacyBefore=JSON.stringify(db.prepare('SELECT '+legacyColumns+' FROM information_test_access_events ORDER BY event_id').all()),demoBefore=JSON.stringify(db.prepare('SELECT * FROM demo_orders').all());
-const migrationSQL=fs.readFileSync('drizzle/'+migrationFiles.at(-1),'utf8');assert.doesNotMatch(migrationSQL,/\b(DROP|DELETE|UPDATE|REPLACE)\b/i);db.exec(migrationSQL);
+const migrationSQL=fs.readFileSync('drizzle/'+migrationTarget,'utf8');assert.doesNotMatch(migrationSQL,/\b(DROP|DELETE|UPDATE|REPLACE)\b/i);db.exec(migrationSQL);
 assert.equal(JSON.stringify(db.prepare('SELECT '+legacyColumns+' FROM information_test_access_events ORDER BY event_id').all()),legacyBefore);
 assert.equal(JSON.stringify(db.prepare('SELECT * FROM demo_orders').all()),demoBefore);
 assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_test_access_events WHERE refund_id IS NULL').get().n,3);

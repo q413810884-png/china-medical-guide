@@ -1,4 +1,4 @@
-// ISOLATED preparation only; never imported by the deployed Worker.
+// PREPARATION ONLY: candidate build remains closed; hosted activation not approved.
 // resolveOwner must come from a verified server-side session integration.
 // No caller-controlled owner/header/body is treated as authentication here.
 import {createAccessStore} from '../../worker/access-store.mjs';

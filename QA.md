@@ -1,5 +1,17 @@
 # QA and source audit
 
+## 2026-11-21 正式托管接入候选与0006迁移（待授权，不部署）
+
+已生成 drizzle/0006_eager_mimic.sql，仅CREATE三张表及索引：information_checkout_orders、information_access_events、information_refund_recoveries；不ALTER/写入/删除现有五张表。db/schema.ts、Drizzle journal/snapshot同步。测试已切换为该实际生成迁移，避免另造近似LIVE结构。
+
+本地migration验证旧五表合成数据/表结构/索引保留、三张新表初始为空、事务失败可回滚；TEST模式/错误价格货币商品/非法绑定和重复请求被约束拒绝。正式恢复表拒绝TEST JSON。新information-live-routes.mjs接入候选构建，默认关闭，既有handler新增独立/api/information/分支；关闭时不读取DB、不请求平台、不返回医院数据。实际当前offer在单一LIVE flag被错误置true时仍不能启用。未修改客服、旧TEST接口或发布权限。
+
+完整npm test最新退出0（/tmp/careatlas-live-rollout-candidate-verified-20261121.log）。首轮发现旧TEST退款测试错误假设0005永远是最新迁移；改为显式选择被审计0005及其前序，而非放松旧数据保护断言；新0006由独立migration测试审计。共享路由/构建/TEST回归重跑通过。
+
+当前Sites只读核对：active/public、最新v91；DB仍仅deleted_test_requests、demo_orders、information_test_access_events、information_test_checkout_orders、information_test_refund_recoveries。0006尚未在线运行；候选源码保存不等于公开部署。
+
+拟请求的授权仅：追加0006三张空表与索引、保留原数据、发布保持LIVE关闭的入口，然后验证关闭态及旧TEST回归；不设置LIVE凭据/商品、不代填KYC/银行、不收费、不写合成LIVE订单。真正激活、托管防伪身份边界、现有付费页面接入以及真实付款验收仍需后续关卡，不能据此标记商业闭环完成。
+
 ## 2026-11-21 到期后复购核验（本地准备）
 
 当前官方依据：https://docs.dodopayments.com/developer-resources/checkout-session 明确链接单次使用、默认24小时过期；GET /checkouts/{id}给出id/created_at/payment_id/payment_status，付款字段为空不能推定结束。官方TypeScript SDK的CheckoutSessionStatus同样不包含独立closed字段：https://raw.githubusercontent.com/dodopayments/dodopayments-typescript/main/src/resources/checkout-sessions.ts 。这是文档依据，不是对本账户LIVE行为的实测。
