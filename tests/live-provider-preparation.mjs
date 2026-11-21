@@ -3,6 +3,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
+import {DatabaseSync} from 'node:sqlite';
+import {createPreparedLiveDelivery} from '../scripts/lib/live-delivery-preparation.mjs';
+import {createPreparedLiveCheckoutCoordinator} from '../scripts/lib/live-checkout-preparation.mjs';
 import {createPreparedLiveInformationProvider} from '../scripts/lib/live-provider-preparation.mjs';
 import {evaluateAccess,ACCESS_DURATION_MS} from '../worker/access.mjs';
 const now=Date.parse('2026-11-21T03:00:00Z'),start=new Date(now-1000).toISOString();
@@ -52,5 +55,43 @@ try{
  savedStart=null;assert.equal((await reconcile(adapter,'no-start','refund.succeeded')).reviewRequired,true);savedStart=start;
  payment={...structuredClone(original),total_amount:600};await assert.rejects(()=>reconcile(adapter,'wrong-amount'));payment={...structuredClone(original),brand_id:'brand_OTHER'};await assert.rejects(()=>reconcile(adapter,'wrong-brand'));
  payment=structuredClone(original);const forged=await signed('invalid-signature');const before=calls;await assert.rejects(()=>adapter.reconcileWebhook({...forged,raw:forged.raw+' ',loadOrder:async()=>order,findPaidAt:async()=>start,now}),/signature/);assert.equal(calls,before);
+ // Joined protocol/storage/delivery path: all provider requests still loopback.
+ const db=new DatabaseSync(':memory:');
+ try {
+  db.exec(fs.readFileSync('db/information-checkouts.sql','utf8').replaceAll('information_test_checkout','information_checkout').replace("mode = 'test'","mode = 'live'"));
+  db.exec(fs.readFileSync('db/information-access.sql','utf8'));
+  let failEventWrite=false;
+  const DB={prepare(sql){return {bind(...args){return {async first(){return db.prepare(sql).get(...args)||null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){if(failEventWrite&&sql.startsWith('INSERT INTO information_access_events')){failEventWrite=false;throw Error('SYNTHETIC event storage interruption');}return {meta:{changes:db.prepare(sql).run(...args).changes}};}};}};}};
+  let clock=now,reads=0;
+  const delivery=()=>createPreparedLiveDelivery({DB,provider:adapter,now:()=>clock,readInformation:async()=>{reads++;return [{id:'SYNTHETIC-HOSPITAL'}];}});
+  let service=delivery();
+  assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,0);
+  const coordinator=createPreparedLiveCheckoutCoordinator({DB,provider:adapter,entitlementForOwner:owner=>service.status(owner)});
+  const checkout=await coordinator.begin({owner:'LOCAL-OWNER',requestId:crypto.randomUUID()});
+  payment={...structuredClone(original),metadata:{...original.metadata,order_id:checkout.order.orderId}};
+  const success=await signed('delivery-paid');
+  failEventWrite=true;await assert.rejects(()=>service.receive(success),/storage interruption/);
+  assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,0);
+  assert.equal((await coordinator.store.forOwner(checkout.order.orderId,'LOCAL-OWNER')).paymentId,'pay_LOCAL');
+  service=delivery();assert.equal((await service.receive(success)).status,'paid');
+  const delivered=await service.deliver('LOCAL-OWNER');assert.equal(delivered.status,200);assert.equal(reads,1);
+  const expiry=delivered.entitlement.expiresAt;
+  clock=Date.parse(expiry);assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,1);clock=now;
+  await service.receive(success);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_access_events').get().n,1);
+  service=delivery();assert.equal((await service.status('LOCAL-OWNER')).expiresAt,expiry);
+  assert.equal((await service.deliver('OTHER-OWNER')).status,403);assert.equal(reads,1);
+  await assert.rejects(()=>coordinator.begin({owner:'LOCAL-OWNER',requestId:crypto.randomUUID()}),e=>e.code==='access_already_active');
+  payment={...payment,refund_status:'full'};await service.receive(await signed('delivery-refund','refund.succeeded'));
+  assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,1);
+  // Even if an old succeeded notification is delivered, stored refund wins.
+  payment={...payment,refund_status:null};await service.receive(await signed('delivery-late-success'));
+  assert.equal((await service.deliver('LOCAL-OWNER')).status,403);assert.equal(reads,1);
+  assert.equal((await service.status('LOCAL-OWNER')).active,false);
+  clock=Date.parse(expiry);assert.equal((await service.deliver('LOCAL-OWNER')).status,403);clock=now;
+  const count=db.prepare('SELECT COUNT(*) AS n FROM information_access_events').get().n;
+  await assert.rejects(()=>service.receive({...success,raw:success.raw+' '}),/signature/);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_access_events').get().n,count);
+  console.log(JSON.stringify({result:'PASS',scope:'LOCAL loopback provider + SQLite + delivery reader',verified:['saved checkout -> signed success -> owner-bound persisted access -> information delivery','interrupted event write denies access and retry completes original order','duplicate event idempotency','reconstruction preserves expiry','cross-owner and unpaid do not read information','active access blocks repurchase','refund denies delivery','late success cannot override stored refund','invalid signature writes nothing'],notProven:['hosted routes/authentication/schema','actual live payment/refund/customer delivery','failed refund recovery in live storage']}));
+ } finally {db.close();}
  console.log(JSON.stringify({result:'PASS',scope:'OFFLINE LIVE-shape adapter + loopback HTTP only',providerReadsAndPosts:calls,syntheticCheckoutPosts:posts,verified:['launch/config gates before network','TEST/live key and product isolation','approved USD5 catalog before POST','strict live checkout host','no patient/customer details returned','signature and authoritative payment checks','original success time preserved','failure/refund/dispute/late-event exclusion'],notProven:['merchant approval','live keys/product','production storage/idempotent coordinator/routes','real checkout/payment/refund/delivery']}));
 }finally{await new Promise(resolve=>server.close(resolve));}
