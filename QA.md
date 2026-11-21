@@ -727,3 +727,9 @@ sourcef2d01518d903fd3ebee5d0d8ad4bbeeec05dbf88 / saved appgprj_6afa3f1f58648191b
 官网通知说明最高指导价、下浮不限及市场调节价项目另行定价；不展示医保自付列，不给海外访客自动套报销。methodology新增区域指南及3个独立来源元数据，首页/北京院页可达。与医院feeItems隔离，仍9院58项，BCH具体费用仍0；不把地区上限当国际/特需/专家实际排班报价，适用性须院方确认。资料表有效期/执行日期/来源复核分别说明，不新建医院价目。
 
 完整npm test退出0（/tmp/careatlas-beijing-regional-fees-tests.log），新增代码/基数与加收/执行时间边界、北京详情链接及费用计数不膨胀检查；既有支付/权限/目录回归通过。截图证据.local-demo/evidence/beijing-fees-{outpatient,inpatient}-20261121.png。候选尚未部署/线上窄屏验收，不称完整收费或真实报价。无DB/外发/支付/权限配置变化。
+
+### v87现网区域费用说明验收
+
+sourcef090b8c0233a2ba4866faa2d0fcd240bcf7e1ff2 / saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_9892c3a26a38819194c9d9b10fa68c4d / deployment appgdep_6b00f2ac2a94819198c3709c40931a29 succeeded，public/TEST环境修订3保持。新匿名浏览器1200/400px表格均逐行50+0=50、50+10=60、50+30=80、50+50=100，三个引用及“非医院报价/非床位”说明存在；documentWidth1185/385，不溢出。BCH仍No verified price available，实际点击北京普通诊查说明链接到目标anchor并显示标题。没有拨号/预约/付款，临时会话关闭。
+
+既有BCH四项交付稿保留，另生成regional-v2 review及delivery：费用partial只加区域参考，保留具体医院/国际部金额未知、语言unavailable，其余证据日期未刷新。验证器通过且实际读取输出，不宣称已送达/人工签字。当前维护清单198声明/97URL，3个区域来源进入同一元数据/回执体系；生成文件在.local-demo，不外发。
