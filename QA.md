@@ -1,5 +1,15 @@
 # QA and source audit
 
+## 2026-11-21 购买入口候选（关闭态准备）
+
+新增public/purchase.js与access.html默认hidden购买区。只有已认证、资格配置通过的服务端status返回固定USD5/168h/不续费及canCreateCheckout才可开放；勾选范围确认后才POST UUID，不自动跳转/扣款。保存同一requestId，现有未付/未知订单阻止另开；只允许https checkout.dodopayments.com链接，付款已关联或权限有效时不展示付款链接。请求超时不自动重试，禁止再次创建直到重新核实。status同时做只读旧付款复购核验，不把简单无权限等同于可重新付款。
+
+本地完整npm test退出0（/tmp/careatlas-purchase-release-20261121.log）。新DOM模拟明确仅模拟层：自动创建0次、确认门槛、双击仅1次POST、刷新不新建、异常保留UUID禁重试、错误价格/匿名/关闭/不可信链接拒绝。实际Ego space6 + loopback真实handler/0006SQLite验证保存1单及重载续用、合成付款后1条资料且购买禁用/付款链接0、待退款禁购且资料0、恢复1条且原到期12:54:22未变、到期0。400px宽385无横向溢出，截图purchase-local-flow-20261121.png。付款证据由明确/__fixture本地控制写入，provider为stub，非Dodo真实回调/资金；其他协议测试单独覆盖签名。__fixture和SYNTHETIC_BROWSER不在构建产物中。
+
+Ego原生checkbox操作完成；创建按钮遇到异步状态导致disabled，后续Check按钮遇到布局拦截，故创建/读取用官方page.evaluate触发原DOM handler，未把这部分称原生指针完整验收。space6及本地服务已关闭。当前checkbox不提供持久化条款接受审计，正式文案/政策/经营者披露和激活审核仍是未完成项。
+
+本轮不改Schema、LIVE凭据/商品/环境。当前正式offer仍preview/liveSalesApproved=false；拟以关闭态发布，浏览器仅验证买入口隐藏且正式订单仍空。真实商业闭环NOT_PROVEN。
+
 ## 2026-11-21 v93统一权限接入关闭态发布
 
 source f6ef8180cc0205218b57991f210d05e18f7df63d；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_8a3d18ce7da88191a0563722a49d0588；deployment appgdep_6b01216325248191a59df278c1b6da96 succeeded，2026-11-21T04:43:26.958458Z；环境revision4保持，没有新迁移。正式三表再次只读核对均0行。

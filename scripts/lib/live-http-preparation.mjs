@@ -20,7 +20,7 @@ export function createPreparedLiveHTTP({DB,provider,readInformation,resolveOwner
  const reviewPreviousPayments=createPreparedPreviousPurchaseReview({provider,findPaidAt:(id,owner)=>history.paidAtForPayment(id,owner),now});
  const checkout=createPreparedLiveCheckoutCoordinator({DB,provider,entitlementForOwner:owner=>delivery.status(owner),reviewPreviousPayments});
  const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Referrer-Policy':'no-referrer'}});
- const view=o=>({orderId:o.orderId,state:o.state,createdAt:o.createdAt,checkoutURL:o.state==='checkout_ready'&&!o.paymentId?o.checkoutURL:null,paymentLinked:!!o.paymentId});
+ const view=o=>({orderId:o.orderId,requestId:o.requestId,state:o.state,createdAt:o.createdAt,checkoutURL:o.state==='checkout_ready'&&!o.paymentId?o.checkoutURL:null,paymentLinked:!!o.paymentId});
  return {async fetch(request){
   try{
    const url=new URL(request.url),path=url.pathname;
@@ -48,7 +48,16 @@ export function createPreparedLiveHTTP({DB,provider,readInformation,resolveOwner
     return json({order:view(result.order),reused:!!result.reused,pending:!!result.pending,reviewRequired:!!result.reviewRequired},result.pending||result.reviewRequired?409:200);
    }
    if(path.endsWith('/orders'))return json({orders:(await checkout.store.listForOwner(owner)).map(view)});
-   if(path.endsWith('/status'))return json({entitlement:await delivery.status(owner)});
+   if(path.endsWith('/status')){
+    const entitlement=await delivery.status(owner),orders=await checkout.store.listForOwner(owner);
+    let canCreateCheckout=!entitlement.active,reason=entitlement.active?'access_already_active':null;
+    if(canCreateCheckout&&orders.some(o=>o.state!=='checkout_ready'||!o.paymentId)){canCreateCheckout=false;reason='saved_checkout_requires_review_or_resume';}
+    if(canCreateCheckout&&orders.some(o=>o.paymentId)){
+     try{if(await reviewPreviousPayments(orders.filter(o=>o.paymentId),owner)!==true){canCreateCheckout=false;reason='prior_payment_requires_review';}}
+     catch{canCreateCheckout=false;reason='prior_payment_verification_unavailable';}
+    }
+    return json({entitlement,purchaseAvailable:true,canCreateCheckout,reason,offer:{product:'all-information-seven-days',currency:'USD',amountMinor:500,durationHours:168,autoRenew:false}});
+   }
    const result=await delivery.deliver(owner);return json(result,result.status);
   }catch(error){
    if(error.status&&[409,413,503].includes(error.status))return json({error:error.status===413?'Request too large':'Inspect saved order/access before retrying',...(error.code?{code:error.code}:{})},error.status);

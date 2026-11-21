@@ -12,6 +12,7 @@ for(const flag of [undefined,'false','true']){
 assert.equal(reads,0);assert.equal(network,0);
 // Built artifact uses actual approved offer, preserving the closed gate.
 const code=fs.readFileSync('dist/server/index.js','utf8');
+assert.doesNotMatch(code,/__fixture|SYNTHETIC_BROWSER/);
 const worker=(await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))).default;
 const response=await worker.fetch(new Request('https://careatlas-china-liyue.exquisitegem1.chatgpt.site/api/information/checkouts',{method:'POST',body:'{}'}),{DB,DODO_INFORMATION_LIVE_ENABLED:'true'});
 assert.equal(response.status,503);assert.equal(reads,0);assert.equal(network,0);

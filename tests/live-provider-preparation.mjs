@@ -168,12 +168,15 @@ try{
    assert.equal((await routes.fetch(new Request('https://untrusted.invalid/api/information/orders',{headers:ownerHeaders}))).status,400);
    checkoutSession='cks_HTTP';checkoutURL='https://checkout.dodopayments.com/HTTP';
    const httpHeaders={...ownerHeaders,cookie:'fixture_session=http-session'},requestId=crypto.randomUUID();
+   assert.equal((await (await call('status',{headers:httpHeaders})).json()).canCreateCheckout,true);
    const created=await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId})});assert.equal(created.status,200);
    const createdOrder=(await created.json()).order;
+   assert.equal((await (await call('status',{headers:httpHeaders})).json()).canCreateCheckout,false);
    const resumedHTTP=await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId})});assert.equal(resumedHTTP.status,200);assert.equal((await resumedHTTP.json()).reused,true);
    payment={...structuredClone(original),payment_id:'pay_HTTP',checkout_session_id:'cks_HTTP',metadata:{...original.metadata,owner:'HTTP-OWNER',order_id:createdOrder.orderId}};
    const notify=async(id,type='payment.succeeded')=>{const event=await signed(id,type,{data:{payment_id:'pay_HTTP'}});return call('webhook',{method:'POST',headers:event.headers,body:event.raw});};
    assert.equal((await notify('http-paid')).status,200);
+   assert.equal((await (await call('status',{headers:httpHeaders})).json()).canCreateCheckout,false);
    const access=await call('access',{headers:httpHeaders});assert.equal(access.status,200);assert.deepEqual((await access.json()).information,[{id:'SYNTHETIC-HOSPITAL'}]);
    assert.equal((await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId:crypto.randomUUID()})})).status,409);
    payment={...payment,refunds:[{refund_id:'ref_HTTP',status:'pending'}]};assert.equal((await notify('http-refund-pending')).status,200);assert.equal((await call('access',{headers:httpHeaders})).status,403);
@@ -182,6 +185,7 @@ try{
    assert.equal((await call('access',{headers:httpHeaders})).status,200);
    clock=Date.parse(expiry);
    sessionSnapshot={id:'cks_HTTP',created_at:new Date(now-4000).toISOString(),payment_id:'pay_HTTP',payment_status:'succeeded',customer_email:'SYNTHETIC_PRIVATE_EMAIL@example.com'};
+   assert.equal((await (await call('status',{headers:httpHeaders})).json()).canCreateCheckout,true);
    checkoutSession='cks_REPURCHASE';checkoutURL='https://checkout.dodopayments.com/REPURCHASE';
    const nextKey=crypto.randomUUID();
    const repurchase=await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId:nextKey})});

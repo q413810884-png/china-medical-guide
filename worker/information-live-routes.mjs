@@ -4,7 +4,7 @@ import {createPreparedLiveInformationProvider} from '../scripts/lib/live-provide
 import {createPreparedLiveDelivery} from '../scripts/lib/live-delivery-preparation.mjs';
 import {createPreparedLiveHTTP} from '../scripts/lib/live-http-preparation.mjs';
 export function createInformationLiveRoutes(hospitals,offer,{fetcher=fetch,now=()=>Date.now()}={}){
- const unavailable=()=>new Response(JSON.stringify({error:'Live sales are not enabled'}),{status:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
+ const unavailable=()=>new Response(JSON.stringify({error:'Live sales are not enabled',code:'sales_closed'}),{status:503,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
  const configuredProvider=env=>{
   if(env.DODO_INFORMATION_LIVE_ENABLED!=='true'||env.INFORMATION_PAYWALL!=='enabled'||!env.DB)throw Error('Live access configuration incomplete');
   return createPreparedLiveInformationProvider({env,offer,fetcher});
