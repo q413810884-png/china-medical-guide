@@ -979,6 +979,10 @@ sourcef090b8c0233a2ba4866faa2d0fcd240bcf7e1ff2 / saved appgprj_6afa3f1f58648191b
 既有BCH四项交付稿保留，另生成regional-v2 review及delivery：费用partial只加区域参考，保留具体医院/国际部金额未知、语言unavailable，其余证据日期未刷新。验证器通过且实际读取输出，不宣称已送达/人工签字。当前维护清单198声明/97URL，3个区域来源进入同一元数据/回执体系；生成文件在.local-demo，不外发。
 # 2026-11-21：送审后纠错与售后入口，本地增量
 
+2026-11-22首页视觉增量：导航、首屏文字、主按钮、信任说明、查询表单、医院卡片和费用卡片统一间距/圆角/背景与层级；仅CSS，不改内容、匹配、支付、数据库。完整npm test通过（/tmp/careatlas-ui-hermes-20261122.log），git diff --check通过；真实Ego1280px与400px截图已查看，400px scrollWidth385，白内障→成人眼科匹配及详情链接仍存在。预览/tmp/careatlas-home-refresh-desktop.png、/tmp/careatlas-home-refresh-mobile.png，最终视觉待用户验收，尚未发布。Hermes原生项目/看板已登记并CLI回读，不等于自动任务执行或桌面UI已经完整验收。
+
+v100私有备份已更新：main提交19c0c21f283d2ccb412bcd44a8e40c219dc8dc8c，130文件，tree613dbc576a395e42342d98774519e3b4efbb81be。上传前扫描敏感文件/证件/卡号/凭据，远端整棵树逐文件Git blob SHA1与当前快照一致，仓库private；未包含忽略目录及旧历史。此后追加的研究与验收文字不在该快照内，运行源码已覆盖v100。
+
 v100账号导出已部署（a59382f502d7eda3b58e44f14c264969975109cb；appgdep_6b01b75e0b708191a142fbc343b73ede；public/env revision4未变）。真实Ego同源fetch：credentials omit401、omit并伪造oai-authenticated-user-id仍401、当前登录会话200且正式订单0、登录会话query指定其他owner400；各响应no-store，隐私页下载链接存在。只证明当前托管账号与这些边界，不升级为海外所有账号、实际下载文件保存或完整隐私请求验收；没有数据删除、Schema变更或真实收费。
 
 本地账号导出接入：handler新增GET /api/privacy/export，经现有平台身份读取正式命名空间；拒绝query账号选择、匿名401、非GET405、无DB/查询失败503，附件JSON/no-store。隐私页新增下载入口及平台/Dodo/Gmail/历史TEST记录不在范围内的说明。构建产物+临时SQLite两账号隔离测试通过，未改变原支付和查询路径；npm test完整通过（/tmp/careatlas-account-export-route-20261121.log）。尚未部署或托管账号验收，不执行删除、不改Schema/环境/收费。
