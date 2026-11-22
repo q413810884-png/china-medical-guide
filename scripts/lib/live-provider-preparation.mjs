@@ -45,7 +45,7 @@ export function createPreparedLiveInformationProvider({env,offer,fetcher}) {
    try{const product=await providerJSON('/products/'+encodeURIComponent(cfg.productId));if(!informationDodoCatalogMatches(product,cfg))throw Error('Live catalog mismatch');}
    catch{throw Object.assign(Error('Live catalog preflight failed; checkout POST not attempted'),{checkoutNotAttempted:true});}
    try{
-    const data=await providerJSON('/checkouts',{method:'POST',body:JSON.stringify({product_cart:[{product_id:cfg.productId,quantity:1}],billing_currency:'USD',feature_flags:{allow_currency_selection:false,allow_discount_code:false},return_url:'https://careatlas-china-liyue.exquisitegem1.chatgpt.site/access.html?returned=1',metadata:{information_product:order.product,order_id:order.orderId,owner:order.owner}})});
+    const data=await providerJSON('/checkouts',{method:'POST',body:JSON.stringify({product_cart:[{product_id:cfg.productId,quantity:1}],billing_currency:'USD',feature_flags:{allow_currency_selection:false,allow_discount_code:false,require_terms_acceptance:true},return_url:'https://careatlas-china-liyue.exquisitegem1.chatgpt.site/access.html?returned=1',metadata:{information_product:order.product,order_id:order.orderId,owner:order.owner}})});
     const u=new URL(data.checkout_url);
     if(!reference(data.session_id,'cks_')||u.protocol!=='https:'||u.hostname!=='checkout.dodopayments.com'||u.port||u.username||u.password||u.hash)throw Error('Invalid live checkout response');
     return {checkoutId:data.session_id,checkoutURL:u.href,mode:'live'};
