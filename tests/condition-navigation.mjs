@@ -13,3 +13,15 @@ const nav=source.slice(source.indexOf('// Condition input stays'));
 assert.doesNotMatch(nav,/fetch\(|localStorage|sessionStorage|location\.|URLSearchParams|console\.|\.download/);
 assert.match(nav,/pagehide/);assert.match(nav,/Review overdue/);
 console.log('PASS: navigation publication gates reject unreviewed sources, ambiguous aliases, future dates and nonexistent departments; condition UI has no form name or URL/storage/network code. Browser behavior verified separately.');
+// Early purchase boundary: free coverage script must never carry directory rows.
+const built=(await import('../dist/server/index.js?early-gate='+Date.now())).default;
+const gated={INFORMATION_PAYWALL:'enabled'};
+const landing=await built.fetch(new Request('https://careatlas.example/'),gated);
+assert.equal(landing.status,200);
+const landingText=await landing.text();assert.match(landingText,/discoveryCondition/);
+for(const h of hospitals)assert.ok(!landingText.includes(h.name),'Hospital name leaked in free landing');
+const publicScript=await(await built.fetch(new Request('https://careatlas.example/discovery.js'),gated)).text();
+for(const h of hospitals)assert.ok(!publicScript.includes(h.name),'Hospital name leaked in public coverage');
+assert.doesNotMatch(publicScript,/feeItems|checkout_url|contactInfo|localStorage|sessionStorage|fetch\(/);
+assert.equal((await built.fetch(new Request('https://careatlas.example/app.js'),gated)).status,401);
+assert.equal((await built.fetch(new Request('https://careatlas.example/hospitals/'+hospitals[0].id),gated)).status,401);

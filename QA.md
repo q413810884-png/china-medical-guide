@@ -979,6 +979,10 @@ sourcef090b8c0233a2ba4866faa2d0fcd240bcf7e1ff2 / saved appgprj_6afa3f1f58648191b
 既有BCH四项交付稿保留，另生成regional-v2 review及delivery：费用partial只加区域参考，保留具体医院/国际部金额未知、语言unavailable，其余证据日期未刷新。验证器通过且实际读取输出，不宣称已送达/人工签字。当前维护清单198声明/97URL，3个区域来源进入同一元数据/回执体系；生成文件在.local-demo，不外发。
 # 2026-11-21：送审后纠错与售后入口，本地增量
 
+2026-11-22早期门禁/成本规划候选：npm test完整通过（/tmp/careatlas-budget-early-gate-20261122.log），公开landing及discovery脚本逐院名称无泄露，付费模式匿名/app.js与医院详情401。Ego隔离浏览器：白内障/成人可见权限说明且医院链接0，更改context清除旧提示，未知疾病不促购。现网未启用此付费模式。
+
+预算实际浏览器用合成1000CNY：已填小计换算149.91USD，10%预留14.99USD，合计164.90USD；9个未知分类保持未知；旅行2天+停留5天=用户输入7天，不推断治疗/等待。实际Frankfurter参考汇率返回CNY/USD0.14991、date2026-11-22，仅证明这次读数；新请求需重新读取。数据接口只转发币种，不发病情/金额/身份。来源https://frankfurter.dev/；无SLA，不是银行结算价。校验过期/未来/负值/错币种/失败分支的本地替身测试通过。400px scrollWidth385；改变金额后旧换算失效。未完成真实购买/退款/海外设备验收、自动翻译或病种治疗报价，未发布。
+
 2026-11-22首页视觉增量：导航、首屏文字、主按钮、信任说明、查询表单、医院卡片和费用卡片统一间距/圆角/背景与层级；仅CSS，不改内容、匹配、支付、数据库。完整npm test通过（/tmp/careatlas-ui-hermes-20261122.log），git diff --check通过；真实Ego1280px与400px截图已查看，400px scrollWidth385，白内障→成人眼科匹配及详情链接仍存在。预览/tmp/careatlas-home-refresh-desktop.png、/tmp/careatlas-home-refresh-mobile.png，最终视觉待用户验收，尚未发布。Hermes原生项目/看板已登记并CLI回读，不等于自动任务执行或桌面UI已经完整验收。
 
 v100私有备份已更新：main提交19c0c21f283d2ccb412bcd44a8e40c219dc8dc8c，130文件，tree613dbc576a395e42342d98774519e3b4efbb81be。上传前扫描敏感文件/证件/卡号/凭据，远端整棵树逐文件Git blob SHA1与当前快照一致，仓库private；未包含忽略目录及旧历史。此后追加的研究与验收文字不在该快照内，运行源码已覆盖v100。
