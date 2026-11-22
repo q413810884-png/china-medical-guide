@@ -46,7 +46,7 @@ try{
  for(const changes of [{liveSalesApproved:false},{operatorDisplayName:null},{amountMinor:300},{durationHours:24}])assert.throws(()=>create({},changes));
  assert.equal(calls,0); // Failed launch/config gates perform no provider requests.
  const adapter=create();const checkout=await adapter.createClaimedCheckout(claim);assert.equal(checkout.mode,'live');assert.equal(posts,1);
- assert.deepEqual(Object.keys(postBody.metadata).sort(),['information_product','order_id','owner']);assert(!JSON.stringify(postBody).includes('SYNTHETIC_PRIVATE'));assert.equal(postBody.billing_currency,'USD');assert.equal(postBody.feature_flags.allow_discount_code,false);
+ assert.deepEqual(Object.keys(postBody.metadata).sort(),['information_product','order_id','owner']);assert(!JSON.stringify(postBody).includes('SYNTHETIC_PRIVATE'));assert.equal(postBody.billing_currency,'USD');assert.equal(postBody.feature_flags.allow_discount_code,false);assert.equal(postBody.feature_flags.require_terms_acceptance,true);
  const beforeClaimFailure=calls;await assert.rejects(()=>adapter.createClaimedCheckout({...claim,mode:'test'}));await assert.rejects(()=>adapter.createClaimedCheckout({...claim,state:'checkout_ready'}));assert.equal(calls,beforeClaimFailure);
  product={...catalog,price:{...catalog.price,price:590}};const postCount=posts;await assert.rejects(()=>adapter.createClaimedCheckout(claim),e=>e.checkoutNotAttempted===true);assert.equal(posts,postCount);product=structuredClone(catalog);
  catalogStatus=302;const requestCount=calls;await assert.rejects(()=>adapter.createClaimedCheckout(claim),e=>e.checkoutNotAttempted===true);assert.equal(calls,requestCount+1);catalogStatus=200;

@@ -1035,3 +1035,12 @@ Dodo LIVE商品创建和独立品牌绑定完成；专用最小权限密钥实�
 秘密配置修订8已保存、尚未部署。五项LIVE配置均秘密保存；LIVE_ENABLED/PAYWALL未启用，主品牌及原DUO商品/密钥未改。正式结算页银行Active、最低USD100、Bi-monthly，未改；这是后台配置证据，不是到账证据。
 
 2026-11-22独立LIVE Payouts总览实读：PAYOUTS ACTIVATED，Payout Balance USD0.00，Incoming USD0.00，未达到USD100门槛，Next Payout为“-”，当前账期11月16—30日。此证据确认账户结算开关已激活，尚无已发起付款/银行到账；不把测试余额算入。
+
+
+## 2026-11-22 收银台条款确认与权限提示
+
+正式checkout请求加入feature_flags.require_terms_acceptance=true。依据当日读取Dodo官方 https://docs.dodopayments.com/features/terms-consent ：必须先配置独立品牌的政策链接，收银台才可建立；付款前由用户手动勾选，平台保存接受时间及链接版本。品牌政策尚未配置，未真实创建收银台、未证明平台接受参数。源码Git保留政策文本历史，平台保存链接不等于保存原文；上线须先完成真实政策配置与隐私披露。
+
+修复access.js的403提示，不再把权限未确认一律解释为“销售未开放”，提示先查原订单且不要重复付款。npm test最新退出0，日志/tmp/careatlas-live-consent-20261122.log，证据层为本地SQLite、HTTP替身和DOM模拟；不代表真实付款、退款或到账。未改Schema、凭据或收费开关。
+
+v103关闭态部署成功：source da45dc02e5d190bce2d6b4ad4464b417b44fff16；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_c5cc864166248191bc2e0e4e7e05c407；deployment appgdep_6b02fb5de770819197a859517391a308；public保持，环境revision8应用。未设置LIVE_ENABLED/MERCHANT_APPROVED/PAYWALL，offer仍preview/liveSalesApproved=false。原生部署成功是发布证据，不代表浏览器付款或真实退款验证。

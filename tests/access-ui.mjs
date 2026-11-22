@@ -27,7 +27,7 @@ expiryCallback();assert.equal(information.children.length,0);assert.match(status
 for(const code of [401,403,503]){
  information.append(new Element());response={ok:false,status:code};await button.click();
  assert.equal(information.children.length,0);assert.equal(button.disabled,false);
- assert(status.textContent.length>0);
+ assert(status.textContent.length>0);if(code===403){assert.doesNotMatch(status.textContent,/Sales are not open/);assert.match(status.textContent,/do not pay again/);}
 }
 for(const failure of [new Error('offline'),{ok:true,status:200,json:async()=>({entitlement:{active:false},hospitals:[]})}]){
  response=failure;await button.click();assert.equal(information.children.length,0);assert.equal(button.disabled,false);assert.match(status.textContent,/unavailable/);assert.match(status.textContent,/do not pay again/);assert.doesNotMatch(status.textContent,/No payment was taken/);
