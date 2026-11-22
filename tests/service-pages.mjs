@@ -81,3 +81,14 @@ const previewOffer=renderServicePages({...offer,launchTermsApproved:false},hospi
 assert.match(previewOffer["/offer.html"].body,/approved for preview and testing only/);
 
 assert.match(pages['/privacy.html'].body,/Public service name: 中国医疗指南 \/ China Medical Guide/);assert.match(pages['/terms.html'].body,/Individually operated information-query service/);
+const liveFixture={...offer,mode:'live',approvedUse:'live',liveSalesApproved:true,livePolicyReview:{approved:true,operatorDisclosureApproved:true,reviewedDate:'2026-11-22',version:'SYNTHETIC-REVIEW',sections:{terms:'SYNTHETIC TERMS',privacy:'SYNTHETIC PRIVACY',refunds:'SYNTHETIC REFUNDS',support:'SYNTHETIC SUPPORT'}}};
+const livePages=renderServicePages(liveFixture,hospitals);
+assert.equal(Object.keys(livePages).length,5);
+assert.match(livePages['/offer.html'].body,/USD 5 plus applicable taxes/);
+assert.match(livePages['/offer.html'].body,/168 consecutive hours/);
+assert.match(livePages['/privacy.html'].body,/SYNTHETIC PRIVACY/);
+assert.doesNotMatch(livePages['/offer.html'].body,/SALES CLOSED|PLANNED LAUNCH TERMS/);
+assert.throws(()=>renderServicePages({...liveFixture,livePolicyReview:null},hospitals),/incomplete/);
+assert.throws(()=>renderServicePages({...liveFixture,amountMinor:300},hospitals),/incomplete/);
+assert.throws(()=>renderServicePages({...liveFixture,livePolicyReview:{...liveFixture.livePolicyReview,sections:{...liveFixture.livePolicyReview.sections,privacy:''}}},hospitals),/missing/);
+assert.match(renderServicePages({...liveFixture,livePolicyReview:{...liveFixture.livePolicyReview,sections:{...liveFixture.livePolicyReview.sections,privacy:'<script>bad()</script>'}}},hospitals)['/privacy.html'].body,/&lt;script&gt;/);
