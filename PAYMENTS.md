@@ -1,5 +1,13 @@
 # 收款准备：7 天全站查询
 
+## 正式准入状态已变化（2026-11-22，优先于下方历史）
+
+当日18:43:43（Asia/Shanghai）Dodo服务邮件1a202dace8b051c4通知DuoStage账户Live payments enabled。随后真实后台verification显示Live payments are active / receive and pay out / verification complete，Product/Personal/Bank均Approved。View Submission复核product_urls为本站，产品说明为China Medical Guide独立信息目录、USD5/168h/不续费，非DUO视频。因此“Dodo仍审核中”已不再是当前事实。
+
+这不等于本站已接入正式收费或已有结算。当前网站offer仍preview/liveSalesApproved=false，未创建本站LIVE商品/密钥；共享business仍DuoStage，品牌显示、银行地址字段含义/更正询问、具体费率与结算路径仍需核对。不能以审核通过推定银行字段已更正或款项到账。
+
+已向用户提出单独LIVE商品/凭据/回调接入准备授权，尚待答复；拟名称China Medical Guide — 7-day information access，USD5基础价、适用税费付款前显示、168小时、不续费，仅信息查询，不包含医院联络/预约/医疗费。创建准备不启用网站销售、不生成真实付款、不改DUO商品密钥，凭据不进源码或聊天。
+
 ## 留存与删除的官方资料核对（2026-11-21）
 
 已读Dodo官方DPA https://dodopayments.com/legal/dpa 与隐私政策 https://dodopayments.com/legal/privacy-policy 的相关条款。DPA区分其独立控制者的支付/税务/争议处理与代商户处理；不能把合同终止后、书面请求、代处理数据的删除条款，扩大成所有交易数据30天删除。隐私政策L节按合法目的、法定时效及争议需要决定留存，不提供适用于本站全部记录的统一天数；M/T节提供权利请求途径。不能据此推定本站自己的法定期限或跨境合规已完成。
@@ -251,3 +259,22 @@ worker/information-test-routes.mjs提供独立工厂，尚未挂入主handler。
 迁移前线上DB只有deleted_test_requests和demo_orders；已登录旧订单读取200、2条可见合成记录，稳定字段摘要97a159d84138072a3f02f63e40b690b56b895aefd4012ad2e0aafaeece1e0281，部署后需核对。未导出个人信息或变更旧数据。
 
 修复访问服务错误提示：网络失败不能声称没有扣款，应提示不要重复付款、凭订单联系支持。access.js同时移除遗留specialties渲染，避免旧排名数据在权限视图复现。沙箱链接仅允许实际观察到的test.checkout.dodopayments.com，拒绝正式收银台域名。
+
+
+## 2026-11-22 独立 LIVE 接入准备的实证
+
+用户“按这个顺序去做”授权后，创建 China Medical Guide — 7-Day Information Access，LIVE商品 pdt_0NsVCfiIxEJJaOJVowjzo。专用密钥仅 Payments/Refunds/Disputes/Products Read、Checkout Sessions Write；不改原DUO密钥、不授予提现或目录写入权限。正式API GET商品返回200，确认one_time_price、500分USD、tax_inclusive=false、discount=0、PPP=false、pay_what_you_want=false。首次读取401查明为一次性展示文本提取时混入相邻Permissions标签，已纠正秘密配置并以同一密钥重读200；未新建第二把密钥，未创建付款会话。
+
+创建专用回调 ep_3MSrnRaPBbL4PiKVS7fjIVcbQBn，地址本站/api/information/webhook，保持Disabled。编辑订阅13项payment/refund/dispute事件后保存；重进详情确认Disabled、13项订阅（首5项加8 more）；展开后DOM读取确认payment4项、refund2项、dispute7项全部持久化。签名密钥和API密钥直接转入Sites秘密配置，未写源码或本地文件。环境修订7已保存，尚未部署应用；LIVE_ENABLED、MERCHANT_APPROVED、PAYWALL等开启标志未设置。
+
+已创建secondary品牌China Medical Guide，支持邮箱沿用用户已批准公开邮箱；DuoStage主品牌未改。已将本站商品单独绑定新品牌brnd_0NsVGl2ST6BL5Plff4a8n，正式API重读200确认新品牌和原USD500一次性价格；DuoStage主品牌未改。最终秘密配置修订8已保存，未部署、未打开收费开关。无真实收费、退款或银行到账证据。
+
+
+正式结算页只读核实：Linked Bank Accounts显示Active，Minimum Payout为USD100，Payout Frequency为Bi-monthly。未修改结算门槛或周期，未证明实际银行到账；USD5订单单笔不达到当前最低结算门槛，手续费与具体结算日期仍须核对。定价设置页不是实际费率表，不把预览税额或测试余额当成收入。
+
+
+2026-11-22读取Dodo官方结算说明：https://docs.dodopayments.com/features/payouts/payout-structure 。Bi-monthly指每月两次，1—15日账期在当月18日发起，16—月底在次月4日发起；实际仍受审核、可付余额、门槛及银行假日影响，发起不等于到账。说明明确LIVE收款和payout启用独立，银行Active不能替代Payouts总状态核实。
+
+当日官方价格页 https://dodopayments.com/pricing.html 标准美国卡费率4%+USD0.40，国际卡另1.5%；退款USD1/次、争议USD30/次、低于USD1000付款有USD5费用、非USD结算有FX；页面同时显示Payouts Free，需按具体账户账单核对，不能保证最终到账净额。USD5美国卡基础示例扣USD0.60后USD4.40，尚未计税、国际卡、汇兑、退款、结算费或内容维护成本；这是按公示费率计算的示例，不是已发生收入。当前账户100美元门槛未改。
+
+2026-11-22独立LIVE Payouts总览实读：PAYOUTS ACTIVATED，Payout Balance USD0.00，Incoming USD0.00，未达到USD100门槛，Next Payout为“-”，当前账期11月16—30日。此证据确认账户结算开关已激活，尚无已发起付款/银行到账；不把测试余额算入。

@@ -979,6 +979,8 @@ sourcef090b8c0233a2ba4866faa2d0fcd240bcf7e1ff2 / saved appgprj_6afa3f1f58648191b
 既有BCH四项交付稿保留，另生成regional-v2 review及delivery：费用partial只加区域参考，保留具体医院/国际部金额未知、语言unavailable，其余证据日期未刷新。验证器通过且实际读取输出，不宣称已送达/人工签字。当前维护清单198声明/97URL，3个区域来源进入同一元数据/回执体系；生成文件在.local-demo，不外发。
 # 2026-11-21：送审后纠错与售后入口，本地增量
 
+v102私有备份已更新main b900e3593585ee420254374471f42081cf7d5867，137文件逐Git blob SHA1与当前受控快照一致，含Google抓取/37页地图证据、正式政策生成准备与购买提示衔接；上传前敏感文件/凭据检查通过，未含忽略目录。随后实际重新加载Dodo仍reviewing，身份Approved、产品/银行Recorded；真实准入、银行更正、LIVE配置、客户购买交付与结算均未通过。目标并非完成，不以反复预览发布代替外部审批和真实资金证据。
+
 v102已发布：source dbf4352991c28952d3f6763b0be8da8c092657c7，deployment appgdep_6b026f8219708191873d174a45cdb2e8，public/env revision4保持。真实Ego现网/discovery.html白内障+成人显示准确Sales are not open yet、计划USD5/168h，CTA检查权限，页面医院链接0；/api/information/status503/sales_closed。无checkout写入、未启用门禁或收费；现网首页仍公开预览，不能把单独免费筛选页无名单扩大成全站已付费。正式政策分支代码随源保存，真实offer仍preview。
 
 2026-11-22筛选→购买提示工程准备：discovery.js不再永久写死销售关闭；仅在有匹配coverage后读取固定/api/information/status，不发送病情/年龄/科室/预算，不创建checkout。服务端价格/期限/商品与购买资格核验，匿名引导既有平台登录、已有权限不促重购、未决订单引导复核、失败/畸形/错价保持不可确认。revision检查防止旧请求覆盖新筛选状态。本地函数/构建与全量回归通过（/tmp/careatlas-discovery-purchase-20261122.log），尚未浏览器或托管验收、未发布。当前真实收费仍关闭。
@@ -1024,3 +1026,12 @@ Dodo银行与产品Recorded、个人身份Approved、整体reviewing已实际浏
 本地新增四类用户自行审阅发送的mailto草稿入口：访问故障、退款、来源纠错、隐私请求。不新增后台收件、删除执行或自动外发。完整npm test通过，日志/tmp/careatlas-support-readiness-20261121.log。真实Ego浏览器在400px读取四个分类及编码主题正确，页面scrollWidth385；仍SALES CLOSED。未点击邮件链接、未发送访客咨询、未证明外部邮件客户端或海外送达。
 
 常规preview启动遇到既有SQLite表与迁移记录不一致，已停止，未删除旧库或改迁移；改用无DB、无身份的临时HTTP预览完成页面检查，服务器已停止。当前改动尚未发布；LIVE支付、正式隐私留存政策、完整海外验收、UI升级及GitHub私有备份仍未完成。
+
+
+## 2026-11-22 正式接入准备的外部实测
+
+Dodo LIVE商品创建和独立品牌绑定完成；专用最小权限密钥实际GET正式商品200，验证USD500、one_time_price、新brand_id、tax_exclusive、折扣0和PPP/随心付false。第一次401因显示文本提取混入相邻标签，纠正后同一密钥200；无需新建密钥。LIVE回调实际创建、保持Disabled，订阅13项payment/refund/dispute事件后重进详情确认13项计数。无付款会话创建/无付款/无退款/无正式数据库写入。
+
+秘密配置修订8已保存、尚未部署。五项LIVE配置均秘密保存；LIVE_ENABLED/PAYWALL未启用，主品牌及原DUO商品/密钥未改。正式结算页银行Active、最低USD100、Bi-monthly，未改；这是后台配置证据，不是到账证据。
+
+2026-11-22独立LIVE Payouts总览实读：PAYOUTS ACTIVATED，Payout Balance USD0.00，Incoming USD0.00，未达到USD100门槛，Next Payout为“-”，当前账期11月16—30日。此证据确认账户结算开关已激活，尚无已发起付款/银行到账；不把测试余额算入。
