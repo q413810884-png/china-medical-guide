@@ -2,6 +2,8 @@
 
 ## 当前产品与状态（2026-11-21）
 
+2026-11-22：Hermes原生项目careatlas（中国医疗指南）已登记本目录，并绑定同名看板；总览任务t_ab932754记录网站、GitHub、证据位置和上线条件，未分配Agent或启动调度。管理入口为Hermes项目列表“中国医疗指南”；CLI可用 `hermes project show careatlas`、`hermes kanban --board careatlas list`。Sites仍是主源码，不由看板自动发布或收费。
+
 隔离本地验收可运行 `LOCAL_PREVIEW_DB_NAME=acceptance-20261121.sqlite LOCAL_ACCESS_ANONYMOUS=1 npm run dev`。数据库名仅允许本地.sqlite文件名，固定放在忽略目录.local-demo内；不重置旧test.sqlite。迁移在事务中执行，失败回滚并保留旧库。默认旧库若已有无迁移记录的表，会明确失败，不能自动认领未知Schema。该模式仍是本地合成环境，不是托管登录或真实付款。
 
 用户最新明确：只做面向海外用户的中国医疗信息查询，拟一次USD5/连续168小时/不续费；首发不提供医院对接、代约或人工交付。医院、科室、已有公开费用、预约材料、语言、官方联系方式及来源日期是商品内容。用户自行通过官方渠道联系医院。缺项明示，不以医院回复或逐家电话核实作为信息查询首发的前置条件；不猜测医疗或费用信息。

@@ -1,5 +1,5 @@
 // Private, authenticated TEST ONLY workflow. No provider SDKs, payment credentials or external calls.
-export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory,privacyExporter){
+export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory,privacyExporter,budgetRateReader){
  const informationTestRoutes=informationTestRoutesFactory?.(hospitals);
  const informationLiveRoutes=informationLiveRoutesFactory?.(hospitals);
  const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com"};
@@ -45,12 +45,11 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
      return new Response(guardedHTML(asset.body),{headers:{...security,'Content-Type':asset.type,'Cache-Control':'no-store'}});
     }
    }
-   const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-   const items=hospitals.map(h=>'<li>'+escape(h.name)+' — '+escape(h.city)+'</li>').join('');
-   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>China Medical Guide · Hospital information</title><meta name="description" content="Explore Chinese hospital information, official sources and practical administrative preparation."><link rel="canonical" href="https://careatlas-china-liyue.exquisitegem1.chatgpt.site/"><link rel="stylesheet" href="/style.css"></head><body><main><h1>China Medical Guide</h1><p>Find hospital departments, published fees, official contacts and appointment guidance. Sources and review dates accompany the information; current availability requires hospital confirmation.</p><h2>Seven-day information access</h2><p>One purchase is intended to unlock all site information for seven days from payment. Sales are not open yet. Price and payment are unavailable.</p><p><a href="/access.html">Check your information access</a></p><h2>Hospital coverage</h2><ul>'+items+'</ul><p>Information and administrative preparation only. No diagnosis, treatment recommendation, appointment guarantee or hospital liaison has been provided.</p></main></body></html>',{headers:{...security,'X-Robots-Tag':'index, follow','Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
+   const discovery=assets['/discovery.html'];
+   return discovery?new Response(discovery.body,{headers:{...security,'X-Robots-Tag':'index, follow','Content-Type':discovery.type,'Cache-Control':'no-store'}}):new Response('<h1>China Medical Guide</h1><p>Seven-day information access required.</p><a href="/access.html">Check access</a>',{headers:{...security,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
   }
   const gatedInformation=paywalled&&(
-   ['/app.js','/methodology.html','/journey.html','/journey.js','/budget.html','/budget.js','/hainan.js','/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt','/source-manifest.json'].includes(path)||path.startsWith('/hospitals/')||path.startsWith('/api/demo'));
+   ['/app.js','/methodology.html','/journey.html','/journey.js','/budget.html','/budget.js','/budget-planning.js','/hainan.js','/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt','/source-manifest.json'].includes(path)||path==='/api/budget/rate'||path.startsWith('/hospitals/')||path.startsWith('/api/demo'));
   if(gatedInformation){
    const denied=(message,status)=>{
     if(path.startsWith('/hospitals/')||path.endsWith('.html'))return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Information access</title><main><h1>Information access</h1><p>'+message+'</p><p><a href="/access.html">Check your seven-day access</a></p><p>Sales are not open yet.</p></main></html>',{status,headers:{...security,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
@@ -62,6 +61,13 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    if(!entitlement)return denied('Information access is not configured',503);
    if(!entitlement.active)return denied('Seven-day information access required',403);
   }
+  if(path==='/api/budget/rate'){
+   if(req.method!=='GET')return json({error:'Method not allowed'},405);
+   if([...url.searchParams.keys()].some(k=>!['base','quote'].includes(k)))return json({error:'Only currency codes accepted'},400);
+   if(!budgetRateReader)return json({error:'Reference rate unavailable'},503);
+   try{return json(await budgetRateReader(url.searchParams.get('base'),url.searchParams.get('quote')));}
+   catch{return json({error:'Reference rate unavailable or stale; no conversion was made'},503);}
+  }
   if(['/api/access/information','/api/access/status'].includes(path)){
    if(req.method!=='GET')return json({error:'Method not allowed'},405);
    const owner=req.headers.get('oai-authenticated-user-id');
@@ -72,7 +78,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    return path==='/api/access/status'?json({entitlement,serverNow:new Date().toISOString()}):json({entitlement,hospitals});
   }
   if(path==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml\n',{headers:{...security,'Content-Type':'text/plain'}});
-  const publicPage=['/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
+  const publicPage=['/conditions.html','/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
   const pageSecurity={...security,'X-Robots-Tag':publicPage&&!gatedInformation?'index, follow':'noindex, nofollow',...(gatedInformation?{'Cache-Control':'no-store'}:{})};
   if(path.startsWith('/hospitals/')&&renderInfoPage){const h=known(path.slice('/hospitals/'.length));return h?new Response(gatedInformation?guardedHTML(renderInfoPage(h)):renderInfoPage(h),{headers:{...pageSecurity,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}}):new Response('Record not found',{status:404,headers:security});}
   if(!path.startsWith('/api/demo')){const asset=assets[path==='/'?'/index.html':path];return asset?new Response(gatedInformation&&asset.type.startsWith('text/html')?guardedHTML(asset.body):asset.body,{headers:{...pageSecurity,'Content-Type':asset.type,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}):new Response('Not found',{status:404,headers:security});}

@@ -979,6 +979,18 @@ sourcef090b8c0233a2ba4866faa2d0fcd240bcf7e1ff2 / saved appgprj_6afa3f1f58648191b
 既有BCH四项交付稿保留，另生成regional-v2 review及delivery：费用partial只加区域参考，保留具体医院/国际部金额未知、语言unavailable，其余证据日期未刷新。验证器通过且实际读取输出，不宣称已送达/人工签字。当前维护清单198声明/97URL，3个区域来源进入同一元数据/回执体系；生成文件在.local-demo，不外发。
 # 2026-11-21：送审后纠错与售后入口，本地增量
 
+2026-11-22 SEO候选：Google实际site:本站域名查询能返回首页，标题仍旧；品牌词与“中国医疗”当前可见结果未见本站，不代表所有地区排名。新增公开conditions.html，使用既有14主题的科室/原始来源/复核日期及范围说明，不泄露具体医院名单或付费费用，付费模式下仍200/index-follow；加入首页与sitemap（37页）。首页标题保留品牌并说明Hospitals in China，免费筛选页补canonical与description。Google明确不保证排名、不使用keywords meta作为排名方式；未堆词、未向爬虫单独泄露付费内容。npm test完整通过（/tmp/careatlas-search-entry-20261122.log），无真实收费或索引排名成功声明。
+
+2026-11-22早期门禁/成本规划候选：npm test完整通过（/tmp/careatlas-budget-early-gate-20261122.log），公开landing及discovery脚本逐院名称无泄露，付费模式匿名/app.js与医院详情401。Ego隔离浏览器：白内障/成人可见权限说明且医院链接0，更改context清除旧提示，未知疾病不促购。现网未启用此付费模式。
+
+预算实际浏览器用合成1000CNY：已填小计换算149.91USD，10%预留14.99USD，合计164.90USD；9个未知分类保持未知；旅行2天+停留5天=用户输入7天，不推断治疗/等待。实际Frankfurter参考汇率返回CNY/USD0.14991、date2026-11-22，仅证明这次读数；新请求需重新读取。数据接口只转发币种，不发病情/金额/身份。来源https://frankfurter.dev/；无SLA，不是银行结算价。校验过期/未来/负值/错币种/失败分支的本地替身测试通过。400px scrollWidth385；改变金额后旧换算失效。未完成真实购买/退款/海外设备验收、自动翻译或病种治疗报价，未发布。
+
+2026-11-22首页视觉增量：导航、首屏文字、主按钮、信任说明、查询表单、医院卡片和费用卡片统一间距/圆角/背景与层级；仅CSS，不改内容、匹配、支付、数据库。完整npm test通过（/tmp/careatlas-ui-hermes-20261122.log），git diff --check通过；真实Ego1280px与400px截图已查看，400px scrollWidth385，白内障→成人眼科匹配及详情链接仍存在。预览/tmp/careatlas-home-refresh-desktop.png、/tmp/careatlas-home-refresh-mobile.png，最终视觉待用户验收，尚未发布。Hermes原生项目/看板已登记并CLI回读，不等于自动任务执行或桌面UI已经完整验收。
+
+v100私有备份已更新：main提交19c0c21f283d2ccb412bcd44a8e40c219dc8dc8c，130文件，tree613dbc576a395e42342d98774519e3b4efbb81be。上传前扫描敏感文件/证件/卡号/凭据，远端整棵树逐文件Git blob SHA1与当前快照一致，仓库private；未包含忽略目录及旧历史。此后追加的研究与验收文字不在该快照内，运行源码已覆盖v100。
+
+v100账号导出已部署（a59382f502d7eda3b58e44f14c264969975109cb；appgdep_6b01b75e0b708191a142fbc343b73ede；public/env revision4未变）。真实Ego同源fetch：credentials omit401、omit并伪造oai-authenticated-user-id仍401、当前登录会话200且正式订单0、登录会话query指定其他owner400；各响应no-store，隐私页下载链接存在。只证明当前托管账号与这些边界，不升级为海外所有账号、实际下载文件保存或完整隐私请求验收；没有数据删除、Schema变更或真实收费。
+
 本地账号导出接入：handler新增GET /api/privacy/export，经现有平台身份读取正式命名空间；拒绝query账号选择、匿名401、非GET405、无DB/查询失败503，附件JSON/no-store。隐私页新增下载入口及平台/Dodo/Gmail/历史TEST记录不在范围内的说明。构建产物+临时SQLite两账号隔离测试通过，未改变原支付和查询路径；npm test完整通过（/tmp/careatlas-account-export-route-20261121.log）。尚未部署或托管账号验收，不执行删除、不改Schema/环境/收费。
 
 隐私工程准备：worker/information-privacy.mjs新增按已核实账号读取网站订单/权限/退款恢复引用的只读导出函数，排除checkout URL、重试键和任意record_json。未挂托管接口，不接收浏览器自报账号、不删除记录。真实临时SQLite两账号测试验证隔离、空账号拒绝、命名空间拒绝、DB故障不冒充空结果及旧数据保留；已纳入npm test，完整回归通过（/tmp/careatlas-privacy-export-20261121.log）。这不是正式用户身份复核、完整资料导出或删除/留存验收，不涉及平台/Dodo/Gmail/备份的数据处理完成。
