@@ -1,6 +1,7 @@
 // Preview policies, generated from one offer configuration and the actual directory.
 // This does not authorize live sales or create an intake endpoint.
 import {serviceNavigationHTML} from '../worker/service-navigation.mjs';
+import {renderReviewedLiveServicePages} from './live-service-pages.mjs';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function serviceLaunchGaps(offer) {
   const gaps = ['Payment-provider approval for this product and live sales is still required.',
@@ -15,6 +16,7 @@ export function serviceLaunchGaps(offer) {
   return gaps;
 }
 export function renderServicePages(offer, hospitals) {
+  if(offer.mode==='live')return renderReviewedLiveServicePages(offer);
   if (offer.mode !== 'preview' || offer.approvedUse !== 'preview-and-test-only' || offer.liveSalesApproved !== false)
     throw Error('Only an explicitly sales-disabled preview offer is supported.');
   if (offer.currency !== 'USD' || offer.amountMinor !== 500 || offer.durationHours !== 168 || offer.autoRenew !== false || offer.responseBusinessDays !== 2)

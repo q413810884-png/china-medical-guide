@@ -1,3 +1,4 @@
+import {renderConditionSearchPage} from './condition-search-page.mjs';
 import fs from 'node:fs';import vm from 'node:vm';import {auditContent} from './content-audit.mjs';import {renderServicePages} from './service-pages.mjs';
 import {auditConditionTopics} from './condition-audit.mjs';
 import {createHash} from 'node:crypto';
@@ -12,6 +13,7 @@ assets['/discovery.js'].body=assets['/discovery.js'].body.replace('/*PUBLIC_COND
 
 const offer=JSON.parse(fs.readFileSync(new URL('../content/service-offer.json',import.meta.url),'utf8'));
 Object.assign(assets,renderServicePages(offer,hospitals));
+assets['/conditions.html']=renderConditionSearchPage(navigationTopics);
 const optionsMarker='/*DIRECTORY_HOSPITAL_OPTIONS*/[]';
 if(assets['/demo.js'].body.split(optionsMarker).length!==2)throw Error('Expected one demo directory marker');
 assets['/demo.js'].body=assets['/demo.js'].body.replace(optionsMarker,()=>JSON.stringify(hospitals.map(h=>[h.id,h.name])));
@@ -42,11 +44,12 @@ for (const guide of audit.guides) {
 if (assets['/methodology.html'].body.includes('<!--GUIDE:')) throw Error('Editorial guide is missing source metadata');
 const origin='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
 for(const path of ['/preparation.html','/hainan.html'])assets[path].body=assets[path].body.replace('content="noindex,nofollow"','content="index,follow"').replace('</head>','<link rel="canonical" href="'+origin+path+'"></head>');
-assets['/sitemap.xml']={type:'application/xml;charset=utf-8',body:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/methodology.html','/journey.html','/budget.html','/preparation.html','/hainan.html',...hospitals.map(h=>'/hospitals/'+h.id)].map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>'};
+assets['/sitemap.xml']={type:'application/xml;charset=utf-8',body:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/conditions.html','/methodology.html','/journey.html','/budget.html','/preparation.html','/hainan.html',...hospitals.map(h=>'/hospitals/'+h.id)].map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>'};
 assets['/source-manifest.json']={body:JSON.stringify(audit,null,2),type:'application/json;charset=utf-8'};
 fs.mkdirSync('content',{recursive:true});fs.writeFileSync('content/source-manifest.json',JSON.stringify(audit,null,2)+'\n');
 assets['/index.html'].body=assets['/index.html'].body.replace('<!--SERVER_HOSPITAL_LINKS-->','<nav aria-label="Preparation resources"><p><a href="/preparation.html">Prepare documents for the hospital</a></p><p><a href="/hainan.html">Hainan entry policy and country list</a></p><p><a href="/records-outline.txt" download>Download blank records outline</a> · <a href="/budget-outline.txt" download>Download blank budget worksheet</a> · <a href="/budget.html">Check your entered budget</a></p></nav><!--SERVER_HOSPITAL_LINKS-->');
 assets['/index.html'].body=assets['/index.html'].body.replace('<!--SERVER_HOSPITAL_LINKS-->','<ul>'+hospitals.map(h=>'<li><a href="/hospitals/'+h.id+'">'+h.name.replaceAll('&','&amp;').replaceAll('<','&lt;')+' — '+h.city+'</a></li>').join('')+'</ul>');
+assets['/index.html'].body=assets['/index.html'].body.replace('<!--SERVER_HOSPITAL_LINKS-->','').replace('</main>','<p><a href="/conditions.html">Condition and department guide for researching hospitals in China</a></p></main>');
 const assetVersion=file=>createHash('sha256').update(assets['/'+file].body).digest('hex').slice(0,12);
 for(const [path,asset] of Object.entries(assets))if(path.endsWith('.html'))asset.body=withServiceNavigationHTML(asset.body).replace(/((?:href|src)="\/?)([a-z][a-z0-9-]*\.(?:js|css))(?:\?[^"]*)?"/g,(original,prefix,file)=>assets['/'+file]?prefix+file+'?v='+assetVersion(file)+'"':original);
 const accessCode=['worker/access.mjs','worker/access-store.mjs'].map(file=>fs.readFileSync(file,'utf8').replaceAll('export function ','function ').replaceAll('export const ','const ')).join('\n');

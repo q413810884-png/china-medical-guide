@@ -979,6 +979,18 @@ sourcef090b8c0233a2ba4866faa2d0fcd240bcf7e1ff2 / saved appgprj_6afa3f1f58648191b
 既有BCH四项交付稿保留，另生成regional-v2 review及delivery：费用partial只加区域参考，保留具体医院/国际部金额未知、语言unavailable，其余证据日期未刷新。验证器通过且实际读取输出，不宣称已送达/人工签字。当前维护清单198声明/97URL，3个区域来源进入同一元数据/回执体系；生成文件在.local-demo，不外发。
 # 2026-11-21：送审后纠错与售后入口，本地增量
 
+v102已发布：source dbf4352991c28952d3f6763b0be8da8c092657c7，deployment appgdep_6b026f8219708191873d174a45cdb2e8，public/env revision4保持。真实Ego现网/discovery.html白内障+成人显示准确Sales are not open yet、计划USD5/168h，CTA检查权限，页面医院链接0；/api/information/status503/sales_closed。无checkout写入、未启用门禁或收费；现网首页仍公开预览，不能把单独免费筛选页无名单扩大成全站已付费。正式政策分支代码随源保存，真实offer仍preview。
+
+2026-11-22筛选→购买提示工程准备：discovery.js不再永久写死销售关闭；仅在有匹配coverage后读取固定/api/information/status，不发送病情/年龄/科室/预算，不创建checkout。服务端价格/期限/商品与购买资格核验，匿名引导既有平台登录、已有权限不促重购、未决订单引导复核、失败/畸形/错价保持不可确认。revision检查防止旧请求覆盖新筛选状态。本地函数/构建与全量回归通过（/tmp/careatlas-discovery-purchase-20261122.log），尚未浏览器或托管验收、未发布。当前真实收费仍关闭。
+
+2026-11-22正式政策工程准备：新增scripts/live-service-pages.mjs，已有renderServicePages按mode分支；正式模式须完整审核元数据、公开披露授权、四类非空文案、客服及固定USD5/168h条款，否则构建拒绝。不自动填写法律/留存结论，不自动确认主体身份。合成审核夹具验证5页生成、价格/期限、缺项拒绝、HTML转义；当前真实offer仍preview/销售关闭且旧分支回归通过。npm test完整通过（/tmp/careatlas-live-policy-preparation-20261122.log）。没有实际政策审核通过、没有LIVE配置/收款或新增部署；只是消除“生成器永远只能预览”的工程阻碍。
+
+2026-11-22真实Search Console：确认本站URL前缀属性；概述0点击和0索引报表上次更新11月16日，不能覆盖22日Google site查询已见首页的独立证据。conditions.html索引视图为Google未知/无抓取，实际网址测试12:17显示可编入索引，证明该次Google抓取成功；单次请求索引返回平台错误，未重复点击，不记成功。随后单次重交已有sitemap.xml，读取返回成功，提交/读取均11月22日、发现37页（旧36），新页排名/收录仍NOT_PROVEN。Dodo页面稳定加载后仍reviewing，产品/银行Recorded、个人Approved；无新凭据、收费或再次送审。
+
+v101 SEO/候选功能已发布：source666b7fb9fc4afd3c37a8441add07421dfbd93288，deployment appgdep_6b0267128bb88191a54cb1698c9990dd，public/env revision4不变。真实Ego conditions.html200/index-follow，canonical正确，14主题/14来源链接；sitemap200含conditions；LIVE status503/sales_closed。直接Node HTTP请求被托管Cloudflare403，而真实浏览器200，爬虫具体待遇INCONCLUSIVE，不能声称Google已被放行或封锁。新页索引/曝光/排名NOT_PROVEN，后续应在Search Console查看抓取结果，不反复请求索引或绕过挑战。
+
+2026-11-22 SEO候选：Google实际site:本站域名查询能返回首页，标题仍旧；品牌词与“中国医疗”当前可见结果未见本站，不代表所有地区排名。新增公开conditions.html，使用既有14主题的科室/原始来源/复核日期及范围说明，不泄露具体医院名单或付费费用，付费模式下仍200/index-follow；加入首页与sitemap（37页）。首页标题保留品牌并说明Hospitals in China，免费筛选页补canonical与description。Google明确不保证排名、不使用keywords meta作为排名方式；未堆词、未向爬虫单独泄露付费内容。npm test完整通过（/tmp/careatlas-search-entry-20261122.log），无真实收费或索引排名成功声明。
+
 2026-11-22早期门禁/成本规划候选：npm test完整通过（/tmp/careatlas-budget-early-gate-20261122.log），公开landing及discovery脚本逐院名称无泄露，付费模式匿名/app.js与医院详情401。Ego隔离浏览器：白内障/成人可见权限说明且医院链接0，更改context清除旧提示，未知疾病不促购。现网未启用此付费模式。
 
 预算实际浏览器用合成1000CNY：已填小计换算149.91USD，10%预留14.99USD，合计164.90USD；9个未知分类保持未知；旅行2天+停留5天=用户输入7天，不推断治疗/等待。实际Frankfurter参考汇率返回CNY/USD0.14991、date2026-11-22，仅证明这次读数；新请求需重新读取。数据接口只转发币种，不发病情/金额/身份。来源https://frankfurter.dev/；无SLA，不是银行结算价。校验过期/未来/负值/错币种/失败分支的本地替身测试通过。400px scrollWidth385；改变金额后旧换算失效。未完成真实购买/退款/海外设备验收、自动翻译或病种治疗报价，未发布。
