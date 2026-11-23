@@ -39,7 +39,8 @@ const approvedStatus={purchaseAvailable:true,canCreateCheckout:true,entitlement:
 assert.match(purchaseAction(200,approvedStatus).label,/Continue/);
 assert.match(purchaseAction(200,{...approvedStatus,entitlement:{active:true}}).message,/Do not purchase again/);
 assert.match(purchaseAction(200,{...approvedStatus,canCreateCheckout:false}).message,/Do not create a second/);
-assert.match(purchaseAction(401,null).href,/signin-with-chatgpt/);
+assert.equal(purchaseAction(401,null).href,'/signin-with-chatgpt?return_to=%2Faccess.html');
+assert.doesNotMatch(purchaseAction(401,null).href,/condition|department|adult|child/);
 for(const data of [null,{}, {...approvedStatus,offer:{...approvedStatus.offer,amountMinor:300}}])assert.doesNotMatch(purchaseAction(200,data).label,/Continue/);
 assert.doesNotMatch(purchaseAction(503,null).label,/Continue/);
 assert.match(actionSource,/fetch\('\/api\/information\/status'/);

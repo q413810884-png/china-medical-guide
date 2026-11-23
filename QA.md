@@ -2,6 +2,12 @@
 
 ## 2026-11-23 公众购买上线
 
+v109 source669b9e5b590c6e9fd744505c3e84caf8831d0cca；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_0b599a84713881919d78d974b4151c3d；deployment appgdep_6b040941456081918076b641e0bf98cc，succeeded 2026-11-23T09:37:24Z，env10。公众新购限制已解除。发布后匿名status401（不再sales_closed503）、真实登录status200/purchaseAvailable=true；既有未付款订单仍1条且阻止重复建单；未付款资料403；匿名demo.js401；公开条款/商品页200/无SALES CLOSED/版本2026-11-23-2。
+
+真实浏览器cataract→Ophthalmology→adult→资料覆盖→购买入口已点击到access页，未发送疾病词或显示具体医院。400px下免费结果与购买页scrollWidth385，无横向溢出；保留唯一原订单收银台链接，不新建或付款。Dodo正式回调列表显示本网站endpoint Enabled；描述中的旧disabled文字不是运行状态。Payouts重新实读ACTIVATED/available0/incoming0/minimumUSD100/no payout history（未读/输出完整银行资料）。
+
+后续同轮发现并修复登录跳转：已覆盖疾病资料后，匿名用户登录应直接回/access.html，避免重新输入；不保存疾病/年龄/科室到URL或storage。最新完整npm test退出0（/tmp/careatlas-public-sales-signin-final-20261123.log），新断言固定安全return_to且不携带健康查询条件。
+
 BEFORE：v108公众接口因acceptance限制返回503。用户已明确要求现在完成正常收费。真实Dodo后台重新显示3项Approved及Live payments active；独立LIVE商品GET200，USD500 minor units、一次性、独立品牌、无折扣。
 
 修改：source salesRollout=public、政策版本2026-11-23-2，访问页/免费疾病入口去除旧关闭草稿提示。保留服务端鉴权、七天权限、退款门禁、同账号未决订单保护和失败关闭；不修改Schema、凭据、DUO或银行。完整npm test退出0（/tmp/careatlas-public-sales-final-20261123.log），含实际构建产物匿名泄露扫描、public/acceptance回归、重复回调、退款及168小时权限。均不能替代真实客户交易。

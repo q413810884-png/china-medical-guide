@@ -1,7 +1,7 @@
 'use strict';
 function discoveryPurchaseAction(status,data){
  if(status===503&&data?.code==='sales_closed')return {label:'Check seven-day access',href:'/access.html',message:'Sales are not open yet. Planned access: USD 5 plus applicable taxes for 168 consecutive hours, without renewal. No payment has been created.'};
- if(status===401)return {label:'Sign in to check purchase availability',href:'/signin-with-chatgpt?return_to=%2Fdiscovery.html',message:'Use the same account for purchase and access. No payment has been created.'};
+ if(status===401)return {label:'Sign in to check purchase availability',href:'/signin-with-chatgpt?return_to=%2Faccess.html',message:'Use the same account for purchase and access. No payment has been created.'};
  const o=data?.offer;
  if(status!==200||data?.purchaseAvailable!==true||typeof data.entitlement?.active!=='boolean'||typeof data.canCreateCheckout!=='boolean'||!o||o.product!=='all-information-seven-days'||o.currency!=='USD'||o.amountMinor!==500||o.durationHours!==168||o.autoRenew!==false)
   return {label:'Check seven-day access',href:'/access.html',message:'Sales availability could not be verified. No payment can be started here.'};
