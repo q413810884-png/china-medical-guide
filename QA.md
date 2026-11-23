@@ -1,5 +1,18 @@
 # QA and source audit
 
+## 2026-11-23 无真实资金验收与旧测试脚本边界修复
+
+v108已发布：source403e96bbdb719933e97423a2756cbf8e1d80f6ba；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_a65a4cc9b59c81919e7c42f92be84366；deployment appgdep_6b03fa7b3cb48191867c7faa5083e169，succeeded 2026-11-23T08:34:15Z，env9未变。发布后真实浏览器：demo.js/demo.html/app.js/北大国际详情均匿名401、当前未付费账号403、no-store，不再返回医院名称；匿名导出401、带owner参数导出400；正式订单仍1条未付款；公众购买status503；sitemap200/3URL/无付费详情。访问页新文案已加载，当前桌面无横向溢出；本轮未重跑窄屏。
+
+BEFORE：v107 现网匿名 GET /demo.js 返回200，包含构建注入的医院名称目录；/app.js、医院详情、source-manifest 已拒绝匿名。根因：付费资源路径遗漏旧 demo.js/demo.html，既有测试只覆盖主目录。修复：两个旧资源复用现有退款感知权限；不改认证、Schema、订单或收费开关。
+
+本地最新 npm test 退出0（/tmp/careatlas-nonfund-final-20261123.log）。新增 packaged Worker 检查：遍历 public 资源和生成政策页，匿名200响应不包含任何目录医院全名；旧演示资源匿名401、未付费403、合成有效权限200/no-store、退款后403。另有 LIVE 模块与临时 SQLite 的同路径回归，属于合成环境，不等于真实付款验收。
+
+现网真实登录只读复核：LIVE订单仍1条checkout_ready/未绑定付款，权限inactive；隐私导出200，1订单/0权限事件/0退款恢复，未含付款URL或内部请求键。TEST商品核验200；原已退款订单向真实测试平台复核为refunded=true、权限inactive、outcome=refund_reconciled、writesPerformed=false。未新建任何订单、未重放付款通知、未填写支付资料或扣款。TEST另两条未付款/需复核订单保留，不能假定过期就删除或重建。
+
+证据边界：本轮没有重新完成一笔托管沙箱付款到退款的全新流程；重复回调、168小时和失败恢复由本地最新回归验证，既往托管记录仅为历史证据。真实买家付款、实际退款到卡、银行结算仍NOT_PROVEN；公众新购仍关闭。自动留存清理尚未实现，不把导出或纯计算调度器称为删除机制。
+
+
 ## 2026-11-21 v98公开服务名已同步
 
 source 7408f800c5e729eb8515e346e4a14456bc1d8414；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_d00e77c88c808191818079eefb845eae；deployment appgdep_6b0130d6191c81918ef9ec2a975ee588 succeeded，05:49:21.857202Z，环境revision4保持。只改展示信息及复验记录，没有正式收款配置。
