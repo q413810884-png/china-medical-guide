@@ -1,5 +1,26 @@
 # QA and source audit
 
+## 2026-11-23 多渠道搜索获客入口
+
+v111正式发布：source d8cca66192897826f12df278cfcdb4d4130daf81；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_a62fdae280c88191bea382fd1dc88d51；deployment appgdep_6b0448e671648191b248b72a02a1e313，succeeded 2026-11-23T14:08:51Z/env11/public保持。托管打包结果验证部署成功；因浏览器已handOff等待Bing登录，本轮新页面真实桌面/400px视觉验收NOT_RUN，不能沿用v110旧图。
+
+IndexNow已实际向https://api.indexnow.org/indexnow发送一次6URL通知，host/keyLocation与本站一致，返回HTTP202。按https://www.indexnow.org/documentation响应定义：URL received/key validation pending。这是实际收到通知且密钥待验证，不是未提交，也不是已收录。第一次控制台receipt字段received仅对200为true，含义不清；已修正运维CLI对200/202均标received=true并保留pendingVerification，新增回归通过。没有为得到200重复发送，也未使用Googlebot伪装或付费访问旁路。
+
+HTTP预检403属于非浏览器访问观察，不能据202证明已消除，亦不能推断全部搜索爬虫被拦。尚待搜索引擎完成密钥验证、Bing账号登录、Google重新读取6页sitemap及关键词曝光。Google当日配额未再重试。修正回执语义及本段属于发布后的CLI/证据补充，运行中的Worker仍为上述v111同一产物。
+
+BEFORE：v110付费模式只公开3个可索引URL，Google首页已收录但旧标题未刷新，非品牌关键词/真实流量未证明。
+
+新增3篇免费编辑指南（预约、费用组成、时间/行程），来源为当日实际读取的北京政府医疗指南、2025-06-04京通英文公告、2025-11-17上海学生就医手册，严格保留各自适用范围，未转录医院排名、病种总价或全国等待时间。与原3页共6个免费规范URL，互链、独立metadata、OG/Twitter文字预览、Article微数据；不改CSP/auth/支付/Schema，不向机器人展示付费数据。
+
+完整npm test退出0（/tmp/careatlas-acquisition-final-20261123.log）。新增actual Worker回归：6页匿名200/index-follow、原主入口互链、来源/日期/安全转义、无具体医院名称、付费资源匿名401、IndexNow入口专用环境值隔离、DRY_RUN不发送和202/429结果区分。实测为本地合成配置；无关键词排名或社交发布证明。
+
+用户明确授权IndexNow创建及公开URL提交。验证值仅在Sites secret INDEXNOW_VERIFICATION_KEY（env11），源码只有/indexnow-key.txt受控返回此值，未输出key、未改原支付配置。Bing后台停在登录选择，已handOff并请用户登录；在确认前不接管浏览器。
+
+非浏览器访问已观察到托管层403：终端Node/curl及Node REPL获取线上sitemap均返回Cloudflare HTML，首方web工具也不能读取首页；未假设是应用付费门禁，未伪装Googlebot/绕过挑战。CLI预检因此拒绝提交（Public sitemap unavailable），未把它当成功；后续一次提交将以已发布的6个公有URL按标准IndexNow协议通知并由搜索引擎验证所有权，回执单独记录，不能据此证明所有爬虫可抓取。
+
+五平台英文发布稿保存在content/acquisition-campaigns.json（YouTube/TikTok/Instagram/Facebook/Reddit），均DRAFT_NOT_PUBLISHED/NOT_SELECTED。没有发帖、私信、广告或采集患者资料。
+
+
 ## 2026-11-23 公众购买上线
 
 Google首页更新请求最终明确返回“超出了配额/今天已经超出了每日配额/请明天再尝试”。本次新请求未成功提交，不重试、不据此声称标题已刷新；已有首页收录状态仍是已收录。这次明确配额消息不能反推此前conditions页泛化错误原因相同。

@@ -12,7 +12,7 @@ const names=hospitals.map(h=>h.name);
 let records=[];
 const env={INFORMATION_PAYWALL:'enabled',ACCESS_STORE:{async forOwner(owner){return records.filter(r=>r.owner===owner);}}};
 const call=(path,owner)=>handler.fetch(new Request('https://test.site'+path,{headers:owner?{'oai-authenticated-user-id':owner}:{}}),env);
-const paths=new Set([...fs.readdirSync('public').map(f=>'/'+f),'/source-manifest.json','/conditions.html','/offer.html','/terms.html','/refunds.html','/privacy.html','/support.html']);
+const paths=new Set([...fs.readdirSync('public').map(f=>'/'+f),'/china-hospital-appointments.html','/china-medical-costs.html','/planning-medical-care-china.html','/source-manifest.json','/conditions.html','/offer.html','/terms.html','/refunds.html','/privacy.html','/support.html']);
 for(const path of paths){
  const r=await call(path),body=await r.text();
  if(r.status===200)assert(!names.some(name=>body.includes(name)),`Anonymous asset exposes hospital names: ${path}`);

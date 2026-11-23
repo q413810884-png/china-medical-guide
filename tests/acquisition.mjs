@@ -1,0 +1,58 @@
+// Test packaged public acquisition pages with real directory names as leak sentinels.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import handler from '../dist/server/index.js';
+import {submitIndexNow} from '../scripts/submit-indexnow.mjs';
+import {renderAcquisitionPages,withSocialMetadata} from '../scripts/acquisition-pages.mjs';
+const content=JSON.parse(fs.readFileSync('content/acquisition-guides.json','utf8'));
+const offer=JSON.parse(fs.readFileSync('content/service-offer.json','utf8'));
+const source=fs.readFileSync('public/app.js','utf8');
+const hospitals=vm.runInNewContext(source.slice(0,source.indexOf('function chinaDay'))+';data');
+const base='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
+const env={INFORMATION_PAYWALL:'enabled'};
+const call=path=>handler.fetch(new Request(base+path),env);
+const sitemap=await(await call('/sitemap.xml')).text();
+const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+assert.equal(paths.length,6);assert.equal(new Set(paths).size,6);
+const titles=new Set();
+for(const guide of content.guides){
+ assert(paths.includes(guide.path));
+ const r=await call(guide.path);assert.equal(r.status,200);assert.equal(r.headers.get('X-Robots-Tag'),'index, follow');
+ const body=await r.text();assert.equal((body.match(/<h1\b/g)||[]).length,1);
+ assert(body.includes('rel="canonical" href="'+base+guide.path+'"'));
+ assert(body.includes('property="og:url" content="'+base+guide.path+'"'));
+ assert.match(body,/itemtype="https:\/\/schema.org\/Article"/);
+ assert.match(body,/Check your condition and adult\/child coverage/);
+ assert.match(body,/USD 5 plus applicable taxes/);
+ for(const hospital of hospitals)assert(!body.includes(hospital.name),'Free guide leaked named hospital results');
+ for(const id of guide.sources)assert(body.includes(content.sources[id].url.replaceAll('&','&amp;')));
+ titles.add(body.match(/<title>([^<]+)<\/title>/)[1]);
+ for(const other of content.guides)assert(body.includes('href="'+other.path+'"'));
+}
+assert.equal(titles.size,3);
+for(const path of ['/','/conditions.html','/language.html']){
+ const body=await(await call(path)).text();for(const guide of content.guides)assert(body.includes('href="'+guide.path+'"'));
+ assert.match(body,/property="og:title"/);assert.match(body,/name="twitter:card"/);
+}
+for(const path of ['/app.js','/demo.js','/hospitals/pkuih','/api/access/information'])assert.equal((await call(path)).status,401);
+const args={offer,hospitals,now:new Date('2026-11-23T12:00:00Z')};
+for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked='2026-12-01',c=>c.guides[1].path=c.guides[0].path]){
+ const invalid=structuredClone(content);mutate(invalid);assert.throws(()=>renderAcquisitionPages(invalid,args));
+}
+const escaped=structuredClone(content);escaped.guides[0].sections[0].paragraphs=['<script>synthetic attack</script>'];
+assert.match(renderAcquisitionPages(escaped,args)[escaped.guides[0].path].body,/&lt;script&gt;/);
+assert.doesNotMatch(withSocialMetadata('<head><title>A &amp; B</title><meta name="description" content="&quot;x&quot;"></head>','/'),/content=""x""/);
+console.log('PASS: six anonymous indexable discovery pages; unique metadata, sources, links and purchase handoff; paid records stay protected; invalid/unsafe sources rejected. No search ranking or social publication proven.');
+
+// Ownership token is exposed only at the dedicated public verification route.
+assert.equal((await call('/indexnow-key.txt')).status,404);
+const verification=await handler.fetch(new Request(base+'/indexnow-key.txt'),{...env,INDEXNOW_VERIFICATION_KEY:'1'.repeat(32)});
+assert.equal(verification.status,200);assert.equal(await verification.text(),'1'.repeat(32));assert.match(verification.headers.get('x-robots-tag'),/noindex/);
+let posts=0;const transport=async url=>url.endsWith('/indexnow-key.txt')?new Response('1'.repeat(32)):handler.fetch(new Request(url),env);
+const poster=async(url,options)=>{posts++;assert.equal(url,'https://api.indexnow.org/indexnow');const body=JSON.parse(options.body);assert.equal(body.urlList.length,6);assert.equal(body.host,new URL(base).host);assert.equal(body.key,'1'.repeat(32));assert(body.urlList.every(url=>paths.includes(new URL(url).pathname)));return new Response('',{status:202});};
+assert.equal((await submitIndexNow({fetcher:transport,poster})).submitted,false);assert.equal(posts,0);
+const accepted=await submitIndexNow({submit:true,fetcher:transport,poster});assert.equal(accepted.pendingVerification,true);assert.equal(accepted.received,true);assert.equal(accepted.indexingProven,false);assert.equal(posts,1);
+await assert.rejects(()=>submitIndexNow({submit:true,fetcher:async url=>url.endsWith('sitemap.xml')?new Response('<loc>'+base+'/hospitals/pkuih</loc>'):transport(url),poster}),/Sitemap/);
+await assert.rejects(()=>submitIndexNow({submit:true,fetcher:transport,poster:async()=>new Response('',{status:429})}),/HTTP 429/);
+console.log('PASS: IndexNow defaults to no submission, validates the public URL set and live page visibility; verification-file isolation and 202/429 semantics. Synthetic transport only.');
