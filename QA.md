@@ -1103,3 +1103,5 @@ v107已部署：source1c99ea2efd8aa25faaaeebcda49d454a438ff8b3，saved appgprj_6
 正式Dodo收银台实际打开：独立China Medical Guide品牌、一次性USD5、三个本站政策链接和未勾选的必填条款框。未填写姓名/账单/卡片，不勾选支付平台条款，不点继续付款。页面默认国家Japan来自页面状态，不能当用户实际账单国家；最终税费须由付款人真实账单资料确认。GET正式checkout返回200/同一id/payment_id与payment_status null；该接口只返回id/payment状态/customer字段/created_at，不返回metadata，不能把缺metadata判为订单错配。
 
 托管表回读：LIVE订单从0变1，LIVE权限/恢复仍0；TEST订单3/事件3/恢复0、demo2/删除0的投影行与基线一致。demo大字段仍截断，不能升级为全量字节一致。没有实际扣款、退款、七天付费交付或银行到账证据，等待真实资金操作授权/付款人操作。
+
+2026-11-23付费门禁启用后，当前公开sitemap仅/、/conditions.html、/language.html。Google Search Console再次提交同一sitemap成功，实际读取3页；此前38页为免费预览历史值，减少是排除受限页面，不是已收录/排名变化的证据。
