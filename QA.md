@@ -1077,3 +1077,15 @@ Google Search Console 2026-11-23实际核查：conditions.html仍“Google无法
 信息参考接入现有内容审计、source-manifest和来源复核指纹；非法URL、未来日期、缺范围和不支持类别阻止发布，内容改动使其独立复核指纹变化。新增测试覆盖30院栏目、未知时间不编造数字、HTML转义、来源接入及收据失效。npm test完整退出0：/tmp/careatlas-information-product-final-20261123.log，证据为本地Worker/SQLite/DOM测试。
 
 Ego隔离本地浏览器：上海儿童医院语言锚点点击成功；读取3个tel入口和官方公众号说明；400px viewport/385px scrollWidth。北大国际页面可读3—5工作日申请建议及表单范围。未拨号、未向医院发送信息、未提交挂号；真实小程序打开/海外手机/预约排队NOT_RUN。未改DB Schema、生产数据、环境凭据或收费开关。
+
+
+v105部署成功：source 27e754f43c509913904dfdffad0099b5be3954c8；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_cd40953ea47c8191ba31781705587a4c；deployment appgdep_6b03d42b61f48191b8279a8429e12015；public/env revision8保持。Ego线上北大国际页面六栏目、信息查询边界及提前申请建议可读；同源读取上海儿童页确认公众号名称/语言说明/只打开官方指南的说明存在。线上status仍sales_closed。没有把所有30院资料齐备、个人疗程/总价、真实小程序启动或商业收款标记完成。
+
+
+## 2026-11-23 正式政策与受限LIVE验收准备
+
+按已批准价格、法定姓名公开及留存目标，将服务/隐私/退款/客服政策从旧草稿改为运营政策；明确只卖信息、Dodo MoR、实际30院/12城/28挂号指引/9院58费用项覆盖，保留法定权利，不承诺已自动删除/供应商全部擦除。operational content review不等于律师或监管认证。source offer设为live/acceptance准备，runtime LIVE开关在发布前仍未设置，不等于开放公众销售。
+
+新增购买rollout门禁：默认/closed/未知值禁止新购买；acceptance仅允许平台传入的已登录账号邮箱匹配指定验收账号；public必须显式设置。只限制status/checkouts，不停用已有付费交付、退款或验签回调。该门禁复用原平台身份，不新增登录系统；托管防伪边界需另行实测。
+
+npm test退出0：/tmp/careatlas-live-acceptance-ready-20261123.log。临时SQLite验证非指定账号关闭、指定账号状态可读、暂停新购买不撤销已付款访问；Ego本地条款/隐私页核实姓名、范围、受限销售提示、Dodo条款链接、24个月规则和账号导出入口。未新建Schema，未删除线上数据/Gmail，未发起真实支付。托管DB基线：LIVE三表0行；TEST订单3/事件3/恢复0，demo2/删除回执0。demo有1个大字段被原生工具截断，不能声称其全量字节摘要已核对。

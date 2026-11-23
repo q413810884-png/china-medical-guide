@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {renderServicePages, serviceLaunchGaps} from '../scripts/service-pages.mjs';
-const offer=JSON.parse(fs.readFileSync('content/service-offer.json','utf8'));
+const actualOffer=JSON.parse(fs.readFileSync('content/service-offer.json','utf8'));
+// Retain legacy preview rendering coverage separately from published policies.
+const offer={...actualOffer,mode:'preview',approvedUse:'preview-and-test-only',liveSalesApproved:false,salesRollout:undefined,policyPublication:undefined};
 const source=fs.readFileSync('public/app.js','utf8');
 const hospitals=vm.runInNewContext(source.slice(0,source.indexOf('function chinaDay'))+';data');
 const pages=renderServicePages(offer,hospitals);
@@ -81,7 +83,7 @@ const previewOffer=renderServicePages({...offer,launchTermsApproved:false},hospi
 assert.match(previewOffer["/offer.html"].body,/approved for preview and testing only/);
 
 assert.match(pages['/privacy.html'].body,/Public service name: 中国医疗指南 \/ China Medical Guide/);assert.match(pages['/terms.html'].body,/Individually operated information-query service/);
-const liveFixture={...offer,mode:'live',approvedUse:'live',liveSalesApproved:true,livePolicyReview:{approved:true,operatorDisclosureApproved:true,reviewedDate:'2026-11-22',version:'SYNTHETIC-REVIEW',sections:{terms:'SYNTHETIC TERMS',privacy:'SYNTHETIC PRIVACY',refunds:'SYNTHETIC REFUNDS',support:'SYNTHETIC SUPPORT'}}};
+const liveFixture={...offer,salesRollout:'public',mode:'live',approvedUse:'live',liveSalesApproved:true,livePolicyReview:{approved:true,operatorDisclosureApproved:true,reviewedDate:'2026-11-22',version:'SYNTHETIC-REVIEW',sections:{terms:'SYNTHETIC TERMS',privacy:'SYNTHETIC PRIVACY',refunds:'SYNTHETIC REFUNDS',support:'SYNTHETIC SUPPORT'}}};
 const livePages=renderServicePages(liveFixture,hospitals);
 assert.equal(Object.keys(livePages).length,5);
 assert.match(livePages['/offer.html'].body,/USD 5 plus applicable taxes/);
@@ -92,3 +94,8 @@ assert.throws(()=>renderServicePages({...liveFixture,livePolicyReview:null},hosp
 assert.throws(()=>renderServicePages({...liveFixture,amountMinor:300},hospitals),/incomplete/);
 assert.throws(()=>renderServicePages({...liveFixture,livePolicyReview:{...liveFixture.livePolicyReview,sections:{...liveFixture.livePolicyReview.sections,privacy:''}}},hospitals),/missing/);
 assert.match(renderServicePages({...liveFixture,livePolicyReview:{...liveFixture.livePolicyReview,sections:{...liveFixture.livePolicyReview.sections,privacy:'<script>bad()</script>'}}},hospitals)['/privacy.html'].body,/&lt;script&gt;/);
+
+const published=renderServicePages(actualOffer,hospitals);
+for(const path of ['/terms.html','/privacy.html','/refunds.html','/support.html']){assert.match(published[path].body,/SALES CLOSED/);assert.doesNotMatch(published[path].body,/SYNTHETIC/);}
+assert.match(published['/terms.html'].body,/Li Yue/);assert.match(published['/privacy.html'].body,/24 calendar months/);assert.match(published['/privacy.html'].body,/90 days/);assert.match(published['/refunds.html'].body,/not a waiver/);assert.equal(actualOffer.salesRollout,'acceptance');
+assert.throws(()=>renderServicePages({...actualOffer,livePolicyReview:{...actualOffer.livePolicyReview,approved:false}},hospitals),/incomplete/);
