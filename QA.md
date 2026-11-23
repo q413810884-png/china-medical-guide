@@ -1,5 +1,26 @@
 # QA and source audit
 
+## 2026-11-23 公众购买上线
+
+Google首页更新请求最终明确返回“超出了配额/今天已经超出了每日配额/请明天再尝试”。本次新请求未成功提交，不重试、不据此声称标题已刷新；已有首页收录状态仍是已收录。这次明确配额消息不能反推此前conditions页泛化错误原因相同。
+
+最终管理面回读：最新v110、audience public、URL不变。Google首页URL检查当场显示“网址已收录到Google/网页已编入索引”；这与站点搜索结果一致，不把旧概述0索引统计当当前状态。对发生内容变更的根URL仅点击一次请求编入索引，Google正在测试实际网址（非再次重试conditions页失败）。最终提交结果另记，不凭点击声称提交成功。
+
+v110登录衔接修复已发布：source b27ec3eb88c5b64afb8e6090827d8c58ca749e69；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_12931f9446b08191804f398b73e74d46；deployment appgdep_6b040a45027c8191b959fbeadc7cb6e5，succeeded 2026-11-23T09:41:44Z/env10。发布后真实浏览器GET /discovery.js包含return_to=/access.html且不带疾病信息；首页匿名200/index,follow、无旧销售关闭字样/无医院名称；匿名status401、匿名隐私导出401。公众模式下实际网关伪造身份头测试：omit凭据仍401，正常登录附加伪造头仍200/原1订单，未接受客户端伪造账号。
+
+Google真实搜索site:本站域名能看到首页结果，仍为旧“Information & Liaison”标题；未证明非品牌关键词排名或真实获客。GSC概述0点击报告截至11月21日，历史索引报告0不替代眼前搜索可见证据；下一步只对变更后的首页检查并尝试一次更新请求，不重复条件页既有失败。
+
+v109 source669b9e5b590c6e9fd744505c3e84caf8831d0cca；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_0b599a84713881919d78d974b4151c3d；deployment appgdep_6b040941456081918076b641e0bf98cc，succeeded 2026-11-23T09:37:24Z，env10。公众新购限制已解除。发布后匿名status401（不再sales_closed503）、真实登录status200/purchaseAvailable=true；既有未付款订单仍1条且阻止重复建单；未付款资料403；匿名demo.js401；公开条款/商品页200/无SALES CLOSED/版本2026-11-23-2。
+
+真实浏览器cataract→Ophthalmology→adult→资料覆盖→购买入口已点击到access页，未发送疾病词或显示具体医院。400px下免费结果与购买页scrollWidth385，无横向溢出；保留唯一原订单收银台链接，不新建或付款。Dodo正式回调列表显示本网站endpoint Enabled；描述中的旧disabled文字不是运行状态。Payouts重新实读ACTIVATED/available0/incoming0/minimumUSD100/no payout history（未读/输出完整银行资料）。
+
+后续同轮发现并修复登录跳转：已覆盖疾病资料后，匿名用户登录应直接回/access.html，避免重新输入；不保存疾病/年龄/科室到URL或storage。最新完整npm test退出0（/tmp/careatlas-public-sales-signin-final-20261123.log），新断言固定安全return_to且不携带健康查询条件。
+
+BEFORE：v108公众接口因acceptance限制返回503。用户已明确要求现在完成正常收费。真实Dodo后台重新显示3项Approved及Live payments active；独立LIVE商品GET200，USD500 minor units、一次性、独立品牌、无折扣。
+
+修改：source salesRollout=public、政策版本2026-11-23-2，访问页/免费疾病入口去除旧关闭草稿提示。保留服务端鉴权、七天权限、退款门禁、同账号未决订单保护和失败关闭；不修改Schema、凭据、DUO或银行。完整npm test退出0（/tmp/careatlas-public-sales-final-20261123.log），含实际构建产物匿名泄露扫描、public/acceptance回归、重复回调、退款及168小时权限。均不能替代真实客户交易。
+
+
 ## 2026-11-23 无真实资金验收与旧测试脚本边界修复
 
 v108已发布：source403e96bbdb719933e97423a2756cbf8e1d80f6ba；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_a65a4cc9b59c81919e7c42f92be84366；deployment appgdep_6b03fa7b3cb48191867c7faa5083e169，succeeded 2026-11-23T08:34:15Z，env9未变。发布后真实浏览器：demo.js/demo.html/app.js/北大国际详情均匿名401、当前未付费账号403、no-store，不再返回医院名称；匿名导出401、带owner参数导出400；正式订单仍1条未付款；公众购买status503；sitemap200/3URL/无付费详情。访问页新文案已加载，当前桌面无横向溢出；本轮未重跑窄屏。

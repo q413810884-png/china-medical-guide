@@ -70,7 +70,7 @@ for (const env of [{},{INFORMATION_PAYWALL:'enabled'}]) {
     const response=await worker.fetch(new Request('https://careatlas.example'+path),env);
     assert.equal(response.status,200);
     assert.match(response.headers.get('X-Robots-Tag'),/noindex/);
-    assert.match(await response.text(),/SALES CLOSED/);
+    assert.doesNotMatch(await response.text(),/SALES CLOSED/);
   }
 }
 console.log('PASS: preview offer/policies match approved test terms and actual coverage, reject live mode, disclose missing support, escape text and remain accessible before authentication/payment. No live sale or legal clearance.');
@@ -96,6 +96,8 @@ assert.throws(()=>renderServicePages({...liveFixture,livePolicyReview:{...liveFi
 assert.match(renderServicePages({...liveFixture,livePolicyReview:{...liveFixture.livePolicyReview,sections:{...liveFixture.livePolicyReview.sections,privacy:'<script>bad()</script>'}}},hospitals)['/privacy.html'].body,/&lt;script&gt;/);
 
 const published=renderServicePages(actualOffer,hospitals);
-for(const path of ['/terms.html','/privacy.html','/refunds.html','/support.html']){assert.match(published[path].body,/SALES CLOSED/);assert.doesNotMatch(published[path].body,/SYNTHETIC/);}
-assert.match(published['/terms.html'].body,/Li Yue/);assert.match(published['/privacy.html'].body,/24 calendar months/);assert.match(published['/privacy.html'].body,/90 days/);assert.match(published['/refunds.html'].body,/not a waiver/);assert.equal(actualOffer.salesRollout,'acceptance');
+for(const path of ['/terms.html','/privacy.html','/refunds.html','/support.html']){assert.doesNotMatch(published[path].body,/SALES CLOSED/);assert.doesNotMatch(published[path].body,/SYNTHETIC/);}
+assert.match(published['/terms.html'].body,/Li Yue/);assert.match(published['/privacy.html'].body,/24 calendar months/);assert.match(published['/privacy.html'].body,/90 days/);assert.match(published['/refunds.html'].body,/not a waiver/);assert.equal(actualOffer.salesRollout,'public');
 assert.throws(()=>renderServicePages({...actualOffer,livePolicyReview:{...actualOffer.livePolicyReview,approved:false}},hospitals),/incomplete/);
+
+for(const page of Object.values(renderServicePages({...actualOffer,salesRollout:'acceptance'},hospitals)))assert.match(page.body,/SALES CLOSED/);

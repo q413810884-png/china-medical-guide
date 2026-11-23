@@ -1,5 +1,5 @@
 {
-  "status": "published-operational-policy-sales-closed",
+  "status": "published-operational-policy-public-sales",
   "preparedDate": "2026-11-23",
   "targetMarkets": [
     "US",
@@ -7,7 +7,7 @@
     "CA",
     "AU"
   ],
-  "version": "2026-11-23-1",
+  "version": "2026-11-23-2",
   "approved": true,
   "operatorDisclosureApproved": true,
   "sections": {

@@ -30,5 +30,6 @@ records=[paid,{...paid,status:'refunded'}];
 for(const path of protectedPaths)assert.equal((await call(path,'BUYER')).status,403,path);
 const access=await (await call('/access.html')).text();
 assert.doesNotMatch(access,/Planned launch price|Refund review proposal/);
-assert.match(access,/Sales are closed to the general public/);
+assert.doesNotMatch(access,/Sales are closed to the general public/);
+assert.match(access,/Sign in to check purchase availability/);
 console.log('PASS: packaged Worker public-asset scan; injected demo directory denies anonymous/unpaid/refunded access; active synthetic buyer receives no-store assets. No hosted payment verified.');
