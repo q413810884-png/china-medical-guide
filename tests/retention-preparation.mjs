@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {prepareRetention} from '../scripts/lib/retention-preparation.mjs';
+const input={kind:'website-order',accessEndedAt:'2024-02-29T12:00:00.000Z',refundResolvedAt:null,disputeResolvedAt:null,reviewVerified:true,refundPending:false,disputePending:false,legalHold:false};
+const due=Date.parse('2026-02-28T12:00:00Z');
+assert.equal(prepareRetention(input,due-1).eligible,false);assert.equal(prepareRetention(input,due).eligible,true);
+assert.equal(prepareRetention(input,due).deleteAfter,'2026-02-28T12:00:00.000Z');
+assert.equal(prepareRetention({...input,refundResolvedAt:'2025-04-01T00:00:00Z'},due).deleteAfter,'2027-04-01T00:00:00.000Z');
+assert.equal(prepareRetention({...input,disputeResolvedAt:'2025-05-01T00:00:00Z'},due).deleteAfter,'2027-05-01T00:00:00.000Z');
+for(const change of [{reviewVerified:false},{legalHold:true},{legalHold:null},{refundPending:true},{disputePending:null},{accessEndedAt:null},{refundResolvedAt:'not a date'},{refundResolvedAt:'2024-02-30T00:00:00Z'},{accessEndedAt:'2027-01-01T00:00:00Z'}])assert.equal(prepareRetention({...input,...change},due).eligible,false);
+const email={kind:'support-email',closedAt:'2026-01-01T00:00:00Z',reviewVerified:true,legalHold:false};
+assert.equal(prepareRetention(email,Date.parse(email.closedAt)+90*86400000-1).eligible,false);assert.equal(prepareRetention(email,Date.parse(email.closedAt)+90*86400000).eligible,true);
+assert.equal(prepareRetention(email,Date.parse(email.closedAt)+90*86400000).automaticDeletion,false);
+console.log('PASS: retention schedule only: 24 calendar months, leap-day boundary, latest resolution, 90-day mail, unknown/pending/hold denied. No database/mailbox deletion or provider retention verified.');

@@ -52,7 +52,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    ['/app.js','/methodology.html','/journey.html','/journey.js','/budget.html','/budget.js','/budget-planning.js','/hainan.js','/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt','/source-manifest.json'].includes(path)||path==='/api/budget/rate'||path.startsWith('/hospitals/')||path.startsWith('/api/demo'));
   if(gatedInformation){
    const denied=(message,status)=>{
-    if(path.startsWith('/hospitals/')||path.endsWith('.html'))return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Information access</title><main><h1>Information access</h1><p>'+message+'</p><p><a href="/access.html">Check your seven-day access</a></p><p>Sales are not open yet.</p></main></html>',{status,headers:{...security,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
+    if(path.startsWith('/hospitals/')||path.endsWith('.html'))return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Information access</title><main><h1>Information access</h1><p>'+message+'</p><p><a href="/access.html">Check your seven-day access</a></p><p>Check current purchase availability and your saved order before paying. Do not pay again to resolve an access problem.</p></main></html>',{status,headers:{...security,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
     return json({error:message},status);
    };
    const owner=req.headers.get('oai-authenticated-user-id');
@@ -77,8 +77,17 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    if(!entitlement.active)return json({error:'No active seven-day access'},403);
    return path==='/api/access/status'?json({entitlement,serverNow:new Date().toISOString()}):json({entitlement,hospitals});
   }
+  // A public sitemap must never advertise URLs requiring paid access.
+  if(path==='/sitemap.xml'&&paywalled){
+   const asset=assets[path];if(!asset)return new Response('Not found',{status:404,headers:security});
+   const allowed=new Set(['/','/conditions.html','/language.html']);
+   const body=asset.body.replace(/<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>/g,(entry,loc)=>{
+    try{return allowed.has(new URL(loc).pathname)?entry:'';}catch{return '';}
+   });
+   return new Response(body,{headers:{...security,'Content-Type':asset.type,'Cache-Control':'no-store'}});
+  }
   if(path==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml\n',{headers:{...security,'Content-Type':'text/plain'}});
-  const publicPage=['/conditions.html','/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
+  const publicPage=['/conditions.html','/language.html','/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
   const pageSecurity={...security,'X-Robots-Tag':publicPage&&!gatedInformation?'index, follow':'noindex, nofollow',...(gatedInformation?{'Cache-Control':'no-store'}:{})};
   if(path.startsWith('/hospitals/')&&renderInfoPage){const h=known(path.slice('/hospitals/'.length));return h?new Response(gatedInformation?guardedHTML(renderInfoPage(h)):renderInfoPage(h),{headers:{...pageSecurity,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}}):new Response('Record not found',{status:404,headers:security});}
   if(!path.startsWith('/api/demo')){const asset=assets[path==='/'?'/index.html':path];return asset?new Response(gatedInformation&&asset.type.startsWith('text/html')?guardedHTML(asset.body):asset.body,{headers:{...pageSecurity,'Content-Type':asset.type,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}):new Response('Not found',{status:404,headers:security});}

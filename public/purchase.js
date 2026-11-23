@@ -3,7 +3,7 @@
  const panel=document.getElementById('purchaseAccess'),confirm=document.getElementById('purchaseConfirm'),begin=document.getElementById('purchaseBegin'),status=document.getElementById('purchaseStatus'),ordersView=document.getElementById('purchaseOrders');
  const key='careatlas-information-purchase-request';
  const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
- let requestId=null,busy=false,allowed=false,blocked=true,orders=[],active=false;
+ let requestId=null,busy=false,allowed=false,blocked=true,orders=[],active=false,accessOpened=false;
  try{const saved=sessionStorage.getItem(key);if(uuid(saved))requestId=saved;}catch{}
  const request=async(path,body)=>{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
@@ -34,6 +34,7 @@
   const offer=access.data.offer,entitlement=access.data.entitlement;
   if(access.status!==200||access.data.purchaseAvailable!==true||offer?.product!=='all-information-seven-days'||offer.amountMinor!==500||offer.currency!=='USD'||offer.durationHours!==168||offer.autoRenew!==false||typeof entitlement?.active!=='boolean'||typeof access.data.canCreateCheckout!=='boolean')throw Error('unverified');
   active=entitlement.active;
+  if(!active)accessOpened=false;
   if(active&&(!Number.isFinite(Date.parse(entitlement.expiresAt))||Date.parse(entitlement.expiresAt)<=Date.now()))throw Error('unverified');
   const saved=await request('orders');
   if(saved.status!==200||!Array.isArray(saved.data.orders))throw Error('unverified');
@@ -50,6 +51,8 @@
   }else if(!unresolved&&!active){requestId=null;try{sessionStorage.removeItem(key);}catch{}}
   status.textContent=active?'Access is active. Check your access below; no new payment is needed.':unresolved?(unresolved.state==='created'?'Resume this saved request after confirming the terms. No checkout was sent yet.':'Use the saved checkout or contact support to review it. Do not create a second request.'):blocked?'Your previous payment needs verification before another purchase. Check access or contact support; do not pay again.':'Confirm the scope and terms to prepare checkout. This does not charge your card.';
   update();
+  const check=document.getElementById('checkAccess');
+  if(active&&!accessOpened&&check&&!check.disabled){accessOpened=true;check.click();}
  }
  confirm.addEventListener('change',update);
  begin.addEventListener('click',async()=>{
@@ -64,6 +67,16 @@
   }catch{allowed=false;blocked=true;status.textContent='Connection or payment state could not be verified. Your request may be saved. Reload to inspect it; do not pay again to resolve this error.';}
   finally{busy=false;update();}
  });
- refresh().catch(()=>{allowed=false;blocked=true;update();if(!panel.hidden)status.textContent='Purchases are unavailable. Check your original order or contact support; do not pay again.';});
+ // Returning from a provider is navigation only. Poll server state, never URL claims.
+ let returnChecks=0;
+ const isReturn=typeof location!=='undefined'&&new URL(location.href).searchParams.get('returned')==='1';
+ async function checkReturn(){
+  if(!isReturn||active||returnChecks>=6)return;
+  returnChecks++;
+  if(document.visibilityState==='visible'&&!busy){try{await refresh();}catch{allowed=false;blocked=true;update();}}
+  if(!active&&returnChecks<6)setTimeout(checkReturn,5000);
+  else if(!active&&!panel.hidden)status.textContent='Payment has not been confirmed yet. Check your saved order or contact support; do not pay again. A return from checkout is not proof of payment.';
+ }
+ refresh().then(()=>{if(isReturn&&!active)setTimeout(checkReturn,5000);}).catch(()=>{allowed=false;blocked=true;update();if(!panel.hidden)status.textContent='Purchases are unavailable. Check your original order or contact support; do not pay again.';});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!busy)refresh().catch(()=>{allowed=false;blocked=true;update();status.textContent='Payment state could not be verified. Check your saved order before trying again.';});});
 })();

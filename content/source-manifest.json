@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-22T14:23:14.025Z",
+  "generatedAtUTC": "2026-11-23T01:47:48.180Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -52,6 +52,8 @@
         ]
       },
       "flags": [
+        "fee_item_review_overdue",
+        "review_overdue",
         "dated_price_historical"
       ],
       "insuranceSource": null
@@ -1319,12 +1321,12 @@
     {
       "id": "shchildren",
       "name": "Shanghai Children’s Hospital",
-      "sha256": "0c41d4e11a23bedbd844374421547c5b0e7e3d78095ed3f1e20c48ba172484a8",
+      "sha256": "8d3490bac78b7748fb54e47303c64fe6e7642cd579607f938f9a2578f5c99189",
       "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-      "reviewedUTC": "2026-11-16",
+      "reviewedUTC": "2026-11-23",
       "retrievalStatus": "retrieved",
       "lastReviewAttempt": null,
-      "publicationDate": "2026-06-30",
+      "publicationDate": "2026-11-20",
       "priceEffectiveDate": null,
       "appointmentDate": null,
       "secondarySource": "https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html",
@@ -1336,7 +1338,7 @@
       "bookingSource": {
         "label": "Official appointment guide by campus",
         "source": "https://www.shchildren.com.cn/contents/19/2240.html",
-        "checked": "2026-11-20",
+        "checked": "2026-11-23",
         "status": "retrieved",
         "verification": "guide_only",
         "instructions": "Choose Luding Road or Beijing West Road before booking. The hospital guide lists the Shanghai municipal appointment platform, its 上海市儿童医院 WeChat service account (shchildren1), telephone and on-site routes. The WeChat route requires a linked hospital card; self-service booking is described for returning patients. First visits require confirmation at the service center. Passport/guardian documents, overseas phone acceptance and language service are not established by this general guide: ask the receiving campus before travel. No card creation, app launch, slot, phone call or appointment tested."
@@ -1349,9 +1351,9 @@
           "code": "011102020010000",
           "scope": "Base consultation item. International pathway applicability unconfirmed.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "consultation",
@@ -1360,9 +1362,9 @@
           "code": "011102020010001",
           "scope": "ADD-ON to the applicable base item; not the total appointment fee.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "consultation",
@@ -1371,9 +1373,9 @@
           "code": "011102020010002",
           "scope": "ADD-ON to the applicable base item; not a named-doctor quote.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "consultation",
@@ -1382,9 +1384,9 @@
           "code": "T40000001",
           "scope": "Multiple separate tiers in the list. Which tier applies to a doctor or clinic is not explained here; do not select the lowest as a quote.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "consultation",
@@ -1393,9 +1395,9 @@
           "code": "T40000001 / T40000002",
           "scope": "Multiple separate tiers. Exact clinician, campus and tier require hospital confirmation.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "inpatient_care",
@@ -1404,9 +1406,9 @@
           "code": "011102030010000",
           "scope": "Consultation only; separate from bed, nursing, tests, procedures and medicines.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "ward",
@@ -1415,9 +1417,9 @@
           "code": "011105000030000",
           "scope": "Bed charge only; not a daily hospital total. Admission and room availability unconfirmed.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "ward",
@@ -1426,9 +1428,9 @@
           "code": "T10000002",
           "scope": "Special-service bed charge only. Other service schedules cannot be assumed interchangeable.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "ward",
@@ -1437,9 +1439,9 @@
           "code": "T10000001",
           "scope": "Room charge only; does not include all care or accompanying-person costs.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "inpatient_care",
@@ -1448,9 +1450,9 @@
           "code": "T20000001",
           "scope": "Internal-medicine ward consultation item, separate from bed and nursing.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "inpatient_care",
@@ -1459,9 +1461,9 @@
           "code": "T30000001",
           "scope": "Nursing item only. Level and clinical need are determined by the hospital.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-19",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         },
         {
           "kind": "procedure",
@@ -1470,14 +1472,14 @@
           "code": "013106000030000",
           "scope": "Listed service item; medicines, equipment and other additions must be checked. Not a recommendation or treatment package.",
           "source": "https://www.shchildren.com.cn/contents/94/4224.html",
-          "checked": "2026-11-16",
+          "checked": "2026-11-23",
           "effectiveDate": null,
-          "publishedDate": "2026-06-30"
+          "publishedDate": "2026-11-20"
         }
       ],
       "contactSource": {
         "url": "https://www.shchildren.com.cn/ks/qt/ks_tzb/contents/537/3120.html",
-        "reviewedUTC": "2026-11-21",
+        "reviewedUTC": "2026-11-23",
         "published": null,
         "channels": [
           {
@@ -2326,6 +2328,8 @@
     {
       "id": "pumch",
       "flags": [
+        "fee_item_review_overdue",
+        "review_overdue",
         "dated_price_historical"
       ]
     },

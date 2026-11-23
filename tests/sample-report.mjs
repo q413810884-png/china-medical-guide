@@ -33,7 +33,7 @@ assert.equal(JSON.stringify(legacy),preserved);
 assert(!data.some(h=>Object.hasOwn(h,'specialties')));
 console.log('PASS: legacy snapshot ranking fields omitted from new reports without mutating stored snapshots.');
 
-const feeHospital=data.find(h=>h.id==='shchildren');const feeReport=renderSampleReport(feeHospital,new Date('2026-11-24'));
+const feeHospital=data.find(h=>h.id==='shchildren');const feeReport=renderSampleReport(feeHospital,new Date(Math.max(...feeHospital.feeItems.map(f=>Date.parse(f.checked+'T00:00:00Z')))+8*86400000));
 for(const f of feeHospital.feeItems){assert(feeReport.includes(f.value));assert(feeReport.includes(f.source));assert(feeReport.includes(f.scope));assert(feeReport.includes(f.code));}
 assert.match(feeReport,/Fee item review overdue/);
 console.log('PASS: every selected outpatient/inpatient fee item survives simulated report generation with source, code, scope and overdue state.');

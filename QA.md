@@ -1042,3 +1042,22 @@ Dodo LIVE商品创建和独立品牌绑定完成；专用最小权限密钥实�
 正式checkout请求加入feature_flags.require_terms_acceptance=true。依据当日读取Dodo官方 https://docs.dodopayments.com/features/terms-consent ：必须先配置独立品牌的政策链接，收银台才可建立；付款前由用户手动勾选，平台保存接受时间及链接版本。品牌政策尚未配置，未真实创建收银台、未证明平台接受参数。源码Git保留政策文本历史，平台保存链接不等于保存原文；上线须先完成真实政策配置与隐私披露。
 
 修复access.js的403提示，不再把权限未确认一律解释为“销售未开放”，提示先查原订单且不要重复付款。npm test最新退出0，日志/tmp/careatlas-live-consent-20261122.log，证据层为本地SQLite、HTTP替身和DOM模拟；不代表真实付款、退款或到账。未改Schema、凭据或收费开关。
+
+v103关闭态部署成功：source da45dc02e5d190bce2d6b4ad4464b417b44fff16；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_c5cc864166248191bc2e0e4e7e05c407；deployment appgdep_6b02fb5de770819197a859517391a308；public保持，环境revision8应用。未设置LIVE_ENABLED/MERCHANT_APPROVED/PAYWALL，offer仍preview/liveSalesApproved=false。原生部署成功是发布证据，不代表浏览器付款或真实退款验证。
+
+
+## 2026-11-23 已授权商业闭环实施：当前证据
+
+现有dirty文档保留。新增语言帮助页及首页/疾病入口链接；英文为主，指引浏览器翻译，不新增外部翻译请求或把币种当语言。隔离匿名付费模式下真实Ego浏览器打开语言页200，400px viewport/385px scrollWidth；疾病cataract→Ophthalmology→adult可显示覆盖，无医院结果。
+
+付费模式sitemap只提交/、/conditions.html、/language.html，隔离真实浏览器fetch及Worker测试确认这三页匿名200/index follow，不含受限医院、费用与资料页；免费预览仍提交全部可读页面。收费页拒绝访问提示不再误称销售始终关闭。
+
+purchase.js收到returned=1只进行最多6次服务端状态重查（5秒间隔）；成功后调用一次真实权限读取按钮，不依据status/payment_id自报，不创建付款请求。DOM测试验证延迟成功、超限停止、重复回页不重复开单；真实Dodo回款/回调仍NOT_PROVEN。
+
+上海市儿童医院三份官方来源在本次读取：特诊部联系/语言、预约说明和费用表。费用公示现标2026-11-20发布，12项选录价格逐项匹配；浏览器另核对单人间1200、内科住院诊查1000、一级护理700和不含雾化器10元项目。更新费用发布日期及checked=2026-11-23，接诊材料/海外手机号仍未核实，不刷新其他医院日期。普通/特需与加收仍分开，未新增或猜测病种总价。历史测试夹具同步修正：历史日期封顶也处理publication，过期测试按最新核查日期后8天推算，避免资料更新被硬编码旧日期误报。
+
+用户同意四国英语首发、公开法定姓名及24个月订单/权限审计与90天结案客服规则；content/live-policy-draft.json保存具体草稿与决定。新增纯留存调度器，覆盖24日历月、闰日、最后退款/争议解决时间、90天和未知/待处理/法定留存阻断；只计算计划，不执行线上或Gmail删除、不宣称平台/备份已清除。无Schema修改。
+
+npm test最新退出0：/tmp/careatlas-implementation-acceptance-20261123.log。本地SQLite/HTTP替身/DOM层通过；真实收费仍关闭。
+
+Google实际浏览器site:本站域名查询可见首页一条，标题仍为旧的China Medical Information & Liaison；当前个性化/地区会话，不证明四国排名、非品牌词排名或流量。未提交重复索引请求。
