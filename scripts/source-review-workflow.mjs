@@ -7,6 +7,7 @@ export function reviewTargets(records,guides,conditionTopics=[]){
   add(h.id+'/main',h.source,{name:h.name,scope:h.scope,note:h.note,price:h.price??null,priceLabel:h.priceLabel??null,priceType:h.priceType??null,validOn:h.validOn??null,publication:h.publishedDate??null,effective:h.effectiveDate??null,service:h.service,reviewStatus:h.reviewStatus??null,checked:h.checked,status:h.retrievalStatus});
   if(h.extraSource)add(h.id+'/secondary',h.extraSource,{name:h.name,scope:h.extraSourceName||'Secondary source',review:h.secondaryReview||null});
   for(const [field,key] of [['contactInfo','contact'],['bookingInfo','booking'],['insuranceInfo','insurance']])if(h[field])add(h.id+'/'+key,h[field].source,h[field]);
+  for(const [i,r] of (h.informationReferences||[]).entries())add(h.id+'/information/'+i,r.source,r);
   for(const [i,f] of (h.feeItems||[]).entries())add(h.id+'/fee/'+i,f.source,f);
   for(const [i,f] of (h.specialties||[]).entries())add(h.id+'/specialty/'+i,f.source,f);
  }
