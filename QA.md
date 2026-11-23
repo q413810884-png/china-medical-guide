@@ -1,6 +1,15 @@
 # QA and source audit
 
+## 2026-11-23 公众购买上线
+
+BEFORE：v108公众接口因acceptance限制返回503。用户已明确要求现在完成正常收费。真实Dodo后台重新显示3项Approved及Live payments active；独立LIVE商品GET200，USD500 minor units、一次性、独立品牌、无折扣。
+
+修改：source salesRollout=public、政策版本2026-11-23-2，访问页/免费疾病入口去除旧关闭草稿提示。保留服务端鉴权、七天权限、退款门禁、同账号未决订单保护和失败关闭；不修改Schema、凭据、DUO或银行。完整npm test退出0（/tmp/careatlas-public-sales-final-20261123.log），含实际构建产物匿名泄露扫描、public/acceptance回归、重复回调、退款及168小时权限。均不能替代真实客户交易。
+
+
 ## 2026-11-23 无真实资金验收与旧测试脚本边界修复
+
+v108已发布：source403e96bbdb719933e97423a2756cbf8e1d80f6ba；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_a65a4cc9b59c81919e7c42f92be84366；deployment appgdep_6b03fa7b3cb48191867c7faa5083e169，succeeded 2026-11-23T08:34:15Z，env9未变。发布后真实浏览器：demo.js/demo.html/app.js/北大国际详情均匿名401、当前未付费账号403、no-store，不再返回医院名称；匿名导出401、带owner参数导出400；正式订单仍1条未付款；公众购买status503；sitemap200/3URL/无付费详情。访问页新文案已加载，当前桌面无横向溢出；本轮未重跑窄屏。
 
 BEFORE：v107 现网匿名 GET /demo.js 返回200，包含构建注入的医院名称目录；/app.js、医院详情、source-manifest 已拒绝匿名。根因：付费资源路径遗漏旧 demo.js/demo.html，既有测试只覆盖主目录。修复：两个旧资源复用现有退款感知权限；不改认证、Schema、订单或收费开关。
 

@@ -287,3 +287,12 @@ worker/information-test-routes.mjs提供独立工厂，尚未挂入主handler。
 订单cfec733c-8c96-4dac-baf5-765dfb29fb16、会话cks_0NsYTnZdO18ZIhFa22KWJ仅准备未付款；正式API与D1一致无付款id/权限。真实收银台独立品牌、USD5及必填政策确认均可见，未填写付款资料或确认扣款。一次实际付款及退款会产生真实平台费用（官方价格页退款USD1/次，交易与汇兑费按实际账单；不可保证费用返还）；应在付款人明确确认后操作。不得用自买/刷单积累最低USD100结算门槛。
 
 本轮政策为运营披露，不声称专业法律认证；24个月/90天保留目标已有调度测试，但线上/Gmail物理删除、平台与备份清理不是已完成能力。正式付费交付/退款撤权/银行到账仍未验收，不能称商业闭环完成。
+
+
+## 2026-11-23 公众收费上线与禁止商户自买
+
+当前API重新核验独立LIVE商品pdt_0NsVCfiIxEJJaOJVowjzo为一次性USD500（minor units）/无折扣/不含税/独立China Medical Guide品牌。真实Dodo验证页显示Product、Personal、Bank均Approved，Live payments are active / You can now receive and pay out。
+
+用户明确要求立即落实正常收费；本轮将公众购买配置由acceptance改public并发布匹配政策。未轮换凭据、未修改DUO/银行/Schema、未创建额外LIVE订单或代用户扣款。网站开启购买不等于已有真实收入。
+
+新查得公司公开回复：Dodo Payments于2026-04-24在 https://ca.trustpilot.com/review/dodopayments.com?page=5 对评论 https://ca.trustpilot.com/reviews/69412967f11ac4f35e5c17c9 的回复，明确self-transactions不被允许，已发生时可能停止处理并撤销交易。这是公司在第三方平台的第一方声明，不能把自买视为常规上线验收，也不能换账号或借卡绕过。此前只说不要求自买仍不够明确，本轮纠正为不实施商户自买。真实销售证据应来自独立客户的真实需求购买。未联系Dodo追加询问。

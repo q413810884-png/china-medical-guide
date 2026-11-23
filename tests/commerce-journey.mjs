@@ -24,7 +24,7 @@ try {
   db.exec(fs.readFileSync('db/information-access.sql','utf8'));
   for(const pathname of ['/offer.html','/terms.html','/privacy.html','/refunds.html','/support.html']) {
     const response=await request(pathname,null);assert.equal(response.status,200);
-    assert.match(await response.text(),/SALES CLOSED/);
+    assert.doesNotMatch(await response.text(),/SALES CLOSED/);
   }
   assert.equal((await request('/api/access/information',null)).status,401);
   assert.equal((await request('/hospitals/chfu')).status,403);
