@@ -1089,3 +1089,8 @@ v105部署成功：source 27e754f43c509913904dfdffad0099b5be3954c8；saved appgp
 新增购买rollout门禁：默认/closed/未知值禁止新购买；acceptance仅允许平台传入的已登录账号邮箱匹配指定验收账号；public必须显式设置。只限制status/checkouts，不停用已有付费交付、退款或验签回调。该门禁复用原平台身份，不新增登录系统；托管防伪边界需另行实测。
 
 npm test退出0：/tmp/careatlas-live-acceptance-ready-20261123.log。临时SQLite验证非指定账号关闭、指定账号状态可读、暂停新购买不撤销已付款访问；Ego本地条款/隐私页核实姓名、范围、受限销售提示、Dodo条款链接、24个月规则和账号导出入口。未新建Schema，未删除线上数据/Gmail，未发起真实支付。托管DB基线：LIVE三表0行；TEST订单3/事件3/恢复0，demo2/删除回执0。demo有1个大字段被原生工具截断，不能声称其全量字节摘要已核对。
+
+
+v106运营政策已发布；source2922556c3b68cf1f0a35001c4536efe019f3f032，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_b9a8dd2c898c81918b333725b6c4df01。env revision9启用LIVE底层/商户批准/付费门禁，rollout=acceptance且只允许既有验收邮箱，公众新购买仍关闭；deployment appgdep_6b03e66563dc8191907238bd1336a630成功。Dodo本站品牌三个政策链接已保存并重读，正式商品API200/500USD分/one-time/独立brand已核对；专用LIVE回调已启用，仍13事件。没有修改DUO主品牌/商品/密钥。
+
+真实托管status：验收账号200、允许准备checkout、当前无权限；匿名503sales_closed、omit凭据加伪造平台身份头仍503。页面visibility触发重复核验导致购买按钮不稳定，创建尝试未产生订单；最新GET orders仍0。修复为single-flight核验；新增8次同时回页只读一次status、零POST的测试。完整npm test通过：/tmp/careatlas-live-acceptance-refresh-20261123.log。尚无LIVE收银台创建、付款、退款、银行到账证据，不能将账号识别/配置启用升级为完成。

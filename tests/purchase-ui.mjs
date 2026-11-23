@@ -14,10 +14,10 @@ const flush=async()=>{for(let i=0;i<4;i++)await new Promise(resolve=>setImmediat
 function fixture({status=200,amount=500,initialOrders=[],active=false,transportFails=false,storage=new Map(),returned=false}={}){
  const ids=['purchaseAccess','purchaseConfirm','purchaseBegin','purchaseStatus','purchaseOrders','accessSalesStatus','purchaseTerms','checkAccess'];
  const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));nodes.purchaseAccess.hidden=true;
- const state={status,amount,orders:initialOrders,active,transportFails,posts:[],storage,accessChecks:0,timers:[]};nodes.checkAccess.click=()=>state.accessChecks++;const events={};
+ const state={status,amount,orders:initialOrders,active,transportFails,posts:[],statusReads:0,storage,accessChecks:0,timers:[]};nodes.checkAccess.click=()=>state.accessChecks++;const events={};
  const fetcher=async(path,options)=>{
   const response=(status,data)=>({status,headers:{get:()=> 'application/json'},json:async()=>structuredClone(data)});
-  if(path.endsWith('/status'))return response(state.status,state.status===503?{code:'sales_closed'}:{purchaseAvailable:true,canCreateCheckout:!state.active&&!state.orders.length,entitlement:{active:state.active,expiresAt:new Date(Date.now()+3600000).toISOString()},offer:{product:'all-information-seven-days',currency:'USD',amountMinor:state.amount,durationHours:168,autoRenew:false}});
+  if(path.endsWith('/status')){state.statusReads++;return response(state.status,state.status===503?{code:'sales_closed'}:{purchaseAvailable:true,canCreateCheckout:!state.active&&!state.orders.length,entitlement:{active:state.active,expiresAt:new Date(Date.now()+3600000).toISOString()},offer:{product:'all-information-seven-days',currency:'USD',amountMinor:state.amount,durationHours:168,autoRenew:false}});}
   if(path.endsWith('/orders'))return response(200,{orders:state.orders});
   assert(path.endsWith('/checkouts'));state.posts.push(JSON.parse(options.body));if(state.transportFails)throw Error('SYNTHETIC network interruption');
   const order={orderId:crypto.randomUUID(),requestId:state.posts.at(-1).requestId,state:'checkout_ready',checkoutURL:'https://checkout.dodopayments.com/SYNTHETIC',paymentLinked:false};state.orders=[order];return response(200,{order});
@@ -45,3 +45,6 @@ returning.state.active=true;await returning.state.timers.shift()();await flush()
 await returning.events.visibilitychange();await flush();assert.equal(returning.state.accessChecks,1);
 const delayed=fixture({returned:true});await flush();for(let i=0;i<6;i++){const tick=delayed.state.timers.shift();assert(tick);await tick();await flush();}assert.equal(delayed.state.timers.length,0);assert.equal(delayed.state.accessChecks,0);assert.equal(delayed.state.posts.length,0);assert.match(delayed.nodes.purchaseStatus.textContent,/not proof of payment/);
 console.log('PASS: provider return polls only server status with bounded retries; URL success grants nothing; delayed verified access opens once without another checkout. DOM simulation only.');
+
+const simultaneous=fixture();await flush();const readsBefore=simultaneous.state.statusReads;for(let i=0;i<8;i++)simultaneous.events.visibilitychange();await flush();assert.equal(simultaneous.state.statusReads,readsBefore+1);assert.equal(simultaneous.state.posts.length,0);assert.equal(simultaneous.nodes.purchaseAccess.hidden,false);
+console.log('PASS: overlapping visibility refreshes share one status request and create no checkout.');
