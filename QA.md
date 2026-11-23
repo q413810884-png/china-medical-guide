@@ -1,5 +1,16 @@
 # QA and source audit
 
+## 2026-11-23 无真实资金验收与旧测试脚本边界修复
+
+BEFORE：v107 现网匿名 GET /demo.js 返回200，包含构建注入的医院名称目录；/app.js、医院详情、source-manifest 已拒绝匿名。根因：付费资源路径遗漏旧 demo.js/demo.html，既有测试只覆盖主目录。修复：两个旧资源复用现有退款感知权限；不改认证、Schema、订单或收费开关。
+
+本地最新 npm test 退出0（/tmp/careatlas-nonfund-final-20261123.log）。新增 packaged Worker 检查：遍历 public 资源和生成政策页，匿名200响应不包含任何目录医院全名；旧演示资源匿名401、未付费403、合成有效权限200/no-store、退款后403。另有 LIVE 模块与临时 SQLite 的同路径回归，属于合成环境，不等于真实付款验收。
+
+现网真实登录只读复核：LIVE订单仍1条checkout_ready/未绑定付款，权限inactive；隐私导出200，1订单/0权限事件/0退款恢复，未含付款URL或内部请求键。TEST商品核验200；原已退款订单向真实测试平台复核为refunded=true、权限inactive、outcome=refund_reconciled、writesPerformed=false。未新建任何订单、未重放付款通知、未填写支付资料或扣款。TEST另两条未付款/需复核订单保留，不能假定过期就删除或重建。
+
+证据边界：本轮没有重新完成一笔托管沙箱付款到退款的全新流程；重复回调、168小时和失败恢复由本地最新回归验证，既往托管记录仅为历史证据。真实买家付款、实际退款到卡、银行结算仍NOT_PROVEN；公众新购仍关闭。自动留存清理尚未实现，不把导出或纯计算调度器称为删除机制。
+
+
 ## 2026-11-21 v98公开服务名已同步
 
 source 7408f800c5e729eb8515e346e4a14456bc1d8414；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_d00e77c88c808191818079eefb845eae；deployment appgdep_6b0130d6191c81918ef9ec2a975ee588 succeeded，05:49:21.857202Z，环境revision4保持。只改展示信息及复验记录，没有正式收款配置。
@@ -1094,3 +1105,14 @@ npm test退出0：/tmp/careatlas-live-acceptance-ready-20261123.log。临时SQLi
 v106运营政策已发布；source2922556c3b68cf1f0a35001c4536efe019f3f032，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_b9a8dd2c898c81918b333725b6c4df01。env revision9启用LIVE底层/商户批准/付费门禁，rollout=acceptance且只允许既有验收邮箱，公众新购买仍关闭；deployment appgdep_6b03e66563dc8191907238bd1336a630成功。Dodo本站品牌三个政策链接已保存并重读，正式商品API200/500USD分/one-time/独立brand已核对；专用LIVE回调已启用，仍13事件。没有修改DUO主品牌/商品/密钥。
 
 真实托管status：验收账号200、允许准备checkout、当前无权限；匿名503sales_closed、omit凭据加伪造平台身份头仍503。页面visibility触发重复核验导致购买按钮不稳定，创建尝试未产生订单；最新GET orders仍0。修复为single-flight核验；新增8次同时回页只读一次status、零POST的测试。完整npm test通过：/tmp/careatlas-live-acceptance-refresh-20261123.log。尚无LIVE收银台创建、付款、退款、银行到账证据，不能将账号识别/配置启用升级为完成。
+
+
+v107已部署：source1c99ea2efd8aa25faaaeebcda49d454a438ff8b3，saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_b580d23ffd748191aa6481343f56a0fd，deployment appgdep_6b03e828925481919fa974269aab1a0b，env9/public保持。普通购买仍受acceptance邮箱限制。
+
+真实托管创建1条未付款LIVE订单cfec733c-8c96-4dac-baf5-765dfb29fb16，checkout cks_0NsYTnZdO18ZIhFa22KWJ，state checkout_ready/payment_id null；无支付或权限事件。Ego高层点击仍受焦点/核验时序影响；最终在页面内等待真实按钮enabled且确认框checked后调用原按钮DOM click，未强制启用、未直接绕过页面POST、未生成第二请求。单次创建后显示Checkout saved。重载仍只有这1单、canCreateCheckout=false/原会话可继续；访问403/匿名医院401，unsigned webhook503未授权事件。
+
+正式Dodo收银台实际打开：独立China Medical Guide品牌、一次性USD5、三个本站政策链接和未勾选的必填条款框。未填写姓名/账单/卡片，不勾选支付平台条款，不点继续付款。页面默认国家Japan来自页面状态，不能当用户实际账单国家；最终税费须由付款人真实账单资料确认。GET正式checkout返回200/同一id/payment_id与payment_status null；该接口只返回id/payment状态/customer字段/created_at，不返回metadata，不能把缺metadata判为订单错配。
+
+托管表回读：LIVE订单从0变1，LIVE权限/恢复仍0；TEST订单3/事件3/恢复0、demo2/删除0的投影行与基线一致。demo大字段仍截断，不能升级为全量字节一致。没有实际扣款、退款、七天付费交付或银行到账证据，等待真实资金操作授权/付款人操作。
+
+2026-11-23付费门禁启用后，当前公开sitemap仅/、/conditions.html、/language.html。Google Search Console再次提交同一sitemap成功，实际读取3页；此前38页为免费预览历史值，减少是排除受限页面，不是已收录/排名变化的证据。

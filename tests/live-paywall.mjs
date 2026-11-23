@@ -17,7 +17,7 @@ const start=new Date(clock-1000).toISOString();
 const offer={...JSON.parse(fs.readFileSync('content/service-offer.json','utf8')),liveSalesApproved:true,operatorDisplayName:'SYNTHETIC TEST OPERATOR'};
 const env={DB,DODO_INFORMATION_LIVE_ROLLOUT:'public',INFORMATION_PAYWALL:'enabled',DODO_INFORMATION_LIVE_ENABLED:'true',DODO_INFORMATION_LIVE_MERCHANT_APPROVED:'true',DODO_INFORMATION_LIVE_API_KEY:'dodo_live_SYNTHETIC_NO_NETWORK_KEY',DODO_INFORMATION_LIVE_PRODUCT_ID:'pdt_SYNTHETIC_LIVE',DODO_INFORMATION_LIVE_BUSINESS_ID:'bus_SYNTHETIC',DODO_INFORMATION_LIVE_BRAND_ID:'brand_SYNTHETIC',DODO_INFORMATION_LIVE_WEBHOOK_SECRET:'whsec_'+btoa('SYNTHETIC-SIGNING-NOT-A-REAL-SECRET'),ACCESS_STORE:{async forOwner(){return [{paymentId:'legacy-bypass',owner:'OWNER',product:'all-information-seven-days',status:'paid',paidAt:start}];}}};
 const hospitals=[{id:'synthetic',name:'SYNTHETIC PRIVATE DIRECTORY'}];
-const assets={'/index.html':{type:'text/html',body:'<head></head><main>PRIVATE-CONDITION-APP</main>'},'/app.js':{type:'text/javascript',body:'PRIVATE-DIRECTORY-DATA'}};
+const assets={'/index.html':{type:'text/html',body:'<head></head><main>PRIVATE-CONDITION-APP</main>'},'/app.js':{type:'text/javascript',body:'PRIVATE-DIRECTORY-DATA'},'/demo.js':{type:'text/javascript',body:'PRIVATE-DEMO-DIRECTORY-DATA'},'/demo.html':{type:'text/html',body:'<head></head><main>PRIVATE-DEMO</main>'}};
 const handler=createHandler(assets,hospitals,()=>'<main>PRIVATE-HOSPITAL-DETAIL</main>',evaluateAccess,createAccessStore,null,h=>createInformationLiveRoutes(h,offer,{now:()=>clock,fetcher:async(url,options)=>{
  calls++;
  if(!process.argv.includes('--browser'))throw Error('No remote transport in this test');
@@ -27,7 +27,7 @@ const handler=createHandler(assets,hospitals,()=>'<main>PRIVATE-HOSPITAL-DETAIL<
  throw Error('Unsupported synthetic provider read');
  }}));
 const call=(path,owner='OWNER',configuration=env)=>handler.fetch(new Request('https://careatlas-china-liyue.exquisitegem1.chatgpt.site'+path,{headers:owner?{'oai-authenticated-user-id':owner}:{}}),configuration);
-const protectedPaths=['/app.js','/hospitals/synthetic','/api/access/information','/api/access/status','/api/information/access'];
+const protectedPaths=['/app.js','/demo.js','/demo.html','/hospitals/synthetic','/api/access/information','/api/access/status','/api/information/access'];
 try{
  for(const path of protectedPaths)assert.equal((await call(path)).status,403,path);
  const store=createInformationOrderStore(DB,{mode:'live'});
