@@ -56,7 +56,7 @@ const accessHTML=await(await worker.fetch(new Request('https://careatlas.example
 
 const sitemap=await (await worker.fetch(new Request('https://careatlas.example/sitemap.xml'),{})).text();
 const publicPaths=[...sitemap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(m=>m[1]);
-assert.equal(publicPaths.length,37);
+assert.equal(publicPaths.length,38);
 for(const path of publicPaths){
   const response=await worker.fetch(new Request('https://careatlas.example'+path),{});assert.equal(response.status,200);
   const html=await response.text();

@@ -55,7 +55,7 @@ for(const [name,id] of [['北京大学国际医院','pkuih'],['香港大学深�
 }
 nodes['#reset'].onclick();
 
-const hospitalFees=vm.runInContext("feeItemsText(data.find(h=>h.id==='shchildren'))",context);assert.match(hospitalFees,/CNY 15 additional/);assert.match(hospitalFees,/CNY 1,200/);assert.match(hospitalFees,/2026-06-30/);
+const hospitalFees=vm.runInContext("feeItemsText(data.find(h=>h.id==='shchildren'))",context);assert.match(hospitalFees,/CNY 15 additional/);assert.match(hospitalFees,/CNY 1,200/);assert.match(hospitalFees,/2026-11-20/);
 const admissionDraft=vm.runInContext("buildLiaisonDraft('shchildren',['outpatient','inpatient'],'2026-11-16')",context);assert.match(admissionDraft,/ward\/nursing/);assert.match(admissionDraft,/physician grade/);assert.equal((admissionDraft.match(/Status: Pending/g)||[]).length,2);
 console.log('PASS: outpatient and admission request scope plus detailed comparison worksheet fields.');
 

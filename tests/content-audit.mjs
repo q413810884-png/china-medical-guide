@@ -6,7 +6,7 @@ assert.deepEqual(auditContent(liveRecords,new Date()).errors,[]);
 function historicalFixture(value,parentKey=''){
  if(Array.isArray(value))return value.map(item=>historicalFixture(item,parentKey));
  if(!value||typeof value!=='object')return value;
- return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,(key==='checked'||parentKey==='lastReviewAttempt'&&key==='date')&&typeof item==='string'&&item>'2026-11-16'?'2026-11-16':historicalFixture(item,key)]));
+ return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,(key==='checked'||key==='publishedDate'||parentKey==='lastReviewAttempt'&&key==='date')&&typeof item==='string'&&item>'2026-11-16'?'2026-11-16':historicalFixture(item,key)]));
 }
 const records=historicalFixture(liveRecords);
 assert(mutateInsurance('source','javascript:bad').some(e=>e.includes('insurance provenance')));
