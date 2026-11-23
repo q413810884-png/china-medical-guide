@@ -16,7 +16,8 @@ export function serviceLaunchGaps(offer) {
   return gaps;
 }
 export function renderServicePages(offer, hospitals) {
-  if(offer.mode==='live')return renderReviewedLiveServicePages(offer);
+  if(offer.mode==='preview'&&offer.policyPublication)return renderReviewedLiveServicePages(offer,{salesClosed:true,hospitals});
+  if(offer.mode==='live')return renderReviewedLiveServicePages(offer,{salesClosed:offer.salesRollout!=='public',hospitals});
   if (offer.mode !== 'preview' || offer.approvedUse !== 'preview-and-test-only' || offer.liveSalesApproved !== false)
     throw Error('Only an explicitly sales-disabled preview offer is supported.');
   if (offer.currency !== 'USD' || offer.amountMinor !== 500 || offer.durationHours !== 168 || offer.autoRenew !== false || offer.responseBusinessDays !== 2)

@@ -15,7 +15,7 @@ const DB={prepare(sql){return {bind(...args){return {async first(){return db.pre
 let clock=Date.parse('2026-11-21T04:00:00Z'),calls=0,checkoutSequence=0;
 const start=new Date(clock-1000).toISOString();
 const offer={...JSON.parse(fs.readFileSync('content/service-offer.json','utf8')),liveSalesApproved:true,operatorDisplayName:'SYNTHETIC TEST OPERATOR'};
-const env={DB,INFORMATION_PAYWALL:'enabled',DODO_INFORMATION_LIVE_ENABLED:'true',DODO_INFORMATION_LIVE_MERCHANT_APPROVED:'true',DODO_INFORMATION_LIVE_API_KEY:'dodo_live_SYNTHETIC_NO_NETWORK_KEY',DODO_INFORMATION_LIVE_PRODUCT_ID:'pdt_SYNTHETIC_LIVE',DODO_INFORMATION_LIVE_BUSINESS_ID:'bus_SYNTHETIC',DODO_INFORMATION_LIVE_BRAND_ID:'brand_SYNTHETIC',DODO_INFORMATION_LIVE_WEBHOOK_SECRET:'whsec_'+btoa('SYNTHETIC-SIGNING-NOT-A-REAL-SECRET'),ACCESS_STORE:{async forOwner(){return [{paymentId:'legacy-bypass',owner:'OWNER',product:'all-information-seven-days',status:'paid',paidAt:start}];}}};
+const env={DB,DODO_INFORMATION_LIVE_ROLLOUT:'public',INFORMATION_PAYWALL:'enabled',DODO_INFORMATION_LIVE_ENABLED:'true',DODO_INFORMATION_LIVE_MERCHANT_APPROVED:'true',DODO_INFORMATION_LIVE_API_KEY:'dodo_live_SYNTHETIC_NO_NETWORK_KEY',DODO_INFORMATION_LIVE_PRODUCT_ID:'pdt_SYNTHETIC_LIVE',DODO_INFORMATION_LIVE_BUSINESS_ID:'bus_SYNTHETIC',DODO_INFORMATION_LIVE_BRAND_ID:'brand_SYNTHETIC',DODO_INFORMATION_LIVE_WEBHOOK_SECRET:'whsec_'+btoa('SYNTHETIC-SIGNING-NOT-A-REAL-SECRET'),ACCESS_STORE:{async forOwner(){return [{paymentId:'legacy-bypass',owner:'OWNER',product:'all-information-seven-days',status:'paid',paidAt:start}];}}};
 const hospitals=[{id:'synthetic',name:'SYNTHETIC PRIVATE DIRECTORY'}];
 const assets={'/index.html':{type:'text/html',body:'<head></head><main>PRIVATE-CONDITION-APP</main>'},'/app.js':{type:'text/javascript',body:'PRIVATE-DIRECTORY-DATA'}};
 const handler=createHandler(assets,hospitals,()=>'<main>PRIVATE-HOSPITAL-DETAIL</main>',evaluateAccess,createAccessStore,null,h=>createInformationLiveRoutes(h,offer,{now:()=>clock,fetcher:async(url,options)=>{
@@ -41,6 +41,18 @@ try{
  const oldStatus=(await (await call('/api/access/status')).json()).entitlement;
  const liveStatus=(await (await call('/api/information/status')).json()).entitlement;
  assert.deepEqual(oldStatus,liveStatus);
+ // Closing/limiting new sales keeps already paid delivery available.
+ for(const rollout of [undefined,'closed','typo','acceptance']){
+  const paused={...env,DODO_INFORMATION_LIVE_ROLLOUT:rollout};
+  assert.equal((await call('/api/information/status','OWNER',paused)).status,503);
+  assert.equal((await call('/api/access/information','OWNER',paused)).status,200);
+ }
+ const accepted={...env,DODO_INFORMATION_LIVE_ROLLOUT:'acceptance',DODO_INFORMATION_LIVE_ACCEPTANCE_EMAIL:'synthetic@example.com'};
+ const route=createInformationLiveRoutes(hospitals,offer,{fetcher:async()=>{throw Error('No provider requests expected');},now:()=>clock});
+ const r=new Request('https://careatlas-china-liyue.exquisitegem1.chatgpt.site/api/information/status',{headers:{'oai-authenticated-user-id':'OWNER','oai-authenticated-user-email':'SYNTHETIC@example.com'}});
+ assert.equal((await route.fetch(r,accepted)).status,200);
+ assert.equal((await route.fetch(new Request('https://careatlas-china-liyue.exquisitegem1.chatgpt.site/api/information/status',{headers:{'oai-authenticated-user-id':'OTHER','oai-authenticated-user-email':'other@example.com'}}),accepted)).status,503);
+
  assert.deepEqual((await (await call('/api/access/information')).json()).hospitals,hospitals);
  for(const path of protectedPaths)assert.equal((await call(path,'OTHER')).status,403,path);
  assert.doesNotMatch(await (await call('/','OTHER')).text(),/PRIVATE-CONDITION-APP/);

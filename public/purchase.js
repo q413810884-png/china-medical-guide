@@ -3,7 +3,7 @@
  const panel=document.getElementById('purchaseAccess'),confirm=document.getElementById('purchaseConfirm'),begin=document.getElementById('purchaseBegin'),status=document.getElementById('purchaseStatus'),ordersView=document.getElementById('purchaseOrders');
  const key='careatlas-information-purchase-request';
  const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
- let requestId=null,busy=false,allowed=false,blocked=true,orders=[],active=false,accessOpened=false;
+ let requestId=null,busy=false,allowed=false,blocked=true,orders=[],active=false,accessOpened=false,refreshInFlight=null;
  try{const saved=sessionStorage.getItem(key);if(uuid(saved))requestId=saved;}catch{}
  const request=async(path,body)=>{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
@@ -27,6 +27,11 @@
   }
  }
  async function refresh(){
+  if(refreshInFlight)return refreshInFlight;
+  refreshInFlight=refreshOnce();
+  try{return await refreshInFlight;}finally{refreshInFlight=null;}
+ }
+ async function refreshOnce(){
   allowed=false;blocked=true;update();
   const access=await request('status');
   if(access.status===503&&access.data.code==='sales_closed'){panel.hidden=true;document.getElementById('accessSalesStatus').textContent='This site is a free research preview. Sales and paid access are not enabled.';return;}

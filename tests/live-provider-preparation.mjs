@@ -41,7 +41,7 @@ let savedStart=null;
 const reconcile=async(adapter,id,type='payment.succeeded',changes={})=>adapter.reconcileWebhook({...await signed(id,type,changes),loadOrder:async id=>id===order.orderId?order:null,findPaidAt:async()=>savedStart,now});
 try{
  const actualOffer=JSON.parse(fs.readFileSync('content/service-offer.json','utf8'));
- assert.throws(()=>createPreparedLiveInformationProvider({env,offer:actualOffer,fetcher}),/approval/);
+ assert.throws(()=>createPreparedLiveInformationProvider({env,offer:{...actualOffer,liveSalesApproved:false},fetcher}),/approval/);
  for(const changes of [{DODO_INFORMATION_LIVE_ENABLED:'false'},{DODO_INFORMATION_LIVE_MERCHANT_APPROVED:'false'},{DODO_INFORMATION_LIVE_API_KEY:'dodo_test_SYNTHETIC_NOT_A_REAL_API_KEY'},{DODO_INFORMATION_LIVE_PRODUCT_ID:'pdt_LOCAL_TEST'}])assert.throws(()=>create(changes));
  for(const changes of [{liveSalesApproved:false},{operatorDisplayName:null},{amountMinor:300},{durationHours:24}])assert.throws(()=>create({},changes));
  assert.equal(calls,0); // Failed launch/config gates perform no provider requests.

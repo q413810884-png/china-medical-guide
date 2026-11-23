@@ -16,6 +16,17 @@ export function createInformationLiveRoutes(hospitals,offer,{fetcher=fetch,now=(
  },
  async fetch(request,env){
   if(env.DODO_INFORMATION_LIVE_ENABLED!=='true')return unavailable();
+  // Purchase rollout is separate from delivery: pausing new sales must not
+  // revoke an existing buyer's access or reject a signed provider callback.
+  const path=new URL(request.url).pathname;
+  if(['/api/information/status','/api/information/checkouts'].includes(path)){
+   const rollout=env.DODO_INFORMATION_LIVE_ROLLOUT;
+   const owner=request.headers.get('oai-authenticated-user-id');
+   const email=request.headers.get('oai-authenticated-user-email');
+   const allowed=typeof env.DODO_INFORMATION_LIVE_ACCEPTANCE_EMAIL==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(env.DODO_INFORMATION_LIVE_ACCEPTANCE_EMAIL);
+   if(rollout!=='public'&&!(rollout==='acceptance'&&owner&&allowed&&email?.toLowerCase()===env.DODO_INFORMATION_LIVE_ACCEPTANCE_EMAIL.toLowerCase()))return unavailable();
+  }
+
   try{
    // Provider constructor validates merchant approval, exact offer and dedicated
    // LIVE credentials BEFORE requests. Current public offer cannot pass.
