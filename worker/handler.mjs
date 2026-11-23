@@ -1,5 +1,5 @@
 // Private, authenticated TEST ONLY workflow. No provider SDKs, payment credentials or external calls.
-export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory,privacyExporter,budgetRateReader){
+export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory,privacyExporter,budgetRateReader,publicDiscoveryPaths=['/','/conditions.html','/language.html']){
  const informationTestRoutes=informationTestRoutesFactory?.(hospitals);
  const informationLiveRoutes=informationLiveRoutesFactory?.(hospitals);
  const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com"};
@@ -11,6 +11,10 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
  const view=o=>({id:o.id,hospital:o.hospital,payment:o.payment,service:o.service,revision:o.revision,created:o.created,archived:!!o.archived,expiresAt:new Date(Date.parse(o.created)+30*86400000).toISOString(),retentionExpired:expired(o),mode:'TEST ONLY — no money moved',sku:'test-research-sample',amountMinor:500,currency:'USD',testAmountOnly:true});
  return {async fetch(req,env){try{
   const url=new URL(req.url),path=url.pathname;
+  if(path==='/indexnow-key.txt'){
+   const key=env.INDEXNOW_VERIFICATION_KEY;
+   return typeof key==='string'&&/^[a-f0-9]{32}$/.test(key)?new Response(key,{headers:{...security,'Content-Type':'text/plain;charset=utf-8','Cache-Control':'no-store'}}):new Response('Not found',{status:404,headers:security});
+  }
   if(path==='/api/privacy/export'){
    if(req.method!=='GET')return json({error:'Method not allowed'},405);
    const owner=req.headers.get('oai-authenticated-user-id');
@@ -80,14 +84,14 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
   // A public sitemap must never advertise URLs requiring paid access.
   if(path==='/sitemap.xml'&&paywalled){
    const asset=assets[path];if(!asset)return new Response('Not found',{status:404,headers:security});
-   const allowed=new Set(['/','/conditions.html','/language.html']);
+   const allowed=new Set(publicDiscoveryPaths);
    const body=asset.body.replace(/<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>/g,(entry,loc)=>{
     try{return allowed.has(new URL(loc).pathname)?entry:'';}catch{return '';}
    });
    return new Response(body,{headers:{...security,'Content-Type':asset.type,'Cache-Control':'no-store'}});
   }
   if(path==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml\n',{headers:{...security,'Content-Type':'text/plain'}});
-  const publicPage=['/conditions.html','/language.html','/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
+  const publicPage=publicDiscoveryPaths.includes(path)||['/conditions.html','/language.html','/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
   const pageSecurity={...security,'X-Robots-Tag':publicPage&&!gatedInformation?'index, follow':'noindex, nofollow',...(gatedInformation?{'Cache-Control':'no-store'}:{})};
   if(path.startsWith('/hospitals/')&&renderInfoPage){const h=known(path.slice('/hospitals/'.length));return h?new Response(gatedInformation?guardedHTML(renderInfoPage(h)):renderInfoPage(h),{headers:{...pageSecurity,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}}):new Response('Record not found',{status:404,headers:security});}
   if(!path.startsWith('/api/demo')){const asset=assets[path==='/'?'/index.html':path];return asset?new Response(gatedInformation&&asset.type.startsWith('text/html')?guardedHTML(asset.body):asset.body,{headers:{...pageSecurity,'Content-Type':asset.type,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}):new Response('Not found',{status:404,headers:security});}

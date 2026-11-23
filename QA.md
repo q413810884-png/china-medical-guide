@@ -1,6 +1,29 @@
 # QA and source audit
 
+## 2026-11-23 多渠道搜索获客入口
+
+BEFORE：v110付费模式只公开3个可索引URL，Google首页已收录但旧标题未刷新，非品牌关键词/真实流量未证明。
+
+新增3篇免费编辑指南（预约、费用组成、时间/行程），来源为当日实际读取的北京政府医疗指南、2025-06-04京通英文公告、2025-11-17上海学生就医手册，严格保留各自适用范围，未转录医院排名、病种总价或全国等待时间。与原3页共6个免费规范URL，互链、独立metadata、OG/Twitter文字预览、Article微数据；不改CSP/auth/支付/Schema，不向机器人展示付费数据。
+
+完整npm test退出0（/tmp/careatlas-acquisition-final-20261123.log）。新增actual Worker回归：6页匿名200/index-follow、原主入口互链、来源/日期/安全转义、无具体医院名称、付费资源匿名401、IndexNow入口专用环境值隔离、DRY_RUN不发送和202/429结果区分。实测为本地合成配置；无关键词排名或社交发布证明。
+
+用户明确授权IndexNow创建及公开URL提交。验证值仅在Sites secret INDEXNOW_VERIFICATION_KEY（env11），源码只有/indexnow-key.txt受控返回此值，未输出key、未改原支付配置。Bing后台停在登录选择，已handOff并请用户登录；在确认前不接管浏览器。
+
+非浏览器访问已观察到托管层403：终端Node/curl及Node REPL获取线上sitemap均返回Cloudflare HTML，首方web工具也不能读取首页；未假设是应用付费门禁，未伪装Googlebot/绕过挑战。CLI预检因此拒绝提交（Public sitemap unavailable），未把它当成功；后续一次提交将以已发布的6个公有URL按标准IndexNow协议通知并由搜索引擎验证所有权，回执单独记录，不能据此证明所有爬虫可抓取。
+
+五平台英文发布稿保存在content/acquisition-campaigns.json（YouTube/TikTok/Instagram/Facebook/Reddit），均DRAFT_NOT_PUBLISHED/NOT_SELECTED。没有发帖、私信、广告或采集患者资料。
+
+
 ## 2026-11-23 公众购买上线
+
+Google首页更新请求最终明确返回“超出了配额/今天已经超出了每日配额/请明天再尝试”。本次新请求未成功提交，不重试、不据此声称标题已刷新；已有首页收录状态仍是已收录。这次明确配额消息不能反推此前conditions页泛化错误原因相同。
+
+最终管理面回读：最新v110、audience public、URL不变。Google首页URL检查当场显示“网址已收录到Google/网页已编入索引”；这与站点搜索结果一致，不把旧概述0索引统计当当前状态。对发生内容变更的根URL仅点击一次请求编入索引，Google正在测试实际网址（非再次重试conditions页失败）。最终提交结果另记，不凭点击声称提交成功。
+
+v110登录衔接修复已发布：source b27ec3eb88c5b64afb8e6090827d8c58ca749e69；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_12931f9446b08191804f398b73e74d46；deployment appgdep_6b040a45027c8191b959fbeadc7cb6e5，succeeded 2026-11-23T09:41:44Z/env10。发布后真实浏览器GET /discovery.js包含return_to=/access.html且不带疾病信息；首页匿名200/index,follow、无旧销售关闭字样/无医院名称；匿名status401、匿名隐私导出401。公众模式下实际网关伪造身份头测试：omit凭据仍401，正常登录附加伪造头仍200/原1订单，未接受客户端伪造账号。
+
+Google真实搜索site:本站域名能看到首页结果，仍为旧“Information & Liaison”标题；未证明非品牌关键词排名或真实获客。GSC概述0点击报告截至11月21日，历史索引报告0不替代眼前搜索可见证据；下一步只对变更后的首页检查并尝试一次更新请求，不重复条件页既有失败。
 
 v109 source669b9e5b590c6e9fd744505c3e84caf8831d0cca；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_0b599a84713881919d78d974b4151c3d；deployment appgdep_6b040941456081918076b641e0bf98cc，succeeded 2026-11-23T09:37:24Z，env10。公众新购限制已解除。发布后匿名status401（不再sales_closed503）、真实登录status200/purchaseAvailable=true；既有未付款订单仍1条且阻止重复建单；未付款资料403；匿名demo.js401；公开条款/商品页200/无SALES CLOSED/版本2026-11-23-2。
 

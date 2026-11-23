@@ -1,0 +1,179 @@
+{
+  "reviewed": "2026-11-23",
+  "reviewWindowDays": 7,
+  "sources": {
+    "beijing": {
+      "label": "Beijing municipal government: medical guide for foreign visitors",
+      "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/?v=jt",
+      "checked": "2026-11-23",
+      "scope": "Beijing administrative guide; not a nationwide booking, language or insurance guarantee."
+    },
+    "shanghai": {
+      "label": "Shanghai municipal government: medical-care handbook for international students",
+      "url": "https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20251117/3af488ff7a7c4d5a82f43ad166321431.html",
+      "checked": "2026-11-23",
+      "scope": "Published 17 November 2025 for students in Shanghai. General process only; student benefits and local arrangements do not automatically apply to visitors."
+    },
+    "jingtong": {
+      "label": "Beijing municipal government: English Jingtong mini-program announcement",
+      "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202506/t20250604_4106185.html",
+      "checked": "2026-11-23",
+      "scope": "Published 4 June 2025; selected Beijing services. Current participating institutions, document support and availability must be checked in the official service."
+    }
+  },
+  "guides": [
+    {
+      "path": "/china-hospital-appointments.html",
+      "title": "Hospital appointments in China for foreigners: official channels and preparation",
+      "description": "How to research official China hospital booking channels, passport registration, adult or child services and language arrangements before travelling.",
+      "keywords": [
+        "hospital appointment China foreigners",
+        "China hospital registration passport",
+        "book hospital appointment China English",
+        "China hospital WeChat appointment"
+      ],
+      "intro": "An appointment page is useful only if it works for your identity document, the right department and the correct hospital campus. Start with official instructions, then confirm the details before committing to travel. This guide explains what to check; it does not make a booking.",
+      "sections": [
+        {
+          "heading": "Start with the official booking channel",
+          "paragraphs": [
+            "The Shanghai student handbook describes official hospital WeChat accounts and apps, as well as supported Alipay and WeChat health services, as online registration routes. This describes a general local process, not universal passport support. Beijing publishes a separate English medical guide and an English Jingtong service announcement. Neither establishes that every hospital accepts an overseas visitor through the same route."
+          ],
+          "bullets": [
+            "Identify the exact campus, department and adult or child service. A hospital group can have several addresses.",
+            "Open booking links from the hospital or local government website. Check the name of an official account before using a QR code or mini-program.",
+            "Check whether the channel supports your passport, overseas mobile number and first-visit registration. A working link is not proof that registration will succeed."
+          ]
+        },
+        {
+          "heading": "Prepare questions before entering personal information",
+          "paragraphs": [
+            "Use a hospital’s own instructions for actual document requirements. The checklist below is an editorial research aid, not a universal list of mandatory documents. Do not upload passports or medical records to this directory."
+          ],
+          "bullets": [
+            "Which identity documents are accepted, and does the registered name need to match a specific format?",
+            "For a child, which guardian documents, age limits and consent arrangements apply?",
+            "Is an initial in-person registration step required? Is there a separate foreign-patient contact?",
+            "What language is available for registration and the consultation? Is interpretation a separately booked, paid service?"
+          ]
+        },
+        {
+          "heading": "Separate booking from being seen",
+          "paragraphs": [
+            "A channel may show a booking window, a doctor’s schedule or a request form. These are different from a confirmed consultation, completed assessment or treatment admission. Use the hospital’s confirmation and cancellation rules. Do not infer a national waiting time from one appointment example.",
+            "If online registration does not support your documents, use a published hospital contact to ask about its official alternative. You contact the hospital yourself; China Medical Guide does not call, reserve slots or follow up on your behalf."
+          ]
+        }
+      ],
+      "sources": [
+        "beijing",
+        "shanghai",
+        "jingtong"
+      ]
+    },
+    {
+      "path": "/china-medical-costs.html",
+      "title": "Medical treatment costs in China: consultation fees, deposits and travel budgets",
+      "description": "Understand how to research China hospital fees, inpatient deposits, treatment estimates and currency conversion without confusing a single price with a full budget.",
+      "keywords": [
+        "medical treatment cost China",
+        "China hospital consultation fees",
+        "China inpatient hospital costs",
+        "medical travel China budget"
+      ],
+      "intro": "A consultation fee cannot answer how much a medical trip will cost. Before comparing China with another destination, separate published hospital charges, an individual estimate and travel spending. This free guide explains the questions; it does not supply a disease-specific treatment quote.",
+      "sections": [
+        {
+          "heading": "Compare the same service",
+          "paragraphs": [
+            "Record the department, clinic category, campus, unit, date and exclusions beside each amount. An ordinary consultation, specialist visit and international service may be different products. Do not treat a doctor’s title, an old appointment example or a search snippet as a current quote."
+          ],
+          "bullets": [
+            "Consultation and registration: identify the clinic and whether an amount is a base fee or an additional charge.",
+            "Tests, medicines, procedures and materials: ask which items are included in an estimate and which are extra.",
+            "Inpatient care: separate a daily room charge, consultation, nursing and other items. A deposit is not the final bill.",
+            "Follow-up and documents: ask about extra appointments, reports, translation and cancellation charges where relevant."
+          ]
+        },
+        {
+          "heading": "Check the payer and currency",
+          "paragraphs": [
+            "Beijing’s official guide describes several payment methods and makes insurance direct billing conditional on a hospital–insurer arrangement. It is not a promise that your card or policy will work at every institution. Confirm acceptance, prior approval, exclusions and reimbursement documents with the relevant provider.",
+            "Keep hospital amounts in their original currency and date. A reference exchange rate, card conversion and final bank settlement can differ. A percentage reserve is a planning choice, not proof that it will cover all additional costs."
+          ],
+          "bullets": [
+            "Label an amount as a published item, hospital estimate or your own planning allowance.",
+            "Keep unknown items as unknown rather than counting them as zero.",
+            "Keep refundable deposits separate from expenses, and record any conditions given by the hospital."
+          ]
+        },
+        {
+          "heading": "Add the trip without inventing a treatment total",
+          "paragraphs": [
+            "Our editorial budgeting checklist includes return travel, accommodation, local transport, a companion where needed, interpretation, changes to bookings and follow-up travel. Add only amounts you have obtained; do not derive treatment suitability or a medical schedule from a budget.",
+            "The paid directory contains selected sourced fee items, with gaps and scopes visible. It does not contain a verified all-in price for every condition or every hospital, and it does not promise that care in China will be cheaper for you. Compare evidence before making that decision."
+          ]
+        }
+      ],
+      "sources": [
+        "beijing"
+      ]
+    },
+    {
+      "path": "/planning-medical-care-china.html",
+      "title": "Planning medical care in China: waiting-time questions and travel preparation",
+      "description": "A planning checklist for overseas visitors researching care in China: appointment lead time, investigations, treatment schedules, recovery questions and travel costs.",
+      "keywords": [
+        "medical care China foreigners",
+        "medical tourism China planning",
+        "China hospital waiting time",
+        "treatment in China travel preparation"
+      ],
+      "intro": "Could you be seen sooner, and what would the trip involve? These are useful research questions, but a hospital webpage cannot determine your personal treatment schedule. Separate the stages, identify what is actually published and leave unconfirmed time as unknown.",
+      "sections": [
+        {
+          "heading": "Distinguish four kinds of time",
+          "paragraphs": [
+            "These are editorial planning categories, not clinical durations or a recommended itinerary. A booking window or application lead time does not establish when a patient will receive treatment."
+          ],
+          "bullets": [
+            "Appointment: when requests can be made, whether a slot is confirmed, and the cancellation deadline.",
+            "Assessment and investigations: which steps the hospital says may be required and whether a further visit is needed.",
+            "Treatment or admission: only the treating team can confirm a personal plan and admission conditions.",
+            "Recovery, follow-up and return travel: obtain individual advice from the treating team; do not use a generic stay length as travel clearance."
+          ]
+        },
+        {
+          "heading": "Choose a place to research without treating a city as a recommendation",
+          "paragraphs": [
+            "Start with the relevant department and adult or child service, then check the campus, official contact, document pathway, language and the evidence for costs. When comparing Beijing, Shanghai, Guangzhou or Shenzhen, use the local and hospital-specific instructions; one city’s administrative guide cannot establish another city’s rules.",
+            "The Beijing and Shanghai sources below illustrate different local information routes. They do not rank cities, predict waiting lists or identify the right treatment for a person. The Shanghai handbook is written for students, so its student arrangements must not be assumed to apply to a short-term visitor."
+          ]
+        },
+        {
+          "heading": "Before booking a flight",
+          "paragraphs": [
+            "Use this checklist to organise your own research. We do not arrange visas, appointments, transport or hospital communications."
+          ],
+          "bullets": [
+            "Check the hospital’s stated appointment and document rules, plus any actual confirmation it provides.",
+            "Ask the official hospital contact about the relevant language service and charges instead of assuming all care is in English.",
+            "Separate healthcare expenses, deposits and travel spending; include a plan for changes and a companion if applicable.",
+            "Check current entry rules with the relevant official authority for your nationality and intended medical purpose. Do not infer permission to seek treatment from a general visa-free travel headline.",
+            "Keep copies of the published rules and their dates. Recheck changing information before relying on it."
+          ]
+        },
+        {
+          "heading": "What the information purchase provides",
+          "paragraphs": [
+            "The service sells organised information lookup. It does not replace your clinician, decide your treatment or communicate with the hospital for you. Specific hospital records and available official booking, fee, material, language and contact evidence are behind seven-day access. Unknowns remain visible, so you can decide which questions to ask independently."
+          ]
+        }
+      ],
+      "sources": [
+        "beijing",
+        "shanghai"
+      ]
+    }
+  ]
+}
