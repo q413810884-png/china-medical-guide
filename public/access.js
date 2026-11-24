@@ -8,13 +8,13 @@ const accessStatus=document.getElementById('accessStatus');
 const accessInformation=document.getElementById('accessInformation');
 let accessExpiryTimer;
 let accessWasGranted=false;
-const conditionEntry=document.createElement('a');conditionEntry.href='/#condition-start';conditionEntry.textContent='Start with your condition and find hospital information';conditionEntry.hidden=true;accessInformation.before(conditionEntry);
+const conditionEntry=document.createElement('a');conditionEntry.href='/#condition-start';conditionEntry.textContent='Start with your condition and find hospital information';conditionEntry.hidden=true;conditionEntry.className='primary directory-entry';accessInformation.before(conditionEntry);
 const accessSearch=document.createElement('input');
 accessSearch.type='search';accessSearch.placeholder='Search hospitals, cities or departments';
 accessSearch.setAttribute('aria-label','Search hospitals, cities or departments');
 const accessCount=document.createElement('p');accessCount.setAttribute('role','status');
 accessInformation.before(accessSearch,accessCount);accessSearch.hidden=true;
-const guideNavigation=document.createElement('nav');guideNavigation.setAttribute('aria-label','Information guides');
+const guideNavigation=document.createElement('nav');guideNavigation.setAttribute('aria-label','Information guides');guideNavigation.hidden=true;guideNavigation.className='access-guide-navigation';
 for(const [label,url] of [['Appointment and visa sources','/methodology.html'],['Contact hospitals, travel and follow-up','/journey.html'],['Prepare documents for the hospital','/preparation.html'],['Check your entered budget','/budget.html']]){
  const a=document.createElement('a');a.href=url;a.textContent=label;guideNavigation.append(a,document.createElement('br'));
 }
@@ -29,7 +29,7 @@ accessSearch.addEventListener('input',()=>{
 });
 accessButton.addEventListener('click',async()=>{
  clearTimeout(accessExpiryTimer);
- accessWasGranted=false;conditionEntry.hidden=true;
+ accessWasGranted=false;conditionEntry.hidden=true;guideNavigation.hidden=true;
  accessSearch.hidden=true;accessSearch.value='';accessCount.textContent='';
  accessButton.disabled=true;
  accessInformation.replaceChildren();
@@ -42,9 +42,9 @@ accessButton.addEventListener('click',async()=>{
   const result=await response.json();
   const expires=Date.parse(result.entitlement?.expiresAt);
   if(!result.entitlement?.active||!Array.isArray(result.hospitals)||!Number.isFinite(expires)||expires<=Date.now())throw Error('invalid');
-  accessWasGranted=true;conditionEntry.hidden=false;
+  accessWasGranted=true;conditionEntry.hidden=false;guideNavigation.hidden=false;
   accessSearch.hidden=false;
-  accessExpiryTimer=setTimeout(()=>{accessWasGranted=false;conditionEntry.hidden=true;accessInformation.replaceChildren();accessSearch.hidden=true;accessCount.textContent='';accessStatus.textContent='Your seven-day access has expired. Check access again if you have another purchase.';},Math.min(expires-Date.now(),2147483647));
+  accessExpiryTimer=setTimeout(()=>{accessWasGranted=false;conditionEntry.hidden=true;guideNavigation.hidden=true;accessInformation.replaceChildren();accessSearch.hidden=true;accessCount.textContent='';accessStatus.textContent='Your seven-day access has expired. Check access again if you have another purchase.';},Math.min(expires-Date.now(),2147483647));
   accessStatus.textContent='Access expires '+new Date(result.entitlement.expiresAt).toLocaleString()+'.';
   for(const hospital of result.hospitals){
    const article=document.createElement('article');
@@ -72,7 +72,7 @@ accessButton.addEventListener('click',async()=>{
    accessInformation.append(article);
   }
   accessCount.textContent=result.hospitals.length+' hospitals available. Search by name, city or department.';
- }catch{clearTimeout(accessExpiryTimer);accessWasGranted=false;conditionEntry.hidden=true;accessSearch.hidden=true;accessCount.textContent='';accessInformation.replaceChildren();accessStatus.textContent='Access service is unavailable. If you already completed a payment, do not pay again to resolve this error. Contact support with your order reference.';}
+ }catch{clearTimeout(accessExpiryTimer);accessWasGranted=false;conditionEntry.hidden=true;guideNavigation.hidden=true;accessSearch.hidden=true;accessCount.textContent='';accessInformation.replaceChildren();accessStatus.textContent='Access service is unavailable. If you already completed a payment, do not pay again to resolve this error. Contact support with your order reference.';}
  finally{accessButton.disabled=false;}
 });
 document.addEventListener('visibilitychange',()=>{
