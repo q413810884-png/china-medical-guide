@@ -2,6 +2,8 @@
 
 ## 2026-11-24 公开首页与购买体验修复（当轮截图审查）
 
+最终v113发布：source b4180c134178a0d1f8d63c673df8d2d13c8520a9；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_cd4e677e4e488191994b7297ea7d0b65；deployment appgdep_6b055f8a38388191a2cabe4e384e3ef1，succeeded 2026-11-24T09:57:42Z/env11/public未变。与v112版式相同，仅校正访问提示中的订单位置并带入验收记录。
+
 最终现网负向验收：不匹配条件使确认区与购买区同时隐藏；当前未付费账号点击检查权限返回明确未激活/不要重复付款，受限指南仍隐藏。发现旧提示称订单位于above，与新窄屏上下布局不一致，已改为on this page；最终完整回归通过（/tmp/careatlas-ui-release-final-20261124.log），该微文案补丁另存发布回执。
 
 v112已上线：source d2101c00be6ae1355d80eed17fa80d83034e2e73；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_8808184f341881918dc979bc8b6c4124；deployment appgdep_6b055dbe8a34819198e982c5c87211d4，succeeded 2026-11-24T09:50:03Z，env11/public不变。原网址真实1280/400实测新hero/form存在、30院/12城/14主题计数正常、Enter查询到成人覆盖、无疾病URL参数、旧订单引导复用。截图live-desktop/live-mobile/live-result/live-access-mobile/live-access-desktop均在ui-20261124前缀下，已查看。
@@ -1184,3 +1186,12 @@ v107已部署：source1c99ea2efd8aa25faaaeebcda49d454a438ff8b3，saved appgprj_6
 托管表回读：LIVE订单从0变1，LIVE权限/恢复仍0；TEST订单3/事件3/恢复0、demo2/删除0的投影行与基线一致。demo大字段仍截断，不能升级为全量字节一致。没有实际扣款、退款、七天付费交付或银行到账证据，等待真实资金操作授权/付款人操作。
 
 2026-11-23付费门禁启用后，当前公开sitemap仅/、/conditions.html、/language.html。Google Search Console再次提交同一sitemap成功，实际读取3页；此前38页为免费预览历史值，减少是排除受限页面，不是已收录/排名变化的证据。
+
+
+2026-11-24 运营巡检与行政资料补充（待本轮部署后回填）：
+- 已创建并读回Sites关联的每日09:00 Asia/Shanghai只读任务 Automation_c07c0fc5b03c8191bdf669887789b928，首次计划2026-11-25 09:00；自动执行/交付 NOT_RUN。今天手动读取正式三表：1个checkout_ready、无payment_id；access_events/recoveries均0。未把TEST/demo计收入，无真实新交易。
+- Google真实控制台：重新提交/sitemap.xml成功，上次读取2026-11-24，已发现6页（此前3页）；首页独立网址检查显示已收录。汇总索引报表仍显示0，不能用报表滞后否定独立检查，也不能据此保证关键词排名。搜索点击汇总0、显示数据截至2026-11-22。Bing后台页面本次空白，收录/登录状态 INCONCLUSIVE；Sites原生UV/PV本次未取得。
+- 本轮实际读取协和官方45221挂号指南、中肿英文index_24/index_79、上海政府瑞金英/法文目录。只更新协和预约/联系方式、中肿预约/联系方式/主说明、瑞金联系方式复核日期；协和历史900元咨询、中肿6项费用及其他医院日期全部保留。增加协和护照建档/官方App路径与中肿签到时间/文书翻译共4条独立informationReferences。瑞金不同语种住院楼层冲突仍保留；法文页显示2027年11月更新（晚于本次2026-11-24），明确标记日期疑点。不推断排队/治疗周期或治疗总价。未拨号、未发送邮件、未提交预约。
+- 离线当前维护队列51项，其中15项含overdue标识；队列还含无总价、无已核实价格等，不应统称51项过期。未批量刷新日期。
+- 用户已明确授权新增information_daily_metrics及上线通用按钮日计数/仅经营者报表。原提案proposals/operations-daily-metrics.sql留作审核记录；实际采用Drizzle生成0007_first_sharon_ventura.sql，只有新增一张空表，旧迁移不变。本地真实SQLite验证原8表Schema/既有合成删除回执不变、失败事务回滚、固定维度/次数上限/异源和额外字段拒绝；浏览器JS模拟验证payload无疾病等字段，GPC/DNT/默认关闭、汇总鉴权和缺表503。此层为本地测试，托管身份/真实浏览器写读另验。
+- 统计只计coverage_check/access_open/checkout_prepare，日期北京时间、discovery/access页面类、固定utm_source类别及次数。不存用户、疾病、年龄、科室、医院、IP、完整URL/Referrer，不新增Cookie/存储/指纹。仅当前页面标签，不称跨页归因、UV、成交/净收入。重复操作、机器人和验收流量可包含在计数中。平台技术日志另外处理。匿名指标不用于收费或权限。

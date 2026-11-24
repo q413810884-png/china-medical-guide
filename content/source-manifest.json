@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-24T09:55:55.897Z",
+  "generatedAtUTC": "2026-11-24T10:21:45.277Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -8,7 +8,7 @@
     {
       "id": "pumch",
       "name": "Peking Union Medical College Hospital",
-      "sha256": "06096100a2b63a279e268495108a8e63050e940efef0ed8ee63ccea5e7a45c84",
+      "sha256": "caf6b7e90c311fe60783d78fd5ce077142bbc351ab3970699f1489847a0a82e3",
       "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "retrieved",
@@ -23,12 +23,29 @@
       "bookingSource": {
         "label": "Official appointment guide",
         "source": "https://www.pumch.cn/department_ims/detail/45221.html",
-        "instructions": "Use the hospital’s own channels. Foreign-patient phone line and its hours are documented separately below. This link is a guide, not a reserved slot.",
-        "checked": "2026-11-16",
+        "instructions": "The official guide lists the hospital WeChat mini-program, 北京协和医院 App, Beijing 114 and remaining same-day slots at hospital machines/windows. Foreign-patient bookings: +86 10 69156699 extension 2. Select the correct campus and department; this is a guide, not a slot confirmation. The linked webpage explains the routes and does not itself open or test a mini-program.",
+        "checked": "2026-11-24",
         "status": "retrieved",
         "verification": "guide_only"
       },
-      "informationReferences": [],
+      "informationReferences": [
+        {
+          "kind": "materials",
+          "label": "App identity registration",
+          "text": "The official App instructions accept the patient’s passport or other valid identity document for registration. This is not a complete foreign-child or guardian checklist; confirm any additional requirements with the hospital.",
+          "scope": "International Medical Services App instructions; no registration or document upload tested.",
+          "source": "https://www.pumch.cn/department_ims/detail/45221.html",
+          "checked": "2026-11-24"
+        },
+        {
+          "kind": "booking-entry",
+          "label": "Official App and WeChat routes",
+          "text": "Search for 北京协和医院 in your app store or WeChat and verify the hospital publisher. The official guide describes the campus and department choices; a waitlist application does not confirm an appointment.",
+          "scope": "Official booking instructions; app availability, overseas-phone support and slot availability not tested.",
+          "source": "https://www.pumch.cn/department_ims/detail/45221.html",
+          "checked": "2026-11-24"
+        }
+      ],
       "feeItems": [
         {
           "kind": "consultation",
@@ -42,7 +59,7 @@
       ],
       "contactSource": {
         "url": "https://www.pumch.cn/department_ims/detail/45221.html",
-        "reviewedUTC": "2026-11-16",
+        "reviewedUTC": "2026-11-24",
         "published": "2026-04-07",
         "channels": [
           {
@@ -53,11 +70,9 @@
         ]
       },
       "flags": [
-        "booking_review_overdue",
         "fee_item_review_overdue",
         "review_overdue",
-        "dated_price_historical",
-        "contact_review_overdue"
+        "dated_price_historical"
       ],
       "insuranceSource": null
     },
@@ -159,7 +174,7 @@
     {
       "id": "ruijin",
       "name": "Ruijin Hospital",
-      "sha256": "54bfe1fed89f0322d2bf2bfc93e28a3957e610c1f74d8bf1f6875c8940009eb0",
+      "sha256": "cd44895a184e03e5b08e70381c369e212b2a6917b72634c586460c54ba1db5bf",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -176,7 +191,7 @@
       "feeItems": [],
       "contactSource": {
         "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/c1033495f786489db7adbad3a62c3ecf.html",
-        "reviewedUTC": "2026-11-20",
+        "reviewedUTC": "2026-11-24",
         "published": null,
         "channels": [
           {
@@ -200,9 +215,9 @@
     {
       "id": "sysucc",
       "name": "Sun Yat-sen University Cancer Center",
-      "sha256": "e40c8c48d7934421fb09c95b4a0de1653ff0e3e90a44fda5d865db5141ddcd0a",
+      "sha256": "3584186d7ee809b8f883de037353537236b29580b755b0ffeb3a410133e9c448",
       "source": "https://english.sysucc.org.cn/index_24.aspx",
-      "reviewedUTC": "2026-11-16",
+      "reviewedUTC": "2026-11-24",
       "retrievalStatus": "retrieved",
       "lastReviewAttempt": null,
       "publicationDate": null,
@@ -217,12 +232,29 @@
       "bookingSource": {
         "source": "https://english.sysucc.org.cn/index_24.aspx",
         "label": "Official international-patient appointment guide",
-        "checked": "2026-11-19",
+        "checked": "2026-11-24",
         "status": "retrieved",
         "verification": "guide_only",
         "instructions": "The guide describes appointment-based outpatient care, the 中肿掌上就医 app and hospital WeChat account. Both online registration routes require a Chinese phone number and accept WeChat Pay or Alipay. It also lists hospital self-service appointment registration using a medical card; this does not guarantee same-day care. Ask the international center about your passport and phone situation before travel. Medical documents are Chinese-only and the hospital does not translate them. No app registration, payment or booking tested."
       },
-      "informationReferences": [],
+      "informationReferences": [
+        {
+          "kind": "timing",
+          "label": "Check-in timing for a booked visit",
+          "text": "The guide asks outpatients to check in within the 30 minutes before their scheduled appointment. This is a check-in window, not the waiting time for an appointment or a treatment duration.",
+          "scope": "Published outpatient check-in instructions; no appointment, treatment or recovery period established.",
+          "source": "https://english.sysucc.org.cn/index_24.aspx",
+          "checked": "2026-11-24"
+        },
+        {
+          "kind": "language",
+          "label": "Medical-document translation",
+          "text": "The hospital states that its medical documents are issued in Chinese and it does not translate them. Patients needing translated documents arrange this separately. This statement does not establish the language spoken by a specific clinician.",
+          "scope": "Medical-document translation only; no interpreter availability or fee verified.",
+          "source": "https://english.sysucc.org.cn/index_24.aspx",
+          "checked": "2026-11-24"
+        }
+      ],
       "feeItems": [
         {
           "kind": "consultation",
@@ -293,7 +325,7 @@
       ],
       "contactSource": {
         "url": "https://english.sysucc.org.cn/index_79.aspx",
-        "reviewedUTC": "2026-11-19",
+        "reviewedUTC": "2026-11-24",
         "published": null,
         "channels": [
           {
@@ -320,7 +352,6 @@
       },
       "flags": [
         "fee_item_review_overdue",
-        "review_overdue",
         "no_total_quote"
       ],
       "insuranceSource": null
@@ -2432,11 +2463,9 @@
     {
       "id": "pumch",
       "flags": [
-        "booking_review_overdue",
         "fee_item_review_overdue",
         "review_overdue",
-        "dated_price_historical",
-        "contact_review_overdue"
+        "dated_price_historical"
       ]
     },
     {
@@ -2463,7 +2492,6 @@
       "id": "sysucc",
       "flags": [
         "fee_item_review_overdue",
-        "review_overdue",
         "no_total_quote"
       ]
     },

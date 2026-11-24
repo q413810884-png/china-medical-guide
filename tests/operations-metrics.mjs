@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import vm from 'node:vm';
+import {createOperationsMetrics,metricDay} from '../worker/operations-metrics.mjs';
+const db=new DatabaseSync(':memory:');
+try{
+ for(const file of fs.readdirSync('drizzle').filter(x=>/^000[0-6]_.*\.sql$/.test(x)).sort())db.exec(fs.readFileSync('drizzle/'+file,'utf8'));
+ db.prepare('INSERT INTO deleted_test_requests VALUES(?,?,?)').run('synthetic-existing','2026-11-01','2027-01-01');
+ const before=db.prepare("SELECT name,sql FROM sqlite_master ORDER BY name").all();
+ const old=db.prepare('SELECT * FROM deleted_test_requests').all();
+ const proposal=fs.readFileSync('drizzle/0007_first_sharon_ventura.sql','utf8');
+ assert.doesNotMatch(proposal,/\b(?:DROP|ALTER|DELETE|UPDATE|INSERT|REPLACE)\s+(?:TABLE|FROM|INTO)?\s*(?:information_|demo_|deleted_)/i);
+ db.exec('BEGIN');assert.throws(()=>db.exec(proposal+'; BAD SQL'));db.exec('ROLLBACK');assert.deepEqual(db.prepare("SELECT name,sql FROM sqlite_master ORDER BY name").all(),before);
+ db.exec(proposal);assert.deepEqual(db.prepare('SELECT * FROM deleted_test_requests').all(),old);
+ for(const row of before)assert.deepEqual(db.prepare('SELECT name,sql FROM sqlite_master WHERE name=?').get(row.name),row);
+ const DB={prepare(sql){return {bind(...args){return {async run(){return db.prepare(sql).run(...args);},async all(){return {results:db.prepare(sql).all(...args)};}};}};}};
+ const env={DB,OPERATIONS_METRICS_ENABLED:'true',OPERATIONS_OWNER_EMAIL:'owner@example.invalid'};
+ const route=createOperationsMetrics({now:()=>new Date('2026-11-24T16:00:00Z')});
+ const payload={event:'coverage_check',page:'discovery',channel:'youtube'};
+ const request=(body=payload,headers={})=>new Request('https://example.invalid/api/operations/metrics',{method:'POST',headers:{Origin:'https://example.invalid','Content-Type':'application/json',...headers},body:JSON.stringify(body)});
+ const send=async(body,headers,e=env)=>route.fetch(request(body,headers),e);
+ assert.equal(metricDay(new Date('2026-11-24T15:59:59Z')),'2026-11-24');assert.equal(metricDay(new Date('2026-11-24T16:00:00Z')),'2026-11-25');
+ assert.equal((await send(payload,{},{})).status,503);
+ const config=await route.fetch(new Request('https://example.invalid/api/operations/config'),{});assert.deepEqual(await config.json(),{enabled:false});
+ for(const headers of [{Origin:'https://other.invalid'},{'Content-Type':'text/plain'}])assert.equal((await send(payload,headers)).status,403);
+ for(const body of [null,[],{...payload,condition:'private-input'},{...payload,owner:'ACCOUNT'},{...payload,event:'diagnosis'},{...payload,page:'access'},{...payload,channel:'https://private.invalid/path'}])assert.equal((await send(body,{})).status,400);
+ assert.equal((await send({x:'x'.repeat(300)},{})).status,413);
+ for(const headers of [{'Sec-GPC':'1'},{DNT:'1'}])assert.equal((await (await send(payload,headers)).json()).accepted,false);
+ assert.equal(db.prepare('SELECT COUNT(*) AS n FROM information_daily_metrics').get().n,0);
+ await Promise.all(Array.from({length:12},()=>send(payload,{})));
+ assert.deepEqual({...db.prepare('SELECT * FROM information_daily_metrics').get()},{day:'2026-11-25',...payload,count:12});
+ db.exec('UPDATE information_daily_metrics SET count=100000');await send(payload,{});assert.equal(db.prepare('SELECT count FROM information_daily_metrics').get().count,100000);
+ const report=headers=>new Request('https://example.invalid/api/operations/report',{headers});
+ assert.equal((await route.fetch(report({}),env)).status,401);
+ assert.equal((await route.fetch(report({'oai-authenticated-user-id':'OTHER','oai-authenticated-user-email':'other@example.invalid'}),env)).status,403);
+ const ownerHeaders={'oai-authenticated-user-id':'OWNER','oai-authenticated-user-email':'owner@example.invalid'};
+ const response=await route.fetch(report(ownerHeaders),env);const output=await response.json();assert.equal(response.status,200);assert.equal(output.rows.length,1);assert.equal(output.from,'2026-10-27');assert.equal(output.through,'2026-11-25');assert.equal(response.headers.get('Cache-Control'),'no-store');
+ assert.equal((await route.fetch(new Request('https://example.invalid/api/operations/report?owner=OTHER',{headers:ownerHeaders}),env)).status,400);
+ const broken={...env,DB:{prepare(){throw Error('missing table');}}};assert.equal((await send(payload,{},broken)).status,503);assert.equal((await route.fetch(report(ownerHeaders),broken)).status,503);
+ for(const count of [0,100001,1.5])assert.throws(()=>db.prepare('INSERT INTO information_daily_metrics VALUES(?,?,?,?,?)').run('2026-11-24','access_open','access','direct',count));
+ assert.deepEqual(db.prepare('SELECT * FROM deleted_test_requests').all(),old);
+ // Exercise the shipped browser script with synthetic DOM and real JS execution.
+ // This verifies data minimisation, not hosted browser identity or traffic.
+ const browserCode=fs.readFileSync('public/operations.js','utf8');
+ async function browser({enabled=true,privacy=false,path='/',source='youtube'}={}){
+  const requests=[],listeners={};const href='https://example.invalid'+path+'?utm_source='+source+'&condition=PRIVATE_CONDITION';
+  vm.runInNewContext(browserCode,{navigator:{globalPrivacyControl:privacy},location:{pathname:path,href},URL,AbortSignal,document:{getElementById:id=>({addEventListener:(event,fn)=>{listeners[id]=fn;}})},fetch:async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>({enabled})};}});
+  await new Promise(resolve=>setImmediate(resolve));return {requests,listeners};
+ }
+ const off=await browser({enabled:false});assert.equal(off.requests.length,1);assert.equal(Object.keys(off.listeners).length,0);
+ const privacy=await browser({privacy:true});assert.equal(privacy.requests.length,0);
+ const discovery=await browser();discovery.listeners.discoveryCheck();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(JSON.parse(discovery.requests[1].options.body),payload);assert.equal(discovery.requests[1].options.credentials,'omit');assert(!JSON.stringify(discovery.requests).includes('PRIVATE_CONDITION'));
+ const access=await browser({path:'/access.html',source:'arbitrary-private-value'});assert.deepEqual(JSON.parse(access.requests[1].options.body),{event:'access_open',page:'access',channel:'other'});access.listeners.purchaseBegin();assert.equal(JSON.parse(access.requests[2].options.body).event,'checkout_prepare');
+ assert.equal((await browser({path:'/hospitals/private-id'})).requests.length,0);
+ const built=(await import('../dist/server/index.js?operations-test')).default;
+ assert.deepEqual(await (await built.fetch(new Request('https://example.invalid/api/operations/config'),{})).json(),{enabled:false});
+ assert.equal((await built.fetch(request(),{})).status,503);
+ const builtReport=await built.fetch(report(ownerHeaders),env);assert.equal(builtReport.status,200);
+ console.log('PASS LOCAL ONLY: additive migration/rollback and preservation, real SQLite aggregation, input privacy rejection, same-origin boundary, default closed, GPC/DNT, owner report, missing-table errors and caps. Hosted identity trust and production collection NOT_RUN.');
+}finally{db.close();}

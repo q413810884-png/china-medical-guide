@@ -1,7 +1,21 @@
-import {sqliteTable,text,integer,uniqueIndex,index,check} from 'drizzle-orm/sqlite-core';
+import {sqliteTable,text,integer,uniqueIndex,index,check,primaryKey} from 'drizzle-orm/sqlite-core';
 import {sql} from 'drizzle-orm';
 export const demoOrders=sqliteTable('demo_orders',{id:text('id').primaryKey(),owner:text('owner').notNull(),hospital:text('hospital').notNull(),payment:text('payment').notNull(),service:text('service').notNull(),revision:integer('revision').notNull(),created:text('created').notNull(),archived:integer('archived').notNull().default(0),requestKey:text('request_key'),snapshot:text('snapshot')},table=>[uniqueIndex('demo_order_owner_request').on(table.owner,table.requestKey)]);
 export const deletionReceipts=sqliteTable('deleted_test_requests',{fingerprint:text('fingerprint').primaryKey(),deletedAt:text('deleted_at').notNull(),expiresAt:text('expires_at').notNull()});
+
+// Owner-authorized anonymous aggregate metrics; no identity or health dimensions.
+export const informationDailyMetrics=sqliteTable('information_daily_metrics',{
+ day:text('day').notNull(),event:text('event').notNull(),page:text('page').notNull(),
+ channel:text('channel').notNull(),count:integer('count').notNull()
+},t=>[
+ primaryKey({columns:[t.day,t.event,t.page,t.channel]}),
+ check('information_metric_day',sql`length(${t.day})=10 AND ${t.day} GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'`),
+ check('information_metric_event',sql`${t.event} IN ('coverage_check','access_open','checkout_prepare')`),
+ check('information_metric_page',sql`${t.page} IN ('discovery','access')`),
+ check('information_metric_channel',sql`${t.channel} IN ('direct','google','bing','youtube','tiktok','instagram','facebook','reddit','other')`),
+ check('information_metric_count',sql`typeof(${t.count})='integer' AND ${t.count} BETWEEN 1 AND 100000`),
+ check('information_metric_pair',sql`(${t.event}='coverage_check' AND ${t.page}='discovery') OR (${t.event} IN ('access_open','checkout_prepare') AND ${t.page}='access')`)
+]);
 
 // Authorized additive sandbox migration. These never represent live purchases.
 export const informationTestCheckoutOrders=sqliteTable('information_test_checkout_orders',{
