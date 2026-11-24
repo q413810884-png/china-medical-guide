@@ -37,7 +37,7 @@ accessButton.addEventListener('click',async()=>{
  try {
   const response=await fetch('/api/access/information',{credentials:'same-origin',cache:'no-store'});
   if(response.status===401){accessStatus.textContent='Your signed-in account was not received. Use the ChatGPT sign-in link above, then check again with the account associated with your order. Do not purchase again to resolve a sign-in problem.';return;}
-  if(response.status===403){accessStatus.textContent='No active seven-day access was confirmed. Check your saved order and purchase status above. If you already paid, contact support with your order reference; do not pay again to resolve an access problem.';return;}
+  if(response.status===403){accessStatus.textContent='No active seven-day access was confirmed. Check your saved order and purchase status on this page. If you already paid, contact support with your order reference; do not pay again to resolve an access problem.';return;}
   if(!response.ok)throw Error('unavailable');
   const result=await response.json();
   const expires=Date.parse(result.entitlement?.expiresAt);

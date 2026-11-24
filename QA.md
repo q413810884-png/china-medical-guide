@@ -2,6 +2,10 @@
 
 ## 2026-11-24 公开首页与购买体验修复（当轮截图审查）
 
+最终v113发布：source b4180c134178a0d1f8d63c673df8d2d13c8520a9；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_cd4e677e4e488191994b7297ea7d0b65；deployment appgdep_6b055f8a38388191a2cabe4e384e3ef1，succeeded 2026-11-24T09:57:42Z/env11/public未变。与v112版式相同，仅校正访问提示中的订单位置并带入验收记录。
+
+最终现网负向验收：不匹配条件使确认区与购买区同时隐藏；当前未付费账号点击检查权限返回明确未激活/不要重复付款，受限指南仍隐藏。发现旧提示称订单位于above，与新窄屏上下布局不一致，已改为on this page；最终完整回归通过（/tmp/careatlas-ui-release-final-20261124.log），该微文案补丁另存发布回执。
+
 v112已上线：source d2101c00be6ae1355d80eed17fa80d83034e2e73；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_8808184f341881918dc979bc8b6c4124；deployment appgdep_6b055dbe8a34819198e982c5c87211d4，succeeded 2026-11-24T09:50:03Z，env11/public不变。原网址真实1280/400实测新hero/form存在、30院/12城/14主题计数正常、Enter查询到成人覆盖、无疾病URL参数、旧订单引导复用。截图live-desktop/live-mobile/live-result/live-access-mobile/live-access-desktop均在ui-20261124前缀下，已查看。
 
 现网购买页checkbox20px，400px下scrollWidth=clientWidth385、受限指南隐藏、原未付款订单使新购按钮禁用；/api/information/orders200仍1单且无付款绑定、未付费/api/access/information403、匿名/app.js401、sitemap200仍6个公开URL。未创建订单、未填写真实支付资料、未扣款/退款；不把该流程升级为真实付款后交付。最终外观待用户验收。
