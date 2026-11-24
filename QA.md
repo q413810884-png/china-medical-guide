@@ -2,6 +2,12 @@
 
 ## 2026-11-24 公开首页与购买体验修复（当轮截图审查）
 
+最终现网负向验收：不匹配条件使确认区与购买区同时隐藏；当前未付费账号点击检查权限返回明确未激活/不要重复付款，受限指南仍隐藏。发现旧提示称订单位于above，与新窄屏上下布局不一致，已改为on this page；最终完整回归通过（/tmp/careatlas-ui-release-final-20261124.log），该微文案补丁另存发布回执。
+
+v112已上线：source d2101c00be6ae1355d80eed17fa80d83034e2e73；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_8808184f341881918dc979bc8b6c4124；deployment appgdep_6b055dbe8a34819198e982c5c87211d4，succeeded 2026-11-24T09:50:03Z，env11/public不变。原网址真实1280/400实测新hero/form存在、30院/12城/14主题计数正常、Enter查询到成人覆盖、无疾病URL参数、旧订单引导复用。截图live-desktop/live-mobile/live-result/live-access-mobile/live-access-desktop均在ui-20261124前缀下，已查看。
+
+现网购买页checkbox20px，400px下scrollWidth=clientWidth385、受限指南隐藏、原未付款订单使新购按钮禁用；/api/information/orders200仍1单且无付款绑定、未付费/api/access/information403、匿名/app.js401、sitemap200仍6个公开URL。未创建订单、未填写真实支付资料、未扣款/退款；不把该流程升级为真实付款后交付。最终外观待用户验收。
+
 BEFORE/v111：真实浏览器公开首页为单列信息查询页，与既有付费目录视觉不同；购买页确认框实测width1155.625px，导致横向溢出；目录源码残留Payments are not enabled/Sales are closed/No payment taken及未售卖弹窗。第二套完整原始设计稿本轮未找到，不宣称像素级复刻；采用现有项目绿色/衬线标题体系，未重建项目或另选服务定位。
 
 改动：公开首页桌面双栏、手机先查询后覆盖/费用说明；真实表单支持Enter，定位成人/儿童确认；动态目录数量仅计数不泄露医院名字。账户/购买双卡片、20px确认框、明确5美元/168小时/不续费、范围折叠说明；已付用户入口只在权限核实后显示。付费目录清理旧销售关闭文案，范围弹窗与正式商品一致；暂停新购时不再误称全站免费。没有改变认证、Dodo密钥、支付规则、Schema或真实订单，没有付款/退款/医院外联。
