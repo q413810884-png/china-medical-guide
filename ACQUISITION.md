@@ -30,3 +30,70 @@
 ## 验证与复用
 
 npm test包含actual Worker免费页面/付费边界回归及IndexNow合成传输测试。正式通知命令：node scripts/submit-indexnow.mjs --submit；默认不带参数只读检查。不得输出所有权key或把API测试响应写成真实流量。
+
+## 2026-11-23 发布与提交回执
+
+v111已发布，public权限与真实购买配置保持，环境revision11只增加经授权的IndexNow验证值。六个免费URL已实际发送一次IndexNow通知，HTTP202：已收到，密钥验证pending；不证明收录/排名。终端预检仍遭Cloudflare403，不能把非浏览器访问等同人类浏览器或验证过的搜索爬虫。Bing账号登录及新版视觉QA仍待该浏览器归还控制后继续；不因此暂停已可执行的内容/代码/提交。
+
+需要用户拍板的社交动作只有具体账号和逐条发布稿；当前五份稿件全部未发布。后续先选一条渠道做真实发布，再用实际帖子URL、落地访问、有效订单评估，不能以文案份数代替获客。
+
+## 待审核的具体渠道稿（未发布）
+
+以下YouTube/TikTok为脚本，尚未生成视频；Instagram为轮播文字，尚未生成图片；Facebook/Reddit为文字稿。不能把文案准备当成素材发布或获客。
+
+### YouTube
+
+Planning medical care in China? Research time and costs before flights
+
+1. Could you be seen sooner in China? Start with evidence, not a travel promise.
+2. Check the department, adult or child service and the official booking route.
+3. A consultation fee is not the whole bill. Separate tests, inpatient items, deposits and travel.
+4. A booking window is not a treatment schedule. Ask the hospital about your own arrangements.
+5. China Medical Guide is an independent information directory. Read the free planning guide, then check coverage before buying USD 5 for 168 hours. No automatic renewal; applicable taxes are shown before payment. You contact hospitals yourself.
+
+Research before you travel. Our free guide explains appointment, cost and timing questions; the paid directory provides published hospital records and available source evidence. We do not diagnose, book appointments or coordinate care. Missing information remains unknown.
+
+落地链接：https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides
+
+### TikTok
+
+China medical travel: three things to check first
+
+1. Time: separate an appointment window from investigations, treatment and recovery.
+2. Money: separate a published consultation fee from the complete trip budget.
+3. Access: check documents, language and the hospital’s own booking channel.
+4. We sell organised information, not hospital bookings. Start with the free guide and check directory coverage before purchase.
+
+Independent China Medical Guide. USD 5 / 168 hours, no renewal, plus applicable checkout taxes. No appointment or treatment guarantee. Free planning checklist at the linked guide, where external links are supported by your account.
+
+落地链接：https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=tiktok&utm_medium=organic_social&utm_campaign=research_guides
+
+### Instagram
+
+Before medical travel to China: a better research checklist
+
+1. Could you be seen sooner? Separate an appointment window from a personal treatment schedule.
+2. What will it cost? A consultation fee, inpatient deposit and final bill are different amounts.
+3. How will you book? Check the official channel, documents and adult or child service.
+4. What language is available? Confirm the actual service and any interpreter charge.
+5. Read our free guide. Check information coverage before purchasing seven-day access. Independent information only; you contact the hospital yourself.
+
+Save this planning checklist. China Medical Guide organises publicly sourced hospital information; it does not provide care or bookings. The paid directory costs USD 5 for 168 hours, without renewal, plus applicable checkout taxes. Complete prices and waiting times are not available for every record.
+
+落地链接：https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html?utm_source=instagram&utm_medium=organic_social&utm_campaign=research_guides
+
+### Facebook
+
+Researching a hospital appointment in China with an overseas passport?
+
+Check the official campus and department, whether the booking channel supports your document and mobile number, and any first-visit or guardian instructions. Language availability must be checked separately. We maintain China Medical Guide, an independent paid information directory; we do not reserve appointments or contact hospitals. This free guide explains the research steps and links the official local sources. Hospital records are available through USD 5 / 168-hour access, with no renewal and applicable taxes shown at checkout. Read coverage and unknowns before buying.
+
+落地链接：https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html?utm_source=facebook&utm_medium=organic_social&utm_campaign=research_guides
+
+### Reddit
+
+A checklist for researching hospital fees in China without confusing an item price with a full budget
+
+Disclosure: I maintain China Medical Guide, an independent paid information directory. This is our free planning guide, not a patient story or a clinical recommendation. For each fee, record the clinic category, campus, unit, date and exclusions. Keep consultation, tests, inpatient items and travel separate. A deposit is not the final bill. Keep unknown amounts as unknown, and ask the official hospital contact about the actual scope. The guide links its local government sources; it does not establish a national price or waiting time. If commercial links are not permitted here, do not post this draft. Paid directory access is USD 5 / 168 hours, without renewal, plus applicable checkout taxes. We do not book or coordinate care.
+
+落地链接：https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html?utm_source=reddit&utm_medium=organic_social&utm_campaign=research_guides

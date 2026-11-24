@@ -21,7 +21,7 @@ export async function submitIndexNow({submit=false,fetcher=get,poster=(url,optio
  if(!keyResponse.ok||!(/^[a-f0-9]{32}$/).test(key))throw Error('IndexNow ownership verification is not deployed');
  const result=await poster('https://api.indexnow.org/indexnow',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify({host:new URL(origin).host,key,keyLocation:origin+'/indexnow-key.txt',urlList:urls}),signal:AbortSignal.timeout(15000)});
  if(![200,202].includes(result.status))throw Error('IndexNow request was not accepted: HTTP '+result.status);
- return {mode:'LIVE_PUBLIC_URL_NOTIFICATION',httpStatus:result.status,publicURLs:urls.length,received:result.status===200,pendingVerification:result.status===202,indexingProven:false};
+ return {mode:'LIVE_PUBLIC_URL_NOTIFICATION',httpStatus:result.status,publicURLs:urls.length,received:[200,202].includes(result.status),pendingVerification:result.status===202,indexingProven:false};
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1]){
  try{console.log(JSON.stringify(await submitIndexNow({submit:process.argv.includes('--submit')})));}

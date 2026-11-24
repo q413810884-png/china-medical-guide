@@ -52,7 +52,7 @@ assert.equal(verification.status,200);assert.equal(await verification.text(),'1'
 let posts=0;const transport=async url=>url.endsWith('/indexnow-key.txt')?new Response('1'.repeat(32)):handler.fetch(new Request(url),env);
 const poster=async(url,options)=>{posts++;assert.equal(url,'https://api.indexnow.org/indexnow');const body=JSON.parse(options.body);assert.equal(body.urlList.length,6);assert.equal(body.host,new URL(base).host);assert.equal(body.key,'1'.repeat(32));assert(body.urlList.every(url=>paths.includes(new URL(url).pathname)));return new Response('',{status:202});};
 assert.equal((await submitIndexNow({fetcher:transport,poster})).submitted,false);assert.equal(posts,0);
-assert.equal((await submitIndexNow({submit:true,fetcher:transport,poster})).pendingVerification,true);assert.equal(posts,1);
+const accepted=await submitIndexNow({submit:true,fetcher:transport,poster});assert.equal(accepted.pendingVerification,true);assert.equal(accepted.received,true);assert.equal(accepted.indexingProven,false);assert.equal(posts,1);
 await assert.rejects(()=>submitIndexNow({submit:true,fetcher:async url=>url.endsWith('sitemap.xml')?new Response('<loc>'+base+'/hospitals/pkuih</loc>'):transport(url),poster}),/Sitemap/);
 await assert.rejects(()=>submitIndexNow({submit:true,fetcher:transport,poster:async()=>new Response('',{status:429})}),/HTTP 429/);
 console.log('PASS: IndexNow defaults to no submission, validates the public URL set and live page visibility; verification-file isolation and 202/429 semantics. Synthetic transport only.');

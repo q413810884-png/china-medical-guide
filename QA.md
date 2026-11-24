@@ -1,6 +1,30 @@
 # QA and source audit
 
+## 2026-11-24 公开首页与购买体验修复（当轮截图审查）
+
+BEFORE/v111：真实浏览器公开首页为单列信息查询页，与既有付费目录视觉不同；购买页确认框实测width1155.625px，导致横向溢出；目录源码残留Payments are not enabled/Sales are closed/No payment taken及未售卖弹窗。第二套完整原始设计稿本轮未找到，不宣称像素级复刻；采用现有项目绿色/衬线标题体系，未重建项目或另选服务定位。
+
+改动：公开首页桌面双栏、手机先查询后覆盖/费用说明；真实表单支持Enter，定位成人/儿童确认；动态目录数量仅计数不泄露医院名字。账户/购买双卡片、20px确认框、明确5美元/168小时/不续费、范围折叠说明；已付用户入口只在权限核实后显示。付费目录清理旧销售关闭文案，范围弹窗与正式商品一致；暂停新购时不再误称全站免费。没有改变认证、Dodo密钥、支付规则、Schema或真实订单，没有付款/退款/医院外联。
+
+最新完整npm test退出0（/tmp/careatlas-ui-release-20261124.log），含支付/退款/过期/重复回调/免费资料边界旧回归；新增有效权限目录不得展示关闭态、指南导航仅在已验证权限显示的回归。git diff --check通过。源码原有ACQUISITION等5处dirty工作保留，随本轮打包，不归作本轮独立新成果。
+
+当轮截图及步骤（均在.local-demo/evidence；已逐张查看）：
+1. v111真实公开首页desktop/mobile：ui-20261124-before-desktop.png、before-mobile.png；购买before-access.png显示确认框错位。
+2. LOCAL新首页：ui-20261124-local-desktop-final.png、local-mobile-refined.png、local-320.png；1280/400/320无横溢，400px输入top593/按钮top657，320px输入top665，含本地测试条。
+3. LOCAL查询：按Enter匹配cataract→adult→coverage，焦点到discoveryAge、网址无查询；local-result.png；unknown条件的上下文和购买区均隐藏，不促购。浏览器自动翻译可能使静态标签中文/动态状态英文，不作为完整多语言能力已实现。
+4. LOCAL账户：local-access-desktop.png、local-access-mobile.png；checkbox20px，385px有效视口scroll385，确认后按钮启用，没有点击创建订单。
+5. LOCAL合成已付目录：local-paid-directory.png、local-paid-mobile.png；白内障成人匹配3记录，旧关闭提示消失，400px无横溢。该过程是无数据库/无真实身份/无provider传输的隔离本地夹具，绝非真实付款后的线上交付验收。
+
+上线后回执与真实账号复核另记。最终审美/风格由用户验收；医院费用/时间/语言资料缺项、真实独立客户付款与银行到账、点击渠道统计、定时运营任务和社交账号发布仍不能标记完成。
+
+
 ## 2026-11-23 多渠道搜索获客入口
+
+v111正式发布：source d8cca66192897826f12df278cfcdb4d4130daf81；saved appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_a62fdae280c88191bea382fd1dc88d51；deployment appgdep_6b0448e671648191b248b72a02a1e313，succeeded 2026-11-23T14:08:51Z/env11/public保持。托管打包结果验证部署成功；因浏览器已handOff等待Bing登录，本轮新页面真实桌面/400px视觉验收NOT_RUN，不能沿用v110旧图。
+
+IndexNow已实际向https://api.indexnow.org/indexnow发送一次6URL通知，host/keyLocation与本站一致，返回HTTP202。按https://www.indexnow.org/documentation响应定义：URL received/key validation pending。这是实际收到通知且密钥待验证，不是未提交，也不是已收录。第一次控制台receipt字段received仅对200为true，含义不清；已修正运维CLI对200/202均标received=true并保留pendingVerification，新增回归通过。没有为得到200重复发送，也未使用Googlebot伪装或付费访问旁路。
+
+HTTP预检403属于非浏览器访问观察，不能据202证明已消除，亦不能推断全部搜索爬虫被拦。尚待搜索引擎完成密钥验证、Bing账号登录、Google重新读取6页sitemap及关键词曝光。Google当日配额未再重试。修正回执语义及本段属于发布后的CLI/证据补充，运行中的Worker仍为上述v111同一产物。
 
 BEFORE：v110付费模式只公开3个可索引URL，Google首页已收录但旧标题未刷新，非品牌关键词/真实流量未证明。
 

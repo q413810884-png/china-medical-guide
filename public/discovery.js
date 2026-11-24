@@ -14,7 +14,7 @@ let discoveryTopic=null;
 let discoveryRevision=0;
 const discoveryElement=id=>document.getElementById(id);
 const discoveryReset=()=>{discoveryRevision++;discoveryElement('discoveryOffer').hidden=true;discoveryElement('discoveryStatus').textContent='';};
-discoveryElement('discoveryFind').onclick=()=>{
+function findDiscoveryCondition(){
  discoveryReset();const value=discoveryElement('discoveryCondition').value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');
  discoveryTopic=discoveryTopics.find(t=>t.aliases.some(a=>a.normalize('NFKC').toLowerCase().replace(/\s+/g,' ')===value));
  discoveryElement('discoveryConfirm').hidden=!discoveryTopic;
@@ -22,7 +22,10 @@ discoveryElement('discoveryFind').onclick=()=>{
  discoveryElement('discoveryAge').value='';
  if(!discoveryTopic){discoveryElement('discoveryStatus').textContent='No reviewed match in this limited index. Do not purchase expecting information for this condition. This does not mean care is unavailable.';return;}
  for(const department of discoveryTopic.departments){const o=document.createElement('option');o.value=department.name;o.textContent=department.name;discoveryElement('discoveryDepartment').append(o);}
+ discoveryElement('discoveryStatus').textContent='Choose adult or child, then check information coverage.';
+ discoveryElement('discoveryAge').focus();
 };
+discoveryElement('discoverySearchForm').addEventListener('submit',event=>{event.preventDefault();findDiscoveryCondition();});
 discoveryElement('discoveryCondition').addEventListener('input',()=>{discoveryReset();discoveryTopic=null;discoveryElement('discoveryConfirm').hidden=true;});
 for(const id of ['discoveryDepartment','discoveryAge'])discoveryElement(id).addEventListener('change',discoveryReset);
 discoveryElement('discoveryCheck').onclick=async()=>{

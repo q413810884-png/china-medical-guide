@@ -34,7 +34,7 @@
  async function refreshOnce(){
   allowed=false;blocked=true;update();
   const access=await request('status');
-  if(access.status===503&&access.data.code==='sales_closed'){panel.hidden=true;document.getElementById('accessSalesStatus').textContent='This site is a free research preview. Sales and paid access are not enabled.';return;}
+  if(access.status===503&&access.data.code==='sales_closed'){panel.hidden=true;document.getElementById('accessSalesStatus').textContent='New purchases are currently unavailable. Existing buyers can still check access. Review your existing order before trying again.';return;}
   if(access.status===401){panel.hidden=true;return;}
   const offer=access.data.offer,entitlement=access.data.entitlement;
   if(access.status!==200||access.data.purchaseAvailable!==true||offer?.product!=='all-information-seven-days'||offer.amountMinor!==500||offer.currency!=='USD'||offer.durationHours!==168||offer.autoRenew!==false||typeof entitlement?.active!=='boolean'||typeof access.data.canCreateCheckout!=='boolean')throw Error('unverified');

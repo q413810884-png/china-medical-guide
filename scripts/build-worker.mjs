@@ -10,6 +10,7 @@ const navigationTopics=vm.runInNewContext(source.slice(0,source.indexOf('functio
 const conditionNavigation=auditConditionTopics(navigationTopics,hospitals);
 // Public coverage contains only department availability, never hospital records.
 const publicCoverage=navigationTopics.map(t=>({aliases:t.aliases,departments:t.departments.map(name=>({name,adult:hospitals.some(h=>(h.categoryTags||[]).includes(name)),child:hospitals.some(h=>(h.categoryTags||[]).includes(name)&&(h.categoryTags||[]).includes('Pediatrics'))}))}));
+assets['/discovery.html'].body=assets['/discovery.html'].body.replace('<!--DISCOVERY_COUNTS-->',hospitals.length+' hospital records · '+new Set(hospitals.map(h=>h.city)).size+' cities · '+navigationTopics.length+' condition topics');
 assets['/discovery.js'].body=assets['/discovery.js'].body.replace('/*PUBLIC_CONDITION_COVERAGE*/[]',()=>JSON.stringify(publicCoverage));
 
 const offer=JSON.parse(fs.readFileSync(new URL('../content/service-offer.json',import.meta.url),'utf8'));

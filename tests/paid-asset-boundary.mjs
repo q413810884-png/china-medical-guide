@@ -24,6 +24,9 @@ for(const path of protectedPaths){
 }
 const paid={owner:'BUYER',paymentId:'SYNTHETIC_ASSET_CHECK',product:'all-information-seven-days',status:'paid',paidAt:new Date().toISOString()};
 records=[paid];
+const paidHome=await(await call('/','BUYER')).text();
+assert.doesNotMatch(paidHome,/WORKING PREVIEW|Payments are not enabled|Sales are closed|No payment taken|CURRENT RESEARCH PREVIEW/);
+assert.match(paidHome,/View account and orders/);
 for(const path of protectedPaths){const r=await call(path,'BUYER');assert.equal(r.status,200,path);assert.equal(r.headers.get('cache-control'),'no-store',path);}
 assert((await (await call('/demo.js','BUYER')).text()).includes(hospitals[0].name),'Check the actual build-injected data, not an empty fixture');
 records=[paid,{...paid,status:'refunded'}];
