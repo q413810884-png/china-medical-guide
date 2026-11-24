@@ -1186,3 +1186,21 @@ v107已部署：source1c99ea2efd8aa25faaaeebcda49d454a438ff8b3，saved appgprj_6
 托管表回读：LIVE订单从0变1，LIVE权限/恢复仍0；TEST订单3/事件3/恢复0、demo2/删除0的投影行与基线一致。demo大字段仍截断，不能升级为全量字节一致。没有实际扣款、退款、七天付费交付或银行到账证据，等待真实资金操作授权/付款人操作。
 
 2026-11-23付费门禁启用后，当前公开sitemap仅/、/conditions.html、/language.html。Google Search Console再次提交同一sitemap成功，实际读取3页；此前38页为免费预览历史值，减少是排除受限页面，不是已收录/排名变化的证据。
+
+
+2026-11-24 运营巡检与行政资料补充（待本轮部署后回填）：
+- 已创建并读回Sites关联的每日09:00 Asia/Shanghai只读任务 Automation_c07c0fc5b03c8191bdf669887789b928，首次计划2026-11-25 09:00；自动执行/交付 NOT_RUN。今天手动读取正式三表：1个checkout_ready、无payment_id；access_events/recoveries均0。未把TEST/demo计收入，无真实新交易。
+- Google真实控制台：重新提交/sitemap.xml成功，上次读取2026-11-24，已发现6页（此前3页）；首页独立网址检查显示已收录。汇总索引报表仍显示0，不能用报表滞后否定独立检查，也不能据此保证关键词排名。搜索点击汇总0、显示数据截至2026-11-22。Bing后台页面本次空白，收录/登录状态 INCONCLUSIVE；Sites原生UV/PV本次未取得。
+- 本轮实际读取协和官方45221挂号指南、中肿英文index_24/index_79、上海政府瑞金英/法文目录。只更新协和预约/联系方式、中肿预约/联系方式/主说明、瑞金联系方式复核日期；协和历史900元咨询、中肿6项费用及其他医院日期全部保留。增加协和护照建档/官方App路径与中肿签到时间/文书翻译共4条独立informationReferences。瑞金不同语种住院楼层冲突仍保留；法文页显示2027年11月更新（晚于本次2026-11-24），明确标记日期疑点。不推断排队/治疗周期或治疗总价。未拨号、未发送邮件、未提交预约。
+- 离线当前维护队列51项，其中15项含overdue标识；队列还含无总价、无已核实价格等，不应统称51项过期。未批量刷新日期。
+- 用户已明确授权新增information_daily_metrics及上线通用按钮日计数/仅经营者报表。原提案proposals/operations-daily-metrics.sql留作审核记录；实际采用Drizzle生成0007_first_sharon_ventura.sql，只有新增一张空表，旧迁移不变。本地真实SQLite验证原8表Schema/既有合成删除回执不变、失败事务回滚、固定维度/次数上限/异源和额外字段拒绝；浏览器JS模拟验证payload无疾病等字段，GPC/DNT/默认关闭、汇总鉴权和缺表503。此层为本地测试，托管身份/真实浏览器写读另验。
+- 统计只计coverage_check/access_open/checkout_prepare，日期北京时间、discovery/access页面类、固定utm_source类别及次数。不存用户、疾病、年龄、科室、医院、IP、完整URL/Referrer，不新增Cookie/存储/指纹。仅当前页面标签，不称跨页归因、UV、成交/净收入。重复操作、机器人和验收流量可包含在计数中。平台技术日志另外处理。匿名指标不用于收费或权限。
+
+本轮托管验收结果（2026-11-24）：
+- v114 / 69066fc1ca4c10ab391d9079c5b67714bea6cca8，saved appgver_00c6a8997d388191b351cd96a72b7e04，deployment appgdep_6b05656427a0819189d4c361af539dd6 succeeded，env revision12。追加0007迁移实际完成，native DB overview为9表，统计表初读0行；正式订单/权限/恢复三表与迁移前完整只读快照逐项相同（1/0/0）。未删除或改写旧订单，没有新checkout、付款或退款。其他5张旧表未逐行前后对照，不声称完整业务数据验收。
+- npm test最新退出0：/tmp/careatlas-ops-enabled-tests-20261124.log；随后经营者页面加登录链接及政策版本/日期更新，重新构建、service-pages与operations-metrics定向回归通过。git diff --check通过。新增运营路由复用平台可信身份，不更改既有auth、LIVE交付/退款逻辑或付费资料路由。
+- 正式Ego经营者report200、config enabled=true；匿名report401，匿名自填oai身份/经营者邮箱头仍401；匿名app.js401，已登录但未付款access403；orders200仍唯一checkout_ready/no payment。额外携带合成condition字段的metrics请求400，未存入统计。
+- 真实网页用合成cataract/adult走覆盖按钮；实际发出的统计payload精确为{event:coverage_check,page:discovery,channel:other}，不含疾病/年龄/科室。经营者HTTP报表及native D1读回均有该汇总。另有access_open/direct计数；验收/平台抓取可能被计入，不冒充自然流量/客户。没有点击创建checkout。展示独立访客数的原生Sites统计本次仍未取得。
+- 新部署初期operations-report.js首次加载404，单独请求/带版本hash请求随后均200；同页reload后报表完成，分类为发布传播期间的暂态资产请求，未作无依据代码补丁。需要后续巡检观察是否再现。真实当前报表页面可用，空数据/错误/非经营者有明确状态。
+- Google首页再次请求编入索引遇“超出了配额”，已停止重复提交；原先已收录状态仍成立，站点地图本轮成功发现6页。新日期并不保证配额已经恢复。
+- 每日巡检已保存且启用，首次自动运行仍NOT_RUN；不等同本轮持续开发或已验证无人值守数据取得。完整真实独立客户付款→交付→净结算→银行到账仍NOT_PROVEN。来源缺项、未验证排期及各疾病治疗总价不靠统一估值填补。

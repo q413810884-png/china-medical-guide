@@ -1,0 +1,813 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "da5ac21c-bb24-4443-8353-0b1b45373c9b",
+  "prevId": "918e7f13-d982-4997-b091-d56aff9f559f",
+  "tables": {
+    "deleted_test_requests": {
+      "name": "deleted_test_requests",
+      "columns": {
+        "fingerprint": {
+          "name": "fingerprint",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "deleted_at": {
+          "name": "deleted_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "demo_orders": {
+      "name": "demo_orders",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner": {
+          "name": "owner",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hospital": {
+          "name": "hospital",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "payment": {
+          "name": "payment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "service": {
+          "name": "service",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "revision": {
+          "name": "revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created": {
+          "name": "created",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "archived": {
+          "name": "archived",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 0
+        },
+        "request_key": {
+          "name": "request_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "snapshot": {
+          "name": "snapshot",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "demo_order_owner_request": {
+          "name": "demo_order_owner_request",
+          "columns": [
+            "owner",
+            "request_key"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "information_access_events": {
+      "name": "information_access_events",
+      "columns": {
+        "event_id": {
+          "name": "event_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "payment_id": {
+          "name": "payment_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner": {
+          "name": "owner",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product": {
+          "name": "product",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "paid_at": {
+          "name": "paid_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "refund_id": {
+          "name": "refund_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "information_access_owner": {
+          "name": "information_access_owner",
+          "columns": [
+            "owner"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "information_access_product": {
+          "name": "information_access_product",
+          "value": "\"information_access_events\".\"product\" = 'all-information-seven-days'"
+        },
+        "information_access_status": {
+          "name": "information_access_status",
+          "value": "\"information_access_events\".\"status\" IN ('paid','refunded','refund_pending','failed','access_revoked')"
+        }
+      }
+    },
+    "information_checkout_orders": {
+      "name": "information_checkout_orders",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner": {
+          "name": "owner",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_key": {
+          "name": "request_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product": {
+          "name": "product",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mode": {
+          "name": "mode",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "provider_product_id": {
+          "name": "provider_product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "provider_brand_id": {
+          "name": "provider_brand_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_minor": {
+          "name": "amount_minor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "currency": {
+          "name": "currency",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "checkout_id": {
+          "name": "checkout_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "checkout_url": {
+          "name": "checkout_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "payment_id": {
+          "name": "payment_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "information_checkout_request": {
+          "name": "information_checkout_request",
+          "columns": [
+            "owner",
+            "request_key"
+          ],
+          "isUnique": true
+        },
+        "information_checkout_session": {
+          "name": "information_checkout_session",
+          "columns": [
+            "checkout_id"
+          ],
+          "isUnique": true
+        },
+        "information_checkout_payment": {
+          "name": "information_checkout_payment",
+          "columns": [
+            "payment_id"
+          ],
+          "isUnique": true
+        },
+        "information_checkout_owner": {
+          "name": "information_checkout_owner",
+          "columns": [
+            "owner"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "information_product": {
+          "name": "information_product",
+          "value": "\"information_checkout_orders\".\"product\" = 'all-information-seven-days'"
+        },
+        "information_mode": {
+          "name": "information_mode",
+          "value": "\"information_checkout_orders\".\"mode\" = 'live'"
+        },
+        "information_amount": {
+          "name": "information_amount",
+          "value": "\"information_checkout_orders\".\"amount_minor\" = 500"
+        },
+        "information_currency": {
+          "name": "information_currency",
+          "value": "\"information_checkout_orders\".\"currency\" = 'USD'"
+        },
+        "information_state": {
+          "name": "information_state",
+          "value": "\"information_checkout_orders\".\"state\" IN ('created','checkout_creating','checkout_ready','needs_review')"
+        },
+        "information_checkout_binding": {
+          "name": "information_checkout_binding",
+          "value": "(\"information_checkout_orders\".\"state\" = 'checkout_ready' AND \"information_checkout_orders\".\"checkout_id\" IS NOT NULL AND \"information_checkout_orders\".\"checkout_url\" IS NOT NULL) OR (\"information_checkout_orders\".\"state\" != 'checkout_ready' AND \"information_checkout_orders\".\"checkout_id\" IS NULL AND \"information_checkout_orders\".\"checkout_url\" IS NULL)"
+        }
+      }
+    },
+    "information_daily_metrics": {
+      "name": "information_daily_metrics",
+      "columns": {
+        "day": {
+          "name": "day",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "event": {
+          "name": "event",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "page": {
+          "name": "page",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "channel": {
+          "name": "channel",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "count": {
+          "name": "count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "information_daily_metrics_day_event_page_channel_pk": {
+          "columns": [
+            "day",
+            "event",
+            "page",
+            "channel"
+          ],
+          "name": "information_daily_metrics_day_event_page_channel_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "information_metric_day": {
+          "name": "information_metric_day",
+          "value": "length(\"information_daily_metrics\".\"day\")=10 AND \"information_daily_metrics\".\"day\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'"
+        },
+        "information_metric_event": {
+          "name": "information_metric_event",
+          "value": "\"information_daily_metrics\".\"event\" IN ('coverage_check','access_open','checkout_prepare')"
+        },
+        "information_metric_page": {
+          "name": "information_metric_page",
+          "value": "\"information_daily_metrics\".\"page\" IN ('discovery','access')"
+        },
+        "information_metric_channel": {
+          "name": "information_metric_channel",
+          "value": "\"information_daily_metrics\".\"channel\" IN ('direct','google','bing','youtube','tiktok','instagram','facebook','reddit','other')"
+        },
+        "information_metric_count": {
+          "name": "information_metric_count",
+          "value": "typeof(\"information_daily_metrics\".\"count\")='integer' AND \"information_daily_metrics\".\"count\" BETWEEN 1 AND 100000"
+        },
+        "information_metric_pair": {
+          "name": "information_metric_pair",
+          "value": "(\"information_daily_metrics\".\"event\"='coverage_check' AND \"information_daily_metrics\".\"page\"='discovery') OR (\"information_daily_metrics\".\"event\" IN ('access_open','checkout_prepare') AND \"information_daily_metrics\".\"page\"='access')"
+        }
+      }
+    },
+    "information_refund_recoveries": {
+      "name": "information_refund_recoveries",
+      "columns": {
+        "recovery_id": {
+          "name": "recovery_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner": {
+          "name": "owner",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "payment_id": {
+          "name": "payment_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "record_json": {
+          "name": "record_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "information_refund_recovery_owner": {
+          "name": "information_refund_recovery_owner",
+          "columns": [
+            "owner"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "information_recovery_identity": {
+          "name": "information_recovery_identity",
+          "value": "COALESCE(json_valid(\"information_refund_recoveries\".\"record_json\") AND json_extract(\"information_refund_recoveries\".\"record_json\", '$.mode') = 'LIVE_REFUND_RECOVERY_V1' AND json_extract(\"information_refund_recoveries\".\"record_json\", '$.id') = \"information_refund_recoveries\".\"recovery_id\" AND json_extract(\"information_refund_recoveries\".\"record_json\", '$.owner') = \"information_refund_recoveries\".\"owner\" AND json_extract(\"information_refund_recoveries\".\"record_json\", '$.paymentId') = \"information_refund_recoveries\".\"payment_id\", 0)"
+        }
+      }
+    },
+    "information_test_access_events": {
+      "name": "information_test_access_events",
+      "columns": {
+        "event_id": {
+          "name": "event_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "payment_id": {
+          "name": "payment_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner": {
+          "name": "owner",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product": {
+          "name": "product",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "paid_at": {
+          "name": "paid_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "refund_id": {
+          "name": "refund_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "information_test_access_owner": {
+          "name": "information_test_access_owner",
+          "columns": [
+            "owner"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "information_test_access_product": {
+          "name": "information_test_access_product",
+          "value": "\"information_test_access_events\".\"product\" = 'all-information-seven-days'"
+        },
+        "information_test_access_status": {
+          "name": "information_test_access_status",
+          "value": "\"information_test_access_events\".\"status\" IN ('paid','refunded','refund_pending','failed','access_revoked')"
+        }
+      }
+    },
+    "information_test_checkout_orders": {
+      "name": "information_test_checkout_orders",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner": {
+          "name": "owner",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_key": {
+          "name": "request_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "product": {
+          "name": "product",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mode": {
+          "name": "mode",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "provider_product_id": {
+          "name": "provider_product_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "provider_brand_id": {
+          "name": "provider_brand_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "amount_minor": {
+          "name": "amount_minor",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "currency": {
+          "name": "currency",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "checkout_id": {
+          "name": "checkout_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "checkout_url": {
+          "name": "checkout_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "payment_id": {
+          "name": "payment_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "information_test_checkout_request": {
+          "name": "information_test_checkout_request",
+          "columns": [
+            "owner",
+            "request_key"
+          ],
+          "isUnique": true
+        },
+        "information_test_checkout_session": {
+          "name": "information_test_checkout_session",
+          "columns": [
+            "checkout_id"
+          ],
+          "isUnique": true
+        },
+        "information_test_checkout_payment": {
+          "name": "information_test_checkout_payment",
+          "columns": [
+            "payment_id"
+          ],
+          "isUnique": true
+        },
+        "information_test_checkout_owner": {
+          "name": "information_test_checkout_owner",
+          "columns": [
+            "owner"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "information_test_product": {
+          "name": "information_test_product",
+          "value": "\"information_test_checkout_orders\".\"product\" = 'all-information-seven-days'"
+        },
+        "information_test_mode": {
+          "name": "information_test_mode",
+          "value": "\"information_test_checkout_orders\".\"mode\" = 'test'"
+        },
+        "information_test_amount": {
+          "name": "information_test_amount",
+          "value": "\"information_test_checkout_orders\".\"amount_minor\" = 500"
+        },
+        "information_test_currency": {
+          "name": "information_test_currency",
+          "value": "\"information_test_checkout_orders\".\"currency\" = 'USD'"
+        },
+        "information_test_state": {
+          "name": "information_test_state",
+          "value": "\"information_test_checkout_orders\".\"state\" IN ('created','checkout_creating','checkout_ready','needs_review')"
+        },
+        "information_test_checkout_binding": {
+          "name": "information_test_checkout_binding",
+          "value": "(\"information_test_checkout_orders\".\"state\" = 'checkout_ready' AND \"information_test_checkout_orders\".\"checkout_id\" IS NOT NULL AND \"information_test_checkout_orders\".\"checkout_url\" IS NOT NULL) OR (\"information_test_checkout_orders\".\"state\" != 'checkout_ready' AND \"information_test_checkout_orders\".\"checkout_id\" IS NULL AND \"information_test_checkout_orders\".\"checkout_url\" IS NULL)"
+        }
+      }
+    },
+    "information_test_refund_recoveries": {
+      "name": "information_test_refund_recoveries",
+      "columns": {
+        "recovery_id": {
+          "name": "recovery_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner": {
+          "name": "owner",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "payment_id": {
+          "name": "payment_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "record_json": {
+          "name": "record_json",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "information_test_refund_recovery_owner": {
+          "name": "information_test_refund_recovery_owner",
+          "columns": [
+            "owner"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "information_test_recovery_identity": {
+          "name": "information_test_recovery_identity",
+          "value": "COALESCE(json_valid(\"information_test_refund_recoveries\".\"record_json\") AND json_extract(\"information_test_refund_recoveries\".\"record_json\", '$.mode') = 'TEST_REFUND_RECOVERY_V1' AND json_extract(\"information_test_refund_recoveries\".\"record_json\", '$.id') = \"information_test_refund_recoveries\".\"recovery_id\" AND json_extract(\"information_test_refund_recoveries\".\"record_json\", '$.owner') = \"information_test_refund_recoveries\".\"owner\" AND json_extract(\"information_test_refund_recoveries\".\"record_json\", '$.paymentId') = \"information_test_refund_recoveries\".\"payment_id\", 0)"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

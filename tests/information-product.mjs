@@ -16,7 +16,8 @@ assert(pk.includes('3–5 business days'));assert(pk.includes('not a guaranteed 
 const child=renderInfoPage(records.find(h=>h.id==='shchildren'));
 assert(child.includes('shchildren1'));assert(child.includes('not the mini-program itself'));assert(child.includes('Japanese'));
 const noTiming=renderInfoPage(records.find(h=>!h.informationReferences));assert(noTiming.includes('no nationwide waiting period is assumed'));assert(!noTiming.includes('3–5 business days'));
-const refs=records.flatMap(h=>h.informationReferences||[]);assert.equal(refs.length,6);
+const sysucc=renderInfoPage(records.find(h=>h.id==='sysucc'));assert(sysucc.includes('30 minutes'));assert(sysucc.includes('not the waiting time'));const pumch=renderInfoPage(records.find(h=>h.id==='pumch'));assert(pumch.includes('passport'));assert(pumch.includes('not a complete foreign-child'));
+const refs=records.flatMap(h=>h.informationReferences||[]);assert.equal(refs.length,10);
 const targets=reviewTargets(records,[]);assert.equal(targets.filter(t=>t.targetId.includes('/information/')).length,refs.length);
 const pkRecord=records.find(h=>h.id==='pkuih');
 for(const bad of [{source:'javascript:alert(1)'},{checked:'2999-01-01'},{kind:'personal-treatment-plan'},{scope:''}]){

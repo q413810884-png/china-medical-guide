@@ -1,5 +1,6 @@
 // Private, authenticated TEST ONLY workflow. No provider SDKs, payment credentials or external calls.
-export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory,privacyExporter,budgetRateReader,publicDiscoveryPaths=['/','/conditions.html','/language.html']){
+export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory,privacyExporter,budgetRateReader,publicDiscoveryPaths=['/','/conditions.html','/language.html'],operationsFactory){
+ const operationsRoutes=operationsFactory?.();
  const informationTestRoutes=informationTestRoutesFactory?.(hospitals);
  const informationLiveRoutes=informationLiveRoutesFactory?.(hospitals);
  const security={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Permissions-Policy':'camera=(), microphone=(), geolocation=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self' https://chatgpt.com https://*.chatgpt.com"};
@@ -11,6 +12,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
  const view=o=>({id:o.id,hospital:o.hospital,payment:o.payment,service:o.service,revision:o.revision,created:o.created,archived:!!o.archived,expiresAt:new Date(Date.parse(o.created)+30*86400000).toISOString(),retentionExpired:expired(o),mode:'TEST ONLY — no money moved',sku:'test-research-sample',amountMinor:500,currency:'USD',testAmountOnly:true});
  return {async fetch(req,env){try{
   const url=new URL(req.url),path=url.pathname;
+  if(path.startsWith('/api/operations/'))return operationsRoutes?operationsRoutes.fetch(req,env):json({available:false},503);
   if(path==='/indexnow-key.txt'){
    const key=env.INDEXNOW_VERIFICATION_KEY;
    return typeof key==='string'&&/^[a-f0-9]{32}$/.test(key)?new Response(key,{headers:{...security,'Content-Type':'text/plain;charset=utf-8','Cache-Control':'no-store'}}):new Response('Not found',{status:404,headers:security});
