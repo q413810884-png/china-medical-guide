@@ -78,6 +78,21 @@
       "account": "NOT_SELECTED",
       "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html?utm_source=reddit&utm_medium=organic_social&utm_campaign=research_guides",
       "publicationRequires": "User approval of exact account, content and external post; check current platform/community rules first."
+    },
+    {
+      "channel": "X",
+      "name": "X (Twitter)",
+      "format": "One concise post (<280 chars) + optional 1-line thread; 中文 variant included for a Chinese-speaking TCM/health audience",
+      "topic": "TCM / integrative medicine in China — how to research it before travelling",
+      "title": "Want TCM / integrative-medicine care in China? Check 3 things before you go",
+      "post_en": "Planning TCM or integrative-medicine care in China? Before you travel, check 3 things:\n1) Does the hospital actually run a TCM / integrative department?\n2) Which official booking channel accepts your document type?\n3) Is one 'consultation fee' the whole bill, or just the start?\nChina Medical Guide is a free, independent information directory — not a clinic, no booking, no diagnosis. Read the free planning guide first, then check what's published. \n#TCM #IntegrativeMedicine #HealthcareInChina #中医",
+      "post_zh": "想去中国看中医 / 中西医结合？出发前先看 3 点：\n1）这家医院到底有没有中医 / 中西医结合科室；\n2）它的官方预约渠道认不认你的证件类型；\n3）一个『挂号/诊查费』是不是全部费用，还是只是开头。\n「中国医疗指南 / China Medical Guide」是独立的信息目录，不是医院、不预约、不诊断。先看免费攻略，再查它有没有你需要的科室信息。 #中医 #中西医结合 #来华就医",
+      "caption": "Free planning guide for overseas visitors researching TCM / integrative care in China. We organise publicly sourced hospital and department information; we do not provide care, book appointments or diagnose. Read the guide, then check whether your target hospital's TCM / integrative department is published before any paid access.",
+      "landing": "/planning-medical-care-china.html",
+      "status": "DRAFT_NOT_PUBLISHED",
+      "account": "NOT_SELECTED",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=twitter&utm_medium=organic_social&utm_campaign=research_guides",
+      "publicationRequires": "User approval of exact account, content and external post; check current platform/community rules first. No paid promotion; organic post only."
     }
   ]
 }

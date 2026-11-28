@@ -1,0 +1,83 @@
+{
+  "prepared": "2026-11-23",
+  "service": "information-only",
+  "tracking": "Channel-tagged links only; no new analytics or conversion attribution implemented.",
+  "paidAdvertisingEnabled": false,
+  "campaigns": [
+    {
+      "channel": "YouTube",
+      "format": "30–45 second Short plus description",
+      "title": "Planning medical care in China? Research time and costs before flights",
+      "script": [
+        "Could you be seen sooner in China? Start with evidence, not a travel promise.",
+        "Check the department, adult or child service and the official booking route.",
+        "A consultation fee is not the whole bill. Separate tests, inpatient items, deposits and travel.",
+        "A booking window is not a treatment schedule. Ask the hospital about your own arrangements.",
+        "China Medical Guide is an independent information directory. Read the free planning guide, then check coverage before buying USD 5 for 168 hours. No automatic renewal; applicable taxes are shown before payment. You contact hospitals yourself."
+      ],
+      "caption": "Research before you travel. Our free guide explains appointment, cost and timing questions; the paid directory provides published hospital records and available source evidence. We do not diagnose, book appointments or coordinate care. Missing information remains unknown.",
+      "landing": "/planning-medical-care-china.html",
+      "status": "DRAFT_NOT_PUBLISHED",
+      "account": "NOT_SELECTED",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides",
+      "publicationRequires": "User approval of exact account, content and external post; check current platform/community rules first."
+    },
+    {
+      "channel": "TikTok",
+      "format": "20–30 second video",
+      "title": "China medical travel: three things to check first",
+      "script": [
+        "Time: separate an appointment window from investigations, treatment and recovery.",
+        "Money: separate a published consultation fee from the complete trip budget.",
+        "Access: check documents, language and the hospital’s own booking channel.",
+        "We sell organised information, not hospital bookings. Start with the free guide and check directory coverage before purchase."
+      ],
+      "caption": "Independent China Medical Guide. USD 5 / 168 hours, no renewal, plus applicable checkout taxes. No appointment or treatment guarantee. Free planning checklist at the linked guide, where external links are supported by your account.",
+      "landing": "/planning-medical-care-china.html",
+      "status": "DRAFT_NOT_PUBLISHED",
+      "account": "NOT_SELECTED",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=tiktok&utm_medium=organic_social&utm_campaign=research_guides",
+      "publicationRequires": "User approval of exact account, content and external post; check current platform/community rules first."
+    },
+    {
+      "channel": "Instagram",
+      "format": "5-slide carousel",
+      "title": "Before medical travel to China: a better research checklist",
+      "slides": [
+        "Could you be seen sooner? Separate an appointment window from a personal treatment schedule.",
+        "What will it cost? A consultation fee, inpatient deposit and final bill are different amounts.",
+        "How will you book? Check the official channel, documents and adult or child service.",
+        "What language is available? Confirm the actual service and any interpreter charge.",
+        "Read our free guide. Check information coverage before purchasing seven-day access. Independent information only; you contact the hospital yourself."
+      ],
+      "caption": "Save this planning checklist. China Medical Guide organises publicly sourced hospital information; it does not provide care or bookings. The paid directory costs USD 5 for 168 hours, without renewal, plus applicable checkout taxes. Complete prices and waiting times are not available for every record.",
+      "landing": "/china-medical-costs.html",
+      "status": "DRAFT_NOT_PUBLISHED",
+      "account": "NOT_SELECTED",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html?utm_source=instagram&utm_medium=organic_social&utm_campaign=research_guides",
+      "publicationRequires": "User approval of exact account, content and external post; check current platform/community rules first."
+    },
+    {
+      "channel": "Facebook",
+      "format": "Page post; group use only where commercial links are allowed",
+      "title": "Researching a hospital appointment in China with an overseas passport?",
+      "caption": "Check the official campus and department, whether the booking channel supports your document and mobile number, and any first-visit or guardian instructions. Language availability must be checked separately. We maintain China Medical Guide, an independent paid information directory; we do not reserve appointments or contact hospitals. This free guide explains the research steps and links the official local sources. Hospital records are available through USD 5 / 168-hour access, with no renewal and applicable taxes shown at checkout. Read coverage and unknowns before buying.",
+      "landing": "/china-hospital-appointments.html",
+      "status": "DRAFT_NOT_PUBLISHED",
+      "account": "NOT_SELECTED",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html?utm_source=facebook&utm_medium=organic_social&utm_campaign=research_guides",
+      "publicationRequires": "User approval of exact account, content and external post; check current platform/community rules first."
+    },
+    {
+      "channel": "Reddit",
+      "format": "Educational draft; only for a community that expressly permits the disclosed commercial link",
+      "title": "A checklist for researching hospital fees in China without confusing an item price with a full budget",
+      "caption": "Disclosure: I maintain China Medical Guide, an independent paid information directory. This is our free planning guide, not a patient story or a clinical recommendation. For each fee, record the clinic category, campus, unit, date and exclusions. Keep consultation, tests, inpatient items and travel separate. A deposit is not the final bill. Keep unknown amounts as unknown, and ask the official hospital contact about the actual scope. The guide links its local government sources; it does not establish a national price or waiting time. If commercial links are not permitted here, do not post this draft. Paid directory access is USD 5 / 168 hours, without renewal, plus applicable checkout taxes. We do not book or coordinate care.",
+      "landing": "/china-medical-costs.html",
+      "status": "DRAFT_NOT_PUBLISHED",
+      "account": "NOT_SELECTED",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html?utm_source=reddit&utm_medium=organic_social&utm_campaign=research_guides",
+      "publicationRequires": "User approval of exact account, content and external post; check current platform/community rules first."
+    }
+  ]
+}
