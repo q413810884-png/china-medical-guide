@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-11-24T10:21:45.277Z",
+  "generatedAtUTC": "2026-11-30T12:05:56.342Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -119,8 +119,10 @@
         ]
       },
       "flags": [
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -167,7 +169,10 @@
         ]
       },
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -618,7 +623,11 @@
         ]
       },
       "flags": [
-        "no_total_quote"
+        "booking_review_overdue",
+        "fee_item_review_overdue",
+        "review_overdue",
+        "no_total_quote",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -684,6 +693,7 @@
         ]
       },
       "flags": [
+        "booking_review_overdue",
         "fee_item_review_overdue",
         "review_overdue",
         "price_effective_date_unknown",
@@ -739,8 +749,10 @@
         ]
       },
       "flags": [
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -833,7 +845,11 @@
         ]
       },
       "flags": [
-        "price_effective_date_unknown"
+        "booking_review_overdue",
+        "fee_item_review_overdue",
+        "review_overdue",
+        "price_effective_date_unknown",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -890,9 +906,12 @@
         ]
       },
       "flags": [
+        "insurance_review_overdue",
+        "booking_review_overdue",
         "fee_item_review_overdue",
         "review_overdue",
-        "price_effective_date_unknown"
+        "price_effective_date_unknown",
+        "contact_review_overdue"
       ],
       "insuranceSource": {
         "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
@@ -939,8 +958,11 @@
         ]
       },
       "flags": [
+        "insurance_review_overdue",
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": {
         "source": "https://guangzhou.ufh.com.cn/patient-visitor-info/insurance-direct-billing",
@@ -1019,7 +1041,8 @@
       "flags": [
         "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1064,8 +1087,11 @@
         ]
       },
       "flags": [
+        "booking_review_overdue",
         "secondary_source_unresolved",
-        "no_verified_price"
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1112,7 +1138,8 @@
       "flags": [
         "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1213,8 +1240,10 @@
         ]
       },
       "flags": [
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1268,8 +1297,11 @@
       },
       "flags": [
         "booking_source_unresolved",
+        "booking_review_overdue",
         "latest_review_unresolved",
-        "no_verified_price"
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1323,7 +1355,10 @@
         ]
       },
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1367,8 +1402,10 @@
         ]
       },
       "flags": [
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1412,7 +1449,10 @@
         ]
       },
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1681,7 +1721,10 @@
         ]
       },
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1782,7 +1825,12 @@
         ]
       },
       "flags": [
-        "no_total_quote"
+        "insurance_review_overdue",
+        "booking_review_overdue",
+        "fee_item_review_overdue",
+        "review_overdue",
+        "no_total_quote",
+        "contact_review_overdue"
       ],
       "insuranceSource": {
         "source": "https://jiahui.com/en/insurance",
@@ -1834,7 +1882,11 @@
         ]
       },
       "flags": [
-        "no_verified_price"
+        "insurance_review_overdue",
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": {
         "source": "https://www.tjh.com.cn/contents/1423/50696.html",
@@ -1893,7 +1945,11 @@
         ]
       },
       "flags": [
-        "no_verified_price"
+        "insurance_review_overdue",
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": {
         "source": "https://www.tjmuch.com/system/2026/07/30/030323754.shtml",
@@ -1942,7 +1998,9 @@
       },
       "flags": [
         "secondary_source_unresolved",
-        "no_verified_price"
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -1984,7 +2042,10 @@
         ]
       },
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -2028,7 +2089,10 @@
         ]
       },
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -2144,7 +2208,11 @@
         ]
       },
       "flags": [
-        "no_total_quote"
+        "booking_review_overdue",
+        "fee_item_review_overdue",
+        "review_overdue",
+        "no_total_quote",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     },
@@ -2198,7 +2266,10 @@
         ]
       },
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ],
       "insuranceSource": null
     }
@@ -2239,6 +2310,7 @@
       "publicationDate": "2024-02-09",
       "sha256": "ffdb5694a8f9a8f9fc5e799888a1bb910c9da9562ab46ffa51c0b1ff3906b3cb",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2251,6 +2323,7 @@
       "publicationDate": null,
       "sha256": "c4edb3c0076afab8a863c3cc1f8ba33aa47fb2f3e4c0a7bcc0685fc4f3946251",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2263,6 +2336,7 @@
       "publicationDate": null,
       "sha256": "0fbfaaa4a43364b28e0933e0e3eac742e6eb5274f717c5841e7c7889fb6f3e5c",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2275,6 +2349,7 @@
       "publicationDate": "2026-08-20",
       "sha256": "09abaf5d3dbd1fcbb8acef146133476ad21a37d3e94de4db8ccfadec034e7345",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2287,6 +2362,7 @@
       "publicationDate": "2026-11-09",
       "sha256": "2681ad30fcd39375b98e136234748f99edc8a62aa5c7a2c1e83e5d838e48ba65",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2299,6 +2375,7 @@
       "publicationDate": "2025-06-12",
       "sha256": "614e5da8b5d98898d4e90de12cd8a73fb06ef60245e85dcc5f8d86fe099d41fc",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2311,6 +2388,7 @@
       "publicationDate": "2019-03-19",
       "sha256": "b0b1bc73e3ad5570852a0555f548b3acd6857204c644c475f0cb6e7adf4e7b6d",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2323,6 +2401,7 @@
       "publicationDate": "2024-04-11",
       "sha256": "3f88aed534aa96da34e8d815a6c04bfbab54d322494fddbe3e5f514e90d19d63",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2335,6 +2414,7 @@
       "publicationDate": "2025-08-26",
       "sha256": "a41d8817fd8b2bba480581a8c1674b2c69d1bd380e8d9fd62b6d6411d6e7a6d1",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2347,6 +2427,7 @@
       "publicationDate": "2026-06-18",
       "sha256": "723c5f91fd48fd780f598259816da3cb50fe8fb2e973e544c91c81bc5d619c0e",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2359,6 +2440,7 @@
       "publicationDate": "2023-10-09",
       "sha256": "2572bb0d119e805cd58fdd8923f9a8269b8c433e1a27fcf440e9b66d36ee58f8",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2371,6 +2453,7 @@
       "publicationDate": "2025-07-11",
       "sha256": "b077ab1ff70d967d41cffd2f72cce73d14afc24e531be71fcf4d9ec92262719c",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2383,6 +2466,7 @@
       "publicationDate": null,
       "sha256": "0581e13198d930af26d63666256e03d04ad313dc597efbfce5063883e77b3f2b",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2395,6 +2479,7 @@
       "publicationDate": "2026-02-17",
       "sha256": "b9d4c8a0c85e77fb6c5ecb3303dd41082847c232d43e1191ceaa1b4c35564827",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2407,6 +2492,7 @@
       "publicationDate": null,
       "sha256": "9ed354a05ea42caea6738eb112b50c466ce2dad84c5f2b48a569d3cdb3def487",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2419,6 +2505,7 @@
       "publicationDate": null,
       "sha256": "9928a6bdc3d76d982635e8a647fc5f7c214ca3f79a4d7b8113ce1cc064cdf152",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2431,6 +2518,7 @@
       "publicationDate": "2026-01-23",
       "sha256": "4216e42c5906a283036f16044b2f0c9b73785f3e4c6eabfeeffccd5bb8ef4692",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2443,6 +2531,7 @@
       "publicationDate": "2026-06-24",
       "sha256": "615c98ec52c0a9647f64d24b625c03aee5a30dab448b58f35317ddb18815d5c0",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
@@ -2455,6 +2544,7 @@
       "publicationDate": "2023-01-28",
       "sha256": "6d01e5a24fec87060c0e50b8b8495fd1803c1aac267d721a04247f5f5fa6e242",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     }
@@ -2471,14 +2561,19 @@
     {
       "id": "huashan",
       "flags": [
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "zhongshan",
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
@@ -2498,12 +2593,17 @@
     {
       "id": "hku",
       "flags": [
-        "no_total_quote"
+        "booking_review_overdue",
+        "fee_item_review_overdue",
+        "review_overdue",
+        "no_total_quote",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "pkuph",
       "flags": [
+        "booking_review_overdue",
         "fee_item_review_overdue",
         "review_overdue",
         "price_effective_date_unknown",
@@ -2513,29 +2613,41 @@
     {
       "id": "friendship",
       "flags": [
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "shufh",
       "flags": [
-        "price_effective_date_unknown"
+        "booking_review_overdue",
+        "fee_item_review_overdue",
+        "review_overdue",
+        "price_effective_date_unknown",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "qhtk",
       "flags": [
+        "insurance_review_overdue",
+        "booking_review_overdue",
         "fee_item_review_overdue",
         "review_overdue",
-        "price_effective_date_unknown"
+        "price_effective_date_unknown",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "gzufh",
       "flags": [
+        "insurance_review_overdue",
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
@@ -2543,14 +2655,18 @@
       "flags": [
         "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "tiantan",
       "flags": [
+        "booking_review_overdue",
         "secondary_source_unresolved",
-        "no_verified_price"
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
@@ -2558,7 +2674,8 @@
       "flags": [
         "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
@@ -2573,35 +2690,48 @@
     {
       "id": "szthird",
       "flags": [
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "bch",
       "flags": [
         "booking_source_unresolved",
+        "booking_review_overdue",
         "latest_review_unresolved",
-        "no_verified_price"
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "chfu",
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "gzwch",
       "flags": [
+        "booking_review_overdue",
         "review_overdue",
-        "no_verified_price"
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "szch",
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
@@ -2613,56 +2743,87 @@
     {
       "id": "westchina",
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "jiahui",
       "flags": [
-        "no_total_quote"
+        "insurance_review_overdue",
+        "booking_review_overdue",
+        "fee_item_review_overdue",
+        "review_overdue",
+        "no_total_quote",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "whtongji",
       "flags": [
-        "no_verified_price"
+        "insurance_review_overdue",
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "tjmuch",
       "flags": [
-        "no_verified_price"
+        "insurance_review_overdue",
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "xiangya",
       "flags": [
         "secondary_source_unresolved",
-        "no_verified_price"
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "cqmu-jinshan",
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "njgulou",
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "nantong-ahnmc",
       "flags": [
-        "no_total_quote"
+        "booking_review_overdue",
+        "fee_item_review_overdue",
+        "review_overdue",
+        "no_total_quote",
+        "contact_review_overdue"
       ]
     },
     {
       "id": "xian-gaoxin",
       "flags": [
-        "no_verified_price"
+        "booking_review_overdue",
+        "review_overdue",
+        "no_verified_price",
+        "contact_review_overdue"
       ]
     },
     {
@@ -2682,114 +2843,133 @@
     {
       "id": "hainan-purpose",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "hainan-expansion",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "records-preparation",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "transit-country-list",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "visa-care-capetown",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "visa-care-iran",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "visa-care-residence",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "hospital-payment",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "hainan-lecheng-framework",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "hainan-lecheng-applications",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "hainan-lecheng-carryout",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "hainan-lecheng-monitoring",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "hospital-insurance",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "visa-care-unilateral-list",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "visa-care-unilateral-faq",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "beijing-general-fees",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "beijing-fee-policy",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "beijing-fee-implementation",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     },
     {
       "id": "beijing-booking-materials",
       "flags": [
+        "review_overdue",
         "applicability_unconfirmed"
       ]
     }

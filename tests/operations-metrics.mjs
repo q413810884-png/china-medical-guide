@@ -14,7 +14,25 @@ try{
  db.exec('BEGIN');assert.throws(()=>db.exec(proposal+'; BAD SQL'));db.exec('ROLLBACK');assert.deepEqual(db.prepare("SELECT name,sql FROM sqlite_master ORDER BY name").all(),before);
  db.exec(proposal);assert.deepEqual(db.prepare('SELECT * FROM deleted_test_requests').all(),old);
  for(const row of before)assert.deepEqual(db.prepare('SELECT name,sql FROM sqlite_master WHERE name=?').get(row.name),row);
- const DB={prepare(sql){return {bind(...args){return {async run(){return db.prepare(sql).run(...args);},async all(){return {results:db.prepare(sql).all(...args)};}};}};}};
+ const DB={
+  prepare(sql){
+   return {bind(...args){
+    const stmt=db.prepare(sql);
+    return {run:()=>stmt.run(...args),all:()=>({results:stmt.all(...args)})};
+   }};
+  },
+  batch(statements){
+   db.exec('BEGIN');
+   try{
+    const results=statements.map(statement=>statement.run());
+    db.exec('COMMIT');
+    return results;
+   }catch(error){
+    db.exec('ROLLBACK');
+    throw error;
+   }
+  },
+ };
  const env={DB,OPERATIONS_METRICS_ENABLED:'true',OPERATIONS_OWNER_EMAIL:'owner@example.invalid'};
  const route=createOperationsMetrics({now:()=>new Date('2026-11-24T16:00:00Z')});
  const payload={event:'coverage_check',page:'discovery',channel:'youtube'};

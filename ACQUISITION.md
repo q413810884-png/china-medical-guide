@@ -45,7 +45,7 @@ v111已发布，public权限与真实购买配置保持，环境revision11只增
 
 Planning medical care in China? Research time and costs before flights
 
-1. Could you be seen sooner in China? Start with evidence, not a travel promise.
+1. Planning medical care in China? Start with evidence, not a travel promise.
 2. Check the department, adult or child service and the official booking route.
 3. A consultation fee is not the whole bill. Separate tests, inpatient items, deposits and travel.
 4. A booking window is not a treatment schedule. Ask the hospital about your own arrangements.
@@ -72,7 +72,7 @@ Independent China Medical Guide. USD 5 / 168 hours, no renewal, plus applicable 
 
 Before medical travel to China: a better research checklist
 
-1. Could you be seen sooner? Separate an appointment window from a personal treatment schedule.
+1. Timing: separate an appointment window from a personal treatment schedule.
 2. What will it cost? A consultation fee, inpatient deposit and final bill are different amounts.
 3. How will you book? Check the official channel, documents and adult or child service.
 4. What language is available? Confirm the actual service and any interpreter charge.
