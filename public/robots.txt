@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# AI / LLM assistants
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Applebot-Edit
+Allow: /
+
+Sitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml

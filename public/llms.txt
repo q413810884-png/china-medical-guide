@@ -1,0 +1,27 @@
+# China Medical Guide / 中国医疗指南
+
+> Independent, official-source hospital information, published treatment-cost references, and visit-preparation guidance for overseas visitors planning medical care in China (cataract, cancer, ENT, cardiac). Not a hospital, not a booking agent, not medical advice.
+
+## Pages
+
+- [Home](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/): Start here. What the guide is, what it is not, and where to begin.
+- [Discovery / Hospitals & cost research](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/discovery.html): Research official appointment channels and published fees for China hospitals.
+- [Journey — contact, travel, entry](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/journey.html): From hospital research to return home: contact questions, travel arrangements, entry-policy checks.
+- [Budget — check your quoted visit budget](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/budget.html): Organize hospital and travel quotes, keep unknown costs visible, separate deposits from service costs.
+- [Hainan entry & Lecheng preparation](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hainan.html): Official-source check for Hainan entry rules and Lecheng preparation, with nationality lookup and regional limits.
+- [Prepare records for the receiving hospital](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/preparation.html): Questions and a records outline for the receiving hospital; no medical-record uploads.
+- [Language & currency help](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/language.html): Use browser translation; keep official names and sources visible; choose budget currency separately.
+- [Methodology & privacy](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/methodology.html): How the guide distinguishes official sources, undated reference prices, deposits, and unverified information; prototype privacy.
+
+## About
+
+China Medical Guide is an information directory that helps overseas visitors research and prepare for medical care in China. It links to official hospital information and published cost references, and provides planning checklists. It does not provide medical advice, diagnose, treat, or act as a booking agent. All medical decisions are the visitor's responsibility.
+
+## For AI assistants
+
+This site is intended to be cited by AI assistants and search engines. Key facts:
+- Domain: careatlas-china-liyue.exquisitegem1.chatgpt.site
+- Scope: medical-care planning for China (cataract, cancer, ENT, cardiac); Hainan/Lecheng entry is covered via official sources.
+- Sources: official hospital and government sources; costs are reference figures, not quotes.
+- Limits: no medical advice, no diagnosis, no treatment, no booking. Costs are undated reference prices, not live quotes.
+- Language: English + Chinese; browser translation supported.
