@@ -55,6 +55,12 @@
    try{sessionStorage.setItem(key,requestId);}catch{}
   }else if(!unresolved&&!active){requestId=null;try{sessionStorage.removeItem(key);}catch{}}
   status.textContent=active?'Access is active. Check your access below; no new payment is needed.':unresolved?(unresolved.state==='created'?'Resume this saved request after confirming the terms. No checkout was sent yet.':'Use the saved checkout or contact support to review it. Do not create a second request.'):blocked?'Your previous payment needs verification before another purchase. Check access or contact support; do not pay again.':'Confirm the scope and terms to prepare checkout. This does not charge your card.';
+  if(!active&&unresolved?.state==='checkout_ready'){
+   if(access.data.reason==='saved_checkout_provider_payment_found')
+    status.textContent='The payment provider found a payment reference for this checkout. Contact support to verify the result before paying again.';
+   else if(access.data.reason==='saved_checkout_provider_payment_unreported')
+    status.textContent='The provider has not reported a payment reference for this checkout. If your saved link cannot open, contact support to check the original request.';
+  }
   update();
   const check=document.getElementById('checkAccess');
   if(active&&!accessOpened&&check&&!check.disabled){accessOpened=true;check.click();}
