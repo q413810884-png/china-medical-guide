@@ -36,5 +36,21 @@ try{
  failure=null;await live.store.attachPayment(restored.order.orderId,'preflight-owner','pay_SYNTHETIC');
  await assert.rejects(()=>live.begin({owner:'preflight-owner',requestId:crypto.randomUUID()}),e=>e.code==='prior_payment_requires_review');
  assert.equal(JSON.stringify(db.prepare('SELECT * FROM information_test_checkout_orders').all()),initialTEST);
+ const staleOwner='late-callback-owner';
+ const first=await live.begin({owner:staleOwner,requestId:crypto.randomUUID()});
+ const expired=[{orderId:first.order.orderId,checkoutId:first.order.checkoutId}];
+ const parameters={owner:staleOwner,providerProductId:provider.identity.providerProductId,providerBrandId:provider.identity.providerBrandId,expired};
+ const waiting=await live.store.create({...parameters,requestId:crypto.randomUUID()});
+ await live.store.attachPayment(first.order.orderId,staleOwner,'pay_LATE_WHILE_REVIEWING');
+ assert.equal((await live.store.claimCheckout(waiting.orderId,staleOwner,undefined,expired)).claimed,false);
+ assert.equal((await live.store.forOwner(waiting.orderId,staleOwner)).state,'created');
+
+ const insertOwner='late-callback-before-insert';
+ const original=await live.begin({owner:insertOwner,requestId:crypto.randomUUID()});
+ await live.store.attachPayment(original.order.orderId,insertOwner,'pay_LATE_BEFORE_INSERT');
+ const staleReview=[{orderId:original.order.orderId,checkoutId:original.order.checkoutId}];
+ await assert.rejects(()=>live.store.create({...parameters,owner:insertOwner,expired:staleReview,requestId:crypto.randomUUID()}),e=>e.code==='checkout_requires_review');
+ assert.equal((await live.store.listForOwner(insertOwner)).length,1);
+ console.log('PASS: late payment links invalidate replacement at the atomic insert and claim. The original order remains intact.');
  console.log(JSON.stringify({result:'PASS',scope:'LOCAL SQLite + provider stub; no real provider',calls,verified:['separate TEST/LIVE tables and same request-key isolation','concurrent same request gets one provider call','handler reconstruction reuses saved checkout','cross-owner lookup denied','active access blocks new checkout','preflight resumes same order','POST uncertainty persists and blocks retries','previous payment cannot be assumed closed'],notProven:['production schema or routes','provider session-closure review for repeat purchases','actual live payment or commercial loop']}));
 }finally{db.close();}

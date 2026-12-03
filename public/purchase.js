@@ -3,7 +3,7 @@
  const panel=document.getElementById('purchaseAccess'),confirm=document.getElementById('purchaseConfirm'),begin=document.getElementById('purchaseBegin'),status=document.getElementById('purchaseStatus'),ordersView=document.getElementById('purchaseOrders');
  const key='careatlas-information-purchase-request';
  const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
- let requestId=null,busy=false,allowed=false,blocked=true,orders=[],active=false,accessOpened=false,refreshInFlight=null;
+ let requestId=null,busy=false,allowed=false,blocked=true,orders=[],expiredOrders=new Set(),active=false,accessOpened=false,refreshInFlight=null;
  try{const saved=sessionStorage.getItem(key);if(uuid(saved))requestId=saved;}catch{}
  const request=async(path,body)=>{
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
@@ -14,13 +14,18 @@
  };
  const update=()=>{ordersView.hidden=!allowed||busy;begin.disabled=busy||!allowed||blocked||active||!confirm.checked;confirm.disabled=busy||active;};
  const linkURL=value=>{try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='checkout.dodopayments.com'&&!u.username&&!u.password&&!u.port&&!u.hash?u.href:null;}catch{return null;}};
- function render(){
+ function render(reason){
   ordersView.replaceChildren();
   for(const order of orders){
    const article=document.createElement('article'),title=document.createElement('h3'),state=document.createElement('p');
-   title.textContent='Order '+order.orderId;state.textContent=order.state==='needs_review'?'Payment result needs operator review. Do not create another request.':order.paymentLinked?'Payment reference saved. Check access before attempting another purchase.':'Checkout is not proof of payment.';article.append(title,state);
+   title.textContent='Order '+order.orderId;
+   state.textContent='Checkout is not proof of payment.';
+   if(order.state==='needs_review')state.textContent='Payment result needs operator review. Do not create another request.';
+   if(order.paymentLinked)state.textContent='Payment reference saved. Check access before attempting another purchase.';
+   else if(expiredOrders.has(order.orderId))state.textContent='This checkout expired without a reported payment.';
+   article.append(title,state);
    const url=linkURL(order.checkoutURL);
-   if(url&&!active&&!order.paymentLinked&&order.state==='checkout_ready'){
+   if(url&&!active&&!order.paymentLinked&&order.state==='checkout_ready'&&!expiredOrders.has(order.orderId)&&reason!=='saved_checkout_provider_payment_found'){
     const link=document.createElement('a');link.href=url;link.textContent='Continue to secure checkout';link.target='_blank';link.rel='noopener noreferrer';article.append(link);
    }
    ordersView.append(article);
@@ -38,6 +43,9 @@
   if(access.status===401){panel.hidden=true;return;}
   const offer=access.data.offer,entitlement=access.data.entitlement;
   if(access.status!==200||access.data.purchaseAvailable!==true||offer?.product!=='all-information-seven-days'||offer.amountMinor!==500||offer.currency!=='USD'||offer.durationHours!==168||offer.autoRenew!==false||typeof entitlement?.active!=='boolean'||typeof access.data.canCreateCheckout!=='boolean')throw Error('unverified');
+  const expired=access.data.expiredCheckoutOrderIds??[];
+  if(!Array.isArray(expired)||expired.some(id=>!uuid(id)))throw Error('unverified');
+  expiredOrders=new Set(expired);
   active=entitlement.active;
   if(!active)accessOpened=false;
   if(active&&(!Number.isFinite(Date.parse(entitlement.expiresAt))||Date.parse(entitlement.expiresAt)<=Date.now()))throw Error('unverified');
@@ -45,10 +53,10 @@
   if(saved.status!==200||!Array.isArray(saved.data.orders))throw Error('unverified');
   orders=saved.data.orders;
   if(orders.some(o=>!uuid(o.orderId)||!uuid(o.requestId)||!['created','checkout_creating','checkout_ready','needs_review'].includes(o.state)||typeof o.paymentLinked!=='boolean'))throw Error('unverified');
-  panel.hidden=false;allowed=true;render();
+  panel.hidden=false;allowed=true;render(access.data.reason);
   document.getElementById('purchaseTerms').textContent='USD 5 plus applicable taxes shown by the payment provider, for 168 consecutive hours from verified successful payment. No automatic renewal.';
   document.getElementById('accessSalesStatus').textContent='One purchase provides seven days of access after server-verified successful payment. Use the same signed-in account.';
-  const unresolved=orders.find(o=>!o.paymentLinked||o.state!=='checkout_ready');
+  const unresolved=orders.find(o=>(!o.paymentLinked||o.state!=='checkout_ready')&&!(o.state==='checkout_ready'&&!o.paymentLinked&&expiredOrders.has(o.orderId)));
   blocked=!!unresolved||access.data.canCreateCheckout!==true;
   if(unresolved?.state==='created'){
    requestId=unresolved.requestId;blocked=false;

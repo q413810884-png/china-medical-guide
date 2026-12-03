@@ -11,13 +11,13 @@ class Element{
  async trigger(name){return this.events[name]?.();}
 }
 const flush=async()=>{for(let i=0;i<4;i++)await new Promise(resolve=>setImmediate(resolve));};
-function fixture({status=200,amount=500,initialOrders=[],active=false,transportFails=false,storage=new Map(),returned=false,reason=null}={}){
+function fixture({status=200,amount=500,initialOrders=[],expiredIds=[],active=false,transportFails=false,storage=new Map(),returned=false,reason=null}={}){
  const ids=['purchaseAccess','purchaseConfirm','purchaseBegin','purchaseStatus','purchaseOrders','accessSalesStatus','purchaseTerms','checkAccess'];
  const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));nodes.purchaseAccess.hidden=true;
  const state={status,amount,reason,orders:initialOrders,active,transportFails,posts:[],statusReads:0,storage,accessChecks:0,timers:[]};nodes.checkAccess.click=()=>state.accessChecks++;const events={};
  const fetcher=async(path,options)=>{
   const response=(status,data)=>({status,headers:{get:()=> 'application/json'},json:async()=>structuredClone(data)});
-  if(path.endsWith('/status')){state.statusReads++;return response(state.status,state.status===503?{code:'sales_closed'}:{purchaseAvailable:true,canCreateCheckout:!state.active&&!state.orders.length,reason:state.reason,entitlement:{active:state.active,expiresAt:new Date(Date.now()+3600000).toISOString()},offer:{product:'all-information-seven-days',currency:'USD',amountMinor:state.amount,durationHours:168,autoRenew:false}});}
+  if(path.endsWith('/status')){state.statusReads++;return response(state.status,state.status===503?{code:'sales_closed'}:{purchaseAvailable:true,canCreateCheckout:!state.active&&state.orders.every(order=>expiredIds.includes(order.orderId)),reason:state.reason,expiredCheckoutOrderIds:expiredIds,entitlement:{active:state.active,expiresAt:new Date(Date.now()+3600000).toISOString()},offer:{product:'all-information-seven-days',currency:'USD',amountMinor:state.amount,durationHours:168,autoRenew:false}});}
   if(path.endsWith('/orders'))return response(200,{orders:state.orders});
   assert(path.endsWith('/checkouts'));state.posts.push(JSON.parse(options.body));if(state.transportFails)throw Error('SYNTHETIC network interruption');
   const order={orderId:crypto.randomUUID(),requestId:state.posts.at(-1).requestId,state:'checkout_ready',checkoutURL:'https://checkout.dodopayments.com/SYNTHETIC',paymentLinked:false};state.orders=[order];return response(200,{order});
@@ -32,6 +32,19 @@ await Promise.all([f.nodes.purchaseBegin.trigger('click'),f.nodes.purchaseBegin.
 assert.equal(f.state.posts[0].requestId,f.state.orders[0].requestId);
 const link=f.nodes.purchaseOrders.children[0].children.find(e=>e.href);assert.equal(link.href,'https://checkout.dodopayments.com/SYNTHETIC');
 const reloaded=fixture({initialOrders:f.state.orders,storage:f.state.storage});await flush();assert.equal(reloaded.nodes.purchaseBegin.disabled,true);assert.equal(reloaded.state.posts.length,0);
+const expiredOrder=f.state.orders[0];
+const expired=fixture({initialOrders:[expiredOrder],expiredIds:[expiredOrder.orderId],storage:new Map(f.state.storage)});
+await flush();
+assert.match(expired.nodes.purchaseOrders.children[0].children[1].textContent,/expired without a reported payment/);
+assert(!expired.nodes.purchaseOrders.children[0].children.some(element=>element.href));
+assert.equal(expired.nodes.purchaseBegin.disabled,true);
+assert.equal(expired.state.posts.length,0);
+expired.nodes.purchaseConfirm.checked=true;
+await expired.nodes.purchaseConfirm.trigger('change');
+assert.equal(expired.nodes.purchaseBegin.disabled,false);
+await expired.nodes.purchaseBegin.trigger('click');
+assert.equal(expired.state.posts.length,1);
+assert.notEqual(expired.state.posts[0].requestId,expiredOrder.requestId);
 for(const [reason,expected] of [
  ['saved_checkout_provider_payment_found',/found a payment reference/],
  ['saved_checkout_provider_payment_unreported',/has not reported a payment reference/],

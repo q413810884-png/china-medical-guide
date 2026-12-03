@@ -29,13 +29,47 @@ export function createInformationOrderStore(DB,{mode='test'}={}) {
   if(!['test','live'].includes(mode))throw Error('Unsupported order namespace');
   const table=mode==='test'?'information_test_checkout_orders':'information_checkout_orders';
   const get = async (id, owner) => fromRow(await DB.prepare(`SELECT * FROM ${table} WHERE id = ? AND owner = ?`).bind(id,owner).first());
+  const matchesReviewed = `
+    SELECT 1 FROM json_each(?) AS reviewed
+    WHERE json_extract(reviewed.value, '$.orderId') = prior.id
+      AND json_extract(reviewed.value, '$.checkoutId') = prior.checkout_id
+      AND prior.state = 'checkout_ready' AND prior.payment_id IS NULL`;
+  // Refuse the new insert or claim if a reviewed checkout was linked to a
+  // payment, or changed in any other way, after the provider read.
+  const reviewStillCurrent = `NOT EXISTS (
+    SELECT 1 FROM json_each(?) AS reviewed
+    WHERE NOT EXISTS (
+      SELECT 1 FROM ${table} AS prior
+      WHERE prior.owner = ?
+        AND prior.id = json_extract(reviewed.value, '$.orderId')
+        AND prior.checkout_id = json_extract(reviewed.value, '$.checkoutId')
+        AND prior.state = 'checkout_ready' AND prior.payment_id IS NULL
+    )
+  )`;
+  const reviewedJSON = expired => {
+    if (expired.length && mode !== 'live') throw Error('Checkout expiry review is live-only');
+    return JSON.stringify(expired);
+  };
   return {
-    async create({owner,requestId,providerProductId,providerBrandId,now=new Date().toISOString()}) {
+    async create({owner,requestId,providerProductId,providerBrandId,expired=[],now=new Date().toISOString()}) {
       if(!nonempty(owner)||!uuid(requestId)||!nonempty(providerBrandId)||!/^pdt_[A-Za-z0-9_-]{1,160}$/.test(providerProductId||''))throw Error('Invalid test information order');
       const stamp=iso(now),id=crypto.randomUUID();
-      await DB.prepare(`INSERT INTO ${table} (id,owner,request_key,product,mode,provider_product_id,provider_brand_id,amount_minor,currency,state,created_at,updated_at) SELECT ?,?,?,'all-information-seven-days','${mode}',?,?,500,'USD','created',?,? WHERE (SELECT COUNT(*) FROM ${table} WHERE owner = ?) < 100 AND NOT EXISTS (SELECT 1 FROM ${table} WHERE owner = ? AND request_key != ? AND (state != 'checkout_ready' OR payment_id IS NULL)) ON CONFLICT(owner, request_key) DO NOTHING`).bind(id,owner,requestId,providerProductId,providerBrandId,stamp,stamp,owner,owner,requestId).run();
+      const reviewed=reviewedJSON(expired);
+      await DB.prepare(`
+        INSERT INTO ${table} (id,owner,request_key,product,mode,provider_product_id,provider_brand_id,amount_minor,currency,state,created_at,updated_at)
+        SELECT ?,?,?,'all-information-seven-days','${mode}',?,?,500,'USD','created',?,?
+        WHERE (SELECT COUNT(*) FROM ${table} WHERE owner = ?) < 100
+          AND ${reviewStillCurrent}
+          AND NOT EXISTS (
+            SELECT 1 FROM ${table} AS prior
+            WHERE prior.owner = ? AND prior.request_key != ?
+              AND (prior.state != 'checkout_ready' OR prior.payment_id IS NULL)
+              AND NOT EXISTS (${matchesReviewed})
+          )
+        ON CONFLICT(owner, request_key) DO NOTHING
+      `).bind(id,owner,requestId,providerProductId,providerBrandId,stamp,stamp,owner,reviewed,owner,owner,requestId,reviewed).run();
       const row=fromRow(await DB.prepare(`SELECT * FROM ${table} WHERE owner = ? AND request_key = ?`).bind(owner,requestId).first());
-      if(!row){const unresolved=await DB.prepare(`SELECT id FROM ${table} WHERE owner = ? AND (state != 'checkout_ready' OR payment_id IS NULL) LIMIT 1`).bind(owner).first();if(unresolved)throw Object.assign(Error('A previous test checkout requires confirmation or operator review; no new checkout was created.'),{status:409,code:'checkout_requires_review'});throw Error('Test information-order limit reached');}
+      if(!row){const unresolved=await DB.prepare(`SELECT id FROM ${table} WHERE owner = ? AND (state != 'checkout_ready' OR payment_id IS NULL) LIMIT 1`).bind(owner).first();if(unresolved||expired.length)throw Object.assign(Error('A previous checkout requires confirmation or operator review; no new checkout was created.'),{status:409,code:'checkout_requires_review'});throw Error('Information-order limit reached');}
       if(row.mode!==mode||row.providerProductId!==providerProductId||row.providerBrandId!==providerBrandId)throw Error('Retry key belongs to a different checkout configuration');
       return row;
     },
@@ -56,8 +90,8 @@ export function createInformationOrderStore(DB,{mode='test'}={}) {
       const result=await DB.prepare(`SELECT * FROM ${table} WHERE owner = ? ORDER BY created_at DESC LIMIT 100`).bind(owner).all();
       return result.results.map(fromRow);
     },
-    async claimCheckout(id,owner,now=new Date().toISOString()) {
-      const result=await DB.prepare(`UPDATE ${table} SET state = 'checkout_creating', updated_at = ? WHERE id = ? AND owner = ? AND state = 'created'`).bind(iso(now),id,owner).run();
+    async claimCheckout(id,owner,now=new Date().toISOString(),expired=[]) {
+      const result=await DB.prepare(`UPDATE ${table} SET state = 'checkout_creating', updated_at = ? WHERE id = ? AND owner = ? AND state = 'created' AND ${reviewStillCurrent}`).bind(iso(now),id,owner,reviewedJSON(expired),owner).run();
       return {claimed:result.meta.changes===1,order:await get(id,owner)};
     },
     async attachCheckout({id,owner,checkoutId,checkoutURL,now=new Date().toISOString()}) {
