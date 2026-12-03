@@ -87,15 +87,31 @@
   finally{busy=false;update();}
  });
  // Returning from a provider is navigation only. Poll server state, never URL claims.
- let returnChecks=0;
  const isReturn=typeof location!=='undefined'&&new URL(location.href).searchParams.get('returned')==='1';
- async function checkReturn(){
-  if(!isReturn||active||returnChecks>=6)return;
-  returnChecks++;
-  if(document.visibilityState==='visible'&&!busy){try{await refresh();}catch{allowed=false;blocked=true;update();}}
-  if(!active&&returnChecks<6)setTimeout(checkReturn,5000);
-  else if(!active&&!panel.hidden)status.textContent='Payment has not been confirmed yet. Check your saved order or contact support; do not pay again. A return from checkout is not proof of payment.';
+ let returnChecks=0,returnTimer=null;
+ const canCheckReturn=()=>isReturn&&!active&&returnChecks<6&&document.visibilityState==='visible';
+ function scheduleReturnCheck(){
+  if(canCheckReturn()&&returnTimer===null)returnTimer=setTimeout(checkReturn,5000);
  }
- refresh().then(()=>{if(isReturn&&!active)setTimeout(checkReturn,5000);}).catch(()=>{allowed=false;blocked=true;update();if(!panel.hidden)status.textContent='Purchases are unavailable. Check your original order or contact support; do not pay again.';});
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!busy)refresh().catch(()=>{allowed=false;blocked=true;update();status.textContent='Payment state could not be verified. Check your saved order before trying again.';});});
+ async function checkReturn(){
+  returnTimer=null;
+  if(!canCheckReturn())return;
+  if(busy){scheduleReturnCheck();return;}
+  returnChecks++;
+  try{await refresh();}catch{allowed=false;blocked=true;update();}
+  scheduleReturnCheck();
+  if(!active&&returnChecks===6&&!panel.hidden)status.textContent='Payment has not been confirmed yet. Check your saved order or contact support; do not pay again. A return from checkout is not proof of payment.';
+ }
+ refresh().catch(()=>{
+  allowed=false;blocked=true;update();
+  if(!panel.hidden)status.textContent='Purchases are unavailable. Check your original order or contact support; do not pay again.';
+ }).finally(scheduleReturnCheck);
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible')return;
+  if(busy){scheduleReturnCheck();return;}
+  return refresh().catch(()=>{
+   allowed=false;blocked=true;update();
+   status.textContent='Payment state could not be verified. Check your saved order before trying again.';
+  }).finally(scheduleReturnCheck);
+ });
 })();

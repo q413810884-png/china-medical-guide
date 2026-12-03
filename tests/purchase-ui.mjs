@@ -11,18 +11,18 @@ class Element{
  async trigger(name){return this.events[name]?.();}
 }
 const flush=async()=>{for(let i=0;i<4;i++)await new Promise(resolve=>setImmediate(resolve));};
-function fixture({status=200,amount=500,initialOrders=[],expiredIds=[],active=false,transportFails=false,storage=new Map(),returned=false,reason=null}={}){
+function fixture({status=200,amount=500,initialOrders=[],expiredIds=[],active=false,transportFails=false,storage=new Map(),returned=false,reason=null,statusFailures=0}={}){
  const ids=['purchaseAccess','purchaseConfirm','purchaseBegin','purchaseStatus','purchaseOrders','accessSalesStatus','purchaseTerms','checkAccess'];
  const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));nodes.purchaseAccess.hidden=true;
- const state={status,amount,reason,orders:initialOrders,active,transportFails,posts:[],statusReads:0,storage,accessChecks:0,timers:[]};nodes.checkAccess.click=()=>state.accessChecks++;const events={};
+ const state={status,amount,reason,orders:initialOrders,active,transportFails,posts:[],statusReads:0,storage,accessChecks:0,timers:[],visibility:'visible',statusFailures};nodes.checkAccess.click=()=>state.accessChecks++;const events={};
  const fetcher=async(path,options)=>{
   const response=(status,data)=>({status,headers:{get:()=> 'application/json'},json:async()=>structuredClone(data)});
-  if(path.endsWith('/status')){state.statusReads++;return response(state.status,state.status===503?{code:'sales_closed'}:{purchaseAvailable:true,canCreateCheckout:!state.active&&state.orders.every(order=>expiredIds.includes(order.orderId)),reason:state.reason,expiredCheckoutOrderIds:expiredIds,entitlement:{active:state.active,expiresAt:new Date(Date.now()+3600000).toISOString()},offer:{product:'all-information-seven-days',currency:'USD',amountMinor:state.amount,durationHours:168,autoRenew:false}});}
+  if(path.endsWith('/status')){state.statusReads++;if(state.statusFailures>0){state.statusFailures--;throw Error('SYNTHETIC status interruption');}return response(state.status,state.status===503?{code:'sales_closed'}:{purchaseAvailable:true,canCreateCheckout:!state.active&&state.orders.every(order=>expiredIds.includes(order.orderId)),reason:state.reason,expiredCheckoutOrderIds:expiredIds,entitlement:{active:state.active,expiresAt:new Date(Date.now()+3600000).toISOString()},offer:{product:'all-information-seven-days',currency:'USD',amountMinor:state.amount,durationHours:168,autoRenew:false}});}
   if(path.endsWith('/orders'))return response(200,{orders:state.orders});
   assert(path.endsWith('/checkouts'));state.posts.push(JSON.parse(options.body));if(state.transportFails)throw Error('SYNTHETIC network interruption');
   const order={orderId:crypto.randomUUID(),requestId:state.posts.at(-1).requestId,state:'checkout_ready',checkoutURL:'https://checkout.dodopayments.com/SYNTHETIC',paymentLinked:false};state.orders=[order];return response(200,{order});
  };
- vm.runInNewContext(source,{document:{visibilityState:'visible',getElementById:id=>nodes[id],createElement:()=>new Element(),addEventListener(name,fn){events[name]=fn;}},sessionStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},location:{href:"https://test.site/access.html"+(returned?"?returned=1&status=succeeded":"")},AbortController,setTimeout:(fn,ms)=>{if(ms===5000){state.timers.push(fn);return 0;}return setTimeout(fn,ms);},clearTimeout,crypto,URL,Date,fetch:fetcher});
+ vm.runInNewContext(source,{document:{get visibilityState(){return state.visibility;},getElementById:id=>nodes[id],createElement:()=>new Element(),addEventListener(name,fn){events[name]=fn;}},sessionStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value),removeItem:key=>storage.delete(key)},location:{href:"https://test.site/access.html"+(returned?"?returned=1&status=succeeded":"")},AbortController,setTimeout:(fn,ms)=>{if(ms===5000){state.timers.push(fn);return 0;}return setTimeout(fn,ms);},clearTimeout,crypto,URL,Date,fetch:fetcher});
  return {nodes,state,events};
 }
 const f=fixture();await flush();assert.equal(f.nodes.purchaseAccess.hidden,false);assert.equal(f.nodes.purchaseBegin.disabled,true);assert.equal(f.state.posts.length,0);
@@ -72,3 +72,39 @@ console.log('PASS: provider return polls only server status with bounded retries
 
 const simultaneous=fixture();await flush();const readsBefore=simultaneous.state.statusReads;for(let i=0;i<8;i++)simultaneous.events.visibilitychange();await flush();assert.equal(simultaneous.state.statusReads,readsBefore+1);assert.equal(simultaneous.state.posts.length,0);assert.equal(simultaneous.nodes.purchaseAccess.hidden,false);
 console.log('PASS: overlapping visibility refreshes share one status request and create no checkout.');
+
+
+const firstStatusInterrupted=fixture({returned:true,statusFailures:1});
+await flush();
+assert.equal(firstStatusInterrupted.state.statusReads,1);
+assert.equal(firstStatusInterrupted.state.accessChecks,0);
+assert.equal(firstStatusInterrupted.state.timers.length,1,'provider return retries an interrupted first status read');
+firstStatusInterrupted.state.active=true;
+await firstStatusInterrupted.state.timers.shift()();
+assert.equal(firstStatusInterrupted.state.accessChecks,1);
+assert.equal(firstStatusInterrupted.state.posts.length,0);
+
+const backgrounded=fixture({returned:true});
+await flush();
+backgrounded.state.visibility='hidden';
+const foregroundReads=backgrounded.state.statusReads;
+await backgrounded.state.timers.shift()();
+assert.equal(backgrounded.state.statusReads,foregroundReads);
+assert.equal(backgrounded.state.timers.length,0,'hidden document stops the retry timer without spending a status read');
+backgrounded.state.visibility='visible';
+await backgrounded.events.visibilitychange();
+await flush();
+assert.equal(backgrounded.state.timers.length,1);
+for(let attempt=0;attempt<5;attempt++){
+ const tick=backgrounded.state.timers.shift();
+ assert(tick);
+ await tick();
+}
+backgrounded.state.active=true;
+const finalTick=backgrounded.state.timers.shift();
+assert(finalTick,'background did not spend the sixth verification attempt');
+await finalTick();
+assert.equal(backgrounded.state.accessChecks,1);
+assert.equal(backgrounded.state.posts.length,0);
+assert.equal(backgrounded.state.timers.length,0);
+console.log('PASS: failed first return check retries; hidden time spends no check; foreground confirmation opens access without a new checkout.');

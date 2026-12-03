@@ -23,6 +23,7 @@ for(const guide of content.guides){
  assert(body.includes('rel="canonical" href="'+base+guide.path+'"'));
  assert(body.includes('property="og:url" content="'+base+guide.path+'"'));
  assert.match(body,/itemtype="https:\/\/schema.org\/Article"/);
+ assert.match(body,/<a class="primary" href="\/#check-coverage" data-campaign-coverage>Check directory coverage<\/a>/);
  assert.match(body,/Check your condition and adult\/child coverage/);
  assert.equal((body.match(/href="\/#check-coverage" data-campaign-coverage/g)||[]).length,2);
  assert.equal((body.match(/src="\/operations\.js\?v=/g)||[]).length,1);

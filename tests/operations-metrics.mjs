@@ -43,15 +43,32 @@ try{
  // Exercise the shipped browser script with synthetic DOM and real JS execution.
  // This verifies data minimisation, not hosted browser identity or traffic.
  const browserCode=fs.readFileSync('public/operations.js','utf8');
- async function browser({enabled=true,privacy=false,path='/',source='youtube',coverageLinks=[]}={}){
+ async function browser({enabled=true,privacy=false,doNotTrack='0',path='/',source='youtube',coverageLinks=[]}={}){
   const requests=[],listeners={};const href='https://example.invalid'+path+'?utm_source='+source+'&condition=PRIVATE_CONDITION';
-  vm.runInNewContext(browserCode,{navigator:{globalPrivacyControl:privacy},location:{pathname:path,href},URL,AbortSignal,document:{querySelectorAll:()=>coverageLinks,getElementById:id=>({addEventListener:(event,fn)=>{listeners[id]=fn;}})},fetch:async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>({enabled})};}});
-  await new Promise(resolve=>setImmediate(resolve));return {requests,listeners,coverageLinks};
+  const signIn={href:'/signin-with-chatgpt?return_to=%2Faccess.html'};
+  const document={querySelectorAll:()=>coverageLinks,getElementById(id){
+   if(id==='accessSignIn')return signIn;
+   return {addEventListener:(event,fn)=>{listeners[id]=fn;}};
+  }};
+  vm.runInNewContext(browserCode,{navigator:{globalPrivacyControl:privacy,doNotTrack},location:{pathname:path,href},URL,URLSearchParams,AbortSignal,document,fetch:async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>({enabled})};}});
+  await new Promise(resolve=>setImmediate(resolve));return {requests,listeners,coverageLinks,signIn};
  }
  const off=await browser({enabled:false});assert.equal(off.requests.length,1);assert.equal(Object.keys(off.listeners).length,0);
  const privacy=await browser({privacy:true});assert.equal(privacy.requests.length,0);
  const discovery=await browser();discovery.listeners.discoveryCheck();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(JSON.parse(discovery.requests[1].options.body),payload);assert.equal(discovery.requests[1].options.credentials,'omit');assert(!JSON.stringify(discovery.requests).includes('PRIVATE_CONDITION'));
  const access=await browser({path:'/access.html',source:'arbitrary-private-value'});assert.deepEqual(JSON.parse(access.requests[1].options.body),{event:'access_open',page:'access',channel:'other'});access.listeners.purchaseBegin();assert.equal(JSON.parse(access.requests[2].options.body).event,'checkout_prepare');
+ const accessURL=href=>new URL(href,'https://example.invalid');
+ const signInReturn=href=>accessURL(href).searchParams.get('return_to');
+ const taggedAccess=await browser({path:'/access.html',enabled:false});
+ assert.equal(accessURL(taggedAccess.signIn.href).pathname,'/signin-with-chatgpt');
+ assert.equal(signInReturn(taggedAccess.signIn.href),'/access.html?utm_source=youtube');
+ assert(!taggedAccess.signIn.href.includes('PRIVATE_CONDITION'));
+ assert.equal(signInReturn(access.signIn.href),'/access.html');
+ for(const options of [{privacy:true},{doNotTrack:'1'}]){
+  const privateAccess=await browser({path:'/access.html',...options});
+  assert.equal(signInReturn(privateAccess.signIn.href),'/access.html');
+  assert.equal(privateAccess.requests.length,0);
+ }
  assert.equal((await browser({path:'/hospitals/private-id'})).requests.length,0);
  const coverageURL='https://example.invalid/#check-coverage';
  const guidePath='/planning-medical-care-china.html';

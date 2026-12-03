@@ -1,11 +1,18 @@
 // Optional coarse action counts. No health field, identity, full URL or referrer is sent.
-// No storage, cookies, fingerprint or cross-page attribution. Disabled unless server enables it.
+// No storage, cookies or fingerprint. Known channels can accompany internal links only.
 (()=>{
  if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
  const page=location.pathname==='/access.html'?'access':['/','/index.html'].includes(location.pathname)?'discovery':null;
  const channels=['google','bing','youtube','tiktok','instagram','facebook','reddit'];
  const source=new URL(location.href).searchParams.get('utm_source');
  const channel=source===null?'direct':channels.includes(source)?source:'other';
+ if(page==='access'&&channels.includes(source)){
+  const signIn=document.getElementById('accessSignIn');
+  if(signIn){
+   const returnTo='/access.html?'+new URLSearchParams({utm_source:source});
+   signIn.href='/signin-with-chatgpt?'+new URLSearchParams({return_to:returnTo});
+  }
+ }
  if(!page){
   if(channels.includes(source)){
    for(const link of document.querySelectorAll('[data-campaign-coverage]')){
