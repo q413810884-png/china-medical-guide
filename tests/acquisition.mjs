@@ -29,7 +29,18 @@ for(const guide of content.guides){
  assert.equal((body.match(/src="\/operations\.js\?v=/g)||[]).length,1);
  assert.match(body,/USD 5 plus applicable taxes/);
  for(const hospital of hospitals)assert(!body.includes(hospital.name),'Free guide leaked named hospital results');
- for(const id of guide.sources)assert(body.includes(content.sources[id].url.replaceAll('&','&amp;')));
+ for(const id of guide.sources){
+  const {url,checked}=content.sources[id];
+  const due=new Date(`${checked}T00:00:00Z`);
+  due.setUTCDate(due.getUTCDate()+content.reviewWindowDays);
+  assert(body.includes(url.replaceAll('&','&amp;')));
+  assert(body.includes(`Webpage checked ${checked} (UTC); recheck by ${due.toISOString().slice(0,10)}.`));
+ }
+ if(guide.path==='/china-hospital-appointments.html'){
+  assert.match(body,/outpatient hall for in-person registration/);
+  assert.match(body,/Beijing 114/);
+  assert.doesNotMatch(body,/supported Alipay and WeChat health services/);
+ }
  titles.add(body.match(/<title>([^<]+)<\/title>/)[1]);
  for(const other of content.guides)assert(body.includes('href="'+other.path+'"'));
 }
@@ -39,8 +50,9 @@ for(const path of ['/','/conditions.html','/language.html']){
  assert.match(body,/property="og:title"/);assert.match(body,/name="twitter:card"/);
 }
 for(const path of ['/app.js','/demo.js','/hospitals/pkuih','/api/access/information'])assert.equal((await call(path)).status,401);
-const args={offer,hospitals,now:new Date('2026-11-23T12:00:00Z')};
-for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked='2026-12-01',c=>c.guides[1].path=c.guides[0].path]){
+const args={offer,hospitals,now:new Date(`${content.reviewed}T12:00:00Z`)};
+const future=new Date(args.now);future.setUTCDate(future.getUTCDate()+1);
+for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked=future.toISOString().slice(0,10),c=>c.guides[1].path=c.guides[0].path]){
  const invalid=structuredClone(content);mutate(invalid);assert.throws(()=>renderAcquisitionPages(invalid,args));
 }
 const escaped=structuredClone(content);escaped.guides[0].sections[0].paragraphs=['<script>synthetic attack</script>'];

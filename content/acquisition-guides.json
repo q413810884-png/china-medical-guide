@@ -1,23 +1,23 @@
 {
-  "reviewed": "2026-11-23",
+  "reviewed": "2026-12-03",
   "reviewWindowDays": 7,
   "sources": {
     "beijing": {
       "label": "Beijing municipal government: medical guide for foreign visitors",
       "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/?v=jt",
-      "checked": "2026-11-23",
+      "checked": "2026-12-03",
       "scope": "Beijing administrative guide; not a nationwide booking, language or insurance guarantee."
     },
     "shanghai": {
       "label": "Shanghai municipal government: medical-care handbook for international students",
       "url": "https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20251117/3af488ff7a7c4d5a82f43ad166321431.html",
-      "checked": "2026-11-23",
-      "scope": "Published 17 November 2025 for students in Shanghai. General process only; student benefits and local arrangements do not automatically apply to visitors."
+      "checked": "2026-12-03",
+      "scope": "The official page displays 23 November 2026 and is written for international students in Shanghai. Its campus, insurance and local arrangements do not automatically apply to short-term visitors."
     },
     "jingtong": {
       "label": "Beijing municipal government: English Jingtong mini-program announcement",
       "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202506/t20250604_4106185.html",
-      "checked": "2026-11-23",
+      "checked": "2026-12-03",
       "scope": "Published 4 June 2025; selected Beijing services. Current participating institutions, document support and availability must be checked in the official service."
     }
   },
@@ -37,7 +37,7 @@
         {
           "heading": "Start with the official booking channel",
           "paragraphs": [
-            "The Shanghai student handbook describes official hospital WeChat accounts and apps, as well as supported Alipay and WeChat health services, as online registration routes. This describes a general local process, not universal passport support. Beijing publishes a separate English medical guide and an English Jingtong service announcement. Neither establishes that every hospital accepts an overseas visitor through the same route."
+            "Shanghai’s official student handbook lists a hospital’s official WeChat account or app for booking, and the hospital’s outpatient hall for in-person registration. It is guidance for students in Shanghai. For Beijing, the city’s medical guide points to the English Jingtong mini-program in WeChat or Alipay for outpatient appointments through Beijing 114. Check that the exact hospital, campus and department are listed and that the channel supports your documents before relying on it."
           ],
           "bullets": [
             "Identify the exact campus, department and adult or child service. A hospital group can have several addresses.",
