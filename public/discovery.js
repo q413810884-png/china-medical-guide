@@ -1,7 +1,7 @@
 'use strict';
-function discoveryAccessHref(pageUrl,{globalPrivacyControl,doNotTrack}={}){
+function discoveryAccessHref(pageUrl,{globalPrivacyControl,doNotTrack}={},accessSearch=''){
  if(globalPrivacyControl===true||doNotTrack==='1')return '/access.html';
- const source=new URL(pageUrl).searchParams.get('utm_source');
+ const source=new URL(pageUrl).searchParams.get('utm_source')??new URLSearchParams(accessSearch).get('utm_source');
  const supported=['google','bing','youtube','tiktok','instagram','facebook','reddit'];
  return supported.includes(source)?'/access.html?'+new URLSearchParams({utm_source:source}):'/access.html';
 }
@@ -44,7 +44,7 @@ discoveryElement('discoveryCheck').onclick=async()=>{
  if(!available)return;
  const revision=discoveryRevision,link=discoveryElement('discoveryPurchase'),notice=discoveryElement('discoverySales');
  if(!link||!notice)return;
- const accessHref=discoveryAccessHref(location.href,navigator);
+ const accessHref=discoveryAccessHref(location.href,navigator,discoveryElement('discoveryAccess').search);
  link.textContent='Check seven-day access';link.href=accessHref;notice.textContent='Checking purchase availability; no checkout is created.';
  let action;try{
   // Only session status is sent. Never include condition, age, department or budget.

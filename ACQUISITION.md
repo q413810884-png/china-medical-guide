@@ -2,7 +2,26 @@
 
 目标：让海外用户从真实需求搜索进入免费指南，确认资料覆盖后购买USD5/168小时查询权限；不销售医疗对接。不能把网址提交、收录、关键词曝光、点击、订单、成功付款和银行结算混为一项完成。
 
-## 本轮落实
+## 12 月 4 日获客改版候选
+
+当前 Search Console 已结算窗口为 11 月 16 日至 12 月 1 日，共 8 次展示、0 次点击、无可用查询明细。Google 保留的首页标题还是旧版。先验新版公开指南的收录与查询，再按每篇指南的展示、点击和站内覆盖查询判断增量。搜索指标用 Search Console；已发布的视频观看数和站内来源动作分别记录。
+
+| 搜索主题 | 首批覆盖的查询假设 | 承接 |
+| --- | --- | --- |
+| 官方预约 | book a hospital appointment in China with a foreign passport · China hospital appointment without a Chinese phone number · China hospital WeChat appointment | 预约指南回答护照、海外手机号不支持时向哪个官方窗口核实 |
+| 费用与保险 | China hospital consultation fees · China hospital direct billing · foreign health insurance in China hospitals · China hospital admission deposit | 费用指南帮助比较直付、报销资料、押金和账单 |
+| 英文就诊 | English-speaking hospitals in Beijing and Shanghai · hospital interpreter in China · English medical records in China | 英文就诊指南列出北京、上海官方目录及挂号、问诊、文件和随访的核对问题 |
+| 行前准备 | China hospital waiting time · documents for a hospital visit in China | 行前指南解释预约窗口、检查、治疗和返程计划的区别 |
+
+按一个用户问题制作一条短内容。开头直接给出问题，中段展示两三项可操作核对，结尾指向对应免费指南。品牌及首页关键词保留 China Medical Guide、中国医疗指南、China hospital guide for international visitors。四篇指南分别承接护照预约、费用和保险、等待与行程、英语问诊四类长尾搜索。
+
+- YouTube Shorts、TikTok 英文稿问「Can you book a hospital in China with an overseas phone number?」画面依次展示 Passport / Overseas number / Official booking desk。旁白为「Check whether the hospital’s booking channel accepts your passport and number. If it doesn’t, ask the hospital’s official appointment desk about alternatives for that campus. Confirm the appointment before booking travel.」落到预约指南，分别用现有 YouTube、TikTok 渠道标签。
+- Instagram 轮播标题为「Direct billing or pay and claim later?」四张卡写「Ask your insurer about the exact clinic」「Confirm authorization and what you pay」「Keep the itemized bill and receipt」「Track deposits separately」。落到费用指南，用现有 Instagram 渠道标签。
+- 优酷中文宣传稿为「在中国看病，挂号有英文界面，问诊也能用英文吗？」画面按「挂号、问诊、口译、书面文件」展开，每一步提示向对应院区确认。优酷观看作为宣传数据记录。已有允许推广链接的 Facebook 或 Reddit 帖可复用同题文字，并明示来源方身份。
+
+内容稿均为候选。渠道使用已获准的账号和具体素材，按各自发布边界执行。费用为零。验收时分开记录平台曝光、网站点击、覆盖查询、去重外部访客和实际付款。
+
+## 11 月 23 日已发布基线
 
 - 免费可索引页面从3个扩到6个：保留首页、conditions、language；新增预约、费用组成、时间与行程准备三个有独立用途的指南，不批量生成同义关键词页。
 - content/acquisition-guides.json为新指南内容与来源。源网页核查日2026-11-23，7天复核窗口；责任人为经营者李越。正文是编辑清单，官方例子保留北京/上海/学生等适用范围；不把指南核查当医院资料刷新。
@@ -18,6 +37,7 @@
 | hospital appointment China foreigners / passport / WeChat | /china-hospital-appointments.html | 官方路径与材料问题清单；不保证护照注册或号源 |
 | medical treatment cost China / inpatient fees / medical travel budget | /china-medical-costs.html | 费用类别与比较方法；具体目录收费证据需权限，不提供病种总价承诺 |
 | medical care China foreigners / waiting time / travel preparation | /planning-medical-care-china.html | 区分预约、检查、治疗、恢复；不生成全国排期或个人疗程 |
+| English-speaking hospital services China / hospital interpreter / English medical records | /english-speaking-hospital-services-china.html | 北京和上海官方目录、预约时的四类确认问题及中英文询问范例 |
 | cataract / ENT / cancer / children department research | /conditions.html → 首页覆盖确认 | 14主题有限导航，不作诊断或适应证判断 |
 
 ## 当前证据与待办

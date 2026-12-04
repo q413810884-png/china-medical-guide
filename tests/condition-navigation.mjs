@@ -35,6 +35,13 @@ for(const h of hospitals)assert.ok(!guideHTML.includes(h.name),'Paid hospital id
 assert.match(await(await built.fetch(new Request('https://careatlas.example/sitemap.xml'),{})).text(),/conditions\.html/);
 const actionSource=fs.readFileSync('public/discovery.js','utf8');
 const purchaseAction=vm.runInNewContext(actionSource.slice(0,actionSource.indexOf('const discoveryTopics'))+';discoveryPurchaseAction');
+const accessHref=vm.runInNewContext(actionSource.slice(0,actionSource.indexOf('const discoveryTopics'))+';discoveryAccessHref',{URL,URLSearchParams});
+const discoveryPage='https://careatlas.example/';
+assert.equal(accessHref(discoveryPage,{},'?utm_source=google'),'/access.html?utm_source=google');
+assert.equal(accessHref(discoveryPage+'?utm_source=youtube',{},'?utm_source=google'),'/access.html?utm_source=youtube');
+assert.equal(accessHref(discoveryPage,{globalPrivacyControl:true},'?utm_source=google'),'/access.html');
+assert.equal(accessHref(discoveryPage+'?utm_source=private',{},'?utm_source=google'),'/access.html');
+
 const approvedStatus={purchaseAvailable:true,canCreateCheckout:true,entitlement:{active:false},offer:{product:'all-information-seven-days',currency:'USD',amountMinor:500,durationHours:168,autoRenew:false}};
 assert.match(purchaseAction(200,approvedStatus).label,/Continue/);
 assert.match(purchaseAction(200,{...approvedStatus,entitlement:{active:true}}).message,/Do not purchase again/);
@@ -50,6 +57,6 @@ assert.match(purchaseAction(503,{code:'sales_closed'}).message,/Sales are not op
 // A paid deployment must not submit inaccessible content to crawlers.
 const paidMap=await(await built.fetch(new Request('https://careatlas.example/sitemap.xml'),gated)).text();
 const paidPaths=[...paidMap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(m=>m[1]);
-assert.deepEqual(paidPaths,['/','/conditions.html','/language.html','/china-hospital-appointments.html','/china-medical-costs.html','/planning-medical-care-china.html']);
+assert.deepEqual(paidPaths,['/','/conditions.html','/language.html','/china-hospital-appointments.html','/china-medical-costs.html','/planning-medical-care-china.html','/english-speaking-hospital-services-china.html']);
 for(const path of paidPaths){const r=await built.fetch(new Request('https://careatlas.example'+path),gated);assert.equal(r.status,200);assert.equal(r.headers.get('X-Robots-Tag'),'index, follow');}
 assert(!paidMap.includes('/hospitals/'));assert(!paidMap.includes('/budget.html'));

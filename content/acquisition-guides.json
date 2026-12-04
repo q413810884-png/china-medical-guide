@@ -1,5 +1,6 @@
 {
-  "reviewed": "2026-12-03",
+  "homeLastModified": "2026-12-04",
+  "reviewed": "2026-12-04",
   "reviewWindowDays": 7,
   "sources": {
     "beijing": {
@@ -19,19 +20,27 @@
       "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202506/t20250604_4106185.html",
       "checked": "2026-12-03",
       "scope": "Published 4 June 2025; selected Beijing services. Current participating institutions, document support and availability must be checked in the official service."
+    },
+    "shanghaiDirectory": {
+      "label": "Shanghai municipal government: international medical services directory",
+      "url": "https://english.shanghai.gov.cn/en-FindaHospital/",
+      "checked": "2026-12-04",
+      "scope": "The Shanghai municipal site provides hospital directory entries that may show service languages and departments. Listings are institution-specific and do not confirm a clinician, slot or language for an individual visit."
     }
   },
   "guides": [
     {
       "path": "/china-hospital-appointments.html",
-      "lastModified": "2026-12-03",
+      "lastModified": "2026-12-04",
       "title": "Hospital appointments in China for foreigners: official channels and preparation",
       "description": "How to research official China hospital booking channels, passport registration, adult or child services and language arrangements before travelling.",
       "keywords": [
         "hospital appointment China foreigners",
         "China hospital registration passport",
         "book hospital appointment China English",
-        "China hospital WeChat appointment"
+        "China hospital WeChat appointment",
+        "book a hospital appointment in China with a foreign passport",
+        "China hospital appointment without a Chinese phone number"
       ],
       "intro": "An appointment page is useful only if it works for your identity document, the right department and the correct hospital campus. Start with official instructions, then confirm the details before committing to travel. This guide explains what to check; it does not make a booking.",
       "sections": [
@@ -59,6 +68,17 @@
           ]
         },
         {
+          "heading": "If the booking app rejects your passport or overseas phone number",
+          "paragraphs": [
+            "Ask the hospital’s published appointment desk which route it supports for your passport and number. Confirm whether an international outpatient desk, a call or in-person registration is appropriate for the exact campus and department. Check whether a phone-booked appointment has a separate check-in deadline."
+          ],
+          "bullets": [
+            "Write down the department, campus and preferred dates before contacting the hospital.",
+            "Ask whether you need a local number for verification, whether an overseas number is accepted, and what official alternative is available.",
+            "Wait for the hospital’s confirmation before treating an online request as an appointment."
+          ]
+        },
+        {
           "heading": "Separate booking from being seen",
           "paragraphs": [
             "A channel may show a booking window, a doctor’s schedule or a request form. These are different from a confirmed consultation, completed assessment or treatment admission. Use the hospital’s confirmation and cancellation rules. Do not infer a national waiting time from one appointment example.",
@@ -70,18 +90,26 @@
         "beijing",
         "shanghai",
         "jingtong"
-      ]
+      ],
+      "card": {
+        "label": "Booking",
+        "title": "Book a hospital appointment in China",
+        "description": "Check passport registration, overseas phone numbers and official booking routes."
+      }
     },
     {
       "path": "/china-medical-costs.html",
-      "lastModified": "2026-12-03",
+      "lastModified": "2026-12-04",
       "title": "Medical treatment costs in China: consultation fees, deposits and travel budgets",
       "description": "Understand how to research China hospital fees, inpatient deposits, treatment estimates and currency conversion without confusing a single price with a full budget.",
       "keywords": [
         "medical treatment cost China",
         "China hospital consultation fees",
         "China inpatient hospital costs",
-        "medical travel China budget"
+        "medical travel China budget",
+        "international health insurance China hospital",
+        "hospital direct billing China",
+        "China hospital deposit reimbursement"
       ],
       "intro": "A consultation fee cannot answer how much a medical trip will cost. Before comparing China with another destination, separate published hospital charges, an individual estimate and travel spending. This free guide explains the questions; it does not supply a disease-specific treatment quote.",
       "sections": [
@@ -110,6 +138,17 @@
           ]
         },
         {
+          "heading": "Direct billing or pay and claim later?",
+          "paragraphs": [
+            "Ask the hospital and insurer the same question about your exact plan and clinic. If both confirm direct billing, ask what you must pay yourself and whether pre-authorization is required. If you have to pay and seek reimbursement, confirm the deadlines and documents with the insurer before relying on reimbursement."
+          ],
+          "bullets": [
+            "Ask whether the hospital can provide the itemized bill, payment receipt and any requested language version.",
+            "Keep the admission deposit separate in your budget and ask when and how it can be refunded or applied to the bill.",
+            "Record the clinic or campus, insurer response date and any exclusions in writing."
+          ]
+        },
+        {
           "heading": "Add the trip without inventing a treatment total",
           "paragraphs": [
             "Our editorial budgeting checklist includes return travel, accommodation, local transport, a companion where needed, interpretation, changes to bookings and follow-up travel. Add only amounts you have obtained; do not derive treatment suitability or a medical schedule from a budget.",
@@ -119,11 +158,16 @@
       ],
       "sources": [
         "beijing"
-      ]
+      ],
+      "card": {
+        "label": "Costs",
+        "title": "Understand hospital fees in China",
+        "description": "Compare consultation charges, deposits and international insurance."
+      }
     },
     {
       "path": "/planning-medical-care-china.html",
-      "lastModified": "2026-12-03",
+      "lastModified": "2026-12-04",
       "title": "Planning medical care in China: waiting-time questions and travel preparation",
       "description": "A planning checklist for overseas visitors researching care in China: appointment lead time, investigations, treatment schedules, recovery questions and travel costs.",
       "keywords": [
@@ -176,7 +220,61 @@
       "sources": [
         "beijing",
         "shanghai"
-      ]
+      ],
+      "card": {
+        "label": "Preparation",
+        "title": "Plan your stay and hospital visit",
+        "description": "Check documents, appointment timing and travel preparation."
+      }
+    },
+    {
+      "path": "/english-speaking-hospital-services-china.html",
+      "lastModified": "2026-12-04",
+      "title": "English-speaking hospital services in China: what to check",
+      "description": "Find official Beijing and Shanghai hospital directories and learn how to confirm English-speaking clinicians, interpreters and records before an appointment in China.",
+      "keywords": [
+        "English-speaking hospitals in China",
+        "English-speaking hospital services Beijing",
+        "English-speaking hospital services Shanghai",
+        "hospital interpreter China",
+        "English medical records China"
+      ],
+      "intro": "Start with the official city directory. Then ask the hospital to confirm English support for your department, campus and appointment. An English booking screen tells you the language of the booking interface. Ask separately which language is available during the consultation, for written records and for follow-up.",
+      "sections": [
+        {
+          "heading": "Find the right official directory",
+          "paragraphs": [
+            "Beijing’s municipal guide for foreigners lists institutions that advertise foreign-language services and describes an English-language booking route. Use the directory to identify a department and ask its official contact how appointments are handled.",
+            "Shanghai’s municipal Find a Hospital directory lists institutions with individual entries. Look for an entry’s service languages, specialties and contact details. If the entry does not specify your appointment context, ask the provider directly."
+          ]
+        },
+        {
+          "heading": "Ask the hospital these four questions",
+          "bullets": [
+            "Registration: Can I make an outpatient appointment with a foreign passport, and which campus and department should I contact?",
+            "Consultation: Will the clinician be able to consult in English at that appointment? If an interpreter is needed, who arranges the interpreter and what does it cost?",
+            "Documents: Can the hospital provide written instructions, results or a visit summary in English? Ask how to request each item.",
+            "Follow-up: Which contact should I use after the visit, and is English support available through that channel?"
+          ]
+        },
+        {
+          "heading": "Send a short request to the hospital’s published contact",
+          "paragraphs": [
+            "You can start with this message: “Hello, I am trying to arrange an outpatient visit in [department] at [campus]. Can you confirm whether the consultation can be conducted in English, whether an interpreter must be booked, and how to request written instructions in English?”",
+            "Chinese version: 您好，我想了解［院区］［科室］的门诊预约。请问问诊能否用英语进行？如果需要翻译，是否需要提前预约？如何申请英文版就诊说明？",
+            "Use the hospital’s official contact for confirmation. Keep personal or medical details out of the initial inquiry and out of the directory search box."
+          ]
+        }
+      ],
+      "sources": [
+        "beijing",
+        "shanghaiDirectory"
+      ],
+      "card": {
+        "label": "Language",
+        "title": "Find care in English",
+        "description": "Confirm the language used for your appointment, interpreter and records."
+      }
     }
   ]
 }

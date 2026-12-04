@@ -21,7 +21,7 @@ const acquisitionContent=JSON.parse(fs.readFileSync(new URL('../content/acquisit
 const acquisitionAssets=renderAcquisitionPages(acquisitionContent,{offer,hospitals});
 Object.assign(assets,acquisitionAssets);
 const publicDiscoveryPaths=['/','/conditions.html','/language.html',...Object.keys(acquisitionAssets)];
-for(const path of publicDiscoveryPaths){const asset=assets[path==='/'?'/discovery.html':path];asset.body=withSocialMetadata(withAcquisitionNavigation(asset.body,acquisitionContent.guides),path);}
+for(const path of publicDiscoveryPaths){const asset=assets[path==='/'?'/discovery.html':path];asset.body=withSocialMetadata(withAcquisitionNavigation(asset.body,acquisitionContent.guides,path),path);}
 const optionsMarker='/*DIRECTORY_HOSPITAL_OPTIONS*/[]';
 if(assets['/demo.js'].body.split(optionsMarker).length!==2)throw Error('Expected one demo directory marker');
 assets['/demo.js'].body=assets['/demo.js'].body.replace(optionsMarker,()=>JSON.stringify(hospitals.map(h=>[h.id,h.name])));
@@ -52,10 +52,11 @@ for (const guide of audit.guides) {
 if (assets['/methodology.html'].body.includes('<!--GUIDE:')) throw Error('Editorial guide is missing source metadata');
 const origin='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
 for(const path of ['/preparation.html','/hainan.html'])assets[path].body=assets[path].body.replace('content="noindex,nofollow"','content="index,follow"').replace('</head>','<link rel="canonical" href="'+origin+path+'"></head>');
-const guideModifications=new Map(acquisitionContent.guides.map(guide=>[guide.path,guide.lastModified]));
+const pageModifications=new Map(acquisitionContent.guides.map(guide=>[guide.path,guide.lastModified]));
+if(acquisitionContent.homeLastModified)pageModifications.set('/',acquisitionContent.homeLastModified);
 const sitemapPaths=[...publicDiscoveryPaths,'/methodology.html','/journey.html','/budget.html','/preparation.html','/hainan.html',...hospitals.map(h=>'/hospitals/'+h.id)];
 const sitemapEntries=sitemapPaths.map(path=>{
- const modified=guideModifications.get(path);
+ const modified=pageModifications.get(path);
  return '<url><loc>'+origin+path+'</loc>'+(modified?'<lastmod>'+modified+'</lastmod>':'')+'</url>';
 });
 assets['/sitemap.xml']={type:'application/xml;charset=utf-8',body:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapEntries.join('')+'</urlset>'};

@@ -15,9 +15,11 @@ const env={INFORMATION_PAYWALL:'enabled'};
 const call=path=>handler.fetch(new Request(base+path),env);
 const sitemap=await(await call('/sitemap.xml')).text();
 const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
-assert.equal(paths.length,6);assert.equal(new Set(paths).size,6);
+assert.deepEqual(paths,['/','/conditions.html','/language.html',...content.guides.map(guide=>guide.path)]);
+assert.equal(new Set(paths).size,paths.length);
 const datedPaths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([,url,date])=>[new URL(url).pathname,date]);
-assert.deepEqual(datedPaths,content.guides.map(guide=>[guide.path,guide.lastModified]));
+assert.equal(content.homeLastModified,'2026-12-04');
+assert.deepEqual(datedPaths,[['/',content.homeLastModified],...content.guides.map(guide=>[guide.path,guide.lastModified])]);
 const datedPaidPath='/hospitals/pkuih';
 const sampleMap='<urlset><url><loc>'+base+'/</loc></url><url><loc>'+base+datedPaidPath+'</loc><lastmod>2026-12-03</lastmod></url></urlset>';
 const sampleHandler=createHandler({'/sitemap.xml':{body:sampleMap,type:'application/xml'}},[]);
@@ -52,30 +54,36 @@ for(const guide of content.guides){
   assert.doesNotMatch(body,/supported Alipay and WeChat health services/);
  }
  titles.add(body.match(/<title>([^<]+)<\/title>/)[1]);
- for(const other of content.guides)assert(body.includes('href="'+other.path+'"'));
+ for(const other of content.guides.filter(candidate=>candidate!==guide))assert(body.includes('href="'+other.path+'"'));
 }
-assert.equal(titles.size,3);
+assert.equal(titles.size,content.guides.length);
+assert(paths.includes('/english-speaking-hospital-services-china.html'));
 for(const path of ['/','/conditions.html','/language.html']){
  const body=await(await call(path)).text();for(const guide of content.guides)assert(body.includes('href="'+guide.path+'"'));
+ if(path==='/'){
+  assert.equal((body.match(/class="discovery-guide-card"/g)||[]).length,content.guides.length);
+  assert.match(body,/<details class="header-guide-menu"><summary>Free guides<\/summary><ul>/);
+  assert.match(body,/href="\/english-speaking-hospital-services-china.html">Language<\/a>/);
+ }
  assert.match(body,/property="og:title"/);assert.match(body,/name="twitter:card"/);
 }
 for(const path of ['/app.js','/demo.js','/hospitals/pkuih','/api/access/information'])assert.equal((await call(path)).status,401);
 const args={offer,hospitals,now:new Date(`${content.reviewed}T12:00:00Z`)};
 const future=new Date(args.now);future.setUTCDate(future.getUTCDate()+1);
-for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked=future.toISOString().slice(0,10),c=>c.guides[1].path=c.guides[0].path,c=>c.guides[0].lastModified=future.toISOString().slice(0,10)]){
+for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked=future.toISOString().slice(0,10),c=>c.guides[1].path=c.guides[0].path,c=>c.guides[0].lastModified=future.toISOString().slice(0,10),c=>c.homeLastModified=future.toISOString().slice(0,10)]){
  const invalid=structuredClone(content);mutate(invalid);assert.throws(()=>renderAcquisitionPages(invalid,args));
 }
 const escaped=structuredClone(content);escaped.guides[0].sections[0].paragraphs=['<script>synthetic attack</script>'];
 assert.match(renderAcquisitionPages(escaped,args)[escaped.guides[0].path].body,/&lt;script&gt;/);
 assert.doesNotMatch(withSocialMetadata('<head><title>A &amp; B</title><meta name="description" content="&quot;x&quot;"></head>','/'),/content=""x""/);
-console.log('PASS: six anonymous indexable discovery pages; unique metadata, sources, links and purchase handoff; paid records stay protected; invalid/unsafe sources rejected. No search ranking or social publication proven.');
+console.log('PASS: anonymous indexable discovery pages; unique metadata, sources, links and purchase handoff; paid records stay protected; invalid/unsafe sources rejected. No search ranking or social publication proven.');
 
 // Ownership token is exposed only at the dedicated public verification route.
 assert.equal((await call('/indexnow-key.txt')).status,404);
 const verification=await handler.fetch(new Request(base+'/indexnow-key.txt'),{...env,INDEXNOW_VERIFICATION_KEY:'1'.repeat(32)});
 assert.equal(verification.status,200);assert.equal(await verification.text(),'1'.repeat(32));assert.match(verification.headers.get('x-robots-tag'),/noindex/);
 let posts=0;const transport=async url=>url.endsWith('/indexnow-key.txt')?new Response('1'.repeat(32)):handler.fetch(new Request(url),env);
-const poster=async(url,options)=>{posts++;assert.equal(url,'https://api.indexnow.org/indexnow');const body=JSON.parse(options.body);assert.equal(body.urlList.length,6);assert.equal(body.host,new URL(base).host);assert.equal(body.key,'1'.repeat(32));assert(body.urlList.every(url=>paths.includes(new URL(url).pathname)));return new Response('',{status:202});};
+const poster=async(url,options)=>{posts++;assert.equal(url,'https://api.indexnow.org/indexnow');const body=JSON.parse(options.body);assert.equal(body.urlList.length,paths.length);assert.equal(body.host,new URL(base).host);assert.equal(body.key,'1'.repeat(32));assert(body.urlList.every(url=>paths.includes(new URL(url).pathname)));return new Response('',{status:202});};
 assert.equal((await submitIndexNow({fetcher:transport,poster})).submitted,false);assert.equal(posts,0);
 const accepted=await submitIndexNow({submit:true,fetcher:transport,poster});assert.equal(accepted.pendingVerification,true);assert.equal(accepted.received,true);assert.equal(accepted.indexingProven,false);assert.equal(posts,1);
 await assert.rejects(()=>submitIndexNow({submit:true,fetcher:async url=>url.endsWith('sitemap.xml')?new Response('<loc>'+base+'/hospitals/pkuih</loc>'):transport(url),poster}),/Sitemap/);

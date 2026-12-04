@@ -43,10 +43,13 @@ try{
  // Exercise the shipped browser script with synthetic DOM and real JS execution.
  // This verifies data minimisation, not hosted browser identity or traffic.
  const browserCode=fs.readFileSync('public/operations.js','utf8');
- async function browser({enabled=true,privacy=false,doNotTrack='0',path='/',source='youtube',coverageLinks=[]}={}){
-  const requests=[],listeners={};const href='https://example.invalid'+path+'?utm_source='+source+'&condition=PRIVATE_CONDITION';
+ async function browser({enabled=true,privacy=false,doNotTrack='0',path='/',source='youtube',referrer='',coverageLinks=[]}={}){
+  const requests=[],listeners={};const url=new URL(path,'https://example.invalid');
+  url.searchParams.set('condition','PRIVATE_CONDITION');
+  if(source!==null)url.searchParams.set('utm_source',source);
+  const href=url.href;
   const signIn={href:'/signin-with-chatgpt?return_to=%2Faccess.html'};
-  const document={querySelectorAll:()=>coverageLinks,getElementById(id){
+  const document={referrer,querySelectorAll:()=>coverageLinks,getElementById(id){
    if(id==='accessSignIn')return signIn;
    return {addEventListener:(event,fn)=>{listeners[id]=fn;}};
   }};
@@ -80,6 +83,34 @@ try{
   assert.equal(unchanged.coverageLinks[0].href,coverageURL);
   assert.equal(unchanged.requests.length,0);
  }
+ const googleReferrer='https://www.google.com/search?q=PRIVATE_QUERY';
+ for(const referrer of [googleReferrer,'https://www.google.com/','https://google.com/']){
+  const result=await browser({path:guidePath,source:null,referrer,coverageLinks:[{href:coverageURL},{href:'https://external.invalid/'}]});
+  assert.equal(result.coverageLinks[0].href,'https://example.invalid/?utm_source=google#check-coverage');
+  assert.equal(result.coverageLinks[1].href,'https://external.invalid/');
+  assert.equal(result.requests.length,0);
+ }
+ for(const referrer of ['', 'https://google.com.lookalike.invalid/search', 'https://www.google.com/maps', 'http://www.google.com/', 'https://www.google.com:444/']){
+  const unknown=await browser({source:null,referrer});
+  unknown.listeners.discoveryCheck();
+  assert.equal(JSON.parse(unknown.requests[1].options.body).channel,'direct');
+ }
+ const tagged=await browser({path:'/access.html',source:'youtube',referrer:googleReferrer});
+ assert.equal(JSON.parse(tagged.requests[1].options.body).channel,'youtube');
+ const explicitUnknown=await browser({path:'/access.html',source:'unknown-private',referrer:googleReferrer});
+ assert.equal(JSON.parse(explicitUnknown.requests[1].options.body).channel,'other');
+ const fromGoogle=await browser({source:null,referrer:googleReferrer,coverageLinks:[{href:'https://example.invalid/access.html'}]});
+ fromGoogle.listeners.discoveryCheck();
+ assert.equal(JSON.parse(fromGoogle.requests[1].options.body).channel,'google');
+ assert.equal(fromGoogle.coverageLinks[0].href,'https://example.invalid/access.html?utm_source=google');
+ assert(fromGoogle.requests.every(({options})=>options.referrerPolicy==='no-referrer'));
+ assert.doesNotMatch(JSON.stringify(fromGoogle.requests),/PRIVATE_QUERY|PRIVATE_CONDITION/);
+ const googleAccess=await browser({path:'/access.html',source:'google'});
+ assert.equal(signInReturn(googleAccess.signIn.href),'/access.html?utm_source=google');
+ assert.equal(JSON.parse(googleAccess.requests[1].options.body).channel,'google');
+ const googlePrivacy=await browser({path:guidePath,source:null,referrer:googleReferrer,privacy:true,coverageLinks:[{href:coverageURL}]});
+ assert.equal(googlePrivacy.coverageLinks[0].href,coverageURL);
+ assert.equal(googlePrivacy.requests.length,0);
  const built=(await import('../dist/server/index.js?operations-test')).default;
  assert.deepEqual(await (await built.fetch(new Request('https://example.invalid/api/operations/config'),{})).json(),{enabled:false});
  assert.equal((await built.fetch(request(),{})).status,503);

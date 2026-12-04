@@ -1,15 +1,17 @@
 const origin='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderAcquisitionPages(content,{offer,hospitals,now=new Date()}={}){
- if(!Array.isArray(content?.guides)||content.guides.length!==3||content.reviewWindowDays!==7)throw Error('Expected three reviewed editorial guides');
+ if(!Array.isArray(content?.guides)||content.guides.length===0||content.reviewWindowDays!==7)throw Error('Expected reviewed editorial guides');
  const validDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value&&value<=now.toISOString().slice(0,10);
  if(!validDate(content.reviewed))throw Error('Valid editorial review date required');
+ if(content.homeLastModified!==undefined&&!validDate(content.homeLastModified))throw Error('Valid homepage modification date required');
  if(offer?.amountMinor!==500||offer.currency!=='USD'||offer.durationHours!==168||offer.autoRenew!==false)throw Error('Acquisition offer differs from the approved product');
  const paths=new Set(),assets={};
  const feeHospitals=hospitals.filter(h=>h.feeItems?.length).length;
  const feeItems=hospitals.reduce((n,h)=>n+(h.feeItems?.length||0),0);
  for(const guide of content.guides){
   if(!/^\/[a-z][a-z-]+\.html$/.test(guide.path)||paths.has(guide.path)||!guide.title||!guide.description||guide.sections?.length<3||!guide.sources?.length)throw Error('Invalid acquisition guide');
+  if(![guide.card?.label,guide.card?.title,guide.card?.description].every(value=>typeof value==='string'&&value.trim()))throw Error('Missing public guide card copy');
   if(guide.lastModified!==undefined&&!validDate(guide.lastModified))throw Error('Valid guide modification date required');
   paths.add(guide.path);
   const refs=guide.sources.map(id=>{
@@ -24,11 +26,22 @@ export function renderAcquisitionPages(content,{offer,hospitals,now=new Date()}=
  return assets;
 }
 
-export function withAcquisitionNavigation(html,guides){
- const links=guides.map(g=>`<a href="${escape(g.path)}">${escape(g.title.split(':')[0])}</a>`).join(' · ');
- const navigation = '<nav class="service-policy-nav" aria-label="Free research guides">'+links+'</nav>';
+export function withAcquisitionNavigation(html, guides, currentPath) {
  const marker = '<!--ACQUISITION_NAVIGATION-->';
- return html.includes(marker) ? html.replace(marker,navigation) : html.replace('</main>',navigation+'</main>');
+ if (html.includes(marker)) {
+  const cards = guides.map(({path, card}) =>
+   `<a class="discovery-guide-card" href="${escape(path)}"><span>${escape(card.label)}</span><strong>${escape(card.title)}</strong><span>${escape(card.description)}</span></a>`
+  ).join('');
+  const menu = guides.map(({path, card}) =>
+   `<li><a href="${escape(path)}">${escape(card.label)}</a></li>`
+  ).join('');
+  return html.replace('<!--ACQUISITION_MENU-->', '<ul>'+menu+'</ul>').replace(marker, '<nav class="discovery-guide-links" aria-label="Free research guides">'+cards+'</nav>');
+ }
+ const links = guides.filter(guide => guide.path !== currentPath).map(({path, card}) =>
+  `<li><a href="${escape(path)}">${escape(card.title)}</a></li>`
+ ).join('');
+ const navigation = '<nav class="guide-next" aria-label="Related research guides"><h2>Related guides</h2><ul>'+links+'</ul></nav>';
+ return html.replace('</main>', navigation+'</main>');
 }
 
 // Text previews work without third-party scripts, cookies or a new CSP policy.
