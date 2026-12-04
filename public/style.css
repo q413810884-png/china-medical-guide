@@ -175,3 +175,35 @@ header nav>a:hover{background:#e6eddf}
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
+
+.guide-header {
+  gap: 12px;
+}
+.guide-header > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.guide-header .guide-brand {
+  flex-wrap: wrap;
+  column-gap: .375em;
+}
+.guide-header .guide-brand > span,
+.guide-header > a[href="/language.html"] {
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .guide-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    padding-block: 10px;
+  }
+  .guide-header > a[href="/language.html"] {
+    font-size: 14px;
+  }
+}
+@media (max-width: 290px) {
+  .guide-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import handler from '../dist/server/index.js';
+import {createHandler} from '../worker/handler.mjs';
 import {submitIndexNow} from '../scripts/submit-indexnow.mjs';
 import {renderAcquisitionPages,withSocialMetadata} from '../scripts/acquisition-pages.mjs';
 const content=JSON.parse(fs.readFileSync('content/acquisition-guides.json','utf8'));
@@ -15,12 +16,21 @@ const call=path=>handler.fetch(new Request(base+path),env);
 const sitemap=await(await call('/sitemap.xml')).text();
 const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
 assert.equal(paths.length,6);assert.equal(new Set(paths).size,6);
+const datedPaths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([,url,date])=>[new URL(url).pathname,date]);
+assert.deepEqual(datedPaths,content.guides.map(guide=>[guide.path,guide.lastModified]));
+const datedPaidPath='/hospitals/pkuih';
+const sampleMap='<urlset><url><loc>'+base+'/</loc></url><url><loc>'+base+datedPaidPath+'</loc><lastmod>2026-12-03</lastmod></url></urlset>';
+const sampleHandler=createHandler({'/sitemap.xml':{body:sampleMap,type:'application/xml'}},[]);
+const guardedMap=await (await sampleHandler.fetch(new Request(base+'/sitemap.xml'),env)).text();
+assert(!guardedMap.includes(datedPaidPath));
+assert(guardedMap.includes('<loc>'+base+'/</loc>'));
 const titles=new Set();
 for(const guide of content.guides){
  assert(paths.includes(guide.path));
  const r=await call(guide.path);assert.equal(r.status,200);assert.equal(r.headers.get('X-Robots-Tag'),'index, follow');
  const body=await r.text();assert.equal((body.match(/<h1\b/g)||[]).length,1);
  assert(body.includes('rel="canonical" href="'+base+guide.path+'"'));
+ assert.match(body,/<header class="guide-header"><a class="guide-brand" href="\/">.*<span lang="zh-Hans">中国医疗指南<\/span>.*<a href="\/language\.html">Language \/ 语言<\/a><\/header>/);
  assert(body.includes('property="og:url" content="'+base+guide.path+'"'));
  assert.match(body,/itemtype="https:\/\/schema.org\/Article"/);
  assert.match(body,/<a class="primary" href="\/#check-coverage" data-campaign-coverage>Check directory coverage<\/a>/);
@@ -52,7 +62,7 @@ for(const path of ['/','/conditions.html','/language.html']){
 for(const path of ['/app.js','/demo.js','/hospitals/pkuih','/api/access/information'])assert.equal((await call(path)).status,401);
 const args={offer,hospitals,now:new Date(`${content.reviewed}T12:00:00Z`)};
 const future=new Date(args.now);future.setUTCDate(future.getUTCDate()+1);
-for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked=future.toISOString().slice(0,10),c=>c.guides[1].path=c.guides[0].path]){
+for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked=future.toISOString().slice(0,10),c=>c.guides[1].path=c.guides[0].path,c=>c.guides[0].lastModified=future.toISOString().slice(0,10)]){
  const invalid=structuredClone(content);mutate(invalid);assert.throws(()=>renderAcquisitionPages(invalid,args));
 }
 const escaped=structuredClone(content);escaped.guides[0].sections[0].paragraphs=['<script>synthetic attack</script>'];
