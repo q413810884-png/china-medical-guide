@@ -26,7 +26,7 @@ const server=http.createServer(async(req,res)=>{
  if(req.url==='/products/pdt_LOCAL_LIVE'){assert.equal(req.method,'GET');res.writeHead(catalogStatus,{'content-type':'application/json',...(catalogStatus===302?{location:'https://untrusted.invalid'}:{})});res.end(JSON.stringify(product));return;}
  if(req.url==='/checkouts'){assert.equal(req.method,'POST');posts++;let body='';for await(const part of req)body+=part;postBody=JSON.parse(body);if(postFails){res.destroy();return;}res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({session_id:checkoutSession,checkout_url:checkoutURL}));return;}
  if(req.url.startsWith('/checkouts/')){assert.equal(req.method,'GET');res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(sessionSnapshot));return;}
- assert(['/payments/pay_LOCAL','/payments/pay_HTTP'].includes(req.url));assert.equal(req.method,'GET');res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(payment));
+ assert(['/payments/pay_LOCAL','/payments/pay_HTTP','/payments/pay_EXPIRED_LATE'].includes(req.url));assert.equal(req.method,'GET');res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(payment));
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const fetcher=(url,options)=>{assert.equal(new URL(url).origin,'https://live.dodopayments.com');assert.equal(options.redirect,'manual');return fetch('http://127.0.0.1:'+server.address().port+new URL(url).pathname,options);};
@@ -134,7 +134,7 @@ try{
   // Real loopback HTTP exercises the proposed boundary; cookie sessions are
   // synthetic fixtures, NOT proof of the hosted OpenAI authentication gateway.
   const appOrigin='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
-  const sessions=new Map([['owner-session','LOCAL-OWNER'],['other-session','OTHER-OWNER'],['http-session','HTTP-OWNER']]);
+  const sessions=new Map([['owner-session','LOCAL-OWNER'],['other-session','OTHER-OWNER'],['http-session','HTTP-OWNER'],['expired-session','EXPIRED-OWNER']]);
   const routes=createPreparedLiveHTTP({DB,provider:adapter,origin:appOrigin,now:()=>clock,resolveOwner:async req=>sessions.get(req.headers.get('cookie')?.replace('fixture_session=','')),readInformation:async()=>{reads++;return [{id:'SYNTHETIC-HOSPITAL'}];}});
   const app=http.createServer(async(req,res)=>{
    try {const parts=[];for await(const p of req)parts.push(p);const bytes=Buffer.concat(parts);
@@ -171,7 +171,28 @@ try{
    assert.equal((await (await call('status',{headers:httpHeaders})).json()).canCreateCheckout,true);
    const created=await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId})});assert.equal(created.status,200);
    const createdOrder=(await created.json()).order;
-   assert.equal((await (await call('status',{headers:httpHeaders})).json()).canCreateCheckout,false);
+   const checkoutRows=()=>db.prepare('SELECT * FROM information_checkout_orders ORDER BY id').all();
+   const originalCheckoutRows=checkoutRows(),originalCheckoutPosts=posts;
+   const pendingSession={id:'cks_HTTP',created_at:new Date(now-4000).toISOString(),payment_id:null,payment_status:null};
+   for(const [fixture,reason] of [
+    [pendingSession,'saved_checkout_provider_payment_unreported'],
+    [{...pendingSession,payment_id:'pay_HTTP',payment_status:'succeeded'},'saved_checkout_provider_payment_found'],
+    [{...pendingSession,payment_status:'succeeded'},'saved_checkout_requires_review_or_resume'],
+    [{...pendingSession,id:'cks_OTHER'},'saved_checkout_requires_review_or_resume'],
+    [{id:'cks_HTTP',created_at:pendingSession.created_at},'saved_checkout_requires_review_or_resume'],
+    [null,'saved_checkout_requires_review_or_resume'],
+   ]){
+    sessionSnapshot=fixture;
+    const read=await call('status',{headers:httpHeaders});
+    assert.equal(read.status,200);
+    const summary=await read.json();
+    assert.equal(summary.reason,reason);
+    assert.equal(summary.canCreateCheckout,false);
+    assert.equal(summary.entitlement.active,false);
+    assert(!JSON.stringify(summary).includes('pay_HTTP'));
+   }
+   assert.deepEqual(checkoutRows(),originalCheckoutRows);
+   assert.equal(posts,originalCheckoutPosts);
    const resumedHTTP=await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId})});assert.equal(resumedHTTP.status,200);assert.equal((await resumedHTTP.json()).reused,true);
    payment={...structuredClone(original),payment_id:'pay_HTTP',checkout_session_id:'cks_HTTP',metadata:{...original.metadata,owner:'HTTP-OWNER',order_id:createdOrder.orderId}};
    const notify=async(id,type='payment.succeeded')=>{const event=await signed(id,type,{data:{payment_id:'pay_HTTP'}});return call('webhook',{method:'POST',headers:event.headers,body:event.raw});};
@@ -194,6 +215,50 @@ try{
    assert.equal((await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId:crypto.randomUUID()})})).status,409);
    clock=now;
    payment={...payment,refund_status:'full'};assert.equal((await notify('http-refunded','refund.succeeded')).status,200);assert.equal((await call('access',{headers:httpHeaders})).status,403);
+
+   const expiredHeaders={...ownerHeaders,cookie:'fixture_session=expired-session'};
+   const prepare=requestId=>call('checkouts',{method:'POST',headers:expiredHeaders,body:JSON.stringify({requestId})});
+   const retiredRequestId=crypto.randomUUID();
+   checkoutSession='cks_EXPIRED';
+   checkoutURL='https://checkout.dodopayments.com/EXPIRED';
+   const oldResponse=await prepare(retiredRequestId);
+   assert.equal(oldResponse.status,200);
+   const oldOrder=(await oldResponse.json()).order;
+   const expiredSession={id:'cks_EXPIRED',created_at:new Date(now-244*3600e3).toISOString(),payment_id:null,payment_status:null};
+   sessionSnapshot={...expiredSession,created_at:new Date(now-(24*60+4)*60e3).toISOString()};
+   let summary=await (await call('status',{headers:expiredHeaders})).json();
+   assert.equal(summary.canCreateCheckout,false);
+   assert.deepEqual(summary.expiredCheckoutOrderIds,[]);
+   sessionSnapshot={...expiredSession,payment_id:'pay_HTTP',payment_status:'processing'};
+   assert.equal((await prepare(crypto.randomUUID())).status,409);
+   sessionSnapshot=expiredSession;
+   const savedBefore=checkoutRows().find(row=>row.id===oldOrder.orderId);
+   const beforeReplacement=posts;
+   summary=await (await call('status',{headers:expiredHeaders})).json();
+   assert.equal(summary.canCreateCheckout,true);
+   assert.deepEqual(summary.expiredCheckoutOrderIds,[oldOrder.orderId]);
+   assert.equal(posts,beforeReplacement);
+   const oldRetry=await prepare(retiredRequestId);
+   assert.equal(oldRetry.status,409);
+   assert.equal((await oldRetry.json()).code,'checkout_expired_new_request_required');
+   checkoutSession='cks_REPLACEMENT';
+   checkoutURL='https://checkout.dodopayments.com/REPLACEMENT';
+   const replacements=await Promise.all([prepare(crypto.randomUUID()),prepare(crypto.randomUUID())]);
+   assert.deepEqual(replacements.map(r=>r.status).sort(),[200,409]);
+   assert.equal(posts,beforeReplacement+1);
+   assert.deepEqual(checkoutRows().find(row=>row.id===oldOrder.orderId),savedBefore);
+   assert.equal((await call('access',{headers:expiredHeaders})).status,403);
+   summary=await (await call('status',{headers:expiredHeaders})).json();
+   assert.equal(summary.canCreateCheckout,false);
+   assert.deepEqual(summary.expiredCheckoutOrderIds,[oldOrder.orderId]);
+   payment={...structuredClone(original),payment_id:'pay_EXPIRED_LATE',checkout_session_id:'cks_EXPIRED',metadata:{...original.metadata,owner:'EXPIRED-OWNER',order_id:oldOrder.orderId}};
+   const oldCallback=await signed('http-expired-late-paid','payment.succeeded',{data:{payment_id:payment.payment_id}});
+   assert.equal((await call('webhook',{method:'POST',headers:oldCallback.headers,body:oldCallback.raw})).status,200);
+   assert.equal(checkoutRows().find(row=>row.id===oldOrder.orderId).payment_id,payment.payment_id);
+   assert.equal((await call('access',{headers:expiredHeaders})).status,200);
+   assert.equal((await prepare(crypto.randomUUID())).status,409);
+   assert.equal(posts,beforeReplacement+1);
+   console.log('PASS: loopback HTTP + SQLite. Confirmed expiry allows one new checkout across two requests, preserves the original, grants nothing before payment, and accepts a verified delayed callback on the old order.');
    console.log(JSON.stringify({result:'PASS',scope:'LOCAL actual HTTP + synthetic cookie sessions + SQLite',verified:['anonymous/spoofed identity header denied','method/origin/body limits','cross-owner order/recovery/access denied','safe order projection/no cache','webhook signature required without user session','late event does not unlock refunded content','HTTP create/resume checkout -> callback -> information -> pending refund -> failed recovery -> successful refund','expired paid access permits one fresh verified checkout without granting access'],notProven:['hosted authentication gateway','production routes','real payment/customer']}));
   } finally {await new Promise(resolve=>app.close(resolve));}
   console.log(JSON.stringify({result:'PASS',scope:'LOCAL loopback provider + SQLite + delivery reader',verified:['saved checkout -> signed success -> owner-bound persisted access -> information delivery','interrupted event write denies access and retry completes original order','duplicate event idempotency','reconstruction preserves expiry','cross-owner and unpaid do not read information','active access blocks repurchase','failed refund restores only remaining period with immutable source events','duplicate recovery/reconstruction preserve expiry','new pending refund invalidates recovery','atomic stale recovery insert denied','TEST recovery mode rejected in LIVE namespace','refund denies delivery','late success cannot override stored refund','invalid signature writes nothing'],notProven:['hosted routes/authentication/schema','actual live payment/refund/customer delivery','actual provider refund-failure recovery']}));

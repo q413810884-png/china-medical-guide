@@ -87,7 +87,9 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
   if(path==='/sitemap.xml'&&paywalled){
    const asset=assets[path];if(!asset)return new Response('Not found',{status:404,headers:security});
    const allowed=new Set(publicDiscoveryPaths);
-   const body=asset.body.replace(/<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>/g,(entry,loc)=>{
+   const body=asset.body.replace(/<url>[\s\S]*?<\/url>/g,entry=>{
+    const loc=entry.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1];
+    if(!loc)return '';
     try{return allowed.has(new URL(loc).pathname)?entry:'';}catch{return '';}
    });
    return new Response(body,{headers:{...security,'Content-Type':asset.type,'Cache-Control':'no-store'}});

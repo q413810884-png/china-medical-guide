@@ -1,13 +1,19 @@
 'use strict';
-function discoveryPurchaseAction(status,data){
- if(status===503&&data?.code==='sales_closed')return {label:'Check seven-day access',href:'/access.html',message:'Sales are not open yet. Planned access: USD 5 plus applicable taxes for 168 consecutive hours, without renewal. No payment has been created.'};
- if(status===401)return {label:'Sign in to check purchase availability',href:'/signin-with-chatgpt?return_to=%2Faccess.html',message:'Use the same account for purchase and access. No payment has been created.'};
+function discoveryAccessHref(pageUrl,{globalPrivacyControl,doNotTrack}={},accessSearch=''){
+ if(globalPrivacyControl===true||doNotTrack==='1')return '/access.html';
+ const source=new URL(pageUrl).searchParams.get('utm_source')??new URLSearchParams(accessSearch).get('utm_source');
+ const supported=['google','bing','youtube','tiktok','instagram','facebook','reddit'];
+ return supported.includes(source)?'/access.html?'+new URLSearchParams({utm_source:source}):'/access.html';
+}
+function discoveryPurchaseAction(status,data,accessHref='/access.html'){
+ if(status===503&&data?.code==='sales_closed')return {label:'Check seven-day access',href:accessHref,message:'Sales are not open yet. Planned access: USD 5 plus applicable taxes for 168 consecutive hours, without renewal. No payment has been created.'};
+ if(status===401)return {label:'Sign in to check purchase availability',href:'/signin-with-chatgpt?return_to='+encodeURIComponent(accessHref),message:'Use the same account for purchase and access. No payment has been created.'};
  const o=data?.offer;
  if(status!==200||data?.purchaseAvailable!==true||typeof data.entitlement?.active!=='boolean'||typeof data.canCreateCheckout!=='boolean'||!o||o.product!=='all-information-seven-days'||o.currency!=='USD'||o.amountMinor!==500||o.durationHours!==168||o.autoRenew!==false)
-  return {label:'Check seven-day access',href:'/access.html',message:'Sales availability could not be verified. No payment can be started here.'};
- if(data.entitlement.active)return {label:'Open your information access',href:'/access.html',message:'Your account already has active access. Do not purchase again.'};
- if(!data.canCreateCheckout)return {label:'Review or resume existing order',href:'/access.html',message:'An earlier payment or checkout requires review. Do not create a second purchase.'};
- return {label:'Continue to seven-day purchase',href:'/access.html',message:'USD 5 plus applicable taxes, for 168 consecutive hours. Review scope and terms before checkout. No automatic renewal.'};
+  return {label:'Check seven-day access',href:accessHref,message:'Sales availability could not be verified. No payment can be started here.'};
+ if(data.entitlement.active)return {label:'Open your information access',href:accessHref,message:'Your account already has active access. Do not purchase again.'};
+ if(!data.canCreateCheckout)return {label:'Review or resume existing order',href:accessHref,message:'An earlier payment or checkout requires review. Do not create a second purchase.'};
+ return {label:'Continue to seven-day purchase',href:accessHref,message:'USD 5 plus applicable taxes, for 168 consecutive hours. Review scope and terms before checkout. No automatic renewal.'};
 }
 const discoveryTopics=/*PUBLIC_CONDITION_COVERAGE*/[];
 let discoveryTopic=null;
@@ -38,12 +44,13 @@ discoveryElement('discoveryCheck').onclick=async()=>{
  if(!available)return;
  const revision=discoveryRevision,link=discoveryElement('discoveryPurchase'),notice=discoveryElement('discoverySales');
  if(!link||!notice)return;
- link.textContent='Check seven-day access';link.href='/access.html';notice.textContent='Checking purchase availability; no checkout is created.';
+ const accessHref=discoveryAccessHref(location.href,navigator,discoveryElement('discoveryAccess').search);
+ link.textContent='Check seven-day access';link.href=accessHref;notice.textContent='Checking purchase availability; no checkout is created.';
  let action;try{
   // Only session status is sent. Never include condition, age, department or budget.
   const r=await fetch('/api/information/status',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000)});
-  action=discoveryPurchaseAction(r.status,await r.json());
- }catch{action=discoveryPurchaseAction(503,null);}
+  action=discoveryPurchaseAction(r.status,await r.json(),accessHref);
+ }catch{action=discoveryPurchaseAction(503,null,accessHref);}
  if(revision!==discoveryRevision)return;
  link.textContent=action.label;link.href=action.href;notice.textContent=action.message;
 };

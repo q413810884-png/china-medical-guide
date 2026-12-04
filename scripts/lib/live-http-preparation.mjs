@@ -5,6 +5,7 @@ import {createAccessStore} from '../../worker/access-store.mjs';
 import {createPreparedPreviousPurchaseReview} from './live-repurchase-preparation.mjs';
 import {createPreparedLiveDelivery} from './live-delivery-preparation.mjs';
 import {createPreparedLiveCheckoutCoordinator} from './live-checkout-preparation.mjs';
+import {reviewUnpaidCheckouts} from './live-unpaid-checkouts.mjs';
 const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
 async function text(request,max){
  if(Number(request.headers.get('content-length'))>max)throw Object.assign(Error('Request too large'),{status:413});
@@ -18,7 +19,7 @@ export function createPreparedLiveHTTP({DB,provider,readInformation,resolveOwner
  const delivery=createPreparedLiveDelivery({DB,provider,readInformation,now});
  const history=createAccessStore(DB);
  const reviewPreviousPayments=createPreparedPreviousPurchaseReview({provider,findPaidAt:(id,owner)=>history.paidAtForPayment(id,owner),now});
- const checkout=createPreparedLiveCheckoutCoordinator({DB,provider,entitlementForOwner:owner=>delivery.status(owner),reviewPreviousPayments});
+ const checkout=createPreparedLiveCheckoutCoordinator({DB,provider,entitlementForOwner:owner=>delivery.status(owner),reviewPreviousPayments,now});
  const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Referrer-Policy':'no-referrer'}});
  const view=o=>({orderId:o.orderId,requestId:o.requestId,state:o.state,createdAt:o.createdAt,checkoutURL:o.state==='checkout_ready'&&!o.paymentId?o.checkoutURL:null,paymentLinked:!!o.paymentId});
  return {async fetch(request){
@@ -51,12 +52,20 @@ export function createPreparedLiveHTTP({DB,provider,readInformation,resolveOwner
    if(path.endsWith('/status')){
     const entitlement=await delivery.status(owner),orders=await checkout.store.listForOwner(owner);
     let canCreateCheckout=!entitlement.active,reason=entitlement.active?'access_already_active':null;
-    if(canCreateCheckout&&orders.some(o=>o.state!=='checkout_ready'||!o.paymentId)){canCreateCheckout=false;reason='saved_checkout_requires_review_or_resume';}
+    let expiredCheckoutOrderIds=[];
+    if(canCreateCheckout){
+     const review=await reviewUnpaidCheckouts({orders,provider,now});
+     expiredCheckoutOrderIds=review.expired.map(order=>order.orderId);
+     if(review.blockingOrderId){
+      canCreateCheckout=false;
+      reason=review.reason;
+     }
+    }
     if(canCreateCheckout&&orders.some(o=>o.paymentId)){
      try{if(await reviewPreviousPayments(orders.filter(o=>o.paymentId),owner)!==true){canCreateCheckout=false;reason='prior_payment_requires_review';}}
      catch{canCreateCheckout=false;reason='prior_payment_verification_unavailable';}
     }
-    return json({entitlement,purchaseAvailable:true,canCreateCheckout,reason,offer:{product:'all-information-seven-days',currency:'USD',amountMinor:500,durationHours:168,autoRenew:false}});
+    return json({entitlement,purchaseAvailable:true,canCreateCheckout,reason,expiredCheckoutOrderIds,offer:{product:'all-information-seven-days',currency:'USD',amountMinor:500,durationHours:168,autoRenew:false}});
    }
    const result=await delivery.deliver(owner);return json(result,result.status);
   }catch(error){

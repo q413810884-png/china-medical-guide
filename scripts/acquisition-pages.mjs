@@ -1,15 +1,18 @@
 const origin='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderAcquisitionPages(content,{offer,hospitals,now=new Date()}={}){
- if(!Array.isArray(content?.guides)||content.guides.length!==3||content.reviewWindowDays!==7)throw Error('Expected three reviewed editorial guides');
+ if(!Array.isArray(content?.guides)||content.guides.length===0||content.reviewWindowDays!==7)throw Error('Expected reviewed editorial guides');
  const validDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value&&value<=now.toISOString().slice(0,10);
  if(!validDate(content.reviewed))throw Error('Valid editorial review date required');
+ if(content.homeLastModified!==undefined&&!validDate(content.homeLastModified))throw Error('Valid homepage modification date required');
  if(offer?.amountMinor!==500||offer.currency!=='USD'||offer.durationHours!==168||offer.autoRenew!==false)throw Error('Acquisition offer differs from the approved product');
  const paths=new Set(),assets={};
  const feeHospitals=hospitals.filter(h=>h.feeItems?.length).length;
  const feeItems=hospitals.reduce((n,h)=>n+(h.feeItems?.length||0),0);
  for(const guide of content.guides){
   if(!/^\/[a-z][a-z-]+\.html$/.test(guide.path)||paths.has(guide.path)||!guide.title||!guide.description||guide.sections?.length<3||!guide.sources?.length)throw Error('Invalid acquisition guide');
+  if(![guide.card?.label,guide.card?.title,guide.card?.description].every(value=>typeof value==='string'&&value.trim()))throw Error('Missing public guide card copy');
+  if(guide.lastModified!==undefined&&!validDate(guide.lastModified))throw Error('Valid guide modification date required');
   paths.add(guide.path);
   const refs=guide.sources.map(id=>{
    const source=content.sources[id];let url;try{url=new URL(source?.url);}catch{throw Error('Official editorial source required');}
@@ -18,14 +21,28 @@ export function renderAcquisitionPages(content,{offer,hospitals,now=new Date()}=
    return `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a><p>${escape(source.scope)} Webpage checked ${escape(source.checked)} (UTC); recheck by ${due}. This review does not confirm individual acceptance, a current price or availability.</p></li>`;
   }).join('');
   const sections=guide.sections.map(s=>`<section><h2>${escape(s.heading)}</h2>${(s.paragraphs||[]).map(p=>`<p>${escape(p)}</p>`).join('')}${s.bullets?.length?'<ul>'+s.bullets.map(b=>'<li>'+escape(b)+'</li>').join('')+'</ul>':''}</section>`).join('');
-  assets[guide.path]={type:'text/html;charset=utf-8',body:`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(guide.title)} | China Medical Guide</title><meta name="description" content="${escape(guide.description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${origin+guide.path}"><link rel="stylesheet" href="/style.css"></head><body><a class="skip" href="#main">Skip to main content</a><header><a href="/">China Medical Guide · 中国医疗指南</a><a href="/language.html">Language / 语言</a></header><main id="main" class="info-page"><article itemscope itemtype="https://schema.org/Article"><h1 itemprop="headline">${escape(guide.title)}</h1><p itemprop="description">${escape(guide.intro)}</p><p>Editorial planning checklist by <span itemprop="author" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">China Medical Guide</span></span>. Reviewed <time itemprop="dateModified" datetime="${content.reviewed}">${content.reviewed}</time>. Independent information service; not a hospital or a clinical consultation.</p><link itemprop="mainEntityOfPage" href="${origin+guide.path}">${sections}<section><h2>Sources and limits</h2><p>The local examples below support only the stated administrative context. Our comparison questions are editorial planning aids. We do not infer a nationwide rule or refresh the separate paid hospital records by publishing this guide.</p><ul>${refs}</ul></section><section><h2>Check information coverage before purchase</h2><p>The directory currently contains ${hospitals.length} hospital records and ${feeItems} selected fee items from ${feeHospitals} hospitals. Coverage does not establish a complete treatment estimate or current appointment availability. Read the <a href="/offer.html">full scope and exclusions</a>.</p><p>USD 5 plus applicable taxes shown before payment, for 168 consecutive hours from verified successful payment. No automatic renewal. Information only; you contact hospitals independently.</p><p><a class="primary" href="/">Check your condition and adult/child coverage</a></p></section></article></main></body></html>`};
+  assets[guide.path]={type:'text/html;charset=utf-8',body:`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(guide.title)} | China Medical Guide</title><meta name="description" content="${escape(guide.description)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${origin+guide.path}"><link rel="stylesheet" href="/style.css"></head><body><a class="skip" href="#main">Skip to main content</a><header class="guide-header"><a class="guide-brand" href="/" data-campaign-navigation><span>China Medical Guide</span> <span lang="zh-Hans">中国医疗指南</span></a><a href="/language.html">Language / 语言</a></header><main id="main" class="info-page"><article itemscope itemtype="https://schema.org/Article"><h1 itemprop="headline">${escape(guide.title)}</h1><p itemprop="description">${escape(guide.intro)}</p><p><a class="primary" href="/#check-coverage" data-campaign-coverage>Check directory coverage</a></p><p>Editorial planning checklist by <span itemprop="author" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">China Medical Guide</span></span>. Reviewed <time itemprop="dateModified" datetime="${content.reviewed}">${content.reviewed}</time>. Independent information service; not a hospital or a clinical consultation.</p><link itemprop="mainEntityOfPage" href="${origin+guide.path}">${sections}<section><h2>Sources and limits</h2><p>The local examples below support only the stated administrative context. Our comparison questions are editorial planning aids. We do not infer a nationwide rule or refresh the separate paid hospital records by publishing this guide.</p><ul>${refs}</ul></section><section><h2>Check information coverage before purchase</h2><p>The directory currently contains ${hospitals.length} hospital records and ${feeItems} selected fee items from ${feeHospitals} hospitals. Coverage does not establish a complete treatment estimate or current appointment availability. Read the <a href="/offer.html">full scope and exclusions</a>.</p><p>USD 5 plus applicable taxes shown before payment, for 168 consecutive hours from verified successful payment. No automatic renewal. Information only; you contact hospitals independently.</p><p><a class="primary" href="/#check-coverage" data-campaign-coverage>Check your condition and adult/child coverage</a></p></section></article></main><script src="/operations.js" defer></script></body></html>`};
  }
  return assets;
 }
 
-export function withAcquisitionNavigation(html,guides){
- const links=guides.map(g=>`<a href="${escape(g.path)}">${escape(g.title.split(':')[0])}</a>`).join(' · ');
- return html.replace('</main>','<nav class="service-policy-nav" aria-label="Free research guides">'+links+'</nav></main>');
+export function withAcquisitionNavigation(html, guides, currentPath) {
+ const marker = '<!--ACQUISITION_NAVIGATION-->';
+ if (html.includes(marker)) {
+  const cards = guides.map(({path, card}) =>
+   `<a class="discovery-guide-card" href="${escape(path)}" data-campaign-navigation><span>${escape(card.label)}</span><strong>${escape(card.title)}</strong><span>${escape(card.description)}</span></a>`
+  ).join('');
+  const menu = guides.map(({path, card}) =>
+   `<li><a href="${escape(path)}" data-campaign-navigation>${escape(card.label)}</a></li>`
+  ).join('');
+  return html.replace('<!--ACQUISITION_MENU-->', '<ul>'+menu+'</ul>').replace(marker, '<nav class="discovery-guide-links" aria-label="Free research guides">'+cards+'</nav>');
+ }
+ const channelLink = guides.some(guide => guide.path === currentPath) ? ' data-campaign-navigation' : '';
+ const links = guides.filter(guide => guide.path !== currentPath).map(({path, card}) =>
+  `<li><a href="${escape(path)}"${channelLink}>${escape(card.title)}</a></li>`
+ ).join('');
+ const navigation = '<nav class="guide-next" aria-label="Related research guides"><h2>Related guides</h2><ul>'+links+'</ul></nav>';
+ return html.replace('</main>', navigation+'</main>');
 }
 
 // Text previews work without third-party scripts, cookies or a new CSP policy.

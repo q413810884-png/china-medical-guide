@@ -19,7 +19,7 @@ export function createPreparedLiveInformationProvider({env,offer,fetcher}) {
    !/^whsec_[A-Za-z0-9+/=]{16,}$/.test(env.DODO_INFORMATION_LIVE_WEBHOOK_SECRET||''))throw Error('Dedicated live credentials/configuration required');
  const cfg={mode:'live',productId:env.DODO_INFORMATION_LIVE_PRODUCT_ID,businessId:env.DODO_INFORMATION_LIVE_BUSINESS_ID,brandId:env.DODO_INFORMATION_LIVE_BRAND_ID};
  async function providerJSON(path,options={}){
-  const response=await fetcher(liveAPI+path,{...options,redirect:'manual',headers:{Authorization:'Bearer '+env.DODO_INFORMATION_LIVE_API_KEY,Accept:'application/json',...(options.body?{'Content-Type':'application/json'}:{})},signal:AbortSignal.timeout(15000)});
+  const response=await fetcher(liveAPI+path,{...options,redirect:'manual',headers:{Authorization:'Bearer '+env.DODO_INFORMATION_LIVE_API_KEY,Accept:'application/json',...(options.body?{'Content-Type':'application/json'}:{})},signal:options.signal??AbortSignal.timeout(15000)});
   if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw Error('Live provider request could not be verified');
   const reader=response.body?.getReader();if(!reader)throw Error('Missing live provider response');
   const parts=[];let size=0;
@@ -55,11 +55,17 @@ export function createPreparedLiveInformationProvider({env,offer,fetcher}) {
    const {payment,flags}=await readValidated(paymentId,order);
    return {paymentId:payment.payment_id,status:payment.status,...flags,refundFailed:payment.refunds.some(r=>r.status==='failed')};
   },
-  async inspectCheckout(order){
-   if(!validSavedOrder(order)||!order.paymentId)throw Error('Bound saved live checkout required');
-   const session=await providerJSON('/checkouts/'+encodeURIComponent(order.checkoutId));
-   if(session.id!==order.checkoutId||!Number.isFinite(Date.parse(session.created_at))||!reference(session.payment_id,'pay_'))throw Error('Checkout session could not be matched');
-   return {checkoutId:session.id,createdAt:session.created_at,paymentId:session.payment_id,paymentStatus:session.payment_status};
+  async inspectCheckout(order,{signal}={}){
+   if(!validSavedOrder(order))throw Error('Saved live checkout required');
+   const session=await providerJSON('/checkouts/'+encodeURIComponent(order.checkoutId),{signal});
+   const paymentId=session?.payment_id??null,paymentStatus=session?.payment_status??null;
+   if(session?.id!==order.checkoutId||!Number.isFinite(Date.parse(session.created_at))||
+      !Object.hasOwn(session,'payment_id')||!Object.hasOwn(session,'payment_status')||
+      (paymentId!==null&&!reference(paymentId,'pay_'))||
+      (paymentStatus!==null&&typeof paymentStatus!=='string')||
+      (paymentId===null&&(order.paymentId||paymentStatus!==null)))
+    throw Error('Checkout session could not be matched');
+   return {checkoutId:session.id,createdAt:session.created_at,paymentId,paymentStatus};
   },
   async inspectRefundEvidence(paymentId,order){
    const {payment,flags}=await readValidated(paymentId,order);

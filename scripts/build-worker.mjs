@@ -21,7 +21,7 @@ const acquisitionContent=JSON.parse(fs.readFileSync(new URL('../content/acquisit
 const acquisitionAssets=renderAcquisitionPages(acquisitionContent,{offer,hospitals});
 Object.assign(assets,acquisitionAssets);
 const publicDiscoveryPaths=['/','/conditions.html','/language.html',...Object.keys(acquisitionAssets)];
-for(const path of publicDiscoveryPaths){const asset=assets[path==='/'?'/discovery.html':path];asset.body=withSocialMetadata(withAcquisitionNavigation(asset.body,acquisitionContent.guides),path);}
+for(const path of publicDiscoveryPaths){const asset=assets[path==='/'?'/discovery.html':path];asset.body=withSocialMetadata(withAcquisitionNavigation(asset.body,acquisitionContent.guides,path),path);}
 const optionsMarker='/*DIRECTORY_HOSPITAL_OPTIONS*/[]';
 if(assets['/demo.js'].body.split(optionsMarker).length!==2)throw Error('Expected one demo directory marker');
 assets['/demo.js'].body=assets['/demo.js'].body.replace(optionsMarker,()=>JSON.stringify(hospitals.map(h=>[h.id,h.name])));
@@ -52,7 +52,14 @@ for (const guide of audit.guides) {
 if (assets['/methodology.html'].body.includes('<!--GUIDE:')) throw Error('Editorial guide is missing source metadata');
 const origin='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
 for(const path of ['/preparation.html','/hainan.html'])assets[path].body=assets[path].body.replace('content="noindex,nofollow"','content="index,follow"').replace('</head>','<link rel="canonical" href="'+origin+path+'"></head>');
-assets['/sitemap.xml']={type:'application/xml;charset=utf-8',body:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...publicDiscoveryPaths,'/methodology.html','/journey.html','/budget.html','/preparation.html','/hainan.html',...hospitals.map(h=>'/hospitals/'+h.id)].map(path=>'<url><loc>'+origin+path+'</loc></url>').join('')+'</urlset>'};
+const pageModifications=new Map(acquisitionContent.guides.map(guide=>[guide.path,guide.lastModified]));
+if(acquisitionContent.homeLastModified)pageModifications.set('/',acquisitionContent.homeLastModified);
+const sitemapPaths=[...publicDiscoveryPaths,'/methodology.html','/journey.html','/budget.html','/preparation.html','/hainan.html',...hospitals.map(h=>'/hospitals/'+h.id)];
+const sitemapEntries=sitemapPaths.map(path=>{
+ const modified=pageModifications.get(path);
+ return '<url><loc>'+origin+path+'</loc>'+(modified?'<lastmod>'+modified+'</lastmod>':'')+'</url>';
+});
+assets['/sitemap.xml']={type:'application/xml;charset=utf-8',body:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapEntries.join('')+'</urlset>'};
 assets['/source-manifest.json']={body:JSON.stringify(audit,null,2),type:'application/json;charset=utf-8'};
 fs.mkdirSync('content',{recursive:true});fs.writeFileSync('content/source-manifest.json',JSON.stringify(audit,null,2)+'\n');
 assets['/index.html'].body=assets['/index.html'].body.replace('<!--SERVER_HOSPITAL_LINKS-->','<nav aria-label="Preparation resources"><p><a href="/preparation.html">Prepare documents for the hospital</a></p><p><a href="/hainan.html">Hainan entry policy and country list</a></p><p><a href="/records-outline.txt" download>Download blank records outline</a> · <a href="/budget-outline.txt" download>Download blank budget worksheet</a> · <a href="/budget.html">Check your entered budget</a></p></nav><!--SERVER_HOSPITAL_LINKS-->');
@@ -63,6 +70,6 @@ for(const [path,asset] of Object.entries(assets))if(path.endsWith('.html'))asset
 const accessCode=['worker/access.mjs','worker/access-store.mjs'].map(file=>fs.readFileSync(file,'utf8').replaceAll('export function ','function ').replaceAll('export const ','const ')).join('\n');
 const sandboxCode=['worker/operations-metrics.mjs','worker/budget-rate.mjs','worker/information-privacy.mjs','worker/service-navigation.mjs','worker/payment-match.mjs','worker/information-orders.mjs','worker/dodo-provider.mjs','worker/dodo-checkout.mjs','worker/information-review.mjs','worker/information-refund-recovery.mjs','worker/information-refund-store.mjs','worker/information-test-routes.mjs'].map(file=>fs.readFileSync(file,'utf8').replace(/^import .*;\r?\n/gm,'').replace(/\bexport\s+(?=(?:async\s+)?function|const)/g,'')).join('\n');
 // Isolated lexical scope keeps LIVE helper names separate from TEST/default code.
-const liveCode='const createInformationLiveRoutes = (()=>{\n'+['scripts/lib/live-provider-preparation.mjs','scripts/lib/live-repurchase-preparation.mjs','scripts/lib/live-checkout-preparation.mjs','scripts/lib/live-delivery-preparation.mjs','scripts/lib/live-http-preparation.mjs','worker/information-live-routes.mjs'].map(file=>fs.readFileSync(file,'utf8').replace(/^import .*;\r?\n/gm,'').replace(/\bexport\s+(?=(?:async\s+)?function|const)/g,'')).join('\n')+'\nreturn createInformationLiveRoutes;})();\n';
+const liveCode='const createInformationLiveRoutes = (()=>{\n'+['scripts/lib/live-provider-preparation.mjs','scripts/lib/live-repurchase-preparation.mjs','scripts/lib/live-unpaid-checkouts.mjs','scripts/lib/live-checkout-preparation.mjs','scripts/lib/live-delivery-preparation.mjs','scripts/lib/live-http-preparation.mjs','worker/information-live-routes.mjs'].map(file=>fs.readFileSync(file,'utf8').replace(/^import .*;\r?\n/gm,'').replace(/\bexport\s+(?=(?:async\s+)?function|const)/g,'')).join('\n')+'\nreturn createInformationLiveRoutes;})();\n';
 fs.mkdirSync('dist/server',{recursive:true});const handler=fs.readFileSync('worker/handler.mjs','utf8').replaceAll('export function ','function ').replaceAll('src="/access-guard.js"','src="/access-guard.js?v='+assetVersion('access-guard.js')+'"');const pages=fs.readFileSync('worker/pages.mjs','utf8').replace(/^import .*;\r?\n/gm,'').replace('export function renderInfoPage','function renderInfoPage').replace('href="/style.css"','href="/style.css?v='+assetVersion('style.css')+'"');fs.writeFileSync('dist/server/index.js',accessCode+'\n'+sandboxCode+'\n'+liveCode+'\n'+pages+'\n'+handler+'\nexport default createHandler('+JSON.stringify(assets)+','+JSON.stringify(hospitals)+',renderInfoPage,evaluateAccess,createAccessStore,createInformationTestRoutes,(h)=>createInformationLiveRoutes(h,'+JSON.stringify(offer)+'),exportInformationRecords,readBudgetRate,'+JSON.stringify(publicDiscoveryPaths)+',createOperationsMetrics);\n');
 fs.mkdirSync('dist/.openai',{recursive:true});fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
