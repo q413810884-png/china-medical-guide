@@ -7,10 +7,11 @@
  const current=new URL(location.href);
  const source=current.searchParams.get('utm_source');
  const googleReferral=()=>{
-  if(!URL.canParse(document.referrer))return false;
-  const referrer=new URL(document.referrer);
-  return ['https://www.google.com','https://google.com'].includes(referrer.origin)
-   && ['/', '/search'].includes(referrer.pathname);
+  try{
+   const referrer=new URL(document.referrer);
+   return ['https://www.google.com','https://google.com'].includes(referrer.origin)
+    && ['/', '/search'].includes(referrer.pathname);
+  }catch{return false;}
  };
  // A coarse site channel. Search Console remains the source for organic search clicks.
  const channel=source===null?(googleReferral()?'google':'direct'):channels.includes(source)?source:'other';
@@ -22,7 +23,7 @@
     signIn.href='/signin-with-chatgpt?'+new URLSearchParams({return_to:returnTo});
    }
   }
-  for(const link of document.querySelectorAll('[data-campaign-coverage], [data-campaign-access]')){
+  for(const link of document.querySelectorAll('[data-campaign-coverage], [data-campaign-access], [data-campaign-navigation]')){
    const destination=new URL(link.href);
    if(destination.origin!==current.origin)continue;
    destination.searchParams.set('utm_source',channel);
@@ -30,16 +31,23 @@
   }
  }
  if(!page)return;
- let enabled=false;
- const send=event=>{
-  if(!enabled)return;
-  void fetch('/api/operations/metrics',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,page,channel}),signal:AbortSignal.timeout(3000)}).catch(()=>{});
+ const enabled=(async()=>{
+  try{
+   const response=await fetch('/api/operations/config',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(3000)});
+   return response.ok&&(await response.json()).enabled===true;
+  }catch{return false;}
+ })();
+ // Listen immediately so a slow config response does not lose early actions.
+ const send=async event=>{
+  if(!await enabled)return;
+  try{
+   await fetch('/api/operations/metrics',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,page,channel}),signal:AbortSignal.timeout(3000)});
+  }catch{}
  };
- const init=async()=>{
-  try{const response=await fetch('/api/operations/config',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(3000)});enabled=response.ok&&(await response.json()).enabled===true;}catch{return;}
-  if(!enabled)return;
-  if(page==='access'){send('access_open');document.getElementById('purchaseBegin')?.addEventListener('click',()=>send('checkout_prepare'));}
-  else document.getElementById('discoveryCheck')?.addEventListener('click',()=>send('coverage_check'));
- };
- void init();
+ if(page==='access'){
+  void send('access_open');
+  document.getElementById('purchaseBegin')?.addEventListener('click',()=>send('checkout_prepare'));
+ }else{
+  document.getElementById('discoveryCheck')?.addEventListener('click',()=>send('coverage_check'));
+ }
 })();

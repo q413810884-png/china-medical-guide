@@ -43,7 +43,7 @@ try{
  // Exercise the shipped browser script with synthetic DOM and real JS execution.
  // This verifies data minimisation, not hosted browser identity or traffic.
  const browserCode=fs.readFileSync('public/operations.js','utf8');
- async function browser({enabled=true,privacy=false,doNotTrack='0',path='/',source='youtube',referrer='',coverageLinks=[]}={}){
+ async function browser({enabled=true,privacy=false,doNotTrack='0',path='/',source='youtube',referrer='',coverageLinks=[],urlAPI=URL,beforeConfig}={}){
   const requests=[],listeners={};const url=new URL(path,'https://example.invalid');
   url.searchParams.set('condition','PRIVATE_CONDITION');
   if(source!==null)url.searchParams.set('utm_source',source);
@@ -53,13 +53,20 @@ try{
    if(id==='accessSignIn')return signIn;
    return {addEventListener:(event,fn)=>{listeners[id]=fn;}};
   }};
-  vm.runInNewContext(browserCode,{navigator:{globalPrivacyControl:privacy,doNotTrack},location:{pathname:path,href},URL,URLSearchParams,AbortSignal,document,fetch:async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>({enabled})};}});
+  vm.runInNewContext(browserCode,{navigator:{globalPrivacyControl:privacy,doNotTrack},location:{pathname:path,href},URL:urlAPI,URLSearchParams,AbortSignal,document,fetch:async(url,options)=>{
+   requests.push({url,options});
+   if(url==='/api/operations/config'&&beforeConfig){
+    await new Promise(resolve=>setImmediate(resolve));
+    beforeConfig(listeners,requests);
+   }
+   return {ok:true,json:async()=>({enabled})};
+  }});
   await new Promise(resolve=>setImmediate(resolve));return {requests,listeners,coverageLinks,signIn};
  }
- const off=await browser({enabled:false});assert.equal(off.requests.length,1);assert.equal(Object.keys(off.listeners).length,0);
+ const off=await browser({enabled:false});await off.listeners.discoveryCheck();assert.equal(off.requests.length,1);
  const privacy=await browser({privacy:true});assert.equal(privacy.requests.length,0);
  const discovery=await browser();discovery.listeners.discoveryCheck();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(JSON.parse(discovery.requests[1].options.body),payload);assert.equal(discovery.requests[1].options.credentials,'omit');assert(!JSON.stringify(discovery.requests).includes('PRIVATE_CONDITION'));
- const access=await browser({path:'/access.html',source:'arbitrary-private-value'});assert.deepEqual(JSON.parse(access.requests[1].options.body),{event:'access_open',page:'access',channel:'other'});access.listeners.purchaseBegin();assert.equal(JSON.parse(access.requests[2].options.body).event,'checkout_prepare');
+ const access=await browser({path:'/access.html',source:'arbitrary-private-value'});assert.deepEqual(JSON.parse(access.requests[1].options.body),{event:'access_open',page:'access',channel:'other'});await access.listeners.purchaseBegin();assert.equal(JSON.parse(access.requests[2].options.body).event,'checkout_prepare');
  const accessURL=href=>new URL(href,'https://example.invalid');
  const signInReturn=href=>accessURL(href).searchParams.get('return_to');
  const taggedAccess=await browser({path:'/access.html',enabled:false});
@@ -92,7 +99,7 @@ try{
  }
  for(const referrer of ['', 'https://google.com.lookalike.invalid/search', 'https://www.google.com/maps', 'http://www.google.com/', 'https://www.google.com:444/']){
   const unknown=await browser({source:null,referrer});
-  unknown.listeners.discoveryCheck();
+  await unknown.listeners.discoveryCheck();
   assert.equal(JSON.parse(unknown.requests[1].options.body).channel,'direct');
  }
  const tagged=await browser({path:'/access.html',source:'youtube',referrer:googleReferrer});
@@ -100,11 +107,28 @@ try{
  const explicitUnknown=await browser({path:'/access.html',source:'unknown-private',referrer:googleReferrer});
  assert.equal(JSON.parse(explicitUnknown.requests[1].options.body).channel,'other');
  const fromGoogle=await browser({source:null,referrer:googleReferrer,coverageLinks:[{href:'https://example.invalid/access.html'}]});
- fromGoogle.listeners.discoveryCheck();
+ await fromGoogle.listeners.discoveryCheck();
  assert.equal(JSON.parse(fromGoogle.requests[1].options.body).channel,'google');
  assert.equal(fromGoogle.coverageLinks[0].href,'https://example.invalid/access.html?utm_source=google');
  assert(fromGoogle.requests.every(({options})=>options.referrerPolicy==='no-referrer'));
  assert.doesNotMatch(JSON.stringify(fromGoogle.requests),/PRIVATE_QUERY|PRIVATE_CONDITION/);
+ class URLWithoutCanParse extends URL{static canParse=undefined;}
+ const directGoogle=await browser({source:null,referrer:googleReferrer,urlAPI:URLWithoutCanParse});
+ await directGoogle.listeners.discoveryCheck();
+ assert.equal(JSON.parse(directGoogle.requests[1].options.body).channel,'google');
+ for(const [path,id,event] of [['/','discoveryCheck','coverage_check'],['/access.html','purchaseBegin','checkout_prepare']]){
+  for(const enabled of [true,false]){
+   const early=await browser({path,source:null,referrer:googleReferrer,enabled,beforeConfig(listeners,requests){
+    assert.equal(requests.length,1);
+    void listeners[id]();
+    assert.equal(requests.length,1);
+   }});
+   const expected=enabled?(path==='/'?[event]:['access_open',event]):[];
+   const events=early.requests.slice(1).map(request=>JSON.parse(request.options.body));
+   assert.deepEqual(events.map(x=>x.event),expected);
+   assert(events.every(x=>x.channel==='google'));
+  }
+ }
  const googleAccess=await browser({path:'/access.html',source:'google'});
  assert.equal(signInReturn(googleAccess.signIn.href),'/access.html?utm_source=google');
  assert.equal(JSON.parse(googleAccess.requests[1].options.body).channel,'google');

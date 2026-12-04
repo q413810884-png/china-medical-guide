@@ -32,7 +32,7 @@ for(const guide of content.guides){
  const r=await call(guide.path);assert.equal(r.status,200);assert.equal(r.headers.get('X-Robots-Tag'),'index, follow');
  const body=await r.text();assert.equal((body.match(/<h1\b/g)||[]).length,1);
  assert(body.includes('rel="canonical" href="'+base+guide.path+'"'));
- assert.match(body,/<header class="guide-header"><a class="guide-brand" href="\/">.*<span lang="zh-Hans">中国医疗指南<\/span>.*<a href="\/language\.html">Language \/ 语言<\/a><\/header>/);
+ assert.match(body,/<header class="guide-header"><a class="guide-brand" href="\/" data-campaign-navigation>.*<span lang="zh-Hans">中国医疗指南<\/span>.*<a href="\/language\.html">Language \/ 语言<\/a><\/header>/);
  assert(body.includes('property="og:url" content="'+base+guide.path+'"'));
  assert.match(body,/itemtype="https:\/\/schema.org\/Article"/);
  assert.match(body,/<a class="primary" href="\/#check-coverage" data-campaign-coverage>Check directory coverage<\/a>/);
@@ -54,7 +54,7 @@ for(const guide of content.guides){
   assert.doesNotMatch(body,/supported Alipay and WeChat health services/);
  }
  titles.add(body.match(/<title>([^<]+)<\/title>/)[1]);
- for(const other of content.guides.filter(candidate=>candidate!==guide))assert(body.includes('href="'+other.path+'"'));
+ for(const other of content.guides.filter(candidate=>candidate!==guide))assert(body.includes('href="'+other.path+'" data-campaign-navigation'));
 }
 assert.equal(titles.size,content.guides.length);
 assert(paths.includes('/english-speaking-hospital-services-china.html'));
@@ -63,7 +63,7 @@ for(const path of ['/','/conditions.html','/language.html']){
  if(path==='/'){
   assert.equal((body.match(/class="discovery-guide-card"/g)||[]).length,content.guides.length);
   assert.match(body,/<details class="header-guide-menu"><summary>Free guides<\/summary><ul>/);
-  assert.match(body,/href="\/english-speaking-hospital-services-china.html">Language<\/a>/);
+  assert.match(body,/href="\/english-speaking-hospital-services-china.html" data-campaign-navigation>Language<\/a>/);
  }
  assert.match(body,/property="og:title"/);assert.match(body,/name="twitter:card"/);
 }
