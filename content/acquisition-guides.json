@@ -5,8 +5,8 @@
   "sources": {
     "beijing": {
       "label": "Beijing municipal government: medical guide for foreign visitors",
-      "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/?v=jt",
-      "checked": "2026-12-03",
+      "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/",
+      "checked": "2026-12-04",
       "scope": "Beijing administrative guide; not a nationwide booking, language or insurance guarantee."
     },
     "shanghai": {
@@ -18,7 +18,7 @@
     "jingtong": {
       "label": "Beijing municipal government: English Jingtong mini-program announcement",
       "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202506/t20250604_4106185.html",
-      "checked": "2026-12-03",
+      "checked": "2026-12-04",
       "scope": "Published 4 June 2025; selected Beijing services. Current participating institutions, document support and availability must be checked in the official service."
     },
     "shanghaiDirectory": {
@@ -274,6 +274,59 @@
         "label": "Language",
         "title": "Find care in English",
         "description": "Confirm the language used for your appointment, interpreter and records."
+      }
+    },
+    {
+      "path": "/beijing-hospital-appointment-foreign-passport.html",
+      "lastModified": "2026-12-04",
+      "title": "How to book a Beijing hospital appointment with a foreign passport",
+      "description": "Find the English Jingtong route for Beijing 114 and check passport registration, overseas-number verification and the right hospital campus before you travel.",
+      "keywords": [
+        "Beijing hospital appointment foreign passport",
+        "English Jingtong Beijing 114 outpatient appointment",
+        "Beijing hospital appointment overseas phone number"
+      ],
+      "intro": "For a planned outpatient visit in Beijing, start with the city’s English appointment route. Before booking, check whether the service accepts your passport and phone number for the hospital, campus and department you need.",
+      "sections": [
+        {
+          "heading": "Open Beijing 114 in English",
+          "paragraphs": [
+            "Beijing’s municipal medical guide directs foreign visitors to the International Service Beijing (京通) mini-program in WeChat or Alipay. Switch to English and look for the Beijing 114 outpatient appointment service. Open it through the official instructions linked below.",
+            "Beijing’s 2025 announcement describes passport reservations at participating hospitals. Check whether your hospital and department are listed now, then review the document and phone-number fields before relying on the route."
+          ]
+        },
+        {
+          "heading": "Confirm your identity, campus and appointment type",
+          "bullets": [
+            "Match the name and document number you enter to your passport. Ask the hospital how to complete first-visit registration if you have no previous patient record.",
+            "Choose the campus and department first. Check whether the clinic is general outpatient or an international service and ask what fees, language services and check-in rules apply.",
+            "Confirm which mobile numbers can receive the verification code, whether you need the original passport at check-in, and what the guardian must bring if you are booking for a child."
+          ]
+        },
+        {
+          "heading": "If your passport, number or clinic is unavailable",
+          "paragraphs": [
+            "Use the appointment desk or patient-services contact published by the hospital. Ask whether it can accept your passport and phone number, and whether it offers an official phone, international desk or on-site registration option for your clinic. Confirm any on-site procedure before travelling.",
+            "You can ask the hospital in Chinese: 我持外国护照，没有中国大陆手机号。请问能否预约这个院区的门诊？如果网上无法预约，首次登记应该去哪里？"
+          ]
+        },
+        {
+          "heading": "Save the confirmation before travelling",
+          "bullets": [
+            "Keep the appointment confirmation, campus address, department, date, check-in deadline and cancellation instructions together.",
+            "Check that you have a confirmed time for the outpatient visit. Ask the hospital separately about tests, language assistance and any later admission or treatment date.",
+            "You make the appointment and confirm its terms with the hospital directly."
+          ]
+        }
+      ],
+      "sources": [
+        "beijing",
+        "jingtong"
+      ],
+      "card": {
+        "label": "Beijing",
+        "title": "Book in Beijing with a foreign passport",
+        "description": "Find English Beijing 114 and check the campus, first-visit registration and phone verification."
       }
     }
   ]
