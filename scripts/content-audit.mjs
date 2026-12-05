@@ -30,7 +30,8 @@ export function auditContent(records,now=new Date(),guides=[]){
   if(h.bookingInfo){const b=h.bookingInfo;if(!urlOK(b.source)||!dateOK(b.checked)||b.checked>day||!b.label||!b.instructions||!['retrieved','unavailable'].includes(b.status)||b.verification!=='guide_only')fail('invalid booking provenance');}
   if(h.informationReferences&&!Array.isArray(h.informationReferences))fail('invalid information references');
   for(const r of Array.isArray(h.informationReferences)?h.informationReferences:[]){
-   if(!['timing','materials','language','booking-entry'].includes(r.kind)||![r.label,r.text,r.scope].every(v=>typeof v==='string'&&v.trim())||!urlOK(r.source)||!dateOK(r.checked)||r.checked>day)fail('invalid information reference provenance');
+   if(!['timing','materials','language','booking-entry','regional-fee'].includes(r.kind)||![r.label,r.text,r.scope].every(v=>typeof v==='string'&&v.trim())||!urlOK(r.source)||!dateOK(r.checked)||r.checked>day)fail('invalid information reference provenance');
+   if(r.kind==='regional-fee'&&(!dateOK(r.effectiveDate)||r.effectiveDate>r.checked))fail('invalid regional fee effective date');
   }
   if(h.feeItems&&!Array.isArray(h.feeItems))fail('invalid fee items');
   for(const f of Array.isArray(h.feeItems)?h.feeItems:[]){if(!['consultation','procedure','deposit','ward','inpatient_care'].includes(f.kind)||![f.label,f.value,f.scope].every(v=>typeof v==='string'&&v.trim())||!urlOK(f.source)||!dateOK(f.checked)||f.checked>day||(f.effectiveDate!==null&&!dateOK(f.effectiveDate)))fail('invalid fee provenance');if(h.retrievalStatus!=='retrieved')fail('fee item requires retrieved source');if(f.publishedDate&&(!dateOK(f.publishedDate)||f.publishedDate>f.checked))fail('invalid fee publication date');}
