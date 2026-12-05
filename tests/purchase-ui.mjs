@@ -8,12 +8,13 @@ class Element{
  addEventListener(name,fn){this.events[name]=fn;}
  append(...items){this.children.push(...items);}
  replaceChildren(...items){this.children=items;}
+ focus(){this.focused=true;}
  async trigger(name){return this.events[name]?.();}
 }
 const flush=async()=>{for(let i=0;i<4;i++)await new Promise(resolve=>setImmediate(resolve));};
 function fixture({status=200,amount=500,initialOrders=[],expiredIds=[],active=false,transportFails=false,storage=new Map(),returned=false,reason=null,statusFailures=0}={}){
- const ids=['purchaseAccess','purchaseConfirm','purchaseBegin','purchaseStatus','purchaseOrders','accessSalesStatus','purchaseTerms','checkAccess'];
- const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));nodes.purchaseAccess.hidden=true;
+ const ids=['purchaseAccess','purchaseConfirm','purchaseBegin','purchaseStatus','purchaseOrders','accessSalesStatus','purchaseTerms','checkAccess','purchaseAvailabilityRetry','retryPurchaseAvailability'];
+ const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));nodes.purchaseAccess.hidden=true;nodes.purchaseAvailabilityRetry.hidden=true;
  const state={status,amount,reason,orders:initialOrders,active,transportFails,posts:[],statusReads:0,storage,accessChecks:0,timers:[],visibility:'visible',statusFailures};nodes.checkAccess.click=()=>state.accessChecks++;const events={};
  const fetcher=async(path,options)=>{
   const response=(status,data)=>({status,headers:{get:()=> 'application/json'},json:async()=>structuredClone(data)});
@@ -108,3 +109,19 @@ assert.equal(backgrounded.state.accessChecks,1);
 assert.equal(backgrounded.state.posts.length,0);
 assert.equal(backgrounded.state.timers.length,0);
 console.log('PASS: failed first return check retries; hidden time spends no check; foreground confirmation opens access without a new checkout.');
+
+
+const firstOpenInterrupted=fixture({statusFailures:1});
+await flush();
+assert.equal(firstOpenInterrupted.nodes.purchaseAccess.hidden,true);
+assert.equal(firstOpenInterrupted.nodes.purchaseAvailabilityRetry.hidden,false,'first unavailable status must be visible outside the purchase panel');
+assert.equal(firstOpenInterrupted.state.posts.length,0);
+await firstOpenInterrupted.nodes.retryPurchaseAvailability.trigger('click');
+await flush();
+assert.equal(firstOpenInterrupted.nodes.purchaseAvailabilityRetry.hidden,true);
+assert.equal(firstOpenInterrupted.nodes.purchaseAccess.hidden,false);
+assert.equal(firstOpenInterrupted.nodes.purchaseBegin.disabled,true);
+assert.equal(firstOpenInterrupted.state.statusReads,2);
+assert.equal(firstOpenInterrupted.nodes.purchaseConfirm.focused,true);
+assert.equal(firstOpenInterrupted.state.posts.length,0);
+console.log('PASS: first availability failure offers a read-only retry; checkout still requires confirmation.');
