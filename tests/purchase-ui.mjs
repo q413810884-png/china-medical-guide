@@ -61,7 +61,7 @@ const paid=fixture({active:true,initialOrders:[{...f.state.orders[0],paymentLink
 const interrupted=fixture({transportFails:true});await flush();interrupted.nodes.purchaseConfirm.checked=true;await interrupted.nodes.purchaseConfirm.trigger('change');await interrupted.nodes.purchaseBegin.trigger('click');
 assert.equal(interrupted.state.posts.length,1);assert.equal(interrupted.nodes.purchaseBegin.disabled,true);assert(interrupted.state.storage.size);assert.match(interrupted.nodes.purchaseStatus.textContent,/do not pay again/);
 await interrupted.nodes.purchaseBegin.trigger('click');assert.equal(interrupted.state.posts.length,1);
-for(const config of [{status:503},{status:401},{amount:590}]){const x=fixture(config);await flush();assert.equal(x.nodes.purchaseAccess.hidden,true);assert.equal(x.nodes.purchaseBegin.disabled,true);assert.equal(x.state.posts.length,0);}
+for(const config of [{status:503},{status:401},{amount:590}]){const x=fixture(config);await flush();assert.equal(x.nodes.purchaseAccess.hidden,true);assert.equal(x.nodes.purchaseBegin.disabled,true);assert.equal(x.state.posts.length,0);if(config.status)assert.equal(x.nodes.purchaseAvailabilityRetry.hidden,true,'closed or unauthenticated status must not show retry notice');}
 const hostile=fixture({initialOrders:[{...f.state.orders[0],checkoutURL:'https://untrusted.invalid'}]});await flush();assert(!hostile.nodes.purchaseOrders.children[0].children.some(e=>e.href));
 console.log(JSON.stringify({result:'PASS',scope:'DOM simulation only',verified:['no automatic checkout','scope confirmation required','double click one request','saved checkout reload does not create another order','paid access hides payment link','network uncertainty preserves request and blocks retry','closed/anonymous/wrong-price/unsafe-link fail closed'],notProven:['browser pointer interaction','real checkout/payment']}));
 
@@ -125,3 +125,30 @@ assert.equal(firstOpenInterrupted.state.statusReads,2);
 assert.equal(firstOpenInterrupted.nodes.purchaseConfirm.focused,true);
 assert.equal(firstOpenInterrupted.state.posts.length,0);
 console.log('PASS: first availability failure offers a read-only retry; checkout still requires confirmation.');
+
+// Criterion 2 & 3: retry -> sales_closed hides retry notice; concurrent retry clicks share one in-flight read
+const interruptedThenClosed=fixture({statusFailures:1});
+await flush();
+assert.equal(interruptedThenClosed.nodes.purchaseAvailabilityRetry.hidden,false);
+interruptedThenClosed.state.status=503;
+await interruptedThenClosed.nodes.retryPurchaseAvailability.trigger('click');
+await flush();
+assert.equal(interruptedThenClosed.nodes.purchaseAccess.hidden,true);
+assert.equal(interruptedThenClosed.nodes.purchaseAvailabilityRetry.hidden,true,'sales_closed after retry must hide retry notice');
+assert.equal(interruptedThenClosed.state.posts.length,0);
+
+const concurrentRetry=fixture({statusFailures:1});
+await flush();
+const readsAtFailure=concurrentRetry.state.statusReads;
+await Promise.all([
+ concurrentRetry.nodes.retryPurchaseAvailability.trigger('click'),
+ concurrentRetry.nodes.retryPurchaseAvailability.trigger('click'),
+ concurrentRetry.nodes.retryPurchaseAvailability.trigger('click')
+]);
+await flush();
+assert.equal(concurrentRetry.state.statusReads,readsAtFailure+1,'repeated retry clicks while in flight must share one read');
+assert.equal(concurrentRetry.nodes.purchaseAvailabilityRetry.hidden,true);
+assert.equal(concurrentRetry.nodes.purchaseAccess.hidden,false);
+assert.equal(concurrentRetry.nodes.purchaseBegin.disabled,true);
+assert.equal(concurrentRetry.state.posts.length,0);
+console.log('PASS: sales_closed hides retry prompt and concurrent retry clicks share one read-only status check.');
