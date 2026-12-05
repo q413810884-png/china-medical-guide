@@ -1,0 +1,120 @@
+{
+  "checkedAt": "2026-12-06T07:30:45+08:00",
+  "mode": "READ_ONLY_NO_INDEX_REQUEST_NO_EDITS",
+  "siteOrigin": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+  "googleSearchConsole": {
+    "sitemaps": {
+      "url": "/sitemap.xml",
+      "lastRead": "2026-12-04",
+      "status": "成功",
+      "discoveredPages": 7,
+      "discoveredVideos": 0
+    },
+    "pagesSummary": {
+      "lastUpdated": "2026-11-30",
+      "indexed": 1,
+      "notIndexed": 5,
+      "reasons": [
+        { "reason": "已发现 - 尚未编入索引", "count": 4, "validation": "未启动" },
+        { "reason": "已抓取 - 尚未编入索引", "count": 1, "validation": "未启动" }
+      ]
+    },
+    "urlInspections": [
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+        "verdict": "已收录到 Google",
+        "indexingStatus": "网页已编入索引",
+        "https": true
+      },
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+        "verdict": "尚未收录到 Google",
+        "indexingStatus": "已抓取 - 尚未编入索引",
+        "discoveredVia": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml",
+        "referringPage": "未检测到引荐来源网页",
+        "lastCrawl": "2026-11-26 14:34:35 (Googlebot 智能手机版)",
+        "crawlAllowed": true,
+        "indexAllowed": true,
+        "googleCanonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html"
+      },
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+        "verdict": "尚未收录到 Google",
+        "indexingStatus": "已发现 - 尚未编入索引",
+        "discoveredVia": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml",
+        "referringPage": "未检测到引荐来源网页",
+        "lastCrawl": null
+      },
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+        "verdict": "尚未收录到 Google",
+        "indexingStatus": "已发现 - 尚未编入索引",
+        "discoveredVia": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml",
+        "referringPage": "未检测到引荐来源网页",
+        "lastCrawl": null
+      },
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+        "verdict": "尚未收录到 Google",
+        "indexingStatus": "已发现 - 尚未编入索引",
+        "discoveredVia": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml",
+        "referringPage": "未检测到引荐来源网页",
+        "lastCrawl": null,
+        "note": "正式 URL 为 english-speaking-hospital-services-china.html（非 hospitals）"
+      }
+    ]
+  },
+  "youtubeFunnel": {
+    "channelId": "UCRIfDK0eAn5hTGYJ7zmpDiA",
+    "channelHandle": "@yueliyue-f7s",
+    "headerVisiblePrimaryLink": {
+      "label": "cuepilot.exquisitegem1.chatgpt.site",
+      "note": "CareAtlas 链接排在第二位，被折叠在「和另外 1 个链接」之后，点击频道简介弹窗才可见"
+    },
+    "aboutModalCareAtlasLink": {
+      "title": "Free China Hospital Guide",
+      "destination": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides",
+      "clickable": true
+    },
+    "shortsChecked": [
+      {
+        "videoId": "OTy9xPmoMHI",
+        "url": "https://www.youtube.com/shorts/OTy9xPmoMHI",
+        "title": "Booking a hospital visit in China? Ask about these three stages",
+        "pinnedCommentFound": false,
+        "commentStatus": "空（无置顶评论引导）"
+      },
+      {
+        "videoId": "jAOEY0Zvocs",
+        "url": "https://www.youtube.com/shorts/jAOEY0Zvocs",
+        "title": "Planning a hospital visit in China? Start with these three checks",
+        "pinnedCommentFound": false,
+        "commentStatus": "空（无置顶评论引导）"
+      }
+    ]
+  },
+  "liveSiteV120": {
+    "sitemapUrls": [
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/conditions.html",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/language.html",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html"
+    ],
+    "robotsTxtAllowsAllExceptApi": true,
+    "homepageGuideCardsVisible": true,
+    "cataractAdultFlow": {
+      "departmentSelected": "Ophthalmology",
+      "statusText": "Related department information is available; specific hospitals and details require access.",
+      "offerVisible": true,
+      "purchaseLink": "/access.html"
+    },
+    "appointmentsGuidePage": {
+      "robotsMeta": "index,follow",
+      "canonicalMatches": true,
+      "externalOfficialLinksCount": 3
+    }
+  }
+}
