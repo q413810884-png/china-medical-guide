@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/",
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+    "title": "China Medical Guide | Hospitals, appointments and cost research",
+    "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+    "robots": null
+  },
+  {
+    "path": "/china-hospital-appointments.html",
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+    "title": "Hospital appointments in China for foreigners: official channels and preparation | China Medical Guide",
+    "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+    "robots": "index,follow"
+  },
+  {
+    "path": "/china-medical-costs.html",
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+    "title": "Medical treatment costs in China: consultation fees, deposits and travel budgets | China Medical Guide",
+    "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+    "robots": "index,follow"
+  }
+]

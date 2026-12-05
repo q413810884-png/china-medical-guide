@@ -1,0 +1,11 @@
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/youtube/slide1.png'
+duration 7
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/youtube/slide2.png'
+duration 7
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/youtube/slide3.png'
+duration 8
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/youtube/slide4.png'
+duration 8
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/youtube/slide5.png'
+duration 8
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/youtube/slide5.png'

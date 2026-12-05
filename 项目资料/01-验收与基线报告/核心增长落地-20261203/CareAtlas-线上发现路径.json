@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-03T09:45:34.234Z",
+  "requested": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+  "actual": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+  "links": [
+    {
+      "target": "/china-hospital-appointments.html",
+      "label": "Hospital appointments in China for foreigners"
+    },
+    {
+      "target": "/china-medical-costs.html",
+      "label": "Medical treatment costs in China"
+    }
+  ],
+  "results": [
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "finalUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml",
+      "contentType": "application/xml;charset=utf-8",
+      "routes": {
+        "/china-hospital-appointments.html": true,
+        "/china-medical-costs.html": true
+      }
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "finalUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/robots.txt",
+      "contentType": "text/plain",
+      "sitemaps": [
+        "Sitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml"
+      ]
+    }
+  ]
+}

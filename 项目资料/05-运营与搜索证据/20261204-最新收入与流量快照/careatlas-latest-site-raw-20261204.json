@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-03T19:38:08.187Z",
+  "items": [
+    {
+      "path": "/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides",
+      "status": 200,
+      "hasOpsScript": true,
+      "hasCoverageLink": true,
+      "title": "Planning medical care in China: waiting-time questions and travel preparation | China Medical Guide"
+    },
+    {
+      "path": "/api/operations/report",
+      "status": 200,
+      "keys": [
+        "available",
+        "from",
+        "through",
+        "timezone",
+        "rows",
+        "limitations"
+      ]
+    },
+    {
+      "path": "/api/operations/visitors",
+      "status": 404,
+      "keys": [
+        "error"
+      ],
+      "error": "Not found"
+    },
+    {
+      "path": "/api/information/status",
+      "status": 200,
+      "keys": [
+        "entitlement",
+        "purchaseAvailable",
+        "canCreateCheckout",
+        "reason",
+        "expiredCheckoutOrderIds",
+        "offer"
+      ]
+    }
+  ]
+}

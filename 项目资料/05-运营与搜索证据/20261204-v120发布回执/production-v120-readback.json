@@ -1,0 +1,48 @@
+{
+  "guides": [
+    {
+      "path": "/china-hospital-appointments.html",
+      "status": 200,
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+      "markedRelated": 3
+    },
+    {
+      "path": "/china-medical-costs.html",
+      "status": 200,
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+      "markedRelated": 3
+    },
+    {
+      "path": "/planning-medical-care-china.html",
+      "status": 200,
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+      "markedRelated": 3
+    },
+    {
+      "path": "/english-speaking-hospital-services-china.html",
+      "status": 200,
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+      "markedRelated": 3
+    }
+  ],
+  "sitemap": {
+    "status": 200,
+    "urls": 7
+  },
+  "gate": {
+    "status": 401,
+    "requiresSignIn": true
+  },
+  "script": {
+    "status": 200,
+    "marksNavigation": true,
+    "waitsForPermission": true,
+    "gpc": true
+  },
+  "metricsConfig": {
+    "status": 200,
+    "enabled": true
+  },
+  "source": "Anonymous same-origin GET requests only. No acquisition event, checkout, or payment.",
+  "at": "2026-12-04T10:22:37.628Z"
+}

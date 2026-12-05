@@ -1,0 +1,23 @@
+{
+  "run": "620a0677-5cbd-41ee-9c37-b7128ef40230",
+  "status": "cancelled",
+  "events": 9,
+  "observed_tools": [
+    {
+      "tool": "Read",
+      "command_kind": "",
+      "production_change_indicator": false
+    },
+    {
+      "tool": "Read",
+      "command_kind": "",
+      "production_change_indicator": false
+    },
+    {
+      "tool": "Read",
+      "command_kind": "",
+      "production_change_indicator": false
+    }
+  ],
+  "log_bytes_read": 252454
+}

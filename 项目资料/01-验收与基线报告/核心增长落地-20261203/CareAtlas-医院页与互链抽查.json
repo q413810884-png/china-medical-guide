@@ -1,0 +1,44 @@
+{
+  "origin": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site",
+  "hospitalLinks": [],
+  "results": [
+    {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "locCount": 6,
+      "hospitals": 0
+    },
+    {
+      "path": "/hospitals",
+      "finalPath": "/hospitals",
+      "status": 404,
+      "robots": null,
+      "title": "",
+      "guideLinks": []
+    },
+    {
+      "path": "/hospitals/pumch",
+      "finalPath": "/hospitals/pumch",
+      "status": 403,
+      "robots": null,
+      "title": "Information access",
+      "guideLinks": []
+    },
+    {
+      "path": "/hospitals/huashan",
+      "finalPath": "/hospitals/huashan",
+      "status": 403,
+      "robots": null,
+      "title": "Information access",
+      "guideLinks": []
+    },
+    {
+      "path": "/hospitals/zhongshan",
+      "finalPath": "/hospitals/zhongshan",
+      "status": 403,
+      "robots": null,
+      "title": "Information access",
+      "guideLinks": []
+    }
+  ]
+}

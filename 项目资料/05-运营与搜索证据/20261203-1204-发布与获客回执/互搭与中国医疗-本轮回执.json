@@ -1,0 +1,77 @@
+{
+  "observed": "2026-12-03T19:22:34+08:00",
+  "huda": {
+    "stage_config_history_date": "2026-07-28",
+    "stage_http": "TIMEOUT",
+    "open_share_host": "DNS_UNRESOLVED",
+    "apex_health_response": "HTTP_200_HTML",
+    "local_business_ports_listening": false,
+    "approved_trial_endpoint": "NOT_PROVEN",
+    "flutter_sdk_found_on_external_disk": "3.41",
+    "old_package_roots_missing": 204,
+    "pub_dependency_install": "NOT_RUN",
+    "iphone_wardrobe_widget_end_to_end": "NOT_RUN",
+    "local_device_preflight": "FAIL: client ping unreachable, exit 69",
+    "loopback_guard": "PASS: loopback refused, exit 64",
+    "scope_decision": "825313cc-124e-4bdd-a169-4e9bfac31966"
+  },
+  "careatlas": {
+    "live_version": 115,
+    "previous_version": 114,
+    "deployment": "appgdep_6b114fbef1208191a61428f9013094d4",
+    "source_sha": "1c533e9c558f3aa0bacac28ea503bfc5e67c10fc",
+    "local_regression": "PASS",
+    "signed_in_site_status_http": 200,
+    "guide_cta_source": "youtube",
+    "site_coverage_anchor": "#check-coverage",
+    "youtube_profile_saved": true,
+    "youtube_public_destination_exact": true,
+    "youtube_link_label": "Free China Hospital Guide",
+    "youtube_previous_link_preserved": true,
+    "merchant_live_payments_visible": 0,
+    "saved_checkout_provider_result": "payment_unreported",
+    "unlinked_existing_orders": 1,
+    "new_checkout_allowed_for_existing_order_account": false,
+    "unauthorized_paid_access_http": 403,
+    "completed_payment": "NOT_PROVEN",
+    "settlement": "NOT_PROVEN",
+    "search_console": {
+      "first_chart_day": "2026-11-16",
+      "last_chart_day": "2026-12-01",
+      "impressions": 8,
+      "clicks": 0,
+      "observed_exposed_page": "homepage"
+    },
+    "site_coarse_actions": {
+      "from": "2026-11-04",
+      "through": "2026-12-03",
+      "google_rows": 0,
+      "youtube_rows": 0,
+      "unique_external_visitors": "NOT_PROVEN"
+    },
+    "existing_order_age_hours": 244,
+    "default_provider_checkout_valid_hours": 24,
+    "guide_search_console_index": "not_indexed_google_unknown",
+    "provider_checkout_docs": "https://docs.dodopayments.com/developer-resources/checkout-session",
+    "production_order_write": "NOT_RUN",
+    "homepage_search_console_index": "indexed",
+    "checkout_stale_guard_local_reproduction": "PASS: coordinator plus SQLite insert block second request, retry reuses stale link; original preserved; stub provider writes zero"
+  },
+  "paperclip": {
+    "actual_runs": 0,
+    "in_progress": 1,
+    "blocked": 11,
+    "waiting_user_decision": 1,
+    "browser_verified": true,
+    "queue": 0,
+    "available_agents": 8,
+    "browser_values": {
+      "actual_runs": 0,
+      "queued": 0,
+      "in_progress": 1,
+      "blocked": 11,
+      "available_agents": 8,
+      "waiting_user_decision": 1
+    }
+  }
+}

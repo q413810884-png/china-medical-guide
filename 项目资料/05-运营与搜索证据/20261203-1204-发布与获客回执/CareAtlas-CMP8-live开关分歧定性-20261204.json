@@ -1,0 +1,105 @@
+{
+  "verified_at": "2026-12-04T15:42:33+08:00",
+  "scope": "local-static-only",
+  "no_network_or_build": true,
+  "no_production_touch": true,
+  "no_charge_enabled": true,
+  "no_source_file_modified": true,
+  "purpose": "Resolve the NATURE of the previously-flagged service-offer.json live-switch divergence (mode=live / liveSalesApproved=true / salesRollout=public) vs the QA-history claim 'real charging not enabled, Dodo in review'. This receipt answers: do the live config flags mean Dodo is actually collecting? — No local evidence that it is; the real gate is deploy-env creds + Dodo dashboard, which is owner/external.",
+
+  "source_integrity": {
+    "unchanged_timestamps": "2026-11-24 18:30",
+    "files": [
+      "public/index.html",
+      "public/journey.html",
+      "public/methodology.html",
+      "content/service-offer.json"
+    ],
+    "note": "All four source files retain 2026-11-24 18:30 mtime. No source file modified in this run."
+  },
+
+  "v119_public_readback_reference": {
+    "receipt": "CareAtlas-v119-公开上线与只读验收-20261204.json",
+    "status": "PUBLISHED_PUBLIC_VERIFIED_READ_ONLY",
+    "gate_status": 401,
+    "gate_body": "{\"error\":\"Sign in to check access\"}",
+    "guides_status": "4 guides HTTP 200, indexAllowed true",
+    "sitemap_status": 200,
+    "robots_status": 200,
+    "not_proven": ["google indexing per guide", "current impressions/clicks", "real deduplicated visitors"],
+    "not_run": ["real checkout, payout and fulfilment"]
+  },
+
+  "live_switch_divergence": {
+    "service_offer_current_values": {
+      "mode": "live",
+      "approvedUse": "live",
+      "liveSalesApproved": true,
+      "launchTermsApproved": true,
+      "salesRollout": "public",
+      "currency": "USD",
+      "amountMinor": 500,
+      "durationHours": 168,
+      "autoRenew": false,
+      "serviceScope": "information-only",
+      "operatorDisclosure": "个人运营的信息查询服务 · Li Yue (李越), mainland China",
+      "humanSupportOwnerConfirmed": true
+    },
+    "interpretation": "The service-offer.json flags say the OFFER CONFIG is in live/public mode. They control rendering only: live-service-pages.mjs treats modeValid=true and service-pages.mjs shows no 'sales closed' banner when salesRollout=public. These flags are NOT a live-payment switch and are NOT evidence that Dodo is collecting."
+  },
+
+  "actual_live_charging_gate": {
+    "entry": "worker/information-live-routes.mjs -> scripts/lib/live-provider-preparation.mjs createPreparedLiveInformationProvider",
+    "file_header_declares": "PREPARATION ONLY: candidate build remains closed; hosted activation not approved. No default fetch: caller must provide transport. This is not a checkout order store, live launch switch, or evidence of merchant approval.",
+    "required_all_true": [
+      "env.DODO_INFORMATION_LIVE_ENABLED === 'true'",
+      "env.DODO_INFORMATION_LIVE_MERCHANT_APPROVED === 'true'",
+      "offer.liveSalesApproved === true",
+      "offer.launchTermsApproved === true",
+      "offer.operatorDisplayName is a non-empty string",
+      "offer.supportEmail is a valid email",
+      "offer.humanSupportOwnerConfirmed === true",
+      "offer.product==='all-information-seven-days' && amountMinor===500 && currency==='USD' && durationHours===168 && autoRenew===false",
+      "env.DODO_INFORMATION_LIVE_API_KEY matches /^dodo_live_/ (dedicated, distinct from the test product id)",
+      "env.DODO_INFORMATION_LIVE_PRODUCT_ID/BUSINESS_ID/BRAND_ID/WEBHOOK_SECRET present and valid"
+    ],
+    "on_incomplete": "throws Error('Live commercial approval and operator configuration are incomplete') -> live charging path is OFF",
+    "determination": "With no env injection the live provider throws and live charging is OFF. The flags are necessary but not sufficient. Whether the DEPLOYED environment injects these dedicated live creds, and whether Dodo's live-payment list shows any payment, is owner/external and cannot be determined from the local checkout."
+  },
+
+  "no_plaintext_secret_in_source": {
+    "check": "grep for dodo/secret/apiKey across worker/ scripts/ src/ public/ (line numbers only, no values printed)",
+    "result": "All Dodo keys are read from env (env.DODO_INFORMATION_API_KEY / env.DODO_INFORMATION_LIVE_API_KEY). The /^dodo_test_/ and /^dodo_live_/ regexes are validators only. No plaintext secret value is stored in source.",
+    "no_env_file": "No .env* file exists in the project (gitignored by .gitignore; find confirms none present).",
+    "live_flag_set_nowhere": "DODO_INFORMATION_LIVE_ENABLED appears only as a read-side gate; it is never set to 'true' anywhere in the repo."
+  },
+
+  "direct_entries_and_new_pages_do_not_route_to_real_cashier": {
+    "index_html_checkstyle_link": "the single checkout-style <a> in index.html is href=\"/access.html\" (account/orders gate page), not a direct Dodo cashier",
+    "journey_html": "0 dodo/checkout/pay/access/purchase <a> links (information page; declares free-to-preview / paid access not enabled / no booking submitted)",
+    "methodology_html": "fee reference only (CNY fee ceilings, 'not a hospital quote'); 0 /access.html purchase links",
+    "new_guides_not_static": "china-hospital-appointments / china-medical-costs / conditions / english-speaking-hospital-services / planning-medical-care are NOT static files in public/; they are runtime-generated by the Worker, consistent with the draft->runtime pattern",
+    "public_purchase_js": "only accepts https://checkout.dodopayments.com URLs (no username/password/port/hash); test mode only accepts test.checkout.dodopayments.com"
+  },
+
+  "owner_external_checks_required": [
+    "Deploy environment: is env.DODO_INFORMATION_LIVE_ENABLED and DODO_INFORMATION_LIVE_MERCHANT_APPROVED actually injected, and are the dedicated dodo_live_* creds present? (not in source; cannot be read locally)",
+    "Dodo dashboard: does the Live payment list show any real payment, refund or payout for product all-information-seven-days? (the v119 receipt's not_run says no real checkout/payout/fulfilment was verified)",
+    "Reconcile the service-offer.json live/public flags with the Dodo-side live state so the config and the real collection state agree or are explicitly explained"
+  ],
+
+  "not_done_owner_gated": [
+    "real checkout / payout / fulfilment (real overseas purchase / refund / settlement)",
+    "Dodo onboarding + bank-info correction + operator disclosure authorization",
+    "real deduplicated visitors, real Google indexing, impressions/clicks",
+    "deploy of any candidate (no deploy performed in this run)"
+  ],
+
+  "evidence_reproducibility": {
+    "live_gate_source": "scripts/lib/live-provider-preparation.mjs (header + required_all_true block)",
+    "wiring": "worker/information-live-routes.mjs:3-10",
+    "flag_consumers": "scripts/live-service-pages.mjs:6 ; scripts/service-pages.mjs:15,20",
+    "no_secret": "grep -rln 'dodo|secret|apiKey' over worker/ scripts/ src/ public/ (line-only)",
+    "no_env": "find . -name '.env*' -not -path '*/node_modules/*' (empty)"
+  }
+}

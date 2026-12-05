@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "scope": "offline draft and local Worker responses; no browser, production, visitor or payment test",
+  "rows": [
+    {
+      "entry": "/china-hospital-appointments.html",
+      "homepageDraftLink": true,
+      "guideStatus": 200,
+      "offerLink": "/offer.html",
+      "offerStatus": 200
+    },
+    {
+      "entry": "/china-medical-costs.html",
+      "homepageDraftLink": true,
+      "guideStatus": 200,
+      "offerLink": "/offer.html",
+      "offerStatus": 200
+    }
+  ]
+}

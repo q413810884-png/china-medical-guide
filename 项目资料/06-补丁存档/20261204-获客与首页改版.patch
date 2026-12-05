@@ -1,0 +1,345 @@
+--- a/ACQUISITION.md
++++ b/ACQUISITION.md
+@@ -1,6 +1,24 @@
+ # 搜索与多渠道获客
+ 
+ 目标：让海外用户从真实需求搜索进入免费指南，确认资料覆盖后购买USD5/168小时查询权限；不销售医疗对接。不能把网址提交、收录、关键词曝光、点击、订单、成功付款和银行结算混为一项完成。
++
++## 12 月 4 日获客改版候选
++
++当前 Search Console 已结算窗口为 11 月 16 日至 12 月 1 日，共 8 次展示、0 次点击、无可用查询明细。Google 保留的首页标题还是旧版。先验新版公开指南的收录与查询，再按每篇指南的展示、点击和站内覆盖查询判断增量。搜索指标用 Search Console；已发布的视频观看数和站内来源动作分别记录。
++
++| 搜索主题 | 首批覆盖的查询假设 | 承接 |
++| --- | --- | --- |
++| 官方预约 | book a hospital appointment in China with a foreign passport · China hospital appointment without a Chinese phone number · China hospital WeChat appointment | 预约指南回答护照、海外手机号不支持时向哪个官方窗口核实 |
++| 费用与保险 | China hospital consultation fees · China hospital direct billing · foreign health insurance in China hospitals · China hospital admission deposit | 费用指南帮助比较直付、报销资料、押金和账单 |
++| 英文就诊和准备 | English-speaking hospitals in Beijing and Shanghai · international outpatient clinics in China · hospital interpreter in China · documents for a hospital visit in China | 行前指南分别检查挂号、问诊、口译、书面文件和随访 |
++
++按一个用户问题制作一条短内容。开头直接给出问题，中段展示两三项可操作核对，结尾指向对应免费指南。品牌及首页关键词保留 China Medical Guide、中国医疗指南、China hospital guide for international visitors。三篇指南用各自的正文小节承接长尾词。
++
++- YouTube Shorts、TikTok 英文稿问「Can you book a hospital in China with an overseas phone number?」画面依次展示 Passport / Overseas number / Official booking desk。旁白为「Check whether the hospital’s booking channel accepts your passport and number. If it doesn’t, ask the hospital’s official appointment desk about alternatives for that campus. Confirm the appointment before booking travel.」落到预约指南，分别用现有 YouTube、TikTok 渠道标签。
++- Instagram 轮播标题为「Direct billing or pay and claim later?」四张卡写「Ask your insurer about the exact clinic」「Confirm authorization and what you pay」「Keep the itemized bill and receipt」「Track deposits separately」。落到费用指南，用现有 Instagram 渠道标签。
++- 优酷中文宣传稿为「在中国看病，挂号有英文界面，问诊也能用英文吗？」画面按「挂号、问诊、口译、书面文件」展开，每一步提示向对应院区确认。优酷观看作为宣传数据记录。已有允许推广链接的 Facebook 或 Reddit 帖可复用同题文字，并明示来源方身份。
++
++内容稿均为候选。渠道使用已获准的账号和具体素材，按各自发布边界执行。费用为零。验收时分开记录平台曝光、网站点击、覆盖查询、去重外部访客和实际付款。
+ 
+ ## 本轮落实
+ 
+--- a/content/acquisition-guides.json
++++ b/content/acquisition-guides.json
+@@ -1,6 +1,6 @@
+ {
+-  "homeLastModified": "2026-12-03",
+-  "reviewed": "2026-12-03",
++  "homeLastModified": "2026-12-04",
++  "reviewed": "2026-12-04",
+   "reviewWindowDays": 7,
+   "sources": {
+     "beijing": {
+@@ -25,14 +25,16 @@
+   "guides": [
+     {
+       "path": "/china-hospital-appointments.html",
+-      "lastModified": "2026-12-03",
++      "lastModified": "2026-12-04",
+       "title": "Hospital appointments in China for foreigners: official channels and preparation",
+       "description": "How to research official China hospital booking channels, passport registration, adult or child services and language arrangements before travelling.",
+       "keywords": [
+         "hospital appointment China foreigners",
+         "China hospital registration passport",
+         "book hospital appointment China English",
+-        "China hospital WeChat appointment"
++        "China hospital WeChat appointment",
++        "book a hospital appointment in China with a foreign passport",
++        "China hospital appointment without a Chinese phone number"
+       ],
+       "intro": "An appointment page is useful only if it works for your identity document, the right department and the correct hospital campus. Start with official instructions, then confirm the details before committing to travel. This guide explains what to check; it does not make a booking.",
+       "sections": [
+@@ -60,6 +62,17 @@
+           ]
+         },
+         {
++          "heading": "If the booking app rejects your passport or overseas phone number",
++          "paragraphs": [
++            "Ask the hospital’s published appointment desk which route it supports for your passport and number. Confirm whether an international outpatient desk, a call or in-person registration is appropriate for the exact campus and department. Check whether a phone-booked appointment has a separate check-in deadline."
++          ],
++          "bullets": [
++            "Write down the department, campus and preferred dates before contacting the hospital.",
++            "Ask whether you need a local number for verification, whether an overseas number is accepted, and what official alternative is available.",
++            "Wait for the hospital’s confirmation before treating an online request as an appointment."
++          ]
++        },
++        {
+           "heading": "Separate booking from being seen",
+           "paragraphs": [
+             "A channel may show a booking window, a doctor’s schedule or a request form. These are different from a confirmed consultation, completed assessment or treatment admission. Use the hospital’s confirmation and cancellation rules. Do not infer a national waiting time from one appointment example.",
+@@ -71,18 +84,26 @@
+         "beijing",
+         "shanghai",
+         "jingtong"
+-      ]
++      ],
++      "card": {
++        "label": "Booking",
++        "title": "Book a hospital appointment in China",
++        "description": "Check passport registration, overseas phone numbers and official booking routes."
++      }
+     },
+     {
+       "path": "/china-medical-costs.html",
+-      "lastModified": "2026-12-03",
++      "lastModified": "2026-12-04",
+       "title": "Medical treatment costs in China: consultation fees, deposits and travel budgets",
+       "description": "Understand how to research China hospital fees, inpatient deposits, treatment estimates and currency conversion without confusing a single price with a full budget.",
+       "keywords": [
+         "medical treatment cost China",
+         "China hospital consultation fees",
+         "China inpatient hospital costs",
+-        "medical travel China budget"
++        "medical travel China budget",
++        "international health insurance China hospital",
++        "hospital direct billing China",
++        "China hospital deposit reimbursement"
+       ],
+       "intro": "A consultation fee cannot answer how much a medical trip will cost. Before comparing China with another destination, separate published hospital charges, an individual estimate and travel spending. This free guide explains the questions; it does not supply a disease-specific treatment quote.",
+       "sections": [
+@@ -111,6 +132,17 @@
+           ]
+         },
+         {
++          "heading": "Direct billing or pay and claim later?",
++          "paragraphs": [
++            "Ask the hospital and insurer the same question about your exact plan and clinic. If both confirm direct billing, ask what you must pay yourself and whether pre-authorization is required. If you have to pay and seek reimbursement, confirm the deadlines and documents with the insurer before relying on reimbursement."
++          ],
++          "bullets": [
++            "Ask whether the hospital can provide the itemized bill, payment receipt and any requested language version.",
++            "Keep the admission deposit separate in your budget and ask when and how it can be refunded or applied to the bill.",
++            "Record the clinic or campus, insurer response date and any exclusions in writing."
++          ]
++        },
++        {
+           "heading": "Add the trip without inventing a treatment total",
+           "paragraphs": [
+             "Our editorial budgeting checklist includes return travel, accommodation, local transport, a companion where needed, interpretation, changes to bookings and follow-up travel. Add only amounts you have obtained; do not derive treatment suitability or a medical schedule from a budget.",
+@@ -120,18 +152,26 @@
+       ],
+       "sources": [
+         "beijing"
+-      ]
++      ],
++      "card": {
++        "label": "Costs",
++        "title": "Understand hospital fees in China",
++        "description": "Compare consultation charges, deposits and international insurance."
++      }
+     },
+     {
+       "path": "/planning-medical-care-china.html",
+-      "lastModified": "2026-12-03",
++      "lastModified": "2026-12-04",
+       "title": "Planning medical care in China: waiting-time questions and travel preparation",
+       "description": "A planning checklist for overseas visitors researching care in China: appointment lead time, investigations, treatment schedules, recovery questions and travel costs.",
+       "keywords": [
+         "medical care China foreigners",
+         "medical tourism China planning",
+         "China hospital waiting time",
+-        "treatment in China travel preparation"
++        "treatment in China travel preparation",
++        "English-speaking hospitals in Beijing and Shanghai",
++        "international outpatient clinics China",
++        "hospital interpreter China"
+       ],
+       "intro": "Could you be seen sooner, and what would the trip involve? These are useful research questions, but a hospital webpage cannot determine your personal treatment schedule. Separate the stages, identify what is actually published and leave unconfirmed time as unknown.",
+       "sections": [
+@@ -152,6 +192,17 @@
+           "paragraphs": [
+             "Start with the relevant department and adult or child service, then check the campus, official contact, document pathway, language and the evidence for costs. When comparing Beijing, Shanghai, Guangzhou or Shenzhen, use the local and hospital-specific instructions; one city’s administrative guide cannot establish another city’s rules.",
+             "The Beijing and Shanghai sources below illustrate different local information routes. They do not rank cities, predict waiting lists or identify the right treatment for a person. The Shanghai handbook is written for students, so its student arrangements must not be assumed to apply to a short-term visitor."
++          ]
++        },
++        {
++          "heading": "How to check for English-speaking hospital services",
++          "paragraphs": [
++            "Ask about the exact department and campus. An English booking screen, English-speaking clinician, paid interpreter and English records are four separate things to confirm. An international clinic listing does not confirm that the relevant department can see you."
++          ],
++          "bullets": [
++            "Ask separately about registration, the consultation, written instructions and follow-up.",
++            "Ask how to book an interpreter, who provides the service, and whether the hospital quotes a separate fee.",
++            "Use the official local directory to find a hospital contact and ask that hospital to confirm arrangements for your visit."
+           ]
+         },
+         {
+@@ -177,7 +228,12 @@
+       "sources": [
+         "beijing",
+         "shanghai"
+-      ]
++      ],
++      "card": {
++        "label": "Preparation",
++        "title": "Plan your stay and hospital visit",
++        "description": "Ask about English-language services, documents and timing before travelling."
++      }
+     }
+   ]
+ }
+--- a/public/discovery.html
++++ b/public/discovery.html
+@@ -1,12 +1,15 @@
+ <!doctype html>
+ <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>China Hospital Guide for International Visitors | China Medical Guide</title><meta name="description" content="Find official hospital appointment routes, published fees and visit preparation for China. Read the free guides, then check what seven-day access covers."><link rel="canonical" href="https://careatlas-china-liyue.exquisitegem1.chatgpt.site/"><link rel="stylesheet" href="/style.css"></head>
+ <body class="discovery-page"><a class="skip" href="#main">Skip to main content</a>
+-<header class="site-header"><a class="brand" href="/">China Medical<span>GUIDE</span></a><nav aria-label="Main navigation"><a id="discoveryAccess" href="/access.html" data-campaign-access>My access</a><a href="/language.html" lang="en">Language / 语言</a></nav></header>
++<header class="site-header"><a class="brand" href="/">China Medical<span>GUIDE</span></a><nav aria-label="Main navigation"><a class="header-guides" href="#free-guides">Free guides</a><a id="discoveryAccess" href="/access.html" data-campaign-access>My access</a><a href="/language.html" lang="en">Language / 语言</a></nav></header>
+ <main id="main" class="discovery-shell">
+-<section class="discovery-hero" aria-labelledby="discoveryHeading"><div class="discovery-intro"><h1 id="discoveryHeading">Plan a hospital visit in China.</h1><p class="intro">Find official booking routes, published fee information and what to prepare before you travel.</p><!--ACQUISITION_NAVIGATION--></div>
++<section class="discovery-hero" aria-labelledby="discoveryHeading"><div class="discovery-intro"><p class="discovery-kicker" lang="zh-Hans">中国医疗指南</p><h1 id="discoveryHeading">Plan a hospital visit in China.</h1><p class="intro">A hospital guide for international visitors. Find official booking routes, published fees and what to prepare before you travel.</p><div class="discovery-actions"><a class="discovery-jump" href="#check-coverage">Check directory coverage <span aria-hidden="true">↓</span></a><a href="#free-guides">Read the free guides</a></div></div>
+ <section id="check-coverage" class="condition-start discovery-search" aria-labelledby="discoverySearchHeading"><h2 id="discoverySearchHeading">Check what the directory covers</h2><p class="search-intro">Enter a condition you already know and see which departments have information before you decide whether to pay.</p><form id="discoverySearchForm" role="search"><label for="discoveryCondition">Existing condition / 已有疾病名称</label><div class="condition-entry"><input id="discoveryCondition" maxlength="80" autocomplete="off" placeholder="e.g. Cataract / 白内障" aria-describedby="discoveryPrivacy"><button id="discoveryFind" type="submit">Find departments</button></div></form><p id="discoveryPrivacy" class="small">Your entry stays in this page’s memory. Do not enter personal details or medical records.</p>
+ <div id="discoveryConfirm" hidden><div class="search-divider"></div><label for="discoveryDepartment">Department to explore</label><select id="discoveryDepartment"></select><label for="discoveryAge">Adult or child</label><select id="discoveryAge"><option value="">Choose adult or child</option><option value="adult">Adult</option><option value="child">Child</option></select><button id="discoveryCheck" type="button">Check information coverage</button></div><p id="discoveryStatus" role="status" aria-live="polite"></p>
+ <section id="discoveryOffer" class="discovery-result" hidden><p class="eyebrow">RELEVANT DEPARTMENT RECORDS AVAILABLE</p><h3>Seven-day information access</h3><p>Specific hospital records, official contacts and available fee, time, material and language evidence require access. Coverage does not confirm treatment suitability or foreign-patient acceptance.</p><p id="discoverySales">USD 5 plus applicable taxes shown before payment, for 168 consecutive hours. No automatic renewal. Sign in to check purchase availability.</p><a id="discoveryPurchase" class="primary" href="/access.html">Check seven-day access</a><p class="small"><a href="/offer.html">Read coverage and exclusions before purchase</a></p></section><p class="search-boundary">Information navigation, not diagnosis. No hospital liaison or appointment booking is included.</p></section><div class="discovery-evidence"><p class="discovery-coverage"><!--DISCOVERY_COUNTS--></p><div class="trust-notes"><span>Official sources</span><span>Unknowns clearly marked</span><span>You arrange care directly</span></div><p class="discovery-price"><strong>USD 5</strong> for 168 hours of information access.<br><span>One-time purchase. No automatic renewal. Applicable taxes shown at checkout.</span></p></div></section>
+-<section class="research-values" aria-label="What you can research"><article><p class="eyebrow">TIME</p><h2>Know what a timeline means.</h2><p>Separate a booking window, a published lead time and an individual treatment schedule. Missing time information stays unknown.</p></article><article><p class="eyebrow">COST</p><h2>See the scope behind a price.</h2><p>Distinguish consultation fees, selected hospital charges, deposits and travel costs. An item price is not a complete treatment quote.</p></article><article><p class="eyebrow">NEXT STEPS</p><h2>Use official channels yourself.</h2><p>Research appointment instructions, document requirements, language information and hospital contacts. You remain in control of your arrangements.</p></article></section>
+-<section class="discovery-reading"><h2>A little preparation goes a long way.</h2><p>New to the process? Start with the <a href="/conditions.html">public condition and department guide</a>, or use the free guides at the top of this page.</p></section>
++<section id="free-guides" class="discovery-guides" aria-labelledby="guidesHeading">
++<div class="discovery-guides-head"><h2 id="guidesHeading">Before you arrange care</h2><p>Start with the question you need answered.</p></div>
++<!--ACQUISITION_NAVIGATION-->
++<p class="discovery-other-guide"><a href="/conditions.html">Browse the public condition and department guide <span aria-hidden="true">→</span></a></p>
++</section>
+ <script src="/discovery.js" defer></script></main></body></html>
+--- a/public/style.css
++++ b/public/style.css
+@@ -207,3 +207,65 @@
+     grid-template-columns: minmax(0, 1fr);
+   }
+ }
++
++.discovery-page > .site-header {
++  position: sticky;
++  top: 0;
++  z-index: 10;
++  background: #f7f8f3;
++}
++.discovery-page :is(#check-coverage, #free-guides) { scroll-margin-top: 110px; }
++.discovery-kicker { color: #52654e; font-weight: 650; margin: 0; }
++.discovery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 18px; margin-top: 12px; }
++.discovery-actions a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: .2em; }
++.discovery-actions .discovery-jump { gap: .75rem; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; text-decoration: none; }
++.discovery-guides {
++  padding: clamp(24px, 5vw, 56px);
++  border-radius: 22px;
++  background: #153a34;
++  color: #f7f8f3;
++}
++.discovery-guides-head h2 {
++  font: 400 clamp(29px, 4vw, 48px)/1.12 Georgia, serif;
++  margin: 0 0 8px;
++}
++.discovery-guides-head p { margin: 0; color: #d3e2d7; }
++.discovery-guide-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 25px; }
++.discovery-guide-card {
++  position: relative;
++  display: flex;
++  flex-direction: column;
++  align-items: flex-start;
++  gap: 10px;
++  min-height: 148px;
++  padding: 18px;
++  border: 1px solid #bdd4c54d;
++  border-radius: 12px;
++  color: inherit;
++  background: #ffffff0b;
++  text-decoration: none;
++}
++.discovery-guide-card > span:first-child { color: #d3e2d7; font-size: .82rem; }
++.discovery-guide-card strong { font: 400 1.35rem/1.18 Georgia, serif; }
++.discovery-guide-card > span:last-child { color: #d3e2d7; line-height: 1.55; }
++.discovery-guide-card:is(:hover, :focus-visible) { background: #ffffff1a; border-color: #dfede2; }
++.discovery-other-guide { margin: 18px 0 0; }
++.discovery-other-guide a { display: inline-flex; align-items: center; gap: .75rem; min-height: 44px; color: inherit; text-underline-offset: .2em; }
++.discovery-page :is(a, button, input, select):focus-visible { outline: 2px solid #3c765a; outline-offset: 3px; }
++.discovery-guides a:focus-visible { outline-color: #f7f8f3; }
++.guide-next ul { display: grid; gap: 10px; padding-inline-start: 1.2em; }
++.guide-next a { text-underline-offset: .2em; }
++@media (max-width: 720px) { .discovery-guide-links { grid-template-columns: 1fr; } .discovery-guide-card { min-height: auto; } }
++@media (max-width: 480px) { .discovery-page .header-guides { display: none; } }
++@media (prefers-reduced-motion: no-preference) {
++  .discovery-intro { animation: discovery-arrive .32s ease-out both; }
++  .discovery-guide-card { transition: background-color .17s ease, border-color .17s ease; }
++  @keyframes discovery-arrive { from { transform: translateY(7px); } to { transform: none; } }
++  @supports (animation-timeline: view()) {
++    .discovery-guides-head {
++      animation: discovery-arrive linear both;
++      animation-timeline: view();
++      animation-range: entry 0% entry 90%;
++    }
++  }
++}
+--- a/scripts/acquisition-pages.mjs
++++ b/scripts/acquisition-pages.mjs
+@@ -11,6 +11,7 @@
+  const feeItems=hospitals.reduce((n,h)=>n+(h.feeItems?.length||0),0);
+  for(const guide of content.guides){
+   if(!/^\/[a-z][a-z-]+\.html$/.test(guide.path)||paths.has(guide.path)||!guide.title||!guide.description||guide.sections?.length<3||!guide.sources?.length)throw Error('Invalid acquisition guide');
++  if(![guide.card?.label,guide.card?.title,guide.card?.description].every(value=>typeof value==='string'&&value.trim()))throw Error('Missing public guide card copy');
+   if(guide.lastModified!==undefined&&!validDate(guide.lastModified))throw Error('Valid guide modification date required');
+   paths.add(guide.path);
+   const refs=guide.sources.map(id=>{
+@@ -25,11 +26,19 @@
+  return assets;
+ }
+ 
+-export function withAcquisitionNavigation(html,guides){
+- const links=guides.map(g=>`<a href="${escape(g.path)}">${escape(g.title.split(':')[0])}</a>`).join(' · ');
+- const navigation = '<nav class="service-policy-nav" aria-label="Free research guides">'+links+'</nav>';
++export function withAcquisitionNavigation(html, guides, currentPath) {
+  const marker = '<!--ACQUISITION_NAVIGATION-->';
+- return html.includes(marker) ? html.replace(marker,navigation) : html.replace('</main>',navigation+'</main>');
++ if (html.includes(marker)) {
++  const cards = guides.map(({path, card}) =>
++   `<a class="discovery-guide-card" href="${escape(path)}"><span>${escape(card.label)}</span><strong>${escape(card.title)}</strong><span>${escape(card.description)}</span></a>`
++  ).join('');
++  return html.replace(marker, '<nav class="discovery-guide-links" aria-label="Free research guides">'+cards+'</nav>');
++ }
++ const links = guides.filter(guide => guide.path !== currentPath).map(({path, card}) =>
++  `<li><a href="${escape(path)}">${escape(card.title)}</a></li>`
++ ).join('');
++ const navigation = '<nav class="guide-next" aria-label="Related research guides"><h2>Related guides</h2><ul>'+links+'</ul></nav>';
++ return html.replace('</main>', navigation+'</main>');
+ }
+ 
+ // Text previews work without third-party scripts, cookies or a new CSP policy.
+--- a/scripts/build-worker.mjs
++++ b/scripts/build-worker.mjs
+@@ -21,7 +21,7 @@
+ const acquisitionAssets=renderAcquisitionPages(acquisitionContent,{offer,hospitals});
+ Object.assign(assets,acquisitionAssets);
+ const publicDiscoveryPaths=['/','/conditions.html','/language.html',...Object.keys(acquisitionAssets)];
+-for(const path of publicDiscoveryPaths){const asset=assets[path==='/'?'/discovery.html':path];asset.body=withSocialMetadata(withAcquisitionNavigation(asset.body,acquisitionContent.guides),path);}
++for(const path of publicDiscoveryPaths){const asset=assets[path==='/'?'/discovery.html':path];asset.body=withSocialMetadata(withAcquisitionNavigation(asset.body,acquisitionContent.guides,path),path);}
+ const optionsMarker='/*DIRECTORY_HOSPITAL_OPTIONS*/[]';
+ if(assets['/demo.js'].body.split(optionsMarker).length!==2)throw Error('Expected one demo directory marker');
+ assets['/demo.js'].body=assets['/demo.js'].body.replace(optionsMarker,()=>JSON.stringify(hospitals.map(h=>[h.id,h.name])));
+--- a/tests/acquisition.mjs
++++ b/tests/acquisition.mjs
+@@ -17,7 +17,7 @@
+ const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+ assert.equal(paths.length,6);assert.equal(new Set(paths).size,6);
+ const datedPaths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([,url,date])=>[new URL(url).pathname,date]);
+-assert.equal(content.homeLastModified,'2026-12-03');
++assert.equal(content.homeLastModified,'2026-12-04');
+ assert.deepEqual(datedPaths,[['/',content.homeLastModified],...content.guides.map(guide=>[guide.path,guide.lastModified])]);
+ const datedPaidPath='/hospitals/pkuih';
+ const sampleMap='<urlset><url><loc>'+base+'/</loc></url><url><loc>'+base+datedPaidPath+'</loc><lastmod>2026-12-03</lastmod></url></urlset>';
+@@ -53,11 +53,12 @@
+   assert.doesNotMatch(body,/supported Alipay and WeChat health services/);
+  }
+  titles.add(body.match(/<title>([^<]+)<\/title>/)[1]);
+- for(const other of content.guides)assert(body.includes('href="'+other.path+'"'));
++ for(const other of content.guides.filter(candidate=>candidate!==guide))assert(body.includes('href="'+other.path+'"'));
+ }
+ assert.equal(titles.size,3);
+ for(const path of ['/','/conditions.html','/language.html']){
+  const body=await(await call(path)).text();for(const guide of content.guides)assert(body.includes('href="'+guide.path+'"'));
++ if(path==='/')assert.equal((body.match(/class="discovery-guide-card"/g)||[]).length,content.guides.length);
+  assert.match(body,/property="og:title"/);assert.match(body,/name="twitter:card"/);
+ }
+ for(const path of ['/app.js','/demo.js','/hospitals/pkuih','/api/access/information'])assert.equal((await call(path)).status,401);

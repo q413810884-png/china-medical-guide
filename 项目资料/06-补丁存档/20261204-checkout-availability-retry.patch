@@ -1,0 +1,82 @@
+--- a/public/access.html
++++ b/public/access.html
+@@ -1 +1 @@
+-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Your information access · China Medical Guide</title><link rel="stylesheet" href="/style.css"></head><body class="access-page"><a class="skip" href="#main">Skip to main content</a><header class="site-header"><a class="brand" href="/">China Medical<span>GUIDE</span></a><nav aria-label="Main navigation"><a href="/">Find information</a><a href="/language.html">Language / 语言</a></nav></header><main id="main" class="access-shell"><div class="access-heading"><p class="eyebrow">YOUR RESEARCH, IN ONE PLACE</p><h1>Your information access</h1><p id="accessSalesStatus">USD 5 for 168 consecutive hours after verified successful payment, with no automatic renewal. Sign in to check purchase availability and your existing orders before continuing.</p></div><div class="access-columns"><section class="account-card" aria-labelledby="accountHeading"><h2 id="accountHeading">Start with your account.</h2><p>Use the same ChatGPT account for purchase and access.</p><a id="accessSignIn" class="secondary-button" href="/signin-with-chatgpt?return_to=%2Faccess.html" target="_top">Sign in with ChatGPT</a><button id="checkAccess" type="button">Check my access</button><p id="accessStatus" role="status" aria-live="polite">Check access using your signed-in account.</p><p class="small">Already paid? Check your existing order and account before paying again. If access fails, <a href="/support.html">contact support</a> with your order reference.</p></section><section id="purchaseAccess" class="purchase-card" hidden aria-label="Purchase information access"><p class="eyebrow">INFORMATION ONLY · ONE-TIME PURCHASE</p><h2>Seven-day information access</h2><p class="access-price">USD 5 <span>/ 168 hours</span></p><p id="purchaseTerms"></p><ul class="access-benefits"><li>Hospital and department information</li><li>Available official booking and contact evidence</li><li>Published fee items, time references and preparation notes</li></ul><details class="access-scope"><summary>Scope, unknowns and purchase terms</summary><p>No diagnosis, treatment, appointment slot, hospital response or travel booking is included. Missing information remains marked unknown. Read the <a href="/offer.html">coverage</a>, <a href="/terms.html">terms</a>, <a href="/privacy.html">privacy notice</a> and <a href="/refunds.html">refund rules</a> before continuing.</p></details><label class="purchase-confirm"><input id="purchaseConfirm" type="checkbox"><span>I understand the price, seven-day period, no renewal and information-only scope.</span></label><button id="purchaseBegin" type="button" disabled>Prepare secure checkout</button><p id="purchaseStatus" role="status" aria-live="polite"></p><section id="purchaseOrders" aria-label="Your saved purchase requests"></section></section></div><section id="accessInformation" aria-label="Hospital information"></section><p class="access-policy-links"><a href="/offer.html">Price, coverage and access rules</a> · <a href="/refunds.html">Refund rules</a> · <a href="/support.html">Support status</a></p><p><a href="/">Return to the information search</a></p></main><script src="/access.js"></script><script src="/purchase.js"></script></body></html>
++<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Your information access · China Medical Guide</title><link rel="stylesheet" href="/style.css"></head><body class="access-page"><a class="skip" href="#main">Skip to main content</a><header class="site-header"><a class="brand" href="/">China Medical<span>GUIDE</span></a><nav aria-label="Main navigation"><a href="/">Find information</a><a href="/language.html">Language / 语言</a></nav></header><main id="main" class="access-shell"><div class="access-heading"><p class="eyebrow">YOUR RESEARCH, IN ONE PLACE</p><h1>Your information access</h1><p id="accessSalesStatus">USD 5 for 168 consecutive hours after verified successful payment, with no automatic renewal. Sign in to check purchase availability and your existing orders before continuing.</p></div><div class="access-columns"><section class="account-card" aria-labelledby="accountHeading"><h2 id="accountHeading">Start with your account.</h2><p>Use the same ChatGPT account for purchase and access.</p><a id="accessSignIn" class="secondary-button" href="/signin-with-chatgpt?return_to=%2Faccess.html" target="_top">Sign in with ChatGPT</a><button id="checkAccess" type="button">Check my access</button><p id="accessStatus" role="status" aria-live="polite">Check access using your signed-in account.</p><div id="purchaseAvailabilityRetry" hidden><p role="status">We could not check purchase availability. Check again to review your account or saved order.</p><button id="retryPurchaseAvailability" type="button">Check purchase availability again</button></div><p class="small">Already paid? Check your existing order and account before paying again. If access fails, <a href="/support.html">contact support</a> with your order reference.</p></section><section id="purchaseAccess" class="purchase-card" hidden aria-label="Purchase information access"><p class="eyebrow">INFORMATION ONLY · ONE-TIME PURCHASE</p><h2>Seven-day information access</h2><p class="access-price">USD 5 <span>/ 168 hours</span></p><p id="purchaseTerms"></p><ul class="access-benefits"><li>Hospital and department information</li><li>Available official booking and contact evidence</li><li>Published fee items, time references and preparation notes</li></ul><details class="access-scope"><summary>Scope, unknowns and purchase terms</summary><p>No diagnosis, treatment, appointment slot, hospital response or travel booking is included. Missing information remains marked unknown. Read the <a href="/offer.html">coverage</a>, <a href="/terms.html">terms</a>, <a href="/privacy.html">privacy notice</a> and <a href="/refunds.html">refund rules</a> before continuing.</p></details><label class="purchase-confirm"><input id="purchaseConfirm" type="checkbox"><span>I understand the price, seven-day period, no renewal and information-only scope.</span></label><button id="purchaseBegin" type="button" disabled>Prepare secure checkout</button><p id="purchaseStatus" role="status" aria-live="polite"></p><section id="purchaseOrders" aria-label="Your saved purchase requests"></section></section></div><section id="accessInformation" aria-label="Hospital information"></section><p class="access-policy-links"><a href="/offer.html">Price, coverage and access rules</a> · <a href="/refunds.html">Refund rules</a> · <a href="/support.html">Support status</a></p><p><a href="/">Return to the information search</a></p></main><script src="/access.js"></script><script src="/purchase.js"></script></body></html>
+--- a/public/purchase.js
++++ b/public/purchase.js
+@@ -1,6 +1,7 @@
+ // Checkout links are navigation only. Access comes from server-verified events.
+ (()=>{
+  const panel=document.getElementById('purchaseAccess'),confirm=document.getElementById('purchaseConfirm'),begin=document.getElementById('purchaseBegin'),status=document.getElementById('purchaseStatus'),ordersView=document.getElementById('purchaseOrders');
++ const retryNotice=document.getElementById('purchaseAvailabilityRetry'),retryAvailability=document.getElementById('retryPurchaseAvailability');
+  const key='careatlas-information-purchase-request';
+  const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
+  let requestId=null,busy=false,allowed=false,blocked=true,orders=[],expiredOrders=new Set(),active=false,accessOpened=false,refreshInFlight=null;
+@@ -33,9 +34,27 @@
+  }
+  async function refresh(){
+   if(refreshInFlight)return refreshInFlight;
++  retryAvailability.disabled=true;
+   refreshInFlight=refreshOnce();
+-  try{return await refreshInFlight;}finally{refreshInFlight=null;}
++  try{
++   await refreshInFlight;
++   retryNotice.hidden=true;
++  }catch(error){
++   retryNotice.hidden=false;
++   throw error;
++  }finally{
++   retryAvailability.disabled=false;
++   refreshInFlight=null;
++  }
+  }
++ retryAvailability.addEventListener('click',async()=>{
++  if(busy||retryAvailability.disabled)return;
++  try{
++   await refresh();
++   if(!panel.hidden&&!confirm.disabled)confirm.focus();
++   else document.getElementById('accessSignIn')?.focus();
++  }catch{/* The recovery control remains available for another read. */}
++ });
+  async function refreshOnce(){
+   allowed=false;blocked=true;update();
+   const access=await request('status');
+--- a/tests/purchase-ui.mjs
++++ b/tests/purchase-ui.mjs
+@@ -8,12 +8,13 @@
+  addEventListener(name,fn){this.events[name]=fn;}
+  append(...items){this.children.push(...items);}
+  replaceChildren(...items){this.children=items;}
++ focus(){this.focused=true;}
+  async trigger(name){return this.events[name]?.();}
+ }
+ const flush=async()=>{for(let i=0;i<4;i++)await new Promise(resolve=>setImmediate(resolve));};
+ function fixture({status=200,amount=500,initialOrders=[],expiredIds=[],active=false,transportFails=false,storage=new Map(),returned=false,reason=null,statusFailures=0}={}){
+- const ids=['purchaseAccess','purchaseConfirm','purchaseBegin','purchaseStatus','purchaseOrders','accessSalesStatus','purchaseTerms','checkAccess'];
+- const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));nodes.purchaseAccess.hidden=true;
++ const ids=['purchaseAccess','purchaseConfirm','purchaseBegin','purchaseStatus','purchaseOrders','accessSalesStatus','purchaseTerms','checkAccess','purchaseAvailabilityRetry','retryPurchaseAvailability'];
++ const nodes=Object.fromEntries(ids.map(id=>[id,new Element()]));nodes.purchaseAccess.hidden=true;nodes.purchaseAvailabilityRetry.hidden=true;
+  const state={status,amount,reason,orders:initialOrders,active,transportFails,posts:[],statusReads:0,storage,accessChecks:0,timers:[],visibility:'visible',statusFailures};nodes.checkAccess.click=()=>state.accessChecks++;const events={};
+  const fetcher=async(path,options)=>{
+   const response=(status,data)=>({status,headers:{get:()=> 'application/json'},json:async()=>structuredClone(data)});
+@@ -108,3 +109,19 @@
+ assert.equal(backgrounded.state.posts.length,0);
+ assert.equal(backgrounded.state.timers.length,0);
+ console.log('PASS: failed first return check retries; hidden time spends no check; foreground confirmation opens access without a new checkout.');
++
++
++const firstOpenInterrupted=fixture({statusFailures:1});
++await flush();
++assert.equal(firstOpenInterrupted.nodes.purchaseAccess.hidden,true);
++assert.equal(firstOpenInterrupted.nodes.purchaseAvailabilityRetry.hidden,false,'first unavailable status must be visible outside the purchase panel');
++assert.equal(firstOpenInterrupted.state.posts.length,0);
++await firstOpenInterrupted.nodes.retryPurchaseAvailability.trigger('click');
++await flush();
++assert.equal(firstOpenInterrupted.nodes.purchaseAvailabilityRetry.hidden,true);
++assert.equal(firstOpenInterrupted.nodes.purchaseAccess.hidden,false);
++assert.equal(firstOpenInterrupted.nodes.purchaseBegin.disabled,true);
++assert.equal(firstOpenInterrupted.state.statusReads,2);
++assert.equal(firstOpenInterrupted.nodes.purchaseConfirm.focused,true);
++assert.equal(firstOpenInterrupted.state.posts.length,0);
++console.log('PASS: first availability failure offers a read-only retry; checkout still requires confirmation.');

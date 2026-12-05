@@ -1,0 +1,131 @@
+{
+  "status": "PARTIAL_LIVE_READBACK",
+  "scope": "Ego 浏览器的聚合数据与可点击配置只读核对。没有播放视频、创建结账、付款、改站点、改频道或重新请求索引。中国医疗营收目标仍待实付到账与交付。",
+  "gsc": {
+    "settled_range": "2026-11-16 to 2026-12-01",
+    "impressions": 8,
+    "clicks": 0,
+    "recent_24h": {
+      "impressions": 0,
+      "clicks": 0,
+      "freshness": "Google 显示 3.5 小时前更新，按报告时区，尚未完整处理"
+    },
+    "sitemap": {
+      "checkedAt": "2026-12-03T19:40:05.880Z",
+      "url": "https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fcareatlas-china-liyue.exquisitegem1.chatgpt.site%2F",
+      "map": "/sitemap.xml\t站点地图\t2026年11月24日\t2026年12月2日\t成功\t6\t0\t"
+    },
+    "local_candidate_41_is_live": false
+  },
+  "studio": {
+    "videos": [
+      {
+        "id": "jAOEY0Zvocs",
+        "views": 11,
+        "window": "since publication",
+        "unique_viewers": "数据不足",
+        "time": "2026-12-03T19:37:32.315Z"
+      },
+      {
+        "id": "OTy9xPmoMHI",
+        "views": 7,
+        "window": "since publication",
+        "unique_viewers": "数据不足",
+        "time": "2026-12-03T19:37:33.951Z"
+      }
+    ],
+    "eligible_external_viewers": "NOT_PROVEN",
+    "first_seven_day_window": "NOT_COMPLETE"
+  },
+  "channel": {
+    "label": "Free China Hospital Guide",
+    "profile": "https://www.youtube.com/channel/UCRIfDK0eAn5hTGYJ7zmpDiA/about",
+    "destination": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides",
+    "destinationStatus": 200,
+    "guideIncludesOperationsScript": true,
+    "guideIncludesCoverageLink": true,
+    "platformDocumentation": "https://support.google.com/youtube/answer/13748639"
+  },
+  "site": {
+    "operations": {
+      "status": 200,
+      "available": true,
+      "from": "2026-11-05",
+      "through": "2026-12-04",
+      "timezone": "Asia/Shanghai",
+      "rows": [
+        {
+          "day": "2026-11-24",
+          "event": "access_open",
+          "page": "access",
+          "channel": "direct",
+          "count": 1
+        },
+        {
+          "day": "2026-11-24",
+          "event": "coverage_check",
+          "page": "discovery",
+          "channel": "other",
+          "count": 1
+        },
+        {
+          "day": "2026-12-03",
+          "event": "access_open",
+          "page": "access",
+          "channel": "direct",
+          "count": 4
+        },
+        {
+          "day": "2026-12-04",
+          "event": "access_open",
+          "page": "access",
+          "channel": "direct",
+          "count": 1
+        }
+      ],
+      "rowCount": 4
+    },
+    "operations_youtube_rows": 0,
+    "access_open_actions_since_2026_12_03": 5,
+    "visitor_endpoint_status": 404,
+    "distinct_external_visitors": "NOT_PROVEN",
+    "limitation": "运营报表存操作汇总，可有重复、自查或机器人，不是页面浏览或独立访客；YouTube 零操作记录不能推出零进站。"
+  },
+  "provider": {
+    "livePayments": {
+      "checkedAt": "2026-12-03T19:39:44.041Z",
+      "url": "https://app.dodopayments.com/transactions/payments",
+      "liveModeHighlighted": true,
+      "summary": [
+        "Payments",
+        "Test Mode",
+        "Live Mode",
+        "Payments",
+        "No Payments Available"
+      ],
+      "tableRowCount": 0,
+      "anyAppliedFilters": []
+    },
+    "offerName": "China Medical Guide — 7-Day Information Access",
+    "offerPrice": "USD 5.00 one time",
+    "bankSettlement": "NOT_RUN",
+    "note": "读同一 Live 账户产品列表和无筛选的支付列表，未查看银行或个人详细账户资料。"
+  },
+  "localAssistance": {
+    "model": "qwen3.8:27b-mlx",
+    "role": "整理曝光与观看口径",
+    "disposition": "模型把独立观众误判为均唯一，已按 Studio 数据不足纠正。"
+  },
+  "raw": {
+    "gsc-snapshot": "/Volumes/原C盘/AI工作区/项目/careatlas-revenue-evidence-3rw73xba/careatlas-latest-gsc-snapshot-20261204.json",
+    "gsc-24h": "/Volumes/原C盘/AI工作区/项目/careatlas-revenue-evidence-3rw73xba/careatlas-latest-gsc-24h-20261204.json",
+    "sitemap-read": "/Volumes/原C盘/AI工作区/项目/careatlas-revenue-evidence-3rw73xba/careatlas-latest-sitemap-read-20261204.json",
+    "studio-snapshot": "/Volumes/原C盘/AI工作区/项目/careatlas-revenue-evidence-3rw73xba/careatlas-latest-studio-snapshot-20261204.json",
+    "site-raw": "/Volumes/原C盘/AI工作区/项目/careatlas-revenue-evidence-3rw73xba/careatlas-latest-site-raw-20261204.json",
+    "site-operations": "/Volumes/原C盘/AI工作区/项目/careatlas-revenue-evidence-3rw73xba/careatlas-latest-site-operations-20261204.json",
+    "dodo-live": "/Volumes/原C盘/AI工作区/项目/careatlas-revenue-evidence-3rw73xba/careatlas-latest-dodo-live-20261204.json",
+    "dodo-product": "/Volumes/原C盘/AI工作区/项目/careatlas-revenue-evidence-3rw73xba/careatlas-latest-dodo-product-20261204.json",
+    "local-claude-check": "/Volumes/原C盘/AI工作区/项目/careatlas-revenue-evidence-3rw73xba/careatlas-latest-local-claude-check-20261204.json"
+  },
+  "next": "CMP-8 当前待确认的归因补丁获批后，保持支付与隐私设置，先验真实入口到购买或登录的来源保留，再对照新增来源事件。自然流量和第一笔独立客户到账继续以真实源证明。"
+}

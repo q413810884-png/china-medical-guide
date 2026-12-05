@@ -1,0 +1,9 @@
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/tiktok/slide1.png'
+duration 6
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/tiktok/slide2.png'
+duration 6
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/tiktok/slide3.png'
+duration 6
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/tiktok/slide4.png'
+duration 7
+file '/Volumes/原C盘/AI工作区/成品/careatlas-social/tiktok/slide4.png'

@@ -1,0 +1,31 @@
+{
+  "status": "PARTIAL_CREATOR_LOGIN_AND_RELEASE_APPROVAL_NOT_RUN",
+  "checked_at": "2026-12-04T18:38:43.402492+08:00",
+  "video": "/Volumes/原C盘/AI工作区/成品/中国医疗-零预算获客-20261203/CareAtlas-优酷宣传版-来华就医三个日期.mp4",
+  "sha256": "b81895e550160da435c95bc4decc6d7357491a65380eacd7f81118464c24058b",
+  "title": "外国访客来华就医前，先问医院这三个日期",
+  "description": "什么时候可以预约？哪天可以做检查或评估？治疗或入院日期确认了吗？收藏这三个问题，需要时直接向医院确认。中国医疗指南 CareAtlas 提供独立信息和准备清单，预约请联系医院。#来华就医 #就医准备 #医院预约",
+  "seconds": 17.5,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames_decoded": 525,
+  "audio": false,
+  "review_draft": "/Volumes/原C盘/AI工作区/成品/中国医疗-零预算获客-20261203/CareAtlas-零预算分发审稿-20261204.md",
+  "creator_entry": "https://www.youku.com/ku/usc/creation",
+  "creator_endpoints": [
+    {
+      "url": "https://om.youku.com/",
+      "observed": "Youku login form"
+    },
+    {
+      "url": "https://mp.youku.com/new/video",
+      "observed": "Youku login page"
+    }
+  ],
+  "account_verified": false,
+  "upload_started": false,
+  "public_post_created": false,
+  "spend": 0,
+  "channel_objective": "Publicity only. Measure platform play and save counts separately from Google organic acquisition."
+}

@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-04T12:20:26.284584+08:00",
+  "kind": "synthetic read-only public HTTP GET, not a counted real lead",
+  "landings": [
+    {
+      "channel": "youtube",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides",
+      "http": 200,
+      "h1": "Planning medical care in China: waiting-time questions and travel preparation",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+      "coverage_link_present": true,
+      "tags_preserved": true
+    },
+    {
+      "channel": "tiktok",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=tiktok&utm_medium=organic_social&utm_campaign=research_guides",
+      "http": 200,
+      "h1": "Planning medical care in China: waiting-time questions and travel preparation",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+      "coverage_link_present": true,
+      "tags_preserved": true
+    },
+    {
+      "channel": "instagram",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=instagram&utm_medium=organic_social&utm_campaign=research_guides",
+      "http": 200,
+      "h1": "Planning medical care in China: waiting-time questions and travel preparation",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+      "coverage_link_present": true,
+      "tags_preserved": true
+    },
+    {
+      "channel": "facebook",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html?utm_source=facebook&utm_medium=organic_social&utm_campaign=research_guides",
+      "http": 200,
+      "h1": "Hospital appointments in China for foreigners: official channels and preparation",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+      "coverage_link_present": true,
+      "tags_preserved": true
+    },
+    {
+      "channel": "reddit",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html?utm_source=reddit&utm_medium=organic_social&utm_campaign=research_guides",
+      "http": 200,
+      "h1": "Medical treatment costs in China: consultation fees, deposits and travel budgets",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+      "coverage_link_present": true,
+      "tags_preserved": true
+    },
+    {
+      "channel": "partner_newsletter",
+      "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html?utm_source=partner_newsletter&utm_medium=referral&utm_campaign=research_guides",
+      "http": 200,
+      "h1": "Hospital appointments in China for foreigners: official channels and preparation",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+      "coverage_link_present": true,
+      "tags_preserved": true
+    }
+  ]
+}

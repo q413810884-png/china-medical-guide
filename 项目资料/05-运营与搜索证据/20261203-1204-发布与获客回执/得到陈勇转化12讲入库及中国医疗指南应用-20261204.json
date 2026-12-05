@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-12-04T07:08:40.259298+08:00",
+  "status": "VERIFIED_12_LESSONS_AND_2_PROJECT_APPLICATIONS",
+  "structured_ingest": {
+    "course_count": 3,
+    "cumulative_verified_lessons": 38,
+    "cumulative_project_methods": 6,
+    "overall_migration_coverage": "NOT_PROVEN"
+  },
+  "raw_files": {
+    "primary_transcripts": 12,
+    "alternate_transcripts_by_lesson_number": 12,
+    "alternate_ocr_spot_checks": 4,
+    "all_24_sha256_unchanged_after": true,
+    "exact_binary_duplicate_count_of_pairs": 0,
+    "audio_video_conversion": "NOT_RUN",
+    "manifest": "/Volumes/原C盘/AI工作区/项目/getcourse-conversion-tL6eCm/source-manifest.json"
+  },
+  "vault_notes": [
+    "/Volumes/A盘/存档-Archives/Obsidian/70-知识wiki/sources/陈勇-怎样提高流量转化率.md",
+    "/Volumes/A盘/存档-Archives/Obsidian/20-知识/02-工作方法知识/创业与一人公司/悟之道/手机落地页首屏与下一步核对.md",
+    "/Volumes/A盘/存档-Archives/Obsidian/20-知识/02-工作方法知识/创业与一人公司/悟之道/零预算获客先验渠道入口到站路径.md"
+  ],
+  "entrypoints_updated": [
+    "70-知识wiki/index.md",
+    "70-知识wiki/log.md",
+    "70-知识wiki/sources/得到素材库课程索引.md"
+  ],
+  "obsidian_app": {
+    "opened_actual_vault": true,
+    "view_mode": "source",
+    "reading_visual_render": "NOT_RUN",
+    "official_cli_enabled": false
+  },
+  "methods_applied_to": "CMP-22",
+  "project_checks": {
+    "production_latest_version_observed_from_sites": 116,
+    "public_primary_coverage_link_px_at_390": 18,
+    "isolated_candidate_primary_coverage_link_px_at_320": 56,
+    "isolated_candidate_320_guides": 3,
+    "youtube_channel_link_readback_status_prior": 200,
+    "youtube_views_per_video_prior": [
+      11,
+      7
+    ],
+    "site_distinct_visitor_count": "NOT_PROVEN",
+    "actual_channel_referral_or_revenue": "NOT_PROVEN",
+    "existing_publish_approval": "7b237c5b-3b78-4c70-ad2f-386f653cb2f4",
+    "production_mutation": "NOT_RUN"
+  },
+  "local_claude": {
+    "model": "qwen3.8:27b-mlx",
+    "outputs": [
+      "/Volumes/原C盘/AI工作区/项目/getcourse-conversion-tL6eCm/local-review-1.json",
+      "/Volumes/原C盘/AI工作区/项目/getcourse-conversion-tL6eCm/local-review-2.json",
+      "/Volumes/原C盘/AI工作区/项目/getcourse-conversion-tL6eCm/local-review-3.json"
+    ],
+    "scope": "课程逐讲初稿。Codex 用原文锚点核对并修正，示例的颜色效果、预算比率和销售数字未作为通用规则。"
+  },
+  "board_readback": [
+    "CMP-52",
+    "CMP-22",
+    "CMP-69"
+  ]
+}

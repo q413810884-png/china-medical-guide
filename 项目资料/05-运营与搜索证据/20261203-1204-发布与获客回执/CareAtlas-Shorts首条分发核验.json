@@ -1,0 +1,34 @@
+{
+  "observed": "2026-12-03T20:22:53+08:00",
+  "platform_source": "YouTube Studio video reach and overview",
+  "short_id": "jAOEY0Zvocs",
+  "prior_platform_views": 3,
+  "current_platform_views": 4,
+  "recent_60m_platform_views": 1,
+  "recent_60m_shorts_feed_views": 1,
+  "reach_report_shorts_feed_pct": 100.0,
+  "unique_viewers": "INSUFFICIENT_DATA",
+  "site_report_http": 200,
+  "site_reporting_range": [
+    "2026-11-04",
+    "2026-12-03"
+  ],
+  "site_youtube_channel_recorded_actions": 0,
+  "external_unique_visitors": "NOT_PROVEN",
+  "paid_purchase": "NOT_PROVEN",
+  "followup": {
+    "observed": "2026-12-03T20:56:17+08:00",
+    "platform_total": 4,
+    "platform_last_hour": 0,
+    "owner_report_http": 200,
+    "youtube_recorded_actions": 0,
+    "dedup_visitor_endpoint_http": 404,
+    "dedup_visitor_endpoint_available": false,
+    "public_report_range": [
+      "2026-11-04",
+      "2026-12-03"
+    ],
+    "source_signatures_commit": "13741cc",
+    "isolated_public_base_reference": "1c533e9c558f3aa0bacac28ea503bfc5e67c10fc"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "verified_at": "2026-12-04T07:28:47.187692+08:00",
+  "status": "PUBLISHED_PUBLIC_VERIFIED_READ_ONLY",
+  "approval": "7b237c5b-3b78-4c70-ad2f-386f653cb2f4",
+  "version": 117,
+  "version_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_e414393d12e881919b61fc645d082fb4",
+  "deployment": "appgdep_6b11fa57e4a08191afd3535e7165cff3",
+  "deployment_state": "succeeded",
+  "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site",
+  "previous_rollback_version": 116,
+  "approved_source": {
+    "old_remote": "a3fb8f18d2d33c7041471100f38f5e443cc31f78",
+    "new_remote": "5694f192b7daca6b6f5fef3a032f184594b9f30d",
+    "archive_sha256": "ff80bfb9496a40bf1945378865429cd534dbbb75f61cb204ad4c7d4c908ae6c5",
+    "branch": "refs/heads/main",
+    "force_used": false
+  },
+  "archive_storage": {
+    "content_hash": "sha256:3d9e1195ddb91e916420245efe77150bf1364136b432d6751fb936536f94e1bb",
+    "remote_size_bytes": 890880,
+    "file_count": 5,
+    "digest_scope": "Sites 区分平台内容哈希与本地 tar 字节哈希；v116 也可独立回读两种不同的哈希。本轮以原审批 tar SHA-256、推送源码、版本响应及线上实测核对。"
+  },
+  "read_only_browser": {
+    "space": 47,
+    "scope": "public read-only GET, no click or checkout",
+    "guides": [
+      {
+        "path": "/china-hospital-appointments.html",
+        "documentStatus": 200,
+        "button": 56,
+        "scroll": 320,
+        "reviewDate": true
+      },
+      {
+        "path": "/china-medical-costs.html",
+        "documentStatus": 200,
+        "button": 56,
+        "scroll": 320,
+        "reviewDate": true
+      },
+      {
+        "path": "/planning-medical-care-china.html",
+        "documentStatus": 200,
+        "button": 56,
+        "scroll": 320,
+        "reviewDate": true
+      }
+    ],
+    "protected": [
+      {
+        "path": "/api/information/status",
+        "status": 401
+      },
+      {
+        "path": "/api/access/information",
+        "status": 401
+      }
+    ],
+    "sitemapCount": 6
+  },
+  "direct_shell_http_observation": "/Volumes/原C盘/AI工作区/项目/core-growth-goal-refresh-VFslvq/care-v117-readonly-http.json",
+  "not_run": [
+    "真实新增访客去重",
+    "独立客户付款、到账和交付",
+    "线上支付操作",
+    "41 条地图正式部署"
+  ]
+}

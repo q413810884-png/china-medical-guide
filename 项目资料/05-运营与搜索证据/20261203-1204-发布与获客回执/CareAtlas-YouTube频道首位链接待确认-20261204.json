@@ -1,0 +1,55 @@
+{
+  "status": "PENDING_HUMAN_APPROVAL",
+  "card": "CMP-28",
+  "decision": "afbc51c4-1e9b-4c81-b447-92921c94d2a2",
+  "body_hash": "85cb5027f1bdba0e12b60ff15a36a474286ea180392ac80dd8fae2b8bcca889e",
+  "channel_evidence": {
+    "channel": "https://www.youtube.com/channel/UCRIfDK0eAn5hTGYJ7zmpDiA",
+    "first": "CuePilot Free Preview",
+    "second": "Free China Hospital Guide",
+    "advancedFeatures": "符合条件",
+    "labels": [
+      "和另外 1 个链接",
+      "CuePilot Free Preview",
+      "Free China Hospital Guide"
+    ],
+    "links": [
+      "https://cuepilot.exquisitegem1.chatgpt.site/",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides"
+    ],
+    "editor": [
+      "CuePilot Free Preview",
+      "Free China Hospital Guide"
+    ],
+    "checkedAt": "2026-12-03T23:42:51.354Z"
+  },
+  "exact_change": {
+    "channel": "https://www.youtube.com/channel/UCRIfDK0eAn5hTGYJ7zmpDiA",
+    "before": [
+      [
+        "CuePilot Free Preview",
+        "https://cuepilot.exquisitegem1.chatgpt.site/"
+      ],
+      [
+        "Free China Hospital Guide",
+        "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides"
+      ]
+    ],
+    "after": [
+      [
+        "Free China Hospital Guide",
+        "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides"
+      ],
+      [
+        "CuePilot Free Preview",
+        "https://cuepilot.exquisitegem1.chatgpt.site/"
+      ]
+    ]
+  },
+  "rules": [
+    "https://support.google.com/youtube/answer/13748639?hl=en",
+    "https://support.google.com/youtube/answer/2657964?co=GENIE.Platform%3DDesktop&hl=en"
+  ],
+  "published_change": false,
+  "budget": 0
+}

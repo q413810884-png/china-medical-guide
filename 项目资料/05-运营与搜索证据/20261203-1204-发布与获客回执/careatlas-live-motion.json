@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-04T11:27:10.097Z",
+  "scope": "Live public home, Chromium mobile emulation",
+  "initial": {
+    "path": "/",
+    "width": 390,
+    "actualWidth": 390,
+    "sticky": "sticky",
+    "headerBottom": 108.484375,
+    "formTop": 484.734375,
+    "menu": "Free guides",
+    "motionPreference": false,
+    "introAnimation": "discovery-arrive",
+    "y": 0
+  },
+  "keyboardMenu": {
+    "open": true,
+    "linkCount": 4
+  },
+  "afterScroll": {
+    "path": "/",
+    "width": 390,
+    "actualWidth": 390,
+    "sticky": "sticky",
+    "headerBottom": 108.484375,
+    "formTop": 125.734375,
+    "menu": "Free guides",
+    "motionPreference": false,
+    "introAnimation": "discovery-arrive",
+    "y": 359
+  },
+  "reduced": {
+    "path": "/",
+    "width": 390,
+    "actualWidth": 390,
+    "sticky": "sticky",
+    "headerBottom": 108.484375,
+    "formTop": 125.734375,
+    "menu": "Free guides",
+    "motionPreference": true,
+    "introAnimation": "none",
+    "y": 359
+  },
+  "mobile320": {
+    "hash": "#check-coverage",
+    "width": 320,
+    "actualWidth": 320,
+    "sticky": "sticky",
+    "headerBottom": 155.671875,
+    "formTop": 517.390625,
+    "y": 33,
+    "reduced": false,
+    "guideAnimation": "discovery-arrive",
+    "actualLinkClicked": true
+  },
+  "nativeLink": [
+    {
+      "hash": "#check-coverage",
+      "width": 320,
+      "actualWidth": 320,
+      "y": 424,
+      "header": {
+        "top": 0,
+        "bottom": 155.671875
+      },
+      "form": {
+        "top": 126.390625,
+        "bottom": 698.71875
+      },
+      "heading": {
+        "top": 147.390625,
+        "bottom": 209.765625
+      },
+      "input": {
+        "top": 367.15625,
+        "bottom": 419.15625
+      },
+      "scrollMargin": "126px"
+    },
+    {
+      "hash": "#check-coverage",
+      "width": 390,
+      "actualWidth": 390,
+      "y": 359,
+      "header": {
+        "top": 0,
+        "bottom": 108.484375
+      },
+      "form": {
+        "top": 125.734375,
+        "bottom": 639.6875
+      },
+      "heading": {
+        "top": 148.734375,
+        "bottom": 215.921875
+      },
+      "input": {
+        "top": 349.3125,
+        "bottom": 401.3125
+      },
+      "scrollMargin": "126px"
+    }
+  ]
+}

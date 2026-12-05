@@ -1,0 +1,42 @@
+--- a/public/style.css
++++ b/public/style.css
+@@ -261,7 +261,9 @@
+ }
+ .header-guide-menu :is(summary, a):is(:hover, :focus-visible) { background: #e6eee6; }
+ .header-guide-menu summary:focus-visible { outline: 2px solid #3c765a; outline-offset: 3px; }
+-.discovery-page :is(#check-coverage, #free-guides) { scroll-margin-top: 110px; }
++.discovery-page :is(#check-coverage, #free-guides) {
++  scroll-margin-top: calc(var(--discovery-header-height, 94px) + 16px);
++}
+ .discovery-kicker { color: #52654e; font-weight: 650; margin: 0; }
+ .discovery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 18px; margin-top: 12px; }
+ .discovery-actions a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: .2em; }
+@@ -308,7 +310,7 @@
+   .discovery-guide-card { min-height: auto; }
+   .discovery-page > .site-header { display: grid; gap: .3rem; padding-block: .6rem; }
+   .discovery-page > .site-header nav { max-width: none; width: 100%; justify-content: space-between; gap: .2rem; }
+-  .discovery-page :is(#check-coverage, #free-guides) { scroll-margin-top: 126px; }
++  .discovery-page { --discovery-header-height: 144px; }
+   .header-guide-menu ul { inset-inline: 0 auto; }
+   .header-guide-menu summary { padding-inline: .35rem; font-size: .875rem; }
+   .discovery-page > .site-header nav > a { display: inline-flex; min-height: 44px; align-items: center; }
+--- a/public/discovery.js
++++ b/public/discovery.js
+@@ -19,6 +19,17 @@
+ let discoveryTopic=null;
+ let discoveryRevision=0;
+ const discoveryElement=id=>document.getElementById(id);
++const discoveryHeader = document.querySelector('.discovery-page > .site-header');
++if (discoveryHeader) {
++ const updateHeaderHeight = () => {
++  const height = Math.ceil(discoveryHeader.getBoundingClientRect().height);
++  document.body.style.setProperty('--discovery-header-height', height + 'px');
++ };
++ updateHeaderHeight();
++ if ('ResizeObserver' in window) {
++  new ResizeObserver(updateHeaderHeight).observe(discoveryHeader);
++ }
++}
+ const discoveryReset=()=>{discoveryRevision++;discoveryElement('discoveryOffer').hidden=true;discoveryElement('discoveryStatus').textContent='';};
+ function findDiscoveryCondition(){
+  discoveryReset();const value=discoveryElement('discoveryCondition').value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');

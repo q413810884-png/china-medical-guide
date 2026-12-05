@@ -1,0 +1,34 @@
+{
+  "requestedAt": "2026-12-04T10:29:09.520Z",
+  "observedAt": "2026-12-04T10:29:11.293Z",
+  "target": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "submittedUrlCount": 1,
+  "repeatedPriorUrls": 0,
+  "httpStatus": 200,
+  "accepted": true,
+  "pendingOwnershipVerification": false,
+  "indexingProven": false,
+  "transportError": null,
+  "preflight": {
+    "target": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+    "status": 200,
+    "robots": "index, follow",
+    "metaRobots": "index,follow",
+    "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+    "sitemapStatus": 200,
+    "sitemapCount": 7,
+    "sitemapMatches": 1,
+    "verificationStatus": 200,
+    "validKey": true,
+    "at": "2026-12-04T10:28:46.618Z"
+  },
+  "googleMostRecentInspection": {
+    "at": "2026-12-04T10:23:37.272Z",
+    "target": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+    "evidence": [
+      "网址尚未收录到 Google",
+      "网页未编入索引：Google 无法识别此网址"
+    ]
+  }
+}

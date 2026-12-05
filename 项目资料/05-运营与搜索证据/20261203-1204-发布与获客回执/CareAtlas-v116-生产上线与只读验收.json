@@ -1,0 +1,166 @@
+{
+  "checked_at_utc": "2026-12-03T13:05:01.404Z",
+  "status": "DEPLOYED_READ_ONLY_SMOKE_PASS",
+  "authorization": {
+    "issue": "CMP-8",
+    "id": "3704bc07-602e-4b23-99dc-c2468579344c",
+    "outcome": "accepted",
+    "resolved_at_utc": "2026-12-03T12:54:23.689Z",
+    "approved_patch_sha256": "8593a1ed222f57d8f514fbfd553d0dbc8d81cbca0b8fdfc2559a378b27aeaf05"
+  },
+  "site": {
+    "project": "appgprj_6afa3f1f58648191b7d60b8676cfa244",
+    "number": 116,
+    "access": "public",
+    "accessPolicyRevision": 2,
+    "role": "owner",
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site",
+    "production_deployment_id": "appgdep_6b11688c202881918dfcf736def30bfa",
+    "environment_revision_before": 12,
+    "environment_revision_after": 12,
+    "baseline": {
+      "version": 115,
+      "version_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_9968c644dd4c819183ab0f5320badd93",
+      "deployment_id": "appgdep_6b114fbef1208191a61428f9013094d4",
+      "source_commit": "1c533e9c558f3aa0bacac28ea503bfc5e67c10fc"
+    },
+    "rollback_performed": false
+  },
+  "approved_source": {
+    "archive_sha256": "0c6263d8e8cd9b47ffeb1c25d3168252c70185587c0774ae7f032637ef7c6bca",
+    "size": 210560,
+    "source_commit": "a3fb8f18d2d33c7041471100f38f5e443cc31f78",
+    "tree": "0463b8a581009d36aa79296b975ca491e53374b9",
+    "schema_diff": false,
+    "build_sha256": "4dcadeed09b8bd46a6daae35d3bb476dbb1f3c2e8623eb65b2c19686958d0119",
+    "archive": "/Volumes/原C盘/AI工作区/成品/核心增长目标-20261203/CareAtlas-过期结账获批上线包.tar",
+    "saved_version_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_c2bf8c101c78819190c4225f5bb764c3",
+    "server_reported_archive_content_hash": "sha256:a5b11e5943d29b69b3eca72bd771921749f17a7db2354ffd84c29a03f9d2e348"
+  },
+  "signed_in_before": {
+    "checkout_status_http": 200,
+    "can_create_checkout": false,
+    "reason": "saved_checkout_provider_payment_unreported",
+    "preserved_unpaid_order_count": 1,
+    "paid_information_http": 403
+  },
+  "anonymous_after": {
+    "/": {
+      "status": 200,
+      "index": "index, follow",
+      "cache": "no-store",
+      "error": null,
+      "leaksHospitalRows": false,
+      "publicHtml": true,
+      "expiresUiCode": null
+    },
+    "/offer.html": {
+      "status": 200,
+      "index": "noindex, nofollow",
+      "cache": null,
+      "error": null,
+      "leaksHospitalRows": false,
+      "publicHtml": true,
+      "expiresUiCode": null
+    },
+    "/access.html": {
+      "status": 200,
+      "index": "noindex, nofollow",
+      "cache": null,
+      "error": null,
+      "leaksHospitalRows": false,
+      "publicHtml": true,
+      "expiresUiCode": null
+    },
+    "/purchase.js": {
+      "status": 200,
+      "index": "noindex, nofollow",
+      "cache": null,
+      "error": null,
+      "leaksHospitalRows": false,
+      "publicHtml": false,
+      "expiresUiCode": true
+    },
+    "/api/information/status": {
+      "status": 401,
+      "index": "noindex, nofollow",
+      "cache": "no-store",
+      "error": "Sign in required",
+      "leaksHospitalRows": false,
+      "publicHtml": null,
+      "expiresUiCode": null
+    },
+    "/api/information/orders": {
+      "status": 401,
+      "index": "noindex, nofollow",
+      "cache": "no-store",
+      "error": "Sign in required",
+      "leaksHospitalRows": false,
+      "publicHtml": null,
+      "expiresUiCode": null
+    },
+    "/api/access/information": {
+      "status": 401,
+      "index": "noindex, nofollow",
+      "cache": "no-store",
+      "error": "Sign in to check access",
+      "leaksHospitalRows": false,
+      "publicHtml": null,
+      "expiresUiCode": null
+    }
+  },
+  "signed_in_after": {
+    "path": "/access.html",
+    "title": "Your information access · China Medical Guide",
+    "status": {
+      "http": 200,
+      "available": true,
+      "active": false,
+      "canCreateCheckout": true,
+      "reason": null,
+      "expiredOrderCount": 1,
+      "priceMinor": 500,
+      "currency": "USD",
+      "durationHours": 168,
+      "autoRenew": false,
+      "cache": "no-store"
+    },
+    "orders": {
+      "http": 200,
+      "count": 1,
+      "expiredMatched": 1,
+      "allExpiredOrdersUnpaidAndPreserved": true,
+      "anyPaymentLinked": false,
+      "cache": "no-store"
+    },
+    "paidGate": {
+      "http": 403,
+      "hospitalRowsReturned": false
+    },
+    "ownerOperationsHttp": 200,
+    "ui": {
+      "oldExpiredMessage": true,
+      "purchaseLinksShown": 0,
+      "termsUnchecked": true,
+      "submitDisabled": true
+    }
+  },
+  "active_asset_after": {
+    "public_asset_status": 200,
+    "public_asset_sha256": "d0a153ebe88ed4a493310770796478f1ea37bf3cb92798181830a4d4bb2ae5b0",
+    "asset_exact_match": true,
+    "operations_config_http": 200,
+    "operations_config_enabled": true
+  },
+  "focused_regression": "PASS_LOCAL_ONLY",
+  "scope": {
+    "checkout_created": false,
+    "order_created": false,
+    "payment_made": false,
+    "database_migration": false,
+    "config_changed": false,
+    "visitor_seo_or_other_changes": false,
+    "account_page_telemetry": "Existing access_open analytics is enabled; browser page load may contribute one anonymous action. No analytics count was asserted or attributed to a unique visitor.",
+    "real_checkout_order_payment_settlement": "NOT_RUN"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "verified_at": "2026-12-04T15:35:54.871614+08:00",
+  "status": "PUBLISHED_PUBLIC_VERIFIED_READ_ONLY",
+  "version": 119,
+  "version_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_a1596252a9ac8191abdcc631a7e4ff30",
+  "deployment": "appgdep_6b126c0580a48191a03d5ff682bd8116",
+  "deployment_state": "succeeded",
+  "deployed_source_commit": "39d45cbdc16df1793fdfbe70ac143b14768034d8",
+  "public_url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site",
+  "approval_kind": "native_board_approval",
+  "approval": "e7426404-1015-487b-bc8c-ebd6f2084d4f",
+  "approved_at": "2026-12-04T07:08:14.748Z",
+  "rollback_version": 118,
+  "approved_source": {
+    "old_remote": "fb1f3fd81492491dc2eea1ee83fcf264c58c7098",
+    "new_remote": "39d45cbdc16df1793fdfbe70ac143b14768034d8",
+    "archive_sha256": "e8376cdff8fb38e2ad20462cae108b709d692bf9c15fa9b67c01c31aaeaaa1df",
+    "patch_sha256": "f1cbd8f447c07fb8a98861a36bf686b14c82ff85dbc646946428afa5ca63ebb2",
+    "force_used": false,
+    "deployable_files_matched": 22
+  },
+  "public_readback": {
+    "browser_anonymous_fetch": {
+      "homepage": {
+        "menuEntries": 4,
+        "cards": 4,
+        "coverage": true
+      },
+      "sitemap": {
+        "status": 200,
+        "links": [
+          "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+          "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/conditions.html",
+          "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/language.html",
+          "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+          "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+          "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+          "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html"
+        ]
+      },
+      "robots": {
+        "status": 200,
+        "pointsToSitemap": true
+      },
+      "gate": {
+        "status": 401,
+        "body": "{\"error\":\"Sign in to check access\"}"
+      },
+      "guides": [
+        {
+          "path": "/china-hospital-appointments.html",
+          "status": 200,
+          "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+          "indexAllowed": true
+        },
+        {
+          "path": "/china-medical-costs.html",
+          "status": 200,
+          "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+          "indexAllowed": true
+        },
+        {
+          "path": "/planning-medical-care-china.html",
+          "status": 200,
+          "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+          "indexAllowed": true
+        },
+        {
+          "path": "/english-speaking-hospital-services-china.html",
+          "status": 200,
+          "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+          "indexAllowed": true
+        }
+      ]
+    },
+    "mobile_viewport_emulation": {
+      "space": 60,
+      "scope": "Public readback, no form subscription or payment.",
+      "viewports": [
+        {
+          "viewport": 390,
+          "scrollWidth": 390,
+          "sticky": "sticky",
+          "path": "/",
+          "menuOpen": true,
+          "right": 211.5,
+          "guideCount": 4
+        },
+        {
+          "viewport": 320,
+          "scrollWidth": 320,
+          "sticky": "sticky",
+          "path": "/",
+          "menuOpen": true,
+          "right": 208,
+          "guideCount": 4
+        }
+      ],
+      "guide": {
+        "title": "English-speaking hospital services in China: what to check",
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+        "scrollWidth": 320,
+        "related": 3
+      }
+    },
+    "screenshot": "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/v119-mobile-guide.png",
+    "terminal_fetch": "INCONCLUSIVE: all public site requests returned 403 from the terminal path; verified separately in browser."
+  },
+  "not_proven": [
+    "Google indexing for each guide",
+    "Current Google impressions and clicks",
+    "Real deduplicated visitor count"
+  ],
+  "not_run": [
+    "Real checkout, payout and fulfilment"
+  ]
+}

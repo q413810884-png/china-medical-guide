@@ -1,0 +1,44 @@
+{
+  "observed_at": "2026-12-03T21:02:26+08:00",
+  "status": "PUBLIC_VERIFIED",
+  "approval": {
+    "issue": "CMP-28",
+    "interaction_id": "396e1659-6fb7-4257-8b4c-a2fe652091c0",
+    "accepted_at": "2026-12-03T12:54:12.177Z",
+    "resolver_policy": "human_only"
+  },
+  "asset": {
+    "path": "/Volumes/原C盘/AI工作区/成品/中国医疗-零预算获客-20261203/CareAtlas-预约等待-17.5秒推广样片.mp4",
+    "sha256": "dfb1b55131b1d31af18cc191e1444d82a8d9177a6a7e0e4c43f7dc645347a3ba",
+    "local_duration_seconds": 17.5
+  },
+  "youtube": {
+    "channel": "yue liyue",
+    "channel_id": "UCRIfDK0eAn5hTGYJ7zmpDiA",
+    "channel_shorts_url": "https://www.youtube.com/channel/UCRIfDK0eAn5hTGYJ7zmpDiA/shorts",
+    "video_id": "OTy9xPmoMHI",
+    "video_url": "https://www.youtube.com/shorts/OTy9xPmoMHI",
+    "studio_url": "https://studio.youtube.com/video/OTy9xPmoMHI/edit",
+    "title": "Booking a hospital visit in China? Ask about these three stages",
+    "caption": "When researching a hospital visit in China, separate appointment availability, tests or assessment, and treatment or admission. Ask the hospital which dates are confirmed. The free English planning checklist is in this channel’s profile links under Free China Hospital Guide.",
+    "duplicate_search_before_upload": "暂无内容（完整标题）",
+    "published_date_studio": "2026-12-03",
+    "studio_visibility": "公开",
+    "studio_processing": "处理完成",
+    "studio_checks": "检查完毕。未发现任何问题。",
+    "public_listing_exact_title_matches": 1,
+    "public_playback": {
+      "duration_seconds": 17.521,
+      "playhead_seconds": 6.270349,
+      "paused": false,
+      "ready_state": 4,
+      "media_error": null
+    },
+    "studio_views_at_public_readback_before_QA_playback": 0
+  },
+  "spend": 0,
+  "channel_profile_changes": false,
+  "external_unique_visitors": "NOT_PROVEN",
+  "paid_purchases": "NOT_PROVEN",
+  "measurement": "七日测量窗口待满。平台观看与站内可归因去重真实访客分别核对，排除本次验收播放和测试流量。"
+}

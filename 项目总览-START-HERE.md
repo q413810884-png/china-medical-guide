@@ -1,0 +1,61 @@
+# 中国医疗指南（China Medical Guide / CareAtlas）｜项目总览
+
+> 整合日期：2026-12-06。本目录（`/Volumes/C盘/Users/项目/中国医疗指南`）是本项目**唯一的工作目录**，同时也是 GitHub 私有仓库 [`q413810884-png/china-medical-guide`](https://github.com/q413810884-png/china-medical-guide) 的本地克隆。
+> 原分散在桌面、`/Users/liyue/Documents/ChatGPT/google关键词/careatlas`、`/Volumes/C盘/AI工作区/`、`/Volumes/D盘/项目资料归档/中国医疗指南` 及其他项目证据目录中的散落副本，已全部甄别并整合至本目录（清单见 [`项目资料/资产整合清单.md`](项目资料/资产整合清单.md)）。
+
+## 1. 一句话与核心状态
+面向来华就医外国人的英文信息站：免费指南（预约、费用、行前准备）引流 → USD 5 / 168 小时的医院与疾病覆盖信息查询。**只卖信息，不代挂号、不对接医院、不提供治疗。**
+
+| 项 | 核实状态（截至 2026-12-06） |
+| --- | --- |
+| 正式网站 | https://careatlas-china-liyue.exquisitegem1.chatgpt.site/ |
+| 托管平台 | ChatGPT Sites（项目 ID 见 `.openai/hosting.json`：`appgprj_6afa3f1f58648191b7d60b8676cfa244`，D1：`DB`）；GitHub 仅作私有备份 |
+| 线上版本 | **v120**（2026-12-04 18:22 北京时间发布，部署 `appgdep_6b129446267081918a97462ccf216f6c`，Sites commit `0c940cd`），与本仓库 `main` 源码完全一致（tree `e1edff9a`） |
+| 收款与订单 | Dodo Payments（USD 5 / 168h，不自动续费）；12-06 只读查 LIVE D1 订单/权限/退款三表：仅 1 笔 `checkout_ready`（无 payment_id），权限与退款均 0，**可确认收入 USD 0** |
+| 搜索收录 | Google Search Console 已验证；12-04 回执显示首页已索引、sitemap 成功发现 7 条、近 28 天 8 次曝光 / 0 点击；指南页仍待编入索引 |
+| 视频获客 | 12-03 已在 YouTube（频道 `yue liyue`）公开发布 2 条英文 Shorts（`jAOEY0Zvocs` 与 `OTy9xPmoMHI`），零预算，回执见 `05-运营与搜索证据/20261203-1204-发布与获客回执/` |
+| 项目定位 | 第二梯队（Huda 互搭为核心）；2026-12-03 李越定为**公司首笔收入优先线** |
+| 硬边界 | 零预算、不自动外联、不擅开收款或真实订单、密钥只由李越本人经安全输入填写 |
+
+## 2. 目录结构
+```
+中国医疗指南/
+├── 项目总览-START-HERE.md      ← 本文件
+├── README.md / *.md            网站技术与运营文档（QA、PAYMENTS、ACQUISITION、LAUNCH-READINESS…）
+├── public/ worker/ src/ db/ drizzle/ scripts/ tests/ content/ dist/   线上 v120 完整源码
+└── 项目资料/
+    ├── 00-交接与决策/          2026-12-06 最新权威交接（含 3 份手册）、11-26 交接、工作体系项目卡、Obsidian 决策与会话
+    ├── 01-验收与基线报告/      11-26 搜索/验收/执行单、12-01/12-03 CMP 快照、首页双入口验收、核心增长落地验收
+    ├── 02-获客推广素材/        社媒套图与短视频（YouTube/TikTok/IG/FB/Reddit）、零预算推广稿与样片、渠道审片
+    ├── 03-官方来源资料/        眼科价格表与预约截图等官方原始来源（PDF/XLSX/PNG/JPG）
+    ├── 04-UI设计方案/          历次 UI 方案与桌面/移动端设计截图
+    ├── 05-运营与搜索证据/      12-03/12-04 发布/YouTube/GSC/Dodo 回执、12-04 流量快照、v120 回执、11-26 验收证据
+    ├── 06-补丁存档/            历次未上线或已存档候选补丁原件（含 sticky-header anchor 补丁等）
+    ├── 07-AI记忆摘录/          Codex / Claude 关于本项目的关键记忆摘录
+    └── 资产整合清单.md         全盘搜索、整合去向、清理清单与保留边界
+```
+
+## 3. Git 分支全景
+| 分支 | 内容 | 状态 |
+| --- | --- | --- |
+| `main` | 线上 **v120** 源码 + `项目总览-START-HERE.md` + `项目资料/` | ✅ **当前权威主分支** |
+| `candidate/20261204-passport-guides-design` | 北京/上海外国护照预约指南 + discovery 页 `design-nine` 改版（基于 v120，3 个提交） | ⏳ 本地验收过，**未上线** |
+| `candidate/20261204-checkout-availability-retry` | 权限页（`access.html` / `purchase.js`）收银台不可用重试逻辑 | ⏳ 本地验收过，**未上线** |
+| `candidate/20261126-adult-cataract-details` | 成人白内障三家医院官方详情（11-26 补丁，已在 v120 上干净重放） | ⏳ 本地验收过，**未上线** |
+| `archive/20261201-cmp-fork` | 11-24 起分叉的 12-01 线：匿名访客去重对账（`0008` 迁移/`visitor-signature.mjs`/`visitor-reconcile.mjs`）、`llms.txt`、`robots.txt`、`SEA-INDEXING.md`、worktree 草稿 | ⚠️ **未合入 v120**，需决定是否移植 |
+| `archive/20261128-social-kit` | X/Twitter 等 6 渠道社媒稿（原 Hermes 任务 `t_ba7890fd`） | 📦 存档 |
+| `history/sites-deploy-log` | Sites 平台原始部署历史（171 个提交，2026-11-16 → v120） | 📦 只读历史存档 |
+| `codex/careatlas-v120` | 2026-12-04 旧备份分支（已快进合入 `main`） | 保留远端兼容 |
+
+> 注：未合入 `candidate/20261204-passport-guides-design` 的 `20261204-discovery-anchor.patch`（`public/style.css` 与 `design-nine` 冲突）已保留在 [`项目资料/06-补丁存档/20261204-discovery-anchor.patch`](项目资料/06-补丁存档/20261204-discovery-anchor.patch)。
+
+## 4. 当前首要交接指引（先读哪三份）
+1. [`项目资料/00-交接与决策/2026-12-06-最新交接/01-接手指令.md`](项目资料/00-交接与决策/2026-12-06-最新交接/01-接手指令.md)
+2. [`项目资料/00-交接与决策/2026-12-06-最新交接/02-当前状态与工程手册.md`](项目资料/00-交接与决策/2026-12-06-最新交接/02-当前状态与工程手册.md)
+3. [`项目资料/00-交接与决策/2026-12-06-最新交接/03-历史功能与设计需求.md`](项目资料/00-交接与决策/2026-12-06-最新交接/03-历史功能与设计需求.md)
+
+## 5. 本地校验
+```bash
+npm ci
+npm test
+```

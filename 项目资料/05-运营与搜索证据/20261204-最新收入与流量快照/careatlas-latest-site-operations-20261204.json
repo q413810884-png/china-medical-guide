@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "available": true,
+  "from": "2026-11-05",
+  "through": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "rows": [
+    {
+      "day": "2026-11-24",
+      "event": "access_open",
+      "page": "access",
+      "channel": "direct",
+      "count": 1
+    },
+    {
+      "day": "2026-11-24",
+      "event": "coverage_check",
+      "page": "discovery",
+      "channel": "other",
+      "count": 1
+    },
+    {
+      "day": "2026-12-03",
+      "event": "access_open",
+      "page": "access",
+      "channel": "direct",
+      "count": 4
+    },
+    {
+      "day": "2026-12-04",
+      "event": "access_open",
+      "page": "access",
+      "channel": "direct",
+      "count": 1
+    }
+  ],
+  "rowCount": 4
+}

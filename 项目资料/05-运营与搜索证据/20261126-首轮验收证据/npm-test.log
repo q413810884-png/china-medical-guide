@@ -1,0 +1,177 @@
+
+> test
+> npm run test:access && node tests/content-audit.mjs && node tests/condition-navigation.mjs && node tests/smoke.cjs && node tests/order-domain.cjs && node tests/server-demo.mjs && node tests/sample-report.mjs && node tests/demo-ui.cjs && node tests/pages.mjs && node tests/liaison-review.mjs && node tests/source-review-workflow.mjs && node tests/budget.mjs && node tests/budget-rate.mjs && node tests/unilateral.mjs && node tests/ranking-policy.mjs && node tests/service-pages.mjs && node tests/commerce-journey.mjs && node tests/dodo-provider.mjs && node tests/information-orders.mjs && node tests/information-privacy.mjs && node tests/dodo-checkout.mjs && node tests/information-test-routes.mjs && node tests/sandbox-migration.mjs && node tests/refund-recovery-local.mjs && node tests/refund-recovery-routes.mjs && node tests/live-provider-preparation.mjs && node tests/live-checkout-preparation.mjs && node tests/live-repurchase-preparation.mjs && node tests/live-migration.mjs && node tests/live-route-gates.mjs && node tests/live-paywall.mjs && node tests/purchase-ui.mjs && node tests/retention-preparation.mjs && node tests/information-product.mjs && node tests/paid-asset-boundary.mjs && node tests/acquisition.mjs && node tests/operations-metrics.mjs
+
+
+> test:access
+> node scripts/build-worker.mjs && node tests/payment-match.mjs && node tests/access-migration.mjs && node tests/access-events.mjs && node tests/access.mjs && node tests/access-route.mjs && node tests/access-store.mjs && node tests/access-ui.mjs
+
+PASS: normalized information-payment matching and revocation. Local fixtures only; no provider request, signature verification or webhook route.
+PASS: legacy access migration preserves rows/index, enables revocation and rolls back failed migration. Temporary in-memory SQLite only; hosted migration NOT_RUN.
+(node:62078) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: disk SQLite event persistence after reopen, duplicate retries, cross-owner/conflicting payload rejection and no resurrection after dispute. No provider webhook.
+(node:62079) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: seven-day policy boundaries, owner isolation, refund exclusion, invalid/future timestamps and duplicate records. Policy unit test only; no payment or route integration.
+PASS: actual handler access route with synthetic store: authentication, account isolation, expiry, refund, no-store, method and store failure. No hosted payment integration.
+PASS: disk SQLite access schema, duplicate event rejection, owner isolation and refund revocation after database close/reopen. Hosted persistence not tested.
+(node:62082) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:62082) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+PASS: access UI DOM simulation: successful rendering, unsafe link exclusion, denial clears data, network/malformed response and retry recovery. Real browser NOT_RUN.
+PASS: 30-record publication gate, URL/credential/date/duplicate/price/deposit/contact negatives, review queues and deterministic recursive snapshot hashes.
+PASS: invalid priced/unretrieved record blocks actual build without overwriting prior output.
+PASS: ranking fields rejected by the publication gate; independent categories and unresolved sources remain explicit.
+PASS: booking/fee provenance safety, retrieval gating and independent review queues.
+PASS: selected inpatient fee categories and future publication-date rejection.
+PASS: navigation publication gates reject unreviewed sources, ambiguous aliases, future dates and nonexistent departments; condition UI has no form name or URL/storage/network code. Browser behavior verified separately.
+(node:62086) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js?early-gate=1795655660505 is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: render, city/text filters, empty state, reset, repeated save/remove, detail scope, close, current access-scope dialog. DOM mock only; visual/browser QA not run.
+PASS: 30 records; Beijing count 6; dated fee changes after service date in China time; new pricing scope and center-only emergency limitation.
+PASS: request allowlist, unknown hospital/question rejection, empty-question rejection, source included, stale-review boundary.
+PASS: empty selection feedback, review-before-download, Blob creation and filename, start-over. Still DOM mock, not browser download QA.
+PASS: new source dates, deposit isolation, language limits, independent contact provenance, unresolved-source status and simulator not in public assets.
+PASS: dialog content resets to top for review.
+PASS: independently sourced filters, external ranking inquiry and rank-free comparison/worksheet. DOM mock.
+PASS: city/department coverage counts, four pediatric filters, Chinese search and official-guide navigation. DOM mock only.
+PASS: outpatient and admission request scope plus detailed comparison worksheet fields.
+PASS: fee-category and city intersections, empty state and reset; published examples are not current quotes.
+PASS: card fee evidence categories, deposits and historical/undated limits; no price totals inferred.
+PASS: companion, follow-up and access questions retain pending status, cited contacts and booking limits in the unsent draft. DOM mock only.
+PASS: Chinese city/specialty aliases, English word prefixes, combined terms, full-width text, smart apostrophe, filter intersection and reset. Search is not clinical triage.
+PASS: condition-first DOM simulation: exact bilingual lookup, negation/unknown/mixed text does not match, explicit department/context, adult/child category gating, city narrowing, reset and direct-directory fallback. Real browser tested separately.
+PASS: newer directory script tolerates cached older HTML without condition controls.
+PASS: reviewed ENT, cardiology and osteoarthritis department alternatives; symptom, negated and mixed inputs do not infer diagnoses. DOM mocks only.
+PASS local simulation only: fixed test SKU, amount/currency/order validation, idempotency, independent service state, cancellation/delayed success, stale failure, refund revocation, no refund resurrection. No provider calls.
+(node:62092) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS with real temporary SQLite: generated migrations, identity isolation, same-origin/strict bodies, fixed price, atomic quota, concurrent create idempotency, revision race rejection, preserved sample, repeat download, refund revocation, archive/restore, restart persistence. Hosted authenticated flow remains separate.
+PASS: all 30 snapshot reports retain price/scope/sources, deposit distinction, China-midnight expiry, 7-day age boundary, separate contact dates and no snapshot mutation.
+PASS: legacy snapshot ranking fields omitted from new reports without mutating stored snapshots.
+PASS: every selected outpatient/inpatient fee item survives simulated report generation with source, code, scope and overdue state.
+(node:62094) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js?demo-ui=1795655661074 is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: blocked browser storage fallback, UUID retry key, busy-state recovery, report download despite refresh failure, and expired-session HTML handling. DOM mocks, not hosted browser auth.
+PASS: 30 server-rendered source pages, canonical and unique headings, source dates, public indexing headers, robots API exclusion, CSP, missing record 404, dated-price/freshness boundaries.
+PASS: Shanghai guide official citation/date, SMS/language/eligibility caveats and Shanghai-only detail links.
+PASS: private source-manifest route, 30 fingerprints and source-review queue.
+PASS: both editorial guides share manifest provenance, render confirmation limits and review dates, and are reachable from the directory.
+PASS: specialty evidence and practical access limits appear in actual generated Worker responses.
+PASS: official exit links, source failures, unavailable fees, deposit separation and no untested booking claim.
+PASS: ordinary add-ons, special tiers, bed/care separation, publication-vs-effective dates, and no tariff attribution to another children’s hospital.
+PASS: sourced transit-country lookup boundaries; no immigration approval or external submission.
+PASS: every sitemap page returns 200 with one self-canonical, description, h1 and distinct title. Local Worker only, not search-engine indexing.
+PASS: every hospital has contact-first practical information, official booking/fee anchors and a clearly unconfirmed foreign-patient question list. Local rendering, not hospital confirmation.
+(node:62099) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: local request creation, pending rejection, mixed outcome delivery, preserved output on retry, future evidence and altered snapshot rejection. Synthetic local workflow only.
+(node:62100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: offline receipts, stale/tampered/duplicate/missing target rejection, evidence/time validation, no overwrite or source-date updates. Synthetic completed reviews only.
+PASS: entered-budget decimal arithmetic, unknown-vs-zero, deposit separation, invalid input/currency and public routes. No real quotes or financial transaction.
+(node:62126) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: reference FX validates currencies, pair, date and positive rate; same currency avoids network; stale/future/failed responses do not produce a conversion. Local transport tests only.
+PASS: unilateral list separation, policy expiry boundaries, invalid/historical dates and no medical-purpose or individual-admission approval. Local logic only.
+PASS: public script, manifest, every hospital page and new legacy-snapshot reports omit ranking data; official external link and hospital records remain. Local Worker checks only.
+(node:62129) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: preview offer/policies match approved test terms and actual coverage, reject live mode, disclose missing support, escape text and remain accessible before authentication/payment. No live sale or legal clearance.
+(node:62130) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js?service-check=1795655663242 is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: LOCAL commerce integration: offer disclosure → denied/failed payment → USD5 matched fixture → duplicate-safe grant → 168-hour access → account isolation → SQLite reopen → pending/refunded revocation → late-event and expiry denial. No provider signature, sandbox, hosted account, money movement or human delivery proven.
+(node:62131) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:62131) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js?commerce=1795655663300 is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+PASS: isolated Dodo protocol fixtures: raw-body HMAC, replay window, key rotation, authoritative-state re-read, business/brand/order/price/tax/account matching, original success time, failed/refund/dispute outcomes and no deployed route/live mode. NO provider sandbox request or real payment.
+PASS: temporary SQLite information-order prototype: retry identity/configuration, account isolation, single checkout claim, immutable binding, timeout review, reopen persistence and preserved legacy data. No hosted migration, provider request or checkout route.
+(node:62133) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:62133) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js?information-orders=1795655663434 is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+PASS: local SQLite account export excludes other owners and retry secrets, preserves data and fails on unavailable storage. No hosted endpoint, verified requester or deletion flow proven.
+(node:62134) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"event":"information_test_provider_failure","stage":"catalog_read","status":302,"reason":"http"}
+{"event":"information_test_provider_failure","stage":"checkout_create","reason":"transport"}
+{"event":"information_test_checkout_failure","stage":"provider","orderId":"eda61097-d267-4d54-a3c5-5fbae9cb9108"}
+{"event":"information_test_provider_failure","stage":"catalog_validation","reason":"offer_mismatch"}
+{"event":"information_test_checkout_failure","stage":"catalog_preflight","orderId":"879ac94f-91f0-462f-a08c-013e0e377115"}
+{"event":"information_test_provider_failure","stage":"catalog_read","reason":"transport"}
+{"event":"information_test_checkout_failure","stage":"catalog_preflight","orderId":"879ac94f-91f0-462f-a08c-013e0e377115"}
+PASS: local gateway integration: canonical catalog checked, concurrent request creates one fixture checkout, retry reuses persisted session, cross-account lists isolated, ambiguous timeout blocks blind recreation and catalog/live-mode changes rejected. HTTP substitutes only; no provider payment.
+(node:62135) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:62139) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"event":"information_test_webhook_failure","phase":"webhook_reconcile","reason":"validation_or_transport"}
+{"event":"information_test_provider_failure","stage":"catalog_validation","reason":"offer_mismatch"}
+{"event":"information_test_checkout_failure","stage":"catalog_preflight","orderId":"24cc2eda-5a65-43a5-8e40-2b7bf1c9c06d"}
+PASS: LOCAL HTTP-to-SQLite sandbox: disabled/anonymous/account/origin/body guards; one checkout; verified notification + provider HTTP fixture → isolated 168-hour grant; duplicate/restart/refund/late-event handling; production namespace preserved. No hosted account, real Dodo payment or refund tested.
+PASS: generated additive migration creates only two sandbox tables/indices, preserves legacy rows/schema and rejects live-mode orders. In-memory SQLite only; hosted application must be verified separately.
+(node:62140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:62141) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"result":"PASS","evidence":"LOCAL HTTP + in-memory SQLite only","providerReads":28,"immutableOriginalEvents":true,"idempotentRecoveryRows":1,"originalExpiry":"2026-11-27T10:00:00.000Z","covered":["verified failure restores remaining time","no timer reset","duplicate","expiry","owner/brand/amount mismatch","success/partial/pending/unknown refund","any dispute","legacy unidentified evidence","concurrent new refund invalidates recovery"],"notProven":["real Dodo refund failure","hosted persistence","production access","customer delivery"]}
+(node:62142) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"event":"information_test_route_failure","phase":"request","reason":"internal"}
+{"result":"PASS","scope":"LOCAL handler + loopback provider HTTP + SQLite; not hosted D1/Dodo","reads":17,"recoveryRowsBeforeSchemaFailure":1,"originalExpiry":"2026-11-28T00:59:59.000Z","verified":["signed notification observes pending -> denied -> failed refund -> remaining access","duplicate and late success do not extend or revoke recovery","handler reconstruction","expiry","same-origin/order binding","new pending refund blocks","atomic stale insert rejected","successful refund wins over late failure","review reports restored state","missing recovery schema fails closed; disabled flag retains legacy behavior"]}
+(node:62143) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"result":"PASS","scope":"LOCAL actual HTTP + synthetic cookie sessions + SQLite","verified":["anonymous/spoofed identity header denied","method/origin/body limits","cross-owner order/recovery/access denied","safe order projection/no cache","webhook signature required without user session","late event does not unlock refunded content","HTTP create/resume checkout -> callback -> information -> pending refund -> failed recovery -> successful refund","expired paid access permits one fresh verified checkout without granting access"],"notProven":["hosted authentication gateway","production routes","real payment/customer"]}
+{"result":"PASS","scope":"LOCAL loopback provider + SQLite + delivery reader","verified":["saved checkout -> signed success -> owner-bound persisted access -> information delivery","interrupted event write denies access and retry completes original order","duplicate event idempotency","reconstruction preserves expiry","cross-owner and unpaid do not read information","active access blocks repurchase","failed refund restores only remaining period with immutable source events","duplicate recovery/reconstruction preserve expiry","new pending refund invalidates recovery","atomic stale recovery insert denied","TEST recovery mode rejected in LIVE namespace","refund denies delivery","late success cannot override stored refund","invalid signature writes nothing"],"notProven":["hosted routes/authentication/schema","actual live payment/refund/customer delivery","actual provider refund-failure recovery"]}
+{"result":"PASS","scope":"OFFLINE LIVE-shape adapter + loopback HTTP only","providerReadsAndPosts":53,"syntheticCheckoutPosts":9,"verified":["launch/config gates before network","TEST/live key and product isolation","approved USD5 catalog before POST","strict live checkout host","no patient/customer details returned","signature and authoritative payment checks","original success time preserved","failure/refund/dispute/late-event exclusion"],"notProven":["merchant approval","live keys/product","production storage/idempotent coordinator/routes","real checkout/payment/refund/delivery"]}
+{"result":"PASS","scope":"LOCAL SQLite + provider stub; no real provider","calls":4,"verified":["separate TEST/LIVE tables and same request-key isolation","concurrent same request gets one provider call","handler reconstruction reuses saved checkout","cross-owner lookup denied","active access blocks new checkout","preflight resumes same order","POST uncertainty persists and blocks retries","previous payment cannot be assumed closed"],"notProven":["production schema or routes","provider session-closure review for repeat purchases","actual live payment or commercial loop"]}
+(node:62144) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"result":"PASS","scope":"LOCAL repurchase policy + synthetic provider readers","verified":["only expired original period permits review","matching bound session/payment","unresolved/refund/dispute/unknown timestamp denied","provider outage never assumed safe"],"notProven":["actual provider session expiry or reuse prevention","real repeat purchase"]}
+{"result":"PASS","scope":"LOCAL exact generated 0006 migration + SQLite","verified":["three new empty LIVE tables","all five existing table rows/schema/indexes preserved","failed transaction rolls back","TEST mode/wrong price/currency/product/binding rejected","duplicate order request rejected","TEST recovery JSON rejected in LIVE table"],"notProven":["hosted D1 migration","production rollout","real payment"]}
+(node:62146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"result":"PASS","scope":"LOCAL source + built Worker closed gates","verified":["disabled gate touches no DB/provider","current approved offer cannot activate even with one flag true","no hospital payload while closed"],"notProven":["deployment","hosted identity boundary","real live access"]}
+(node:62148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"result":"PASS","scope":"LOCAL handler + exact LIVE schema + synthetic events/config","verified":["homepage/raw data/detail/access APIs share refund-aware entitlement","legacy store cannot bypass LIVE policy","refund failure recovery reaches existing access page API without resetting expiry","other owner/expiry/refund denied everywhere","missing DB/paywall configuration fails closed","no external network"],"notProven":["hosted activation/identity gateway","real payment or buyer delivery"]}
+{"result":"PASS","scope":"DOM simulation only","verified":["no automatic checkout","scope confirmation required","double click one request","saved checkout reload does not create another order","paid access hides payment link","network uncertainty preserves request and blocks retry","closed/anonymous/wrong-price/unsafe-link fail closed"],"notProven":["browser pointer interaction","real checkout/payment"]}
+PASS: provider return polls only server status with bounded retries; URL success grants nothing; delayed verified access opens once without another checkout. DOM simulation only.
+PASS: overlapping visibility refreshes share one status request and create no checkout.
+PASS: retention schedule only: 24 calendar months, leap-day boundary, latest resolution, 90-day mail, unknown/pending/hold denied. No database/mailbox deletion or provider retention verified.
+PASS: information-only layout for 30 records, sourced timing/materials/language and official-entry examples, no nationwide duration inference, independent provenance/receipt invalidation and safe text rendering. Local only.
+PASS: packaged Worker public-asset scan; injected demo directory denies anonymous/unpaid/refunded access; active synthetic buyer receives no-store assets. No hosted payment verified.
+(node:62152) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: six anonymous indexable discovery pages; unique metadata, sources, links and purchase handoff; paid records stay protected; invalid/unsafe sources rejected. No search ranking or social publication proven.
+PASS: IndexNow defaults to no submission, validates the public URL set and live page visibility; verification-file isolation and 202/429 semantics. Synthetic transport only.
+(node:62153) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:62154) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS LOCAL ONLY: additive migration/rollback and preservation, real SQLite aggregation, input privacy rejection, same-origin boundary, default closed, GPC/DNT, owner report, missing-table errors and caps. Hosted identity trust and production collection NOT_RUN.
+(node:62154) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Volumes/%E5%8E%9FC%E7%9B%98/AI%E5%B7%A5%E4%BD%9C%E5%8C%BA/%E9%A1%B9%E7%9B%AE/careatlas-acceptance-2026-11-26.ZNMGLv/source/dist/server/index.js?operations-test is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Volumes/原C盘/AI工作区/项目/careatlas-acceptance-2026-11-26.ZNMGLv/source/package.json.

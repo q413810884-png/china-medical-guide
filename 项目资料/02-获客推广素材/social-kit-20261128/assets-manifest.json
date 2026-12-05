@@ -1,0 +1,26 @@
+{
+  "generated_from": "content/acquisition-campaigns.json",
+  "youtube": {
+    "video": "/Volumes/原C盘/AI工作区/成品/careatlas-social/youtube/short.mp4",
+    "thumbnail": "/Volumes/原C盘/AI工作区/成品/careatlas-social/youtube/thumbnail.png"
+  },
+  "tiktok": {
+    "video": "/Volumes/原C盘/AI工作区/成品/careatlas-social/tiktok/video.mp4",
+    "cover": "/Volumes/原C盘/AI工作区/成品/careatlas-social/tiktok/cover.png"
+  },
+  "instagram": {
+    "carousel": [
+      "/Volumes/原C盘/AI工作区/成品/careatlas-social/instagram/carousel-1.png",
+      "/Volumes/原C盘/AI工作区/成品/careatlas-social/instagram/carousel-2.png",
+      "/Volumes/原C盘/AI工作区/成品/careatlas-social/instagram/carousel-3.png",
+      "/Volumes/原C盘/AI工作区/成品/careatlas-social/instagram/carousel-4.png",
+      "/Volumes/原C盘/AI工作区/成品/careatlas-social/instagram/carousel-5.png"
+    ]
+  },
+  "facebook": {
+    "link_preview_image": "/Volumes/原C盘/AI工作区/成品/careatlas-social/facebook/preview.png"
+  },
+  "reddit": {
+    "optional_link_preview_image": "/Volumes/原C盘/AI工作区/成品/careatlas-social/reddit/preview.png"
+  }
+}

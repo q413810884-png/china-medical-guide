@@ -1,0 +1,94 @@
+{
+  "status": "PUBLISHED_PUBLIC_VERIFIED_READ_ONLY",
+  "version": 120,
+  "version_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_e64910ba67b081918985124bd585677c",
+  "deployment": "appgdep_6b129446267081918a97462ccf216f6c",
+  "deployment_state": "succeeded",
+  "approved_at": "2026-12-04T09:34:23.668Z",
+  "deployed_source_commit": "0c940cd1a344e848f430ac87e38bb9c668d27c4e",
+  "approved_source": {
+    "old_remote": "39d45cbdc16df1793fdfbe70ac143b14768034d8",
+    "new_remote": "0c940cd1a344e848f430ac87e38bb9c668d27c4e",
+    "archive_sha256": "28efea823f7ecbd5e977603e61fab25c0e5888de1a215996004be2249e69cade",
+    "patch_sha256": "5e93c6083721ab3820e8e27173696349f1d5ee6515633d4441a640440468ec7b",
+    "force_used": false
+  },
+  "rollback_version": 119,
+  "approval_kind": "native_board_approval",
+  "approval": "7941607f-fadd-40bc-a3c4-9bd42ab99d9c",
+  "published_at": "2026-12-04T10:22:12.535770+00:00",
+  "public_url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site",
+  "env_set_revision": 12,
+  "public_readback": {
+    "guides": [
+      {
+        "path": "/china-hospital-appointments.html",
+        "status": 200,
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+        "markedRelated": 3
+      },
+      {
+        "path": "/china-medical-costs.html",
+        "status": 200,
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+        "markedRelated": 3
+      },
+      {
+        "path": "/planning-medical-care-china.html",
+        "status": 200,
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+        "markedRelated": 3
+      },
+      {
+        "path": "/english-speaking-hospital-services-china.html",
+        "status": 200,
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+        "markedRelated": 3
+      }
+    ],
+    "sitemap": {
+      "status": 200,
+      "urls": 7
+    },
+    "gate": {
+      "status": 401,
+      "requiresSignIn": true
+    },
+    "script": {
+      "status": 200,
+      "marksNavigation": true,
+      "waitsForPermission": true,
+      "gpc": true
+    },
+    "metricsConfig": {
+      "status": 200,
+      "enabled": true
+    },
+    "source": "Anonymous same-origin GET requests only. No acquisition event, checkout, or payment.",
+    "at": "2026-12-04T10:22:37.628Z"
+  },
+  "google_current": {
+    "site": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+    "checkedAt": "2026-12-04T10:23:10.485Z",
+    "propertyConfirmed": true,
+    "sitemap": "/sitemap.xml\t站点地图\t2026年12月4日\t2026年12月4日\t成功\t7\t0\t",
+    "clicks": "0",
+    "impressions": "8",
+    "interval": "图表，包含从 2026年11月16日到 2026年12月2日的总点击次数、总曝光次数、平均点击率和平均排名计数",
+    "reportUpdated": "上次更新日期：3.5小时前"
+  },
+  "english_guide_index": {
+    "inspected": true,
+    "evidence": [
+      "网址尚未收录到 Google",
+      "网页未编入索引：Google 无法识别此网址"
+    ],
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+    "at": "2026-12-04T10:23:37.272Z"
+  },
+  "local_verification": "/Volumes/原C盘/AI工作区/项目/careatlas-attribution-approve-v120/local-v120-verification.json",
+  "not_run": [
+    "real collection event injection",
+    "real customer payment, delivery or bank receipt"
+  ]
+}

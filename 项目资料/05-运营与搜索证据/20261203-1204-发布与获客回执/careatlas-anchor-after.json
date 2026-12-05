@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-04T11:30:15.236Z",
+  "scope": "isolated localhost browser; viewport resize on one page",
+  "original": {
+    "width": 1280,
+    "cssHeight": 91,
+    "actual": 91
+  },
+  "cases": [
+    {
+      "id": "check-coverage",
+      "width": 320,
+      "contentWidth": 320,
+      "sectionGap": 16.71875,
+      "headingGap": 37.71875,
+      "reduced": true,
+      "introAnimation": "none"
+    },
+    {
+      "id": "free-guides",
+      "width": 320,
+      "contentWidth": 320,
+      "sectionGap": 16.625,
+      "headingGap": 40.625,
+      "reduced": true,
+      "introAnimation": "none"
+    },
+    {
+      "id": "check-coverage",
+      "width": 390,
+      "contentWidth": 390,
+      "sectionGap": 16.25,
+      "headingGap": 39.25,
+      "reduced": true,
+      "introAnimation": "none"
+    },
+    {
+      "id": "free-guides",
+      "width": 390,
+      "contentWidth": 390,
+      "sectionGap": 16.3125,
+      "headingGap": 40.3125,
+      "reduced": true,
+      "introAnimation": "none"
+    },
+    {
+      "id": "check-coverage",
+      "width": 1280,
+      "contentWidth": 1265,
+      "sectionGap": 17,
+      "headingGap": 48,
+      "reduced": true,
+      "introAnimation": "none"
+    },
+    {
+      "id": "free-guides",
+      "width": 1280,
+      "contentWidth": 1265,
+      "sectionGap": 17.109375,
+      "headingGap": 73.109375,
+      "reduced": true,
+      "introAnimation": "none"
+    }
+  ],
+  "normalAnimation": "discovery-arrive"
+}

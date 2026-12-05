@@ -1,0 +1,133 @@
+{
+  "verified_at": "2026-12-04T16:03:53.217780+08:00",
+  "status": "PRODUCTION_AUTHENTICATED_CHECKOUT_ELIGIBLE_NO_PAYMENT_OR_PAYOUT_OBSERVED",
+  "version": 119,
+  "source_commit": "39d45cbdc16df1793fdfbe70ac143b14768034d8",
+  "readbacks": {
+    "sites_runtime_secret_metadata": {
+      "revision": 12,
+      "updated_at": "2026-11-24T10:20:47.293828+00:00",
+      "set": [
+        {
+          "key": "DODO_INFORMATION_LIVE_ACCEPTANCE_EMAIL",
+          "recorded": true,
+          "secret": true
+        },
+        {
+          "key": "DODO_INFORMATION_LIVE_API_KEY",
+          "recorded": true,
+          "secret": true
+        },
+        {
+          "key": "DODO_INFORMATION_LIVE_BRAND_ID",
+          "recorded": true,
+          "secret": true
+        },
+        {
+          "key": "DODO_INFORMATION_LIVE_BUSINESS_ID",
+          "recorded": true,
+          "secret": true
+        },
+        {
+          "key": "DODO_INFORMATION_LIVE_ENABLED",
+          "recorded": true,
+          "secret": true
+        },
+        {
+          "key": "DODO_INFORMATION_LIVE_MERCHANT_APPROVED",
+          "recorded": true,
+          "secret": true
+        },
+        {
+          "key": "DODO_INFORMATION_LIVE_PRODUCT_ID",
+          "recorded": true,
+          "secret": true
+        },
+        {
+          "key": "DODO_INFORMATION_LIVE_ROLLOUT",
+          "recorded": true,
+          "secret": true
+        },
+        {
+          "key": "DODO_INFORMATION_LIVE_WEBHOOK_SECRET",
+          "recorded": true,
+          "secret": true
+        },
+        {
+          "key": "INFORMATION_PAYWALL",
+          "recorded": true,
+          "secret": true
+        }
+      ]
+    },
+    "anonymous_site": {
+      "at": "2026-12-04T08:01:03.231Z",
+      "website": [
+        {
+          "path": "/api/information/status",
+          "status": 401,
+          "reason": "Sign in required",
+          "closed": false
+        },
+        {
+          "path": "/api/information/orders",
+          "status": 401,
+          "reason": "Sign in required",
+          "closed": false
+        },
+        {
+          "path": "/api/access/information",
+          "status": 401,
+          "reason": "Sign in to check access",
+          "closed": false
+        }
+      ]
+    },
+    "authorized_session": {
+      "status": 200,
+      "requiresSignIn": false,
+      "purchaseAvailable": true,
+      "canCreateCheckout": true,
+      "hasActiveAccess": false,
+      "offer": {
+        "currency": "USD",
+        "priceInMinor": 500,
+        "hours": 168,
+        "autoRenew": false
+      },
+      "at": "2026-12-04T08:02:00.594Z"
+    },
+    "dodo_live_payments": {
+      "path": "/transactions/payments",
+      "tableRows": 0,
+      "liveMode": true,
+      "emptyMessage": "No payments yet",
+      "hasActiveFilters": false,
+      "busy": false,
+      "at": "2026-12-04T08:00:08.273Z"
+    },
+    "dodo_live_payouts": {
+      "path": "/business/payouts",
+      "tableRows": 0,
+      "liveMode": true,
+      "payoutsActivated": true,
+      "noPayoutsYet": true,
+      "at": "2026-12-04T08:02:22.373Z"
+    }
+  },
+  "sources": {
+    "sites_runtime_secret_metadata": "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/production-sites-env-names.json",
+    "anonymous_site": "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/production-site-checkout-readback.json",
+    "authorized_session": "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/production-site-browser-session-status.json",
+    "dodo_live_payments": "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/production-dodo-checkout-readback.json",
+    "dodo_live_payouts": "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/production-dodo-payout-readback.json"
+  },
+  "local_verification": "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/production-payment-local-verification.json",
+  "not_run": [
+    "Checkout creation and provider cashier load",
+    "Payment capture",
+    "Paid delivery",
+    "Dodo transfer to bank",
+    "Bank receipt"
+  ]
+}

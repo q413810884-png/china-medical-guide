@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-12-04T16:12:00+08:00",
+  "supersedes": "prior framing that called the live switch 'undeterminable'; superseded by CareAtlas-v119-生产结账资格及Dodo零付款回读-20261204.json",
+  "issue": "CMP-8",
+  "issue_id": "63c2283c-9c02-4b40-868b-b69f716bb32e",
+  "recovery": {"cause": "deliberate_wait_without_target", "attempt": "2/2", "prior_runs": "all succeeded; not an auth/config/adapter/budget defect"},
+  "disposition": "MONITORED_TYPED_WAITING_ON_EXTERNAL",
+  "disposition_reason": "Task is live-and-ready with ZERO real commercial transactions. The live-switch divergence my prior run flagged is now DETERMINED (not undeterminable): production is configured for live checkout but no real money has moved. Remaining gate is a real independent customer payment + fulfilment + settlement, plus owner-side Dodo onboarding/bank correction/operator disclosure/retention policy. No local no-network agent can advance these; route to manual board review / monitoring.",
+  "production_state_now_determined": {
+    "live_checkout_ready": true,
+    "evidence": "CareAtlas-v119-生产结账资格及Dodo零付款回读-20261204.json (verified 2026-12-04T16:03)",
+    "sites_runtime_secret_metadata": "revision 12; all DODO_INFORMATION_LIVE_* fields set (ENABLED, MERCHANT_APPROVED, API_KEY, PRODUCT_ID, BUSINESS_ID, BRAND_ID, WEBHOOK_SECRET, ROLLOUT, ACCEPTANCE_EMAIL) + INFORMATION_PAYWALL; values not shown",
+    "authorized_session": "HTTP 200, requiresSignIn false, purchaseAvailable true, canCreateCheckout true, hasActiveAccess false, offer USD 5 / 168h / autoRenew false",
+    "anonymous_site": "/api/information/status, /orders, /access/information all HTTP 401 (sign in required), closed false",
+    "dodo_live_payments": "0 rows, 'No payments yet', liveMode true",
+    "dodo_live_payouts": "0 rows, payoutsActivated true, noPayoutsYet true",
+    "divergence_now_resolved": "service-offer.json live flags + prod env fields => live path ACTIVE and eligible; but Dodo shows 0 payments/0 payouts => the divergence is 'live but zero transactions', not 'undeterminable'"
+  },
+  "not_run_still": ["checkout creation + provider cashier load", "payment capture", "paid delivery", "Dodo->bank transfer", "bank receipt"],
+  "owner_gated_remaining": [
+    "first independent real customer payment + fulfilment + settlement (cannot be forced locally; needs a real external customer to pay)",
+    "Dodo onboarding + bank-info correction (original card: Dodo 审核中 / 银行资料更正待答复)",
+    "operator disclosure authorization",
+    "retention / deletion policy",
+    "real deduplicated visitors / Google indexing / impressions / clicks (still 0 per Search Console: 8 impressions, 0 clicks through 12-01)"
+  ],
+  "agent_side_done": [
+    "two direct entries resolved at source layer (booking=journey.html / fees=methodology.html#beijing-general-fees), info-type, no cashier: entry-check-2026-12-03-cmp8.md",
+    "live-switch divergence root-caused and now DETERMINED by prod readback: live provider gated by env creds which ARE set in prod; checkout eligible; 0 real payments: CareAtlas-CMP8-live开关分歧定性-20261204.json + prod readback",
+    "v119 public readback: 4 guides 200, sitemap 7 URLs, robots 200, paid gate anonymous 401",
+    "source files mtime all 2026-11-24 18:30, unchanged; this run did not modify source, deploy, enable charging, touch prod data/creds, or make network calls"
+  ],
+  "why_no_assignee_path": "No reachable agent (standalone session; assignee == this session). No runtime/adapter defect to fix (prior runs succeeded). No specialty can make a real customer pay. No Paperclip issue-write/resolve/transition tool is exposed to this agent (only GitHub backup-repo write tools + read-only paperclip-self fixtures); prompts/list and resources/list are gateway-denied. Therefore fallback (4): explicit manual-review for the board; the harness must set the terminal/blocked/monitored disposition from this run outcome.",
+  "no_side_effects": true
+}

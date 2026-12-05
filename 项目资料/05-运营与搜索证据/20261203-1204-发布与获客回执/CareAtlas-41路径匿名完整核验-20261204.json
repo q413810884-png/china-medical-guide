@@ -1,0 +1,282 @@
+{
+  "checkedAt": "2026-12-03T16:08:11.348Z",
+  "origin": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site",
+  "localPaths": 41,
+  "counts": {
+    "200": 6,
+    "401": 35
+  },
+  "publicPaths": [
+    "/",
+    "/conditions.html",
+    "/language.html",
+    "/china-hospital-appointments.html",
+    "/china-medical-costs.html",
+    "/planning-medical-care-china.html"
+  ],
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "headerRobots": "index, follow",
+      "publicSitemap": true,
+      "metaRobots": null,
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/"
+    },
+    {
+      "path": "/conditions.html",
+      "status": 200,
+      "headerRobots": "index, follow",
+      "publicSitemap": true,
+      "metaRobots": "index,follow",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/conditions.html"
+    },
+    {
+      "path": "/language.html",
+      "status": 200,
+      "headerRobots": "index, follow",
+      "publicSitemap": true,
+      "metaRobots": "index,follow",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/language.html"
+    },
+    {
+      "path": "/china-hospital-appointments.html",
+      "status": 200,
+      "headerRobots": "index, follow",
+      "publicSitemap": true,
+      "metaRobots": "index,follow",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html"
+    },
+    {
+      "path": "/china-medical-costs.html",
+      "status": 200,
+      "headerRobots": "index, follow",
+      "publicSitemap": true,
+      "metaRobots": "index,follow",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html"
+    },
+    {
+      "path": "/planning-medical-care-china.html",
+      "status": 200,
+      "headerRobots": "index, follow",
+      "publicSitemap": true,
+      "metaRobots": "index,follow",
+      "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html"
+    },
+    {
+      "path": "/methodology.html",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/journey.html",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/budget.html",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/preparation.html",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hainan.html",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/pumch",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/huashan",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/zhongshan",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/ruijin",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/sysucc",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/hku",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/pkuph",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/friendship",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/shufh",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/qhtk",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/gzufh",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/pkuih",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/tiantan",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/eent",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/zoc",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/szthird",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/bch",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/chfu",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/gzwch",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/szch",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/shchildren",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/westchina",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/jiahui",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/whtongji",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/tjmuch",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/xiangya",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/cqmu-jinshan",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/njgulou",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/nantong-ahnmc",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    },
+    {
+      "path": "/hospitals/xian-gaoxin",
+      "status": 401,
+      "headerRobots": "noindex, nofollow",
+      "publicSitemap": false
+    }
+  ],
+  "indexNowKey": {
+    "status": 200,
+    "format": true,
+    "robots": "noindex, nofollow"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "files": {
+    "dist/index.html": "665c1bab530886d18ce1ba4a15bfe9b9d643c1e6b72d009aaa78808ff70dff48",
+    "dist/style.css": "18e9ed6cfbde5999b16267fa3e02a79e14fd63b59e3fdf926d5eb4e47664e56f",
+    "dist/app.js": "bc71ecb94316d15ac7508dfb5646965ff4be519adf2a48db77826a05ed3fef3f",
+    "dist/.openai/hosting.json": "034d514b2565ec3e0ca5db7256df968cd84bdc89162fd8bb6e174fa3a5c59ecc",
+    "dist/.openai/drizzle/0007_first_sharon_ventura.sql": "c638ada93cbf1609d722ef7d68d333c8e4ad27775e849f02c385c69cb5934f58",
+    "dist/.openai/drizzle/0001_military_thunderball.sql": "ca07658a9f062d67bb1642edc8f620fb324e36590bbd84e4f5146102ce94c355",
+    "dist/.openai/drizzle/0000_colorful_mockingbird.sql": "9a912fc1aa4cb3d36f6ae80c5f0af8ba061661bf2c4185eadd80061d088fdac6",
+    "dist/.openai/drizzle/0004_heavy_leopardon.sql": "e25aeba57aad130e3354c26d5a6e43114878b5a693509a9530f6537cac2af381",
+    "dist/.openai/drizzle/0002_neat_shard.sql": "a48d1206e349e71df360be8df6433f33300fb28b6a93737e17aa661303baf3a0",
+    "dist/.openai/drizzle/0006_eager_mimic.sql": "13bc2625ee47c6875f2b540213fbbc915e503944a714c054d3c90bfd91fbdd28",
+    "dist/.openai/drizzle/0003_blushing_norman_osborn.sql": "f161462fccbe16cff89a388820154ddf824be55b3487fe8ebf181ec8e046c311",
+    "dist/.openai/drizzle/0005_useful_groot.sql": "1e1dd34e537f61891a2fd04f9e935061eea3913cef9ce1444e5e3cb98e07bfad",
+    "dist/.openai/drizzle/meta/0007_snapshot.json": "13814824d7906fe384611bcf4713b81dc82836346c82d162b9e8a5ee54850839",
+    "dist/.openai/drizzle/meta/0003_snapshot.json": "4b05b41d1baced81b7a7ac4709b9c617c5dbf241761e55edb625098ce5412344",
+    "dist/.openai/drizzle/meta/0004_snapshot.json": "8680a5ea8d0762119b1094657a60906cb25b72817c94e81cee510ac604c19b06",
+    "dist/.openai/drizzle/meta/0000_snapshot.json": "df2c649288ec052fd374a9a418307b9559b53f9b9dd0eb9b26d07375330c0eea",
+    "dist/.openai/drizzle/meta/_journal.json": "4fc6a305d395e0504f28103594a8e36e9117e2f7607334d91751cf745b148a32",
+    "dist/.openai/drizzle/meta/0001_snapshot.json": "bfbe5352d532a682a206cfa6e7397d08ebb4c7a8b04c173171c223e219b17611",
+    "dist/.openai/drizzle/meta/0005_snapshot.json": "4aba1439bc5b37c1986d55e53b71ba5c8d82c9249e003654f61a0f75215b7c44",
+    "dist/.openai/drizzle/meta/0002_snapshot.json": "19358fe292af0d672ec26ca49fb25a71994e83fc80d374d753d9fa06b59bb37c",
+    "dist/.openai/drizzle/meta/0006_snapshot.json": "89a93db0a394684c264b78d6b546a396a3d9335b12436a836de084dcbc10caea",
+    "dist/server/index.js": "d7f36bd6378ee6f042d62b32c467b5eb73623bef0ed95da1925de5f1ff3fd4d4"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "desktop": {
+    "width": 1280,
+    "content": 1265,
+    "fixed": "sticky",
+    "heading": "rgb(23, 60, 54)",
+    "menuOpen": false,
+    "hoverCapable": true,
+    "entry": "discovery-arrive",
+    "mask": "discovery-title-mask",
+    "strip": "discovery-visit-strip",
+    "fade": "discovery-arrive",
+    "progress": "discovery-guide-progress",
+    "parallax": "discovery-hero-depth",
+    "guideScroll": false,
+    "ratio": [
+      1027,
+      1027
+    ],
+    "headerBottom": 90.234375,
+    "formTop": 162.234375
+  },
+  "hoverMenu": true,
+  "mobile": [
+    {
+      "width": 320,
+      "guideScroll": true,
+      "anchorTop": 168.140625,
+      "headerBottom": 155.671875
+    },
+    {
+      "width": 390,
+      "guideScroll": true,
+      "anchorTop": 121.296875,
+      "headerBottom": 108.484375
+    }
+  ],
+  "reducedChecked": true,
+  "scope": "local only",
+  "checkedAt": "2026-12-04T13:30:22.286Z"
+}

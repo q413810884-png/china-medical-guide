@@ -1,0 +1,6 @@
+{
+  "executor": "Claude Code",
+  "model": "qwen3.8:27b-mlx",
+  "text": "已实现动效：吸顶导航（`position:sticky`）、开场动画（`discovery-arrive` .32s）、滚动渐显（`animation-timeline:view()` 作用于 `.discovery-guides-head`）、悬停菜单/卡片微交互（`translateY(-3px)`），均包裹在 `prefers-reduced-motion` 保护内；视差滚动、跑马灯、横向滚动、遮罩展开、滚动叙事均未出现。\n\n**优先待验交互：吸顶导航实际高度与 `scroll-margin-top: 110px` 的匹配性**——用户点击 \"Check directory coverage\" 锚点跳转后，搜索表单是否被吸顶导航遮挡，是转化路径上唯一的硬阻塞点，需浏览器实测确认导航渲染高度≤110px，否则 `#check-coverage` 标题会被裁切，直接打断\"跳转→搜索→看到 offer→点击购买\"的漏斗。此点已有 CSS 声明但缺浏览器录屏/截图证据。",
+  "duration_ms": 20844
+}

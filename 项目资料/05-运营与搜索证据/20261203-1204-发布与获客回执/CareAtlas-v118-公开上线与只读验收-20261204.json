@@ -1,0 +1,67 @@
+{
+  "verified_at": "2026-12-04T09:11:17.286856+08:00",
+  "status": "PUBLISHED_PUBLIC_VERIFIED_READ_ONLY",
+  "approval": "deaa331d-eb92-4eba-9e3b-9f097bb9d49e",
+  "approved_at": "2026-12-04T01:05:24.258Z",
+  "version": 118,
+  "version_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_8027e2954d188191b913be5545972ed4",
+  "deployment": "appgdep_6b1212c6e8ac8191aae7f4168666d8fa",
+  "deployment_state": "succeeded",
+  "rollback_version": 117,
+  "approved_source": {
+    "old_remote": "5694f192b7daca6b6f5fef3a032f184594b9f30d",
+    "new_remote": "fb1f3fd81492491dc2eea1ee83fcf264c58c7098",
+    "archive_sha256": "3d1ba28c9e285488ef2ee99033e149ef7b84aa45bec4726ceb9e2953436170d1",
+    "force_used": false
+  },
+  "public_readback": {
+    "spaceId": 53,
+    "summary": {
+      "title": "Hospital appointments in China for foreigners: official channels and preparation | China Medical Guide",
+      "header": "China Medical Guide\n中国医疗指南\nLanguage / 语言",
+      "origin": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site"
+    },
+    "results": [
+      {
+        "path": "/sitemap.xml",
+        "status": 200,
+        "lastmod": 3,
+        "loc": 6
+      },
+      {
+        "path": "/china-hospital-appointments.html",
+        "status": 200,
+        "lastmod": 0,
+        "loc": 0,
+        "canonical": true
+      },
+      {
+        "path": "/china-medical-costs.html",
+        "status": 200,
+        "lastmod": 0,
+        "loc": 0,
+        "canonical": true
+      },
+      {
+        "path": "/planning-medical-care-china.html",
+        "status": 200,
+        "lastmod": 0,
+        "loc": 0,
+        "canonical": true
+      },
+      {
+        "path": "/api/access/information",
+        "status": 401,
+        "lastmod": 0,
+        "loc": 0
+      }
+    ],
+    "scope": "public read-only GET, no account, checkout or index request"
+  },
+  "not_run": [
+    "真实新增索引",
+    "真实自然点击或独立访客",
+    "付款和交付",
+    "Google 来源传递候选发布"
+  ]
+}

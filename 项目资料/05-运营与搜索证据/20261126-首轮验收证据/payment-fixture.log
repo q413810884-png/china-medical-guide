@@ -1,0 +1,4 @@
+(node:64211) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"result":"PASS","scope":"LOCAL handler + exact LIVE schema + synthetic events/config","verified":["homepage/raw data/detail/access APIs share refund-aware entitlement","legacy store cannot bypass LIVE policy","refund failure recovery reaches existing access page API without resetting expiry","other owner/expiry/refund denied everywhere","missing DB/paywall configuration fails closed","no external network"],"notProven":["hosted activation/identity gateway","real payment or buyer delivery"]}
+{"browserFixture":"LOCAL ONLY: synthetic session/payment state","url":"http://127.0.0.1:62066/access.html"}

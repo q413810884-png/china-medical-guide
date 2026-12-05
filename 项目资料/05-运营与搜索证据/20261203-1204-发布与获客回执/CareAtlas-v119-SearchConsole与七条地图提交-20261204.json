@@ -1,0 +1,60 @@
+{
+  "google": {
+    "source_checked_at": "2026-12-04T07:37:56.065Z",
+    "settled_range": "图表，包含从 2026年11月16日到 2026年12月1日的总点击次数、总曝光次数、平均点击率和平均排名计数",
+    "impressions": 8,
+    "clicks": 0,
+    "current_sitemap": {
+      "google_read": "2026年12月2日",
+      "google_discovered": 6,
+      "public_current": 7
+    },
+    "guide_status": {
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html": "网页未编入索引：已抓取 - 尚未编入索引",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html": "网页未编入索引：已发现 - 尚未编入索引",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html": "网页未编入索引：Google 无法识别此网址",
+      "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html": "网页未编入索引：Google 无法识别此网址"
+    }
+  },
+  "url_request": {
+    "checkedAt": "2026-12-04T07:39:40.212Z",
+    "target": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+    "attempts": 1,
+    "dialog": {
+      "content": [
+        "\nhome\n概述\nlightbulb_2\n数据洞见\ntrending_up\n效果\nsearch\n网址检查\n编制索引\nkeyboard_arrow_up\nfile_copy\n网页\naccount_tree\n站点地图\nvisibility_off\n移除\n体验\nkeyboard_arrow_up\nspeed\n核心网页指标\nlock\nHTTPS\n安全问题和人工处置措施\nkeyboard_arrow_down\nlink_2\n链接数量\ntrophy\n成就\nsettings\n设置\nfeedback\n提交反馈\ninfo\nSearch Console 简介\n隐私权条款",
+        "error_outline\n超出了配额\n抱歉！我们无法处理这项请求，因为您今天已经超出了每日配额。请明天再尝试提交此网址。\n关闭"
+      ],
+      "indicators": [
+        "超出了配额",
+        "抱歉！我们无法处理这项请求，因为您今天已经超出了每日配额。请明天再尝试提交此网址。"
+      ]
+    },
+    "queued": false,
+    "reason": "DAILY_QUOTA"
+  },
+  "sitemap_submission": {
+    "checkedAt": "2026-12-04T07:41:06.263Z",
+    "target": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml",
+    "submissions": 1,
+    "dialogs": [
+      "check_circle\n已成功提交站点地图\nGoogle 会定期处理该站点地图，看看是否有任何更改。日后，如果该站点地图出现任何问题，我们会通知您。\n关闭"
+    ],
+    "tables": [
+      "站点地图\n\t类型\n\t已提交的网址数\n\t上次读取时间\n\t状态\n\t\n已发现的网页\t\n已发现的视频\t\n/sitemap.xml\t站点地图\t2026年11月24日\t2026年12月2日\t成功\t6\t0\t"
+    ],
+    "accepted": true,
+    "new_sitemap_read_proven": false
+  },
+  "executor": {
+    "name": "Claude Code",
+    "model": "qwen3.8:27b-mlx",
+    "runner_receipt": "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/gsc-v119-claude-receipt.json"
+  },
+  "browser_sources": [
+    "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/gsc-v119-first-read.json",
+    "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/gsc-v119-guide-inspection.json",
+    "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/gsc-v119-english-guide-request.json",
+    "/Volumes/原C盘/AI工作区/项目/careatlas-approved-public-20261204/gsc-v119-map-submit.json"
+  ]
+}
