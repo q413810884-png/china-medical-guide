@@ -59,6 +59,12 @@ for(const guide of content.guides){
   assert.match(body,/首次登记应该去哪里/);
   assert.match(body,/data-campaign-coverage/);
  }
+ if(guide.path==='/shanghai-hospital-appointment-foreign-passport.html'){
+  assert.match(body,/Suishenban/);
+  assert.match(body,/appointment link or patient-services phone number/);
+  assert.match(body,/网上收不到验证码/);
+  assert.match(body,/Bring the original passport/);
+ }
  titles.add(body.match(/<title>([^<]+)<\/title>/)[1]);
  for(const other of content.guides.filter(candidate=>candidate!==guide))assert(body.includes('href="'+other.path+'" data-campaign-navigation'));
 }

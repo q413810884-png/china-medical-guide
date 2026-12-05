@@ -26,6 +26,18 @@
       "url": "https://english.shanghai.gov.cn/en-FindaHospital/",
       "checked": "2026-12-04",
       "scope": "The Shanghai municipal site provides hospital directory entries that may show service languages and departments. Listings are institution-specific and do not confirm a clinician, slot or language for an individual visit."
+    },
+    "shanghaiOutpatients": {
+      "label": "Shanghai municipal government: guide to a local hospital visit",
+      "url": "https://english.shanghai.gov.cn/en-Individuals-Healthcare-Medicalconsultation/20260805/d57788398d424f318a5d18610ee035db.html",
+      "checked": "2026-12-04",
+      "scope": "Updated 26 May 2026. Covers in-person passport registration and Suishenban appointment and SMS steps; does not establish support for all overseas numbers or hospitals."
+    },
+    "shanghaiPublicDesk": {
+      "label": "Shanghai municipal government: public and private hospital service guide",
+      "url": "https://english.shanghai.gov.cn/en-ServiceGuide/20250819/582682e5d2c6473cb88ecad51a48dab4.html",
+      "checked": "2026-12-04",
+      "scope": "Describes public hospital patient-service desks and usual channels. Clinic availability, language and appointment requirements depend on the hospital and campus."
     }
   },
   "guides": [
@@ -327,6 +339,58 @@
         "label": "Beijing",
         "title": "Book in Beijing with a foreign passport",
         "description": "Find English Beijing 114 and check the campus, first-visit registration and phone verification."
+      }
+    },
+    {
+      "path": "/shanghai-hospital-appointment-foreign-passport.html",
+      "lastModified": "2026-12-04",
+      "title": "Shanghai hospital appointments with a foreign passport",
+      "description": "How to book a Shanghai outpatient visit, what to bring for first-time passport registration, and what to do if Suishenban cannot verify your phone number.",
+      "keywords": [
+        "Shanghai hospital appointment foreign passport",
+        "Shanghai hospital SMS verification overseas phone number",
+        "Shanghai public hospital walk-in registration foreigners"
+      ],
+      "intro": "For an outpatient visit in Shanghai, choose the hospital campus and department first. Shanghai’s guide lists the passport for registration at the hospital and describes an online route through Suishenban. Ask the hospital which route you can use if you are registering for the first time or cannot get a verification text.",
+      "sections": [
+        {
+          "heading": "Try the Shanghai online route",
+          "paragraphs": [
+            "Open Suishenban (随申办) through the municipal guide below. In the health section, open appointment booking and check whether you can add a patient using the available identity fields. Select your hospital, campus, department and doctor before choosing a time. Some screens may be in Chinese.",
+            "The city’s instructions include SMS verification. Check whether the channel accepts your phone number before relying on it. If you enter the request but receive no confirmation, verify the booking with the hospital before travelling."
+          ]
+        },
+        {
+          "heading": "If the phone verification or passport field fails",
+          "paragraphs": [
+            "Use the appointment link or patient-services phone number on the hospital’s own website. Ask whether it accepts first-time registration with your original passport, whether you need to book before arriving and which desk or building handles it.",
+            "Show staff this question: 我第一次来这个院区，使用外国护照，网上收不到验证码。请问可以在哪里办理首次登记和门诊挂号？需要先预约吗？"
+          ]
+        },
+        {
+          "heading": "Prepare for the registration desk",
+          "bullets": [
+            "Bring the original passport. Keep the campus name, address and department in Chinese where you can show them to staff.",
+            "Look for the outpatient registration counter (门诊挂号) or patient-services desk (患者服务台). Ask whether you need a patient card or a separate registration step before the visit.",
+            "Check whether the booking is for general outpatient care or an international service. Ask about language support, the registration fee and check-in requirements for that clinic."
+          ]
+        },
+        {
+          "heading": "Read the confirmation before you travel",
+          "bullets": [
+            "Check the exact campus, date, time and check-in deadline. Save the confirmation in case your phone temporarily has no data connection.",
+            "The hospital can confirm whether a walk-in slot is available. If specialist appointments fill up, ask the hospital about an alternative date or its official waiting process."
+          ]
+        }
+      ],
+      "sources": [
+        "shanghaiOutpatients",
+        "shanghaiPublicDesk"
+      ],
+      "card": {
+        "label": "Shanghai",
+        "title": "Book in Shanghai with a foreign passport",
+        "description": "Use Suishenban or find the hospital registration desk when phone verification fails."
       }
     }
   ]
