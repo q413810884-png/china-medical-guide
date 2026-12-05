@@ -54,3 +54,38 @@ discoveryElement('discoveryCheck').onclick=async()=>{
  if(revision!==discoveryRevision)return;
  link.textContent=action.label;link.href=action.href;notice.textContent=action.message;
 };
+
+
+function connectDiscoveryNavigation() {
+  const header = document.querySelector('.discovery-page > .site-header');
+  const menu = header?.querySelector('.header-guide-menu');
+  if (!header || !menu) return;
+
+  const syncHeaderHeight = () => document.documentElement.style.setProperty(
+    '--discovery-header-offset', `${Math.ceil(header.getBoundingClientRect().height) + 12}px`,
+  );
+  syncHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(header);
+
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const summary = menu.querySelector('summary');
+  let openedByHover = false;
+  menu.addEventListener('pointerenter', () => {
+    if (!canHover.matches || menu.open) return;
+    menu.open = true;
+    openedByHover = true;
+  });
+  menu.addEventListener('pointerleave', () => {
+    if (openedByHover && !menu.contains(document.activeElement)) menu.open = false;
+    openedByHover = false;
+  });
+  menu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    openedByHover = false;
+    summary?.focus();
+    event.preventDefault();
+  });
+}
+
+connectDiscoveryNavigation();
