@@ -61,16 +61,26 @@ try{
  // Exercise the shipped browser script with synthetic DOM and real JS execution.
  // This verifies data minimisation, not hosted browser identity or traffic.
  const browserCode=fs.readFileSync('public/operations.js','utf8');
- async function browser({enabled=true,privacy=false,path='/',source='youtube'}={}){
+ async function browser({enabled=true,privacy=false,path='/',source='youtube',coverageLinks=[]}={}){
   const requests=[],listeners={};const href='https://example.invalid'+path+'?utm_source='+source+'&condition=PRIVATE_CONDITION';
-  vm.runInNewContext(browserCode,{navigator:{globalPrivacyControl:privacy},location:{pathname:path,href},URL,AbortSignal,document:{getElementById:id=>({addEventListener:(event,fn)=>{listeners[id]=fn;}})},fetch:async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>({enabled})};}});
-  await new Promise(resolve=>setImmediate(resolve));return {requests,listeners};
+  vm.runInNewContext(browserCode,{navigator:{globalPrivacyControl:privacy},location:{pathname:path,href},URL,AbortSignal,document:{querySelectorAll:()=>coverageLinks,getElementById:id=>({addEventListener:(event,fn)=>{listeners[id]=fn;}})},fetch:async(url,options)=>{requests.push({url,options});return {ok:true,json:async()=>({enabled})};}});
+  await new Promise(resolve=>setImmediate(resolve));return {requests,listeners,coverageLinks};
  }
  const off=await browser({enabled:false});assert.equal(off.requests.length,1);assert.equal(Object.keys(off.listeners).length,0);
  const privacy=await browser({privacy:true});assert.equal(privacy.requests.length,0);
  const discovery=await browser();discovery.listeners.discoveryCheck();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(JSON.parse(discovery.requests[1].options.body),payload);assert.equal(discovery.requests[1].options.credentials,'omit');assert(!JSON.stringify(discovery.requests).includes('PRIVATE_CONDITION'));
  const access=await browser({path:'/access.html',source:'arbitrary-private-value'});assert.deepEqual(JSON.parse(access.requests[1].options.body),{event:'access_open',page:'access',channel:'other'});access.listeners.purchaseBegin();assert.equal(JSON.parse(access.requests[2].options.body).event,'checkout_prepare');
  assert.equal((await browser({path:'/hospitals/private-id'})).requests.length,0);
+ const coverageURL='https://example.invalid/#check-coverage';
+ const guidePath='/planning-medical-care-china.html';
+ const guide=await browser({path:guidePath,coverageLinks:[{href:coverageURL},{href:coverageURL}]});
+ assert.equal(guide.requests.length,0);
+ assert.deepEqual(guide.coverageLinks.map(link=>link.href),Array(2).fill('https://example.invalid/?utm_source=youtube#check-coverage'));
+ for(const options of [{privacy:true},{source:'PRIVATE_VALUE'}]){
+  const unchanged=await browser({path:guidePath,coverageLinks:[{href:coverageURL}],...options});
+  assert.equal(unchanged.coverageLinks[0].href,coverageURL);
+  assert.equal(unchanged.requests.length,0);
+ }
  const built=(await import('../dist/server/index.js?operations-test')).default;
  assert.deepEqual(await (await built.fetch(new Request('https://example.invalid/api/operations/config'),{})).json(),{enabled:false});
  assert.equal((await built.fetch(request(),{})).status,503);

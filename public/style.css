@@ -155,3 +155,23 @@ header nav>a:hover{background:#e6eddf}
 .filters label,#results,#coverage{font-size:14px}
 .directory-page>header{flex-wrap:wrap;gap:16px}
 @media(max-width:650px){.directory-page>header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.directory-page>header>a[href="/language.html"]{grid-column:2;grid-row:1;font-size:13px}.directory-page>header nav{grid-column:1/-1;grid-row:2;justify-content:flex-start}.directory-page>header nav .plain{font-size:14px;min-height:44px;padding:10px 14px}}
+
+.discovery-intro .service-policy-nav {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  margin: 18px 0 0;
+}
+
+.discovery-intro .service-policy-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.4;
+  text-underline-offset: 3px;
+}
+
+.discovery-intro .service-policy-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}

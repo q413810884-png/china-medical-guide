@@ -3,10 +3,19 @@
 (()=>{
  if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
  const page=location.pathname==='/access.html'?'access':['/','/index.html'].includes(location.pathname)?'discovery':null;
- if(!page)return;
  const channels=['google','bing','youtube','tiktok','instagram','facebook','reddit'];
  const source=new URL(location.href).searchParams.get('utm_source');
  const channel=source===null?'direct':channels.includes(source)?source:'other';
+ if(!page){
+  if(channels.includes(source)){
+   for(const link of document.querySelectorAll('[data-campaign-coverage]')){
+    const destination=new URL(link.href);
+    destination.searchParams.set('utm_source',source);
+    link.href=destination.href;
+   }
+  }
+  return;
+ }
  let enabled=false;
  const send=event=>{
   if(!enabled)return;

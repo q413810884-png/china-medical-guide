@@ -51,7 +51,19 @@ export function createPreparedLiveHTTP({DB,provider,readInformation,resolveOwner
    if(path.endsWith('/status')){
     const entitlement=await delivery.status(owner),orders=await checkout.store.listForOwner(owner);
     let canCreateCheckout=!entitlement.active,reason=entitlement.active?'access_already_active':null;
-    if(canCreateCheckout&&orders.some(o=>o.state!=='checkout_ready'||!o.paymentId)){canCreateCheckout=false;reason='saved_checkout_requires_review_or_resume';}
+    const unresolved=orders.find(order=>order.state!=='checkout_ready'||!order.paymentId);
+    if(canCreateCheckout&&unresolved){
+     canCreateCheckout=false;
+     reason='saved_checkout_requires_review_or_resume';
+     if(unresolved.state==='checkout_ready'){
+      try{
+       const session=await provider.inspectCheckout(unresolved,{signal:AbortSignal.timeout(2500)});
+       reason=session.paymentId?'saved_checkout_provider_payment_found':'saved_checkout_provider_payment_unreported';
+      }catch{
+       // A read failure preserves the existing checkout hold and guidance.
+      }
+     }
+    }
     if(canCreateCheckout&&orders.some(o=>o.paymentId)){
      try{if(await reviewPreviousPayments(orders.filter(o=>o.paymentId),owner)!==true){canCreateCheckout=false;reason='prior_payment_requires_review';}}
      catch{canCreateCheckout=false;reason='prior_payment_verification_unavailable';}

@@ -171,7 +171,27 @@ try{
    assert.equal((await (await call('status',{headers:httpHeaders})).json()).canCreateCheckout,true);
    const created=await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId})});assert.equal(created.status,200);
    const createdOrder=(await created.json()).order;
-   assert.equal((await (await call('status',{headers:httpHeaders})).json()).canCreateCheckout,false);
+   const checkoutRows=()=>db.prepare('SELECT * FROM information_checkout_orders ORDER BY id').all();
+   const originalCheckoutRows=checkoutRows(),originalCheckoutPosts=posts;
+   const pendingSession={id:'cks_HTTP',created_at:new Date(now-4000).toISOString(),payment_id:null,payment_status:null};
+   for(const [fixture,reason] of [
+    [pendingSession,'saved_checkout_provider_payment_unreported'],
+    [{...pendingSession,payment_id:'pay_HTTP',payment_status:'succeeded'},'saved_checkout_provider_payment_found'],
+    [{...pendingSession,payment_status:'succeeded'},'saved_checkout_requires_review_or_resume'],
+    [{...pendingSession,id:'cks_OTHER'},'saved_checkout_requires_review_or_resume'],
+    [null,'saved_checkout_requires_review_or_resume'],
+   ]){
+    sessionSnapshot=fixture;
+    const read=await call('status',{headers:httpHeaders});
+    assert.equal(read.status,200);
+    const summary=await read.json();
+    assert.equal(summary.reason,reason);
+    assert.equal(summary.canCreateCheckout,false);
+    assert.equal(summary.entitlement.active,false);
+    assert(!JSON.stringify(summary).includes('pay_HTTP'));
+   }
+   assert.deepEqual(checkoutRows(),originalCheckoutRows);
+   assert.equal(posts,originalCheckoutPosts);
    const resumedHTTP=await call('checkouts',{method:'POST',headers:httpHeaders,body:JSON.stringify({requestId})});assert.equal(resumedHTTP.status,200);assert.equal((await resumedHTTP.json()).reused,true);
    payment={...structuredClone(original),payment_id:'pay_HTTP',checkout_session_id:'cks_HTTP',metadata:{...original.metadata,owner:'HTTP-OWNER',order_id:createdOrder.orderId}};
    const notify=async(id,type='payment.succeeded')=>{const event=await signed(id,type,{data:{payment_id:'pay_HTTP'}});return call('webhook',{method:'POST',headers:event.headers,body:event.raw});};

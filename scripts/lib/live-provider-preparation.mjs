@@ -55,11 +55,16 @@ export function createPreparedLiveInformationProvider({env,offer,fetcher}) {
    const {payment,flags}=await readValidated(paymentId,order);
    return {paymentId:payment.payment_id,status:payment.status,...flags,refundFailed:payment.refunds.some(r=>r.status==='failed')};
   },
-  async inspectCheckout(order){
-   if(!validSavedOrder(order)||!order.paymentId)throw Error('Bound saved live checkout required');
-   const session=await providerJSON('/checkouts/'+encodeURIComponent(order.checkoutId));
-   if(session.id!==order.checkoutId||!Number.isFinite(Date.parse(session.created_at))||!reference(session.payment_id,'pay_'))throw Error('Checkout session could not be matched');
-   return {checkoutId:session.id,createdAt:session.created_at,paymentId:session.payment_id,paymentStatus:session.payment_status};
+  async inspectCheckout(order,{signal}={}){
+   if(!validSavedOrder(order))throw Error('Saved live checkout required');
+   const session=await providerJSON('/checkouts/'+encodeURIComponent(order.checkoutId),{signal});
+   const paymentId=session?.payment_id??null,paymentStatus=session?.payment_status??null;
+   if(session?.id!==order.checkoutId||!Number.isFinite(Date.parse(session.created_at))||
+      (paymentId!==null&&!reference(paymentId,'pay_'))||
+      (paymentStatus!==null&&typeof paymentStatus!=='string')||
+      (paymentId===null&&(order.paymentId||paymentStatus!==null)))
+    throw Error('Checkout session could not be matched');
+   return {checkoutId:session.id,createdAt:session.created_at,paymentId,paymentStatus};
   },
   async inspectRefundEvidence(paymentId,order){
    const {payment,flags}=await readValidated(paymentId,order);

@@ -2,50 +2,248 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/discovery.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/conditions.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/journey.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/language.html</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/methodology.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/journey.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/budget.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hainan.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/preparation.html</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hainan.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/pumch</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/language.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/huashan</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/methodology.html</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/zhongshan</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/ruijin</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/sysucc</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/hku</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/pkuph</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/friendship</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/shufh</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/qhtk</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/gzufh</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/pkuih</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/tiantan</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/eent</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/zoc</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/szthird</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/bch</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/chfu</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/gzwch</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/szch</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/shchildren</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/westchina</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/jiahui</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/whtongji</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/tjmuch</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/xiangya</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/cqmu-jinshan</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/njgulou</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/nantong-ahnmc</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/xian-gaoxin</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

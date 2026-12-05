@@ -24,6 +24,8 @@ for(const guide of content.guides){
  assert(body.includes('property="og:url" content="'+base+guide.path+'"'));
  assert.match(body,/itemtype="https:\/\/schema.org\/Article"/);
  assert.match(body,/Check your condition and adult\/child coverage/);
+ assert.equal((body.match(/href="\/#check-coverage" data-campaign-coverage/g)||[]).length,2);
+ assert.equal((body.match(/src="\/operations\.js\?v=/g)||[]).length,1);
  assert.match(body,/USD 5 plus applicable taxes/);
  for(const hospital of hospitals)assert(!body.includes(hospital.name),'Free guide leaked named hospital results');
  for(const id of guide.sources)assert(body.includes(content.sources[id].url.replaceAll('&','&amp;')));
