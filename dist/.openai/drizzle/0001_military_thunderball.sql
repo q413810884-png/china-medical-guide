@@ -1,1 +1,0 @@
-ALTER TABLE `demo_orders` ADD `archived` integer DEFAULT 0 NOT NULL;
