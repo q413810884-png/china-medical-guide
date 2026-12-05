@@ -1,0 +1,64 @@
+{
+  "executedAt": "2026-12-06T07:48:33+08:00",
+  "youtube": {
+    "channelId": "UCRIfDK0eAn5hTGYJ7zmpDiA",
+    "channelHandle": "@yueliyue-f7s",
+    "profileLinkReorder": {
+      "status": "PUBLISHED_AND_VERIFIED",
+      "firstLinkVisibleOnHeader": {
+        "title": "Free China Hospital Guide",
+        "destination": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html?utm_source=youtube&utm_medium=organic_social&utm_campaign=research_guides"
+      },
+      "secondLinkPreserved": {
+        "title": "CuePilot Free Preview",
+        "destination": "https://cuepilot.exquisitegem1.chatgpt.site/"
+      }
+    },
+    "shortsComments": [
+      {
+        "videoId": "OTy9xPmoMHI",
+        "url": "https://www.youtube.com/watch?v=OTy9xPmoMHI",
+        "commentPosted": true,
+        "text": "Free English planning checklist (official booking routes, timing & preparation — independent information site, not a hospital or booking agent): tap \"Free China Hospital Guide\" at the top of our channel profile @yueliyue-f7s.",
+        "pinnedStatus": "NOT_PINNED_REQUIRES_STUDIO_ADVANCED_FEATURES_VERIFICATION",
+        "note": "该视频原评论数为 0，当前该条为唯一顶部评论；点击「置顶」触发 YouTube「获享高级功能：如需将评论置顶，请在 YouTube 工作室中完成一项简短的一次性验证」，需频道所有者本人完成，未绕过。"
+      },
+      {
+        "videoId": "jAOEY0Zvocs",
+        "url": "https://www.youtube.com/watch?v=jAOEY0Zvocs",
+        "commentPosted": true,
+        "text": "Free English starting guide (appointments, paperwork & published cost references — independent information site, not a hospital or booking agent): tap \"Free China Hospital Guide\" at the top of our channel profile @yueliyue-f7s.",
+        "pinnedStatus": "NOT_PINNED_REQUIRES_STUDIO_ADVANCED_FEATURES_VERIFICATION",
+        "note": "该视频原评论数为 0，当前该条为唯一顶部评论；置顶同样需频道所有者完成 YouTube Studio 一次性高级功能验证。"
+      }
+    ]
+  },
+  "googleSearchConsole": {
+    "property": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+    "action": "SINGLE_REQUEST_STOPPED_ON_DAILY_QUOTA",
+    "results": [
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+        "requestedOnce": true,
+        "quotaHit": true,
+        "message": "超出了配额：抱歉！我们无法处理这项请求，因为您今天已经超出了每日配额。请明天再尝试提交此网址。"
+      },
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+        "status": "SKIPPED_AFTER_QUOTA_LIMIT"
+      },
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+        "status": "SKIPPED_AFTER_QUOTA_LIMIT"
+      },
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+        "status": "SKIPPED_AFTER_QUOTA_LIMIT"
+      },
+      {
+        "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+        "status": "SKIPPED_AFTER_QUOTA_LIMIT"
+      }
+    ]
+  }
+}
