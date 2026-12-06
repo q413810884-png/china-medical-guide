@@ -27,7 +27,8 @@ try {
     assert.doesNotMatch(await response.text(),/SALES CLOSED/);
   }
   assert.equal((await request('/api/access/information',null)).status,401);
-  assert.equal((await request('/hospitals/chfu')).status,403);
+  const unpaidPreview=await request('/hospitals/chfu');assert.equal(unpaidPreview.status,200);
+  const unpaidPreviewBody=await unpaidPreview.text();assert.match(unpaidPreviewBody,/href="\/access\.html"/);assert.doesNotMatch(unpaidPreviewBody,/ch\.shmu\.edu\.cn/);
   for(const status of ['failed','pending','cancelled'])assert.equal(matchInformationPayment({...payment,status},order),null);
   assert.equal((await request('/api/access/information')).status,403);
   assert.throws(()=>matchInformationPayment({...payment,amountMinor:offer.amountMinor-1},order));
@@ -40,7 +41,10 @@ try {
   const result=await response.json();assert.equal(result.hospitals.length,30);
   assert.equal(Date.parse(result.entitlement.expiresAt)-Date.parse(paidAt),offer.durationHours*3600000);
   assert.equal((await request('/api/access/information','OTHER-ACCOUNT')).status,403);
-  assert.equal((await request('/hospitals/chfu')).status,200);
+  const paidChfu=await request('/hospitals/chfu');assert.equal(paidChfu.status,200);
+  assert.equal(paidChfu.headers.get('Cache-Control'),'no-store');
+  assert.equal(paidChfu.headers.get('X-Robots-Tag'),'noindex, nofollow');
+  assert.match(await paidChfu.text(),/ch\.shmu\.edu\.cn/);
   db.close();db=new DatabaseSync(file);
   assert.equal((await request('/api/access/information')).status,200);
   await saveVerifiedAccessEvent(DB,'synthetic-refund-pending',matchInformationPayment({...payment,refundPending:true},order));
@@ -48,7 +52,8 @@ try {
   await saveVerifiedAccessEvent(DB,'synthetic-refunded',matchInformationPayment({...payment,refunded:true},order));
   await saveVerifiedAccessEvent(DB,'synthetic-late-success',record);
   db.close();db=new DatabaseSync(file);
-  for(const pathname of ['/api/access/information','/app.js','/hospitals/chfu','/source-manifest.json'])assert.equal((await request(pathname)).status,403);
+  for(const pathname of ['/api/access/information','/app.js','/source-manifest.json'])assert.equal((await request(pathname)).status,403);
+  const refundedChfu=await request('/hospitals/chfu');assert.equal(refundedChfu.status,200);assert.doesNotMatch(await refundedChfu.text(),/ch\.shmu\.edu\.cn/);
   const expiredPayment={...record,paymentId:'SYNTHETIC-EXPIRED',paidAt:new Date(Date.now()-offer.durationHours*3600000-1000).toISOString()};
   await saveVerifiedAccessEvent(DB,'synthetic-expired',expiredPayment);
   assert.equal((await request('/api/access/information')).status,403);
