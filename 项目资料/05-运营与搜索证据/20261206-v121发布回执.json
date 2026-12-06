@@ -1,0 +1,109 @@
+{
+  "candidate_commit": "d3fd5e81ed98d0f6fb3f61f2b2cdcd5f397c435f",
+  "baseline_commit": "0c940cd1a344e848f430ac87e38bb9c668d27c4e",
+  "deployment": {
+    "id": "appgdep_6b14a69c8fe88191a29390f0fe8a835e",
+    "project_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244",
+    "title": "中国医疗指南 · China Medical Guide",
+    "version_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_ff78e040832081919ff44e960ea95327",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6afa43096d5c81919a3deddba7cedb0f",
+    "failure_message": null,
+    "env_set_revision": 12,
+    "updated_at": "2026-12-06T00:04:57.072248+00:00"
+  },
+  "site_readback": {
+    "version": 121,
+    "access": "public",
+    "schedule_enabled": [
+      false
+    ]
+  },
+  "tests": {
+    "command": "npm test",
+    "exit_code": 0
+  },
+  "browser_readback": {
+    "page": "/access.html",
+    "title": "Your information access · China Medical Guide",
+    "retryInDOM": true,
+    "retryHidden": true,
+    "script": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/purchase.js?v=ccd733ec61b0",
+    "checks": [
+      {
+        "path": "/access.html",
+        "status": 200,
+        "robots": "noindex, nofollow",
+        "retryMarkup": true
+      },
+      {
+        "path": "/china-hospital-appointments.html",
+        "status": 200,
+        "robots": "index, follow",
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html",
+        "h1": "Hospital appointments in China for foreigners: official channels and preparation"
+      },
+      {
+        "path": "/china-medical-costs.html",
+        "status": 200,
+        "robots": "index, follow",
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html",
+        "h1": "Medical treatment costs in China: consultation fees, deposits and travel budgets"
+      },
+      {
+        "path": "/planning-medical-care-china.html",
+        "status": 200,
+        "robots": "index, follow",
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html",
+        "h1": "Planning medical care in China: waiting-time questions and travel preparation"
+      },
+      {
+        "path": "/english-speaking-hospital-services-china.html",
+        "status": 200,
+        "robots": "index, follow",
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html",
+        "h1": "English-speaking hospital services in China: what to check"
+      },
+      {
+        "path": "/sitemap.xml",
+        "status": 200,
+        "robots": "noindex, nofollow",
+        "urls": [
+          "/",
+          "/conditions.html",
+          "/language.html",
+          "/china-hospital-appointments.html",
+          "/china-medical-costs.html",
+          "/planning-medical-care-china.html",
+          "/english-speaking-hospital-services-china.html"
+        ]
+      },
+      {
+        "path": "/api/information/status",
+        "status": 401,
+        "robots": "noindex, nofollow"
+      },
+      {
+        "path": "/api/operations/config",
+        "status": 200,
+        "robots": "noindex, nofollow",
+        "enabled": true
+      },
+      {
+        "path": "/hospitals/pumch",
+        "status": 401,
+        "robots": "noindex, nofollow"
+      },
+      {
+        "path": "/purchase.js",
+        "status": 200,
+        "robots": "noindex, nofollow",
+        "retryScript": true
+      }
+    ]
+  }
+}

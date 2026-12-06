@@ -1,6 +1,7 @@
 // Checkout links are navigation only. Access comes from server-verified events.
 (()=>{
  const panel=document.getElementById('purchaseAccess'),confirm=document.getElementById('purchaseConfirm'),begin=document.getElementById('purchaseBegin'),status=document.getElementById('purchaseStatus'),ordersView=document.getElementById('purchaseOrders');
+ const retryNotice=document.getElementById('purchaseAvailabilityRetry'),retryAvailability=document.getElementById('retryPurchaseAvailability');
  const key='careatlas-information-purchase-request';
  const uuid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
  let requestId=null,busy=false,allowed=false,blocked=true,orders=[],expiredOrders=new Set(),active=false,accessOpened=false,refreshInFlight=null;
@@ -33,9 +34,27 @@
  }
  async function refresh(){
   if(refreshInFlight)return refreshInFlight;
+  retryAvailability.disabled=true;
   refreshInFlight=refreshOnce();
-  try{return await refreshInFlight;}finally{refreshInFlight=null;}
+  try{
+   await refreshInFlight;
+   retryNotice.hidden=true;
+  }catch(error){
+   retryNotice.hidden=false;
+   throw error;
+  }finally{
+   retryAvailability.disabled=false;
+   refreshInFlight=null;
+  }
  }
+ retryAvailability.addEventListener('click',async()=>{
+  if(busy||retryAvailability.disabled)return;
+  try{
+   await refresh();
+   if(!panel.hidden&&!confirm.disabled)confirm.focus();
+   else document.getElementById('accessSignIn')?.focus();
+  }catch{/* The recovery control remains available for another read. */}
+ });
  async function refreshOnce(){
   allowed=false;blocked=true;update();
   const access=await request('status');
