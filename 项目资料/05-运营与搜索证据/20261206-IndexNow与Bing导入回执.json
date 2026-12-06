@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "siteUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+  "deployedRelease": "v122 (8b15df6408fcc0efd9b5b76866c4993bb3b095ed)",
+  "indexNow": {
+    "mode": "LIVE_PUBLIC_URL_NOTIFICATION",
+    "keyFileUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/indexnow-key.txt",
+    "keyFingerprint": "4cfa23401cea11d8f2834240032a18f8",
+    "endpoint": "https://api.indexnow.org/indexnow",
+    "httpStatus": 200,
+    "publicURLs": 9,
+    "submittedPaths": [
+      "/",
+      "/conditions.html",
+      "/language.html",
+      "/beijing-hospital-appointment-foreign-passport.html",
+      "/shanghai-hospital-appointment-foreign-passport.html",
+      "/intl-hospital-china.html",
+      "/china-hospital-price.html",
+      "/beijing-hospital-english.html",
+      "/china-hospital-insurance.html"
+    ],
+    "received": true,
+    "pendingVerification": false,
+    "indexingProven": false,
+    "note": "HTTP 200 proves IndexNow accepted all 9 v122 public URLs; after v124 expands sitemap to 39 URLs (1 free sample + 29 preview pages), re-run `node scripts/submit-indexnow.mjs --submit`."
+  },
+  "bingWebmasterTools": {
+    "entryUrl": "https://www.bing.com/webmasters?state=GSCImport",
+    "importMethod": "Import from Google Search Console",
+    "status": "AWAITING_USER_OAUTH_CONSENT",
+    "egoTaskSpaceId": 17,
+    "note": "Bing Webmasters GSC Import dialog was opened and 'Continue' was clicked; flow paused cleanly at Google OAuth account chooser/consent screen (accounts.google.com, scope webmasters.readonly) via EGO task.handOff() without bypassing auth."
+  }
+}
