@@ -1,0 +1,121 @@
+{
+  "candidate_commit": "edda7cc988eab7de5c506e086890cc224303b86c",
+  "baseline_commit": "c77a62ad7fdb0211b99c1c487bb54aa280aa226d",
+  "version": 122,
+  "saved_version": {
+    "id": "appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_fc66c0cf382c8191a2236dcf117826ec",
+    "project_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244",
+    "version_number": 122,
+    "source": {
+      "commit_sha": "8b15df6408fcc0efd9b5b76866c4993bb3b095ed"
+    },
+    "archive_storage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_00000000ca5082109abc530ebbf7c56f",
+      "content_hash": "sha256:fc0fcbdb834289aac2168643029fe267e2f3745a54bb6f482b5cda48adc636b1",
+      "size_bytes": 1034240,
+      "file_count": 22
+    },
+    "screenshot_url": null,
+    "deployment_id": null
+  },
+  "deployment": {
+    "id": "appgdep_6b14cc9cd41881919a22d9a1e60eeb15",
+    "project_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244",
+    "title": "中国医疗指南 · China Medical Guide",
+    "version_id": "appgprj_6afa3f1f58648191b7d60b8676cfa244~appgver_fc66c0cf382c8191a2236dcf117826ec",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6afa43096d5c81919a3deddba7cedb0f",
+    "failure_message": null,
+    "env_set_revision": 12,
+    "updated_at": "2026-12-06T02:47:04.305808+00:00"
+  },
+  "site_readback": {
+    "version": 122,
+    "access": "public",
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site",
+    "schedules": [
+      false
+    ]
+  },
+  "build": {
+    "command": "node scripts/build-worker.mjs",
+    "exit_code": 0
+  },
+  "tests": {
+    "command": "npm test",
+    "exit_code": 0
+  },
+  "browser_readback": {
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+    "checks": [
+      {
+        "path": "/beijing-hospital-appointment-foreign-passport.html",
+        "status": 200,
+        "robots": "index, follow",
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/beijing-hospital-appointment-foreign-passport.html",
+        "h1": "How to book a Beijing hospital appointment with a foreign passport"
+      },
+      {
+        "path": "/shanghai-hospital-appointment-foreign-passport.html",
+        "status": 200,
+        "robots": "index, follow",
+        "canonical": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/shanghai-hospital-appointment-foreign-passport.html",
+        "h1": "Shanghai hospital appointments with a foreign passport"
+      },
+      {
+        "path": "/sitemap.xml",
+        "status": 200,
+        "robots": "noindex, nofollow",
+        "urls": [
+          "/",
+          "/conditions.html",
+          "/language.html",
+          "/china-hospital-appointments.html",
+          "/china-medical-costs.html",
+          "/planning-medical-care-china.html",
+          "/english-speaking-hospital-services-china.html",
+          "/beijing-hospital-appointment-foreign-passport.html",
+          "/shanghai-hospital-appointment-foreign-passport.html"
+        ]
+      },
+      {
+        "path": "/",
+        "status": 200,
+        "robots": "index, follow",
+        "discovery": true
+      },
+      {
+        "path": "/access.html",
+        "status": 200,
+        "robots": "noindex, nofollow",
+        "checkoutRetry": true
+      },
+      {
+        "path": "/api/information/status",
+        "status": 401,
+        "robots": "noindex, nofollow"
+      },
+      {
+        "path": "/api/operations/config",
+        "status": 200,
+        "robots": "noindex, nofollow",
+        "enabled": true
+      },
+      {
+        "path": "/hospitals/pumch",
+        "status": 401,
+        "robots": "noindex, nofollow"
+      },
+      {
+        "path": "/app.js",
+        "status": 401,
+        "robots": "noindex, nofollow"
+      }
+    ]
+  }
+}
