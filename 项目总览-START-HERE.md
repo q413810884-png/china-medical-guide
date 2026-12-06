@@ -40,7 +40,8 @@
 | 分支 | 内容 | 状态 |
 | --- | --- | --- |
 | `main` | 线上 **v121** 源码 + `项目总览-START-HERE.md` + `项目资料/` | ✅ **当前权威主分支** |
-| `candidate/20261206-passport-guides-only` | 北京/上海外国护照预约指南独立拆分版（基于 v120，已剥离 `design-nine`，通过 `npm test`） | ⏳ **第一顺位下一批待审候选（v122 候选）** |
+| `candidate/20261206-passport-guides-only` | 北京/上海外国护照预约指南独立拆分版（已基于 **v121** 重放，提交 `edda7cc`，通过全量 `npm test`） | ⏳ **已批准作为 v122 候选（待 Codex 发布）** |
+| `candidate/20261206-visitor-dedup-cookie-fix` | 基于 v121 移植 `0008` 访客去重地基并修复 `cv_vid` Cookie（`same-origin`）与行映射 Bug（提交 `9c78695`，通过 `npm test` + 真实 Chromium E2E） | ⏳ **待审批 D1 `0008` 迁移与 Secret 后上线** |
 | `candidate/20261204-checkout-availability-retry` | 权限页（`access.html` / `purchase.js`）收银台不可用重试逻辑 | ✅ **已上线 v121（已并入 `main`）** |
 | `candidate/20261204-passport-guides-design` | 北京/上海外国护照预约指南 + discovery 页 `design-nine` 改版（3 个提交） | ⏳ 视觉改版待单独审批，**未上线** |
 | `candidate/20261126-adult-cataract-details` | 成人白内障三家医院官方详情（11-26 补丁，已在 v120 上重放） | ⏳ 需刷新来源证据后作为内容批次，**未上线** |
@@ -63,9 +64,10 @@
 
 ## 6. 下一步候选优先级与已知坑点（截至 2026-12-06）
 * `candidate/20261204-checkout-availability-retry` 已作为 **v121** 上线，现剩余未上线候选按优先级如下：
-1. **第一顺位（v122 候选）：`candidate/20261206-passport-guides-only`**（`ff66a54`）— 已拆出北京/上海外国护照挂号指南并通过全量 `npm test`（复核见 `01-验收与基线报告/20261206-北京上海护照指南独立拆分复核.md`），待李越批准发布。
-2. **第二顺位：`candidate/20261126-adult-cataract-details`** — 刷新预约/费用/材料证据后作为独立内容批次。
-3. **第三顺位：`design-nine` + `20261204-discovery-anchor.patch`** — 保留 `design-nine` 布局并实测 320–400px 与桌面吸顶导航是否遮挡锚点，仅在仍遮挡时移植高度测量偏移逻辑。
+1. **v122 候选（待 Codex 发布）：`candidate/20261206-passport-guides-only`**（`edda7cc`）— 已基于 v121 重放北京/上海外国护照挂号指南并通过全量 `npm test`（复核见 `01-验收与基线报告/20261206-北京上海护照指南独立拆分复核.md`）。
+2. **度量地基候选（待审批 `0008` 迁移）：`candidate/20261206-visitor-dedup-cookie-fix`**（`9c78695`）— 已修复 `public/operations.js` 的 `credentials: 'same-origin'` 与 `worker/operations-metrics.mjs` 第 63 行 `.map(visitorRow)` 漏映射 Bug 并完成真实 Chromium E2E 验收（见 `01-验收与基线报告/20261206-访客去重Cookie链路修复验收.md`）；上线须严格遵循「先执行 `0008` 表迁移 → 再配置 `OPERATIONS_VISITOR_SECRET`」。
+3. **内容候选：`candidate/20261126-adult-cataract-details`** — 刷新预约/费用/材料证据后作为独立内容批次。
+4. **视觉候选：`design-nine` + `20261204-discovery-anchor.patch`** — 保留 `design-nine` 布局并实测 320–400px 与桌面吸顶导航是否遮挡锚点，仅在仍遮挡时移植高度测量偏移逻辑。
 * **CMP 分叉与 D1 迁移坑点**：线上 D1 停在 `0007`（9 张表），**不含 `0008`（`information_visitor_events`）**。若后续启用 `archive/20261201-cmp-fork` 的访客去重，必须先修 `public/operations.js` 中 `credentials: 'omit'` 导致 `cv_vid` Cookie 无法复用的 Bug，且上线顺序必须**先审批并执行 `0008` 表迁移，再配置 `OPERATIONS_VISITOR_SECRET`**，避免批量写入连累现有聚合计数失败。
 
 ## 7. 本地校验
