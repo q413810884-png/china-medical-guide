@@ -117,3 +117,7 @@ A checklist for researching hospital fees in China without confusing an item pri
 Disclosure: I maintain China Medical Guide, an independent paid information directory. This is our free planning guide, not a patient story or a clinical recommendation. For each fee, record the clinic category, campus, unit, date and exclusions. Keep consultation, tests, inpatient items and travel separate. A deposit is not the final bill. Keep unknown amounts as unknown, and ask the official hospital contact about the actual scope. The guide links its local government sources; it does not establish a national price or waiting time. If commercial links are not permitted here, do not post this draft. Paid directory access is USD 5 / 168 hours, without renewal, plus applicable checkout taxes. We do not book or coordinate care.
 
 落地链接：https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html?utm_source=reddit&utm_medium=organic_social&utm_campaign=research_guides
+
+## Beijing city-intent guide candidate
+
+The standalone Beijing guide addresses the English Jingtong entry, passport and mobile verification, a published hospital contact when online registration fails, and the details to save before travelling. It uses two Beijing municipal sources reviewed on 2026-12-04. The first-visit questions are editorial prompts for the hospital. No care, slot or language is guaranteed. Track the exact page and actual search terms in Search Console after publication. This candidate has no production, indexing or traffic evidence.
