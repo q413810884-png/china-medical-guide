@@ -1,5 +1,5 @@
 // Optional coarse action counts. No health field, identity, full URL or referrer is sent.
-// No storage, cookies or fingerprint. Known channels can accompany internal links only.
+// Known channels accompany internal links; same-origin HttpOnly daily cookie deduplicates counts when enabled.
 (()=>{
  if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
  const page=location.pathname==='/access.html'?'access':['/','/index.html'].includes(location.pathname)?'discovery':null;
@@ -41,7 +41,7 @@
  const send=async event=>{
   if(!await enabled)return;
   try{
-   await fetch('/api/operations/metrics',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,page,channel}),signal:AbortSignal.timeout(3000)});
+   await fetch('/api/operations/metrics',{method:'POST',credentials:'same-origin',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,page,channel}),signal:AbortSignal.timeout(3000)});
   }catch{}
  };
  if(page==='access'){
