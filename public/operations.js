@@ -2,7 +2,7 @@
 // Known channels accompany internal links; same-origin HttpOnly daily cookie deduplicates counts when enabled.
 (()=>{
  if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
- const page=location.pathname==='/access.html'?'access':['/','/index.html'].includes(location.pathname)?'discovery':null;
+ const page=document.currentScript?.hasAttribute('data-operations-guide')?'guide':location.pathname==='/access.html'?'access':['/','/index.html'].includes(location.pathname)?'discovery':null;
  const channels=['google','bing','youtube','tiktok','instagram','facebook','reddit'];
  const current=new URL(location.href);
  const source=current.searchParams.get('utm_source');
@@ -38,15 +38,18 @@
   }catch{return false;}
  })();
  // Listen immediately so a slow config response does not lose early actions.
- const send=async event=>{
+ let pending=Promise.resolve();
+ const send=event=>pending=pending.then(async()=>{
   if(!await enabled)return;
   try{
    await fetch('/api/operations/metrics',{method:'POST',credentials:'same-origin',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,page,channel}),signal:AbortSignal.timeout(3000)});
   }catch{}
- };
+ });
  if(page==='access'){
   void send('access_open');
   document.getElementById('purchaseBegin')?.addEventListener('click',()=>send('checkout_prepare'));
+ }else if(page==='guide'){
+  void send('guide_open');
  }else{
   document.getElementById('discoveryCheck')?.addEventListener('click',()=>send('coverage_check'));
  }

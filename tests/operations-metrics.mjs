@@ -64,13 +64,13 @@ try{
  // Exercise the shipped browser script with synthetic DOM and real JS execution.
  // This verifies data minimisation, not hosted browser identity or traffic.
  const browserCode=fs.readFileSync('public/operations.js','utf8');
- async function browser({enabled=true,privacy=false,doNotTrack='0',path='/',source='youtube',referrer='',coverageLinks=[],urlAPI=URL,beforeConfig}={}){
+ async function browser({enabled=true,privacy=false,doNotTrack='0',path='/',source='youtube',referrer='',coverageLinks=[],urlAPI=URL,beforeConfig,guidePage=false}={}){
   const requests=[],listeners={};const url=new URL(path,'https://example.invalid');
   url.searchParams.set('condition','PRIVATE_CONDITION');
   if(source!==null)url.searchParams.set('utm_source',source);
   const href=url.href;
   const signIn={href:'/signin-with-chatgpt?return_to=%2Faccess.html'};
-  const document={referrer,querySelectorAll:()=>coverageLinks,getElementById(id){
+  const document={referrer,currentScript:{hasAttribute:name=>guidePage&&name==='data-operations-guide'},querySelectorAll:()=>coverageLinks,getElementById(id){
    if(id==='accessSignIn')return signIn;
    return {addEventListener:(event,fn)=>{listeners[id]=fn;}};
   }};
@@ -103,8 +103,9 @@ try{
  assert.equal((await browser({path:'/hospitals/private-id'})).requests.length,0);
  const coverageURL='https://example.invalid/#check-coverage';
  const guidePath='/planning-medical-care-china.html';
- const guide=await browser({path:guidePath,coverageLinks:[{href:coverageURL},{href:coverageURL}]});
- assert.equal(guide.requests.length,0);
+ const guide=await browser({path:guidePath,guidePage:true,coverageLinks:[{href:coverageURL},{href:coverageURL}]});
+ assert.deepEqual(JSON.parse(guide.requests[1].options.body),{event:'guide_open',page:'guide',channel:'youtube'});
+ assert.doesNotMatch(JSON.stringify(guide.requests),/PRIVATE_CONDITION|planning-medical-care/);
  assert.deepEqual(guide.coverageLinks.map(link=>link.href),Array(2).fill('https://example.invalid/?utm_source=youtube#check-coverage'));
  for(const options of [{privacy:true},{source:'PRIVATE_VALUE'}]){
   const unchanged=await browser({path:guidePath,coverageLinks:[{href:coverageURL}],...options});
@@ -159,6 +160,9 @@ try{
  const built=(await import('../dist/server/index.js?operations-test')).default;
  assert.deepEqual(await (await built.fetch(new Request('https://example.invalid/api/operations/config'),{})).json(),{enabled:false});
  assert.equal((await built.fetch(request(),{})).status,503);
+ const privacyBody=await (await built.fetch(new Request('https://example.invalid/privacy.html'),{})).text();
+ assert.match(privacyBody,/daily pseudonymous signature/);
+ assert.doesNotMatch(privacyBody,/uses no tracking cookies/);
  const builtReport=await built.fetch(report(ownerHeaders),env);assert.equal(builtReport.status,200);
 
  // Verify 0008 additive migration, daily cv_vid cookie dedup, cross-day rotation & classification.
@@ -189,6 +193,10 @@ try{
  assert.equal(secondHit.headers.get('Set-Cookie'),null);
  const thirdHit=await postDay1({event:'checkout_prepare',page:'access',channel:'direct'},{Cookie:cookiePair});
  assert.equal(thirdHit.headers.get('Set-Cookie'),null);
+ const guidePayload={event:'guide_open',page:'guide',channel:'youtube'};
+ assert.equal((await (await send(guidePayload,{})).json()).accepted,false);
+ assert.equal((await postDay1({...guidePayload,page:'access'})).status,400);
+ assert.equal((await postDay1(guidePayload,{Cookie:cookiePair})).status,200);
 
  // Forged cookie is ignored and a fresh identity + Set-Cookie is minted.
  const forgedHit=await postDay1({event:'coverage_check',page:'discovery',channel:'google'},{Cookie:'cv_vid=00000000000000000000000000000000.deadbeef'});
@@ -206,13 +214,20 @@ try{
  assert.match(nextCookie,/^cv_vid=/);
  assert.notEqual(nextCookie,cookiePair);
 
+ for(const path of ['/api/operations/visitors','/api/operations/visitor-log']){
+  const url='https://example.invalid'+path;
+  assert.equal((await secretRoute.fetch(new Request(url),secretEnv)).status,401);
+  assert.equal((await secretRoute.fetch(new Request(url,{headers:{...ownerHeaders,'oai-authenticated-user-email':'other@example.invalid'}}),secretEnv)).status,403);
+  assert.equal((await secretRoute.fetch(new Request(url,{headers:ownerHeaders}),env)).status,503);
+ }
  const visitorsResp=await secretRoute.fetch(new Request('https://example.invalid/api/operations/visitors',{headers:ownerHeaders}),secretEnv);
  assert.equal(visitorsResp.status,200);
  const visitorsJson=await visitorsResp.json();
  const day1=visitorsJson.days.find(d=>d.day==='2026-12-06');
  const day2=visitorsJson.days.find(d=>d.day==='2026-12-07');
  assert.equal(day1.visitors,2,'3 hits with same cookie + 1 forged cookie => 2 distinct human visitors');
- assert.equal(day1.human_events,4);
+ assert.equal(day1.human_events,5);
+ assert.deepEqual(day1.stage_browsers,{coverage_check:2,access_open:1,checkout_prepare:1,guide_open:1});
  assert.equal(day1.bot_events,1);
  assert.equal(day1.self_events,1);
  assert.equal(day1.distinct_signatures_sql,2);
@@ -224,10 +239,25 @@ try{
  const logResp=await secretRoute.fetch(new Request('https://example.invalid/api/operations/visitor-log',{headers:ownerHeaders}),secretEnv);
  assert.equal(logResp.status,200);
  const logLines=(await logResp.text()).trim().split('\n').map(line=>JSON.parse(line));
- assert.equal(logLines.length,7);
+ assert.equal(logLines.length,8);
+
+ // Commerce reads only bound LIVE ledger rows and emits aggregates.
+ const product='all-information-seven-days';
+ const at='2026-12-06T01:00:00.000Z';
+ const insertOrder=db.prepare('INSERT INTO information_checkout_orders(id,owner,request_key,product,mode,provider_product_id,provider_brand_id,amount_minor,currency,state,checkout_id,checkout_url,payment_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+ const insertEvent=db.prepare('INSERT INTO information_access_events VALUES(?,?,?,?,?,?,?)');
+ for(const [id,owner,payment] of [['one','BUYER','pay_one'],['two','BUYER','pay_failed'],['operator','OWNER','pay_operator']]){
+  insertOrder.run(id,owner,id,product,'live','pdt_test','brand_test',500,'USD','checkout_ready','cks_'+id,'https://example.invalid',payment,at,at);
+ }
+ for(const [id,payment,owner,status] of [['paid','pay_one','BUYER','paid'],['repeat','pay_one','BUYER','paid'],['refunded','pay_one','BUYER','refunded'],['failed','pay_failed','BUYER','failed'],['operator','pay_operator','OWNER','paid'],['unbound','pay_unbound','BUYER','paid']]){
+  insertEvent.run(id,payment,owner,product,status,at,null);
+ }
+ const commerce=(await (await secretRoute.fetch(report(ownerHeaders),secretEnv)).json()).commerce;
+ assert.deepEqual(commerce,{available:true,checkout_sessions:2,operator_checkout_sessions:1,verified_payments_with_grant:1,operator_payments_with_grant:1,refunded_payments:1,refund_pending_history:0,revocation_history:0});
+ assert.doesNotMatch(JSON.stringify(commerce),/BUYER|pay_one|cks_/);
 
  // Also verify built Worker serves /api/operations/visitors with 0008 + secret.
  const builtVisitors=await built.fetch(new Request('https://example.invalid/api/operations/visitors',{headers:ownerHeaders}),secretEnv);
  assert.equal(builtVisitors.status,200);
- console.log('PASS LOCAL ONLY: additive migration/rollback and preservation, real SQLite aggregation, cv_vid cookie dedup & daily rotation, input privacy rejection, same-origin boundary, default closed, GPC/DNT, owner report, missing-table errors and caps. Hosted identity trust and production collection NOT_RUN.');
+ console.log('PASS LOCAL ONLY: additive migration/rollback and preservation, real SQLite aggregation, cv_vid cookie dedup & daily rotation, input privacy rejection, same-origin boundary, default closed, GPC/DNT, owner report, missing-table errors and caps. Guide open, bound LIVE aggregates, refund/retry deduplication and operator separation verified. Hosted identity trust and production collection NOT_RUN.');
 }finally{db.close();}

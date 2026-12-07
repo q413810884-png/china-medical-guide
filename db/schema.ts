@@ -29,12 +29,12 @@ export const informationVisitorEvents=sqliteTable('information_visitor_events',{
  index('information_visitor_event_day_class').on(t.day,t.visitorClass),
  index('information_visitor_event_day_signature').on(t.day,t.signature),
  check('information_visitor_day',sql`length(${t.day})=10 AND ${t.day} GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'`),
- check('information_visitor_event',sql`${t.event} IN ('coverage_check','access_open','checkout_prepare')`),
- check('information_visitor_page',sql`${t.page} IN ('discovery','access')`),
+ check('information_visitor_event',sql`${t.event} IN ('coverage_check','access_open','checkout_prepare','guide_open')`),
+ check('information_visitor_page',sql`${t.page} IN ('discovery','access','guide')`),
  check('information_visitor_channel',sql`${t.channel} IN ('direct','google','bing','youtube','tiktok','instagram','facebook','reddit','other')`),
  check('information_visitor_signature',sql`length(${t.signature})=64 AND ${t.signature} NOT GLOB '*[^0-9a-f]*'`),
  check('information_visitor_class',sql`${t.visitorClass} IN ('human','bot','self','optout')`),
- check('information_visitor_pair',sql`(${t.event}='coverage_check' AND ${t.page}='discovery') OR (${t.event} IN ('access_open','checkout_prepare') AND ${t.page}='access')`)
+ check('information_visitor_pair',sql`(${t.event}='coverage_check' AND ${t.page}='discovery') OR (${t.event} IN ('access_open','checkout_prepare') AND ${t.page}='access') OR (${t.event}='guide_open' AND ${t.page}='guide')`)
 ]);
 
 // Authorized additive sandbox migration. These never represent live purchases.

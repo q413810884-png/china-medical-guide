@@ -887,11 +887,11 @@
         },
         "information_visitor_event": {
           "name": "information_visitor_event",
-          "value": "\"information_visitor_events\".\"event\" IN ('coverage_check','access_open','checkout_prepare')"
+          "value": "\"information_visitor_events\".\"event\" IN ('coverage_check','access_open','checkout_prepare','guide_open')"
         },
         "information_visitor_page": {
           "name": "information_visitor_page",
-          "value": "\"information_visitor_events\".\"page\" IN ('discovery','access')"
+          "value": "\"information_visitor_events\".\"page\" IN ('discovery','access','guide')"
         },
         "information_visitor_channel": {
           "name": "information_visitor_channel",
@@ -907,7 +907,7 @@
         },
         "information_visitor_pair": {
           "name": "information_visitor_pair",
-          "value": "(\"information_visitor_events\".\"event\"='coverage_check' AND \"information_visitor_events\".\"page\"='discovery') OR (\"information_visitor_events\".\"event\" IN ('access_open','checkout_prepare') AND \"information_visitor_events\".\"page\"='access')"
+          "value": "(\"information_visitor_events\".\"event\"='coverage_check' AND \"information_visitor_events\".\"page\"='discovery') OR (\"information_visitor_events\".\"event\" IN ('access_open','checkout_prepare') AND \"information_visitor_events\".\"page\"='access') OR (\"information_visitor_events\".\"event\"='guide_open' AND \"information_visitor_events\".\"page\"='guide')"
         }
       }
     }
