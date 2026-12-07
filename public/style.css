@@ -326,3 +326,6 @@ header nav>a:hover{background:#e6eddf}
     }
   }
 }
+
+.desk-question { margin: 1.25rem 0; padding: .8rem 1rem; border-inline-start: 3px solid currentColor; background: #f2f6f5; }
+.desk-question summary { cursor: pointer; font-weight: 650; }

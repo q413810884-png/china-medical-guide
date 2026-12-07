@@ -121,3 +121,11 @@ Disclosure: I maintain China Medical Guide, an independent paid information dire
 ## Beijing city-intent guide candidate
 
 The standalone Beijing guide addresses the English Jingtong entry, passport and mobile verification, a published hospital contact when online registration fails, and the details to save before travelling. It uses two Beijing municipal sources reviewed on 2026-12-04. The first-visit questions are editorial prompts for the hospital. No care, slot or language is guaranteed. Track the exact page and actual search terms in Search Console after publication. This candidate has no production, indexing or traffic evidence.
+
+## 2026-12-07 海外搜索基线及第一轮验证
+
+本次用已登录的 Search Console 只读查看该站网页搜索效果。2026-11-28 至 12-04 是报告当时最新的完整七天。全站展示 5、点击 0、CTR 0%；网页明细全部为首页，国家/地区明细全部为美国。热门查询无可见行。扩大到报告可见的 11-16 至 12-04，共 8 次展示、0 点击。12-06 的 YouTube 回执已记录频道首链及两条引导评论，本次不重复发布。
+
+候选在首页首屏直达免费预约和费用指南。两页均提供可展开的双语窗口问句，预约页直达北京与上海的护照指南。收费内容、医院清单及支付条件沿用原候选。来源复核日期与本次编辑日期分开。
+
+首次商业观察以获准发布后的第一个完整七天为窗口，待 GSC 数据完整后按同一资源、网页搜索、相同地域口径汇总。先看中国大陆以外的自然曝光是否超过 5 次，是否获得至少 1 次海外点击且 CTR 大于 0%，再看浏览指南、检查覆盖、打开解锁及服务端付款。同步单列美国以便与本期对照。微小样本仅作为初步信号。展示和点击来自 GSC；站内日签名与支付台账不能识别某一位搜索者及其需求。数据不足时记录实际值和观察窗口，再决定是否改标题、内容或渠道。
