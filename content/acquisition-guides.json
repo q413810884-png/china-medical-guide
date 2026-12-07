@@ -1,5 +1,5 @@
 {
-  "homeLastModified": "2026-12-04",
+  "homeLastModified": "2026-12-07",
   "reviewed": "2026-12-04",
   "reviewWindowDays": 7,
   "sources": {
@@ -43,9 +43,9 @@
   "guides": [
     {
       "path": "/china-hospital-appointments.html",
-      "lastModified": "2026-12-04",
-      "title": "Hospital appointments in China for foreigners: official channels and preparation",
-      "description": "How to research official China hospital booking channels, passport registration, adult or child services and language arrangements before travelling.",
+      "lastModified": "2026-12-07",
+      "title": "Booking a hospital appointment in China with a foreign passport",
+      "description": "Compare Beijing and Shanghai booking routes. Use an English–Chinese question at the hospital desk if the app rejects your passport or overseas phone number.",
       "keywords": [
         "hospital appointment China foreigners",
         "China hospital registration passport",
@@ -107,13 +107,18 @@
         "label": "Booking",
         "title": "Book a hospital appointment in China",
         "description": "Check passport registration, overseas phone numbers and official booking routes."
+      },
+      "deskQuestion": {
+        "label": "Show a passport registration question in English and Chinese",
+        "en": "I have a foreign passport and cannot receive the verification text. Can I register at this campus in person? Which desk should I go to, and what originals should I bring?",
+        "zh": "我持外国护照，收不到验证码。可以在这个院区现场挂号吗？请问要去哪个窗口，需要带哪些证件原件？"
       }
     },
     {
       "path": "/china-medical-costs.html",
-      "lastModified": "2026-12-04",
-      "title": "Medical treatment costs in China: consultation fees, deposits and travel budgets",
-      "description": "Understand how to research China hospital fees, inpatient deposits, treatment estimates and currency conversion without confusing a single price with a full budget.",
+      "lastModified": "2026-12-07",
+      "title": "Hospital fees in China: what to ask before paying a deposit",
+      "description": "Compare the consultation fee, tests, deposit and insurance for the clinic you intend to visit. Use the English–Chinese request to ask for an itemized estimate.",
       "keywords": [
         "medical treatment cost China",
         "China hospital consultation fees",
@@ -175,6 +180,11 @@
         "label": "Costs",
         "title": "Understand hospital fees in China",
         "description": "Compare consultation charges, deposits and international insurance."
+      },
+      "deskQuestion": {
+        "label": "Show a fee estimate request in English and Chinese",
+        "en": "Could you give me a written estimate for this clinic? Please list the consultation fee, tests and deposit separately. Which items are excluded? Will the deposit be applied to the bill, and how is any unused balance returned?",
+        "zh": "请问可以给我一份这个门诊的书面费用预估吗？请分别列出诊查费、检查费和押金。哪些项目不包含在内？押金会抵扣账单吗？剩余部分如何退还？"
       }
     },
     {

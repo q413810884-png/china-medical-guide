@@ -18,7 +18,7 @@ const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).p
 assert.deepEqual(paths,['/','/conditions.html','/language.html',...content.guides.map(guide=>guide.path)]);
 assert.equal(new Set(paths).size,paths.length);
 const datedPaths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([,url,date])=>[new URL(url).pathname,date]);
-assert.equal(content.homeLastModified,'2026-12-04');
+assert.equal(content.homeLastModified,'2026-12-07');
 assert.deepEqual(datedPaths,[['/',content.homeLastModified],...content.guides.map(guide=>[guide.path,guide.lastModified])]);
 const datedPaidPath='/hospitals/pkuih';
 const sampleMap='<urlset><url><loc>'+base+'/</loc></url><url><loc>'+base+datedPaidPath+'</loc><lastmod>2026-12-03</lastmod></url></urlset>';
@@ -48,6 +48,7 @@ for(const guide of content.guides){
   assert(body.includes(url.replaceAll('&','&amp;')));
   assert(body.includes(`Webpage checked ${checked} (UTC); recheck by ${due.toISOString().slice(0,10)}.`));
  }
+ if(guide.deskQuestion){assert(body.includes('<details class="desk-question">'));assert(body.includes(guide.deskQuestion.zh));}
  if(guide.path==='/china-hospital-appointments.html'){
   assert.match(body,/outpatient hall for in-person registration/);
   assert.match(body,/Beijing 114/);
@@ -82,7 +83,7 @@ for(const path of ['/','/conditions.html','/language.html']){
  assert.match(body,/property="og:title"/);assert.match(body,/name="twitter:card"/);
 }
 for(const path of ['/app.js','/demo.js','/hospitals/pkuih','/api/access/information'])assert.equal((await call(path)).status,401);
-const args={offer,hospitals,now:new Date(`${content.reviewed}T12:00:00Z`)};
+const args={offer,hospitals,now:new Date(`${content.homeLastModified}T12:00:00Z`)};
 const future=new Date(args.now);future.setUTCDate(future.getUTCDate()+1);
 for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked=future.toISOString().slice(0,10),c=>c.guides[1].path=c.guides[0].path,c=>c.guides[0].lastModified=future.toISOString().slice(0,10),c=>c.homeLastModified=future.toISOString().slice(0,10)]){
  const invalid=structuredClone(content);mutate(invalid);assert.throws(()=>renderAcquisitionPages(invalid,args));
