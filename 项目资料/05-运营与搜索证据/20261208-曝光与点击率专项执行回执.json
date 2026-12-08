@@ -31,10 +31,16 @@
       }
     },
     "bingWebmasterTools": {
-      "entryUrl": "https://www.bing.com/webmasters/about?state=GSCImport",
-      "status": "HANDED_OFF_FOR_USER_SIGN_IN_AND_OAUTH",
-      "egoTaskSpaceId": 9,
-      "note": "Page opened in EGO Browser TaskSpace 9 and handed off via task.handOff(); user needs to click Sign In with Google and approve GSC import."
+      "entryUrl": "https://www.bing.com/webmasters/sitemaps?siteUrl=https%3A%2F%2Fcareatlas-china-liyue.exquisitegem1.chatgpt.site%2F",
+      "siteVerifiedAndImported": true,
+      "status": "IMPORTED_AND_SITEMAP_PROCESSING",
+      "sitemapUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml",
+      "submittedDate": "2026-12-08",
+      "knownSitemaps": 1,
+      "errors": 0,
+      "warnings": 0,
+      "sitemapStatus": "正在處理 (Processing)",
+      "note": "Verified on 2026-12-08 17:00 after user completed Google OAuth consent and GSC import."
     }
   },
   "item2_mergedCandidateAndCtrOptimization": {
