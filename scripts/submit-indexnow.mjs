@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const origin='https://careatlas-china-liyue.exquisitegem1.chatgpt.site';
 const guides=JSON.parse(fs.readFileSync(new URL('../content/acquisition-guides.json',import.meta.url),'utf8'));
-const expected=['/','/conditions.html','/language.html',...guides.guides.map(g=>g.path)];
+const manifest=JSON.parse(fs.readFileSync(new URL('../content/source-manifest.json',import.meta.url),'utf8'));
+const hospitalIds=manifest.records.map(r=>r.id);
+const expected=['/','/conditions.html','/language.html',...guides.guides.map(g=>g.path),...hospitalIds.map(id=>'/hospitals/'+id)];
 const get=url=>fetch(url,{redirect:'error',signal:AbortSignal.timeout(15000)});
 export async function submitIndexNow({submit=false,fetcher=get,poster=(url,options)=>fetch(url,options)}={}){
  const sitemap=await fetcher(origin+'/sitemap.xml');

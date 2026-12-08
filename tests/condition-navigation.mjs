@@ -19,12 +19,17 @@ const gated={INFORMATION_PAYWALL:'enabled'};
 const landing=await built.fetch(new Request('https://careatlas.example/'),gated);
 assert.equal(landing.status,200);
 const landingText=await landing.text();assert.match(landingText,/discoveryCondition/);
-for(const h of hospitals)assert.ok(!landingText.includes(h.name),'Hospital name leaked in free landing');
+assert.doesNotMatch(landingText,/69156699|pkucare\.com|tel:|mailto:|CNY 900|feeItems/);
+assert.match(landingText,/\/hospitals\/pumch/);
 const publicScript=await(await built.fetch(new Request('https://careatlas.example/discovery.js'),gated)).text();
 for(const h of hospitals)assert.ok(!publicScript.includes(h.name),'Hospital name leaked in public coverage');
 assert.doesNotMatch(publicScript,/feeItems|checkout_url|contactInfo|localStorage|sessionStorage/);
 assert.equal((await built.fetch(new Request('https://careatlas.example/app.js'),gated)).status,401);
-assert.equal((await built.fetch(new Request('https://careatlas.example/hospitals/'+hospitals[0].id),gated)).status,401);
+assert.equal((await built.fetch(new Request('https://careatlas.example/methodology.html'),gated)).status,401);
+assert.equal((await built.fetch(new Request('https://careatlas.example/hospitals/pumch'),gated)).status,200);
+const huashanPreview=await built.fetch(new Request('https://careatlas.example/hospitals/huashan'),gated);
+assert.equal(huashanPreview.status,200);
+assert.doesNotMatch(await huashanPreview.text(),/Middle Wulumuqi Road/);
 const searchGuide=await built.fetch(new Request('https://careatlas.example/conditions.html'),gated);
 assert.equal(searchGuide.status,200);
 assert.match(searchGuide.headers.get('x-robots-tag'),/index, follow/);
@@ -57,6 +62,6 @@ assert.match(purchaseAction(503,{code:'sales_closed'}).message,/Sales are not op
 // A paid deployment must not submit inaccessible content to crawlers.
 const paidMap=await(await built.fetch(new Request('https://careatlas.example/sitemap.xml'),gated)).text();
 const paidPaths=[...paidMap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(m=>m[1]);
-assert.deepEqual(paidPaths,['/','/conditions.html','/language.html','/china-hospital-appointments.html','/china-medical-costs.html','/planning-medical-care-china.html','/english-speaking-hospital-services-china.html','/beijing-hospital-appointment-foreign-passport.html','/shanghai-hospital-appointment-foreign-passport.html']);
+assert.deepEqual(paidPaths,['/','/conditions.html','/language.html','/china-hospital-appointments.html','/china-medical-costs.html','/planning-medical-care-china.html','/english-speaking-hospital-services-china.html','/beijing-hospital-appointment-foreign-passport.html','/shanghai-hospital-appointment-foreign-passport.html',...hospitals.map(h=>'/hospitals/'+h.id)]);
 for(const path of paidPaths){const r=await built.fetch(new Request('https://careatlas.example'+path),gated);assert.equal(r.status,200);assert.equal(r.headers.get('X-Robots-Tag'),'index, follow');}
-assert(!paidMap.includes('/hospitals/'));assert(!paidMap.includes('/budget.html'));
+assert(!paidMap.includes('/budget.html'));assert(!paidMap.includes('/methodology.html'));

@@ -27,7 +27,7 @@ try {
  assert.equal(landing.status,200);const landingBody=await landing.text();
  assert.match(landingBody,/Seven-day information access/);assert.match(landingBody,/href="\/access.html"/);
  assert.doesNotMatch(landingBody,/src="\/app.js"/);assert.doesNotMatch(landingBody,/69156699/);
- const paths=['/app.js','/methodology.html','/journey.html','/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt','/source-manifest.json','/hospitals/pumch'];
+ const paths=['/app.js','/methodology.html','/journey.html','/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt','/source-manifest.json'];
  const protectedRequest=path=>new Request('https://test.site'+path,{headers:{'oai-authenticated-user-id':'a'}});
  for(const path of paths){
   const response=await builtHandler.fetch(protectedRequest(path),protectedEnv);
@@ -37,6 +37,9 @@ try {
    assert.match(body,/does not accept medical records/);assert.doesNotMatch(body,/<form|<input|<textarea/i);
   }
  }
+ const activePkuih=await builtHandler.fetch(protectedRequest('/hospitals/pkuih'),protectedEnv);
+ assert.equal(activePkuih.status,200);assert.equal(activePkuih.headers.get('Cache-Control'),'no-store');
+ assert.match(await activePkuih.text(),/pub-gjyygjylzx-gw@pkucare\.com/);
  assert.equal(evaluateAccess(await store.forOwner('a'),'a').active,true);
  assert.equal(evaluateAccess(await store.forOwner('b'),'b').active,false);
  insert.run('refund1','payment1','a',values[3],'refunded',values[5]);
@@ -44,7 +47,11 @@ try {
  assert.equal(evaluateAccess(await createAccessStore(adapter).forOwner('a'),'a').active,false);
  assert.equal((await builtHandler.fetch(request(),environment)).status,403);
  for(const path of paths)assert.equal((await builtHandler.fetch(protectedRequest(path),protectedEnv)).status,403,path);
- const deniedPage=await builtHandler.fetch(protectedRequest('/hospitals/pumch'),protectedEnv);
- assert.match(await deniedPage.text(),/href="\/access.html"/);
+ const deniedPreview=await builtHandler.fetch(protectedRequest('/hospitals/pkuih'),protectedEnv);
+ assert.equal(deniedPreview.status,200);
+ const deniedText=await deniedPreview.text();
+ assert.match(deniedText,/href="\/access\.html"/);
+ assert.doesNotMatch(deniedText,/pub-gjyygjylzx-gw@pkucare\.com/);
+ assert.equal((await builtHandler.fetch(new Request('https://test.site/hospitals/pumch'),protectedEnv)).status,200);
  console.log('PASS: disk SQLite access schema, duplicate event rejection, owner isolation and refund revocation after database close/reopen. Hosted persistence not tested.');
 } finally {db.close();fs.rmSync(dir,{recursive:true})}

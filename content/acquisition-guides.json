@@ -1,5 +1,5 @@
 {
-  "homeLastModified": "2026-12-07",
+  "homeLastModified": "2026-12-08",
   "reviewed": "2026-12-04",
   "reviewWindowDays": 7,
   "sources": {
@@ -43,9 +43,9 @@
   "guides": [
     {
       "path": "/china-hospital-appointments.html",
-      "lastModified": "2026-12-07",
-      "title": "Booking a hospital appointment in China with a foreign passport",
-      "description": "Compare Beijing and Shanghai booking routes. Use an English–Chinese question at the hospital desk if the app rejects your passport or overseas phone number.",
+      "lastModified": "2026-12-08",
+      "title": "How to Book a Hospital Appointment in China With a Foreign Passport",
+      "description": "No Chinese ID or +86 SMS? Compare Beijing & Shanghai official booking routes, in-person passport registration windows, and bilingual hospital desk phrases.",
       "keywords": [
         "hospital appointment China foreigners",
         "China hospital registration passport",
@@ -116,9 +116,9 @@
     },
     {
       "path": "/china-medical-costs.html",
-      "lastModified": "2026-12-07",
-      "title": "Hospital fees in China: what to ask before paying a deposit",
-      "description": "Compare the consultation fee, tests, deposit and insurance for the clinic you intend to visit. Use the English–Chinese request to ask for an itemized estimate.",
+      "lastModified": "2026-12-08",
+      "title": "China Hospital Fees & Deposits: What Foreign Patients Pay (Checklist)",
+      "description": "Separate ordinary vs. International Department fees, tests, inpatient deposits & direct billing in China. Includes bilingual desk card to request an itemized estimate.",
       "keywords": [
         "medical treatment cost China",
         "China hospital consultation fees",
@@ -189,9 +189,9 @@
     },
     {
       "path": "/planning-medical-care-china.html",
-      "lastModified": "2026-12-04",
-      "title": "Planning medical care in China: waiting-time questions and travel preparation",
-      "description": "A planning checklist for overseas visitors researching care in China: appointment lead time, investigations, treatment schedules, recovery questions and travel costs.",
+      "lastModified": "2026-12-08",
+      "title": "Medical Travel to China: Waiting Times, Booking & Trip Prep Checklist",
+      "description": "Planning a hospital visit in China from abroad? Separate appointment lead times from lab tests, treatment & recovery, and verify official requirements before flights.",
       "keywords": [
         "medical care China foreigners",
         "medical tourism China planning",
@@ -251,9 +251,9 @@
     },
     {
       "path": "/english-speaking-hospital-services-china.html",
-      "lastModified": "2026-12-04",
-      "title": "English-speaking hospital services in China: what to check",
-      "description": "Find official Beijing and Shanghai hospital directories and learn how to confirm English-speaking clinicians, interpreters and records before an appointment in China.",
+      "lastModified": "2026-12-08",
+      "title": "English-Speaking Hospitals in China: Beijing & Shanghai Directories",
+      "description": "Find official Beijing & Shanghai international hospital directories and confirm English-speaking doctors, interpreters, and bilingual medical records before booking.",
       "keywords": [
         "English-speaking hospitals in China",
         "English-speaking hospital services Beijing",
@@ -300,9 +300,9 @@
     },
     {
       "path": "/beijing-hospital-appointment-foreign-passport.html",
-      "lastModified": "2026-12-04",
-      "title": "How to book a Beijing hospital appointment with a foreign passport",
-      "description": "Find the English Jingtong route for Beijing 114 and check passport registration, overseas-number verification and the right hospital campus before you travel.",
+      "lastModified": "2026-12-08",
+      "title": "Beijing Hospital Appointment With a Foreign Passport (Jingtong & 114)",
+      "description": "Step-by-step foreign passport booking for Beijing public hospitals: English Jingtong/114 mini-program, overseas phone workarounds, and staffed window check-in.",
       "keywords": [
         "Beijing hospital appointment foreign passport",
         "English Jingtong Beijing 114 outpatient appointment",
@@ -353,9 +353,9 @@
     },
     {
       "path": "/shanghai-hospital-appointment-foreign-passport.html",
-      "lastModified": "2026-12-04",
-      "title": "Shanghai hospital appointments with a foreign passport",
-      "description": "How to book a Shanghai outpatient visit, what to bring for first-time passport registration, and what to do if Suishenban cannot verify your phone number.",
+      "lastModified": "2026-12-08",
+      "title": "Shanghai Hospital Appointment With a Foreign Passport (Suishenban)",
+      "description": "How foreigners book Shanghai hospitals: first-visit passport window registration, Suishenban overseas-phone limits, and International Department contacts.",
       "keywords": [
         "Shanghai hospital appointment foreign passport",
         "Shanghai hospital SMS verification overseas phone number",
