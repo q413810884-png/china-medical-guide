@@ -1,5 +1,5 @@
 // Private, authenticated TEST ONLY workflow. No provider SDKs, payment credentials or external calls.
-export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory,privacyExporter,budgetRateReader,publicDiscoveryPaths=['/','/conditions.html','/language.html'],operationsFactory){
+export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,accessStoreFactory,informationTestRoutesFactory,informationLiveRoutesFactory,privacyExporter,budgetRateReader,publicDiscoveryPaths=['/','/conditions.html','/language.html'],operationsFactory,renderHospitalPreviewPage=null){
  const operationsRoutes=operationsFactory?.();
  const informationTestRoutes=informationTestRoutesFactory?.(hospitals);
  const informationLiveRoutes=informationLiveRoutesFactory?.(hospitals);
@@ -54,8 +54,10 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    const discovery=assets['/discovery.html'];
    return discovery?new Response(discovery.body,{headers:{...security,'X-Robots-Tag':'index, follow','Content-Type':discovery.type,'Cache-Control':'no-store'}}):new Response('<h1>China Medical Guide</h1><p>Seven-day information access required.</p><a href="/access.html">Check access</a>',{headers:{...security,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
   }
+  const hasHospitalPreview=typeof renderHospitalPreviewPage==='function';
+  const freeSamplePath='/hospitals/pumch';
   const gatedInformation=paywalled&&(
-   ['/app.js','/demo.js','/demo.html','/methodology.html','/journey.html','/journey.js','/budget.html','/budget.js','/budget-planning.js','/hainan.js','/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt','/source-manifest.json'].includes(path)||path==='/api/budget/rate'||path.startsWith('/hospitals/')||path.startsWith('/api/demo'));
+   ['/app.js','/demo.js','/demo.html','/methodology.html','/journey.html','/journey.js','/budget.html','/budget.js','/budget-planning.js','/hainan.js','/preparation.html','/hainan.html','/records-outline.txt','/budget-outline.txt','/source-manifest.json'].includes(path)||path==='/api/budget/rate'||(!hasHospitalPreview&&path.startsWith('/hospitals/'))||path.startsWith('/api/demo'));
   if(gatedInformation){
    const denied=(message,status)=>{
     if(path.startsWith('/hospitals/')||path.endsWith('.html'))return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Information access</title><main><h1>Information access</h1><p>'+message+'</p><p><a href="/access.html">Check your seven-day access</a></p><p>Check current purchase availability and your saved order before paying. Do not pay again to resolve an access problem.</p></main></html>',{status,headers:{...security,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
@@ -97,7 +99,20 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
   if(path==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml\n',{headers:{...security,'Content-Type':'text/plain'}});
   const publicPage=publicDiscoveryPaths.includes(path)||['/conditions.html','/language.html','/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
   const pageSecurity={...security,'X-Robots-Tag':publicPage&&!gatedInformation?'index, follow':'noindex, nofollow',...(gatedInformation?{'Cache-Control':'no-store'}:{})};
-  if(path.startsWith('/hospitals/')&&renderInfoPage){const h=known(path.slice('/hospitals/'.length));return h?new Response(gatedInformation?guardedHTML(renderInfoPage(h)):renderInfoPage(h),{headers:{...pageSecurity,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}}):new Response('Record not found',{status:404,headers:security});}
+  if(path.startsWith('/hospitals/')&&renderInfoPage){
+   const h=known(path.slice('/hospitals/'.length));
+   if(!h)return new Response('Record not found',{status:404,headers:security});
+   if(hasHospitalPreview&&paywalled){
+    if(path===freeSamplePath)return new Response(renderInfoPage(h,new Date(),{isFreeSample:true}),{headers:{...security,'X-Robots-Tag':'index, follow','Content-Type':'text/html;charset=utf-8'}});
+    const owner=req.headers.get('oai-authenticated-user-id');
+    if(owner){
+     const entitlement=await entitlementFor(owner);
+     if(entitlement?.active)return new Response(guardedHTML(renderInfoPage(h)),{headers:{...security,'X-Robots-Tag':'noindex, nofollow','Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
+    }
+    return new Response(renderHospitalPreviewPage(h),{headers:{...security,'X-Robots-Tag':'index, follow','Content-Type':'text/html;charset=utf-8'}});
+   }
+   return new Response(gatedInformation?guardedHTML(renderInfoPage(h)):renderInfoPage(h),{headers:{...pageSecurity,'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
+  }
   if(!path.startsWith('/api/demo')){const asset=assets[path==='/'?'/index.html':path];return asset?new Response(gatedInformation&&asset.type.startsWith('text/html')?guardedHTML(asset.body):asset.body,{headers:{...pageSecurity,'Content-Type':asset.type,'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}}):new Response('Not found',{status:404,headers:security});}
   const owner=req.headers.get('oai-authenticated-user-id');if(!owner)return json({error:'The test workflow did not receive a signed-in account. Open the site in your signed-in session and reload the page.'},401);
   if(!env.DB)return json({error:'Test persistence is unavailable. No order was created.'},503);
