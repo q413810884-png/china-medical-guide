@@ -1,0 +1,137 @@
+{
+  "executedAt": "2026-12-08T15:14:00+08:00",
+  "liveSiteObserved": {
+    "url": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/",
+    "deployedVersion": "v122",
+    "sitemapUrlCount": 9,
+    "hasPlanBHospitalPreviews": false
+  },
+  "item1_searchIndexing": {
+    "googleSearchConsole": {
+      "performanceObserved": {
+        "updatedAgo": "4 hours ago (2026-12-08)",
+        "totalClicks": 0,
+        "totalImpressions": 8,
+        "averageCtr": "0%",
+        "averagePosition": 1.6,
+        "indexedPages": 1,
+        "notIndexedPages": 5
+      },
+      "urlInspection": {
+        "testedUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/beijing-hospital-appointment-foreign-passport.html",
+        "status": "QUOTA_EXCEEDED",
+        "remainingFiveGuides": "SKIPPED_AFTER_QUOTA_LIMIT"
+      },
+      "sitemapResubmission": {
+        "sitemapPath": "/sitemap.xml",
+        "status": "SUCCESS",
+        "submittedDate": "2026-12-08",
+        "lastReadDate": "2026-12-08",
+        "discoveredPages": 9
+      }
+    },
+    "bingWebmasterTools": {
+      "entryUrl": "https://www.bing.com/webmasters/about?state=GSCImport",
+      "status": "HANDED_OFF_FOR_USER_SIGN_IN_AND_OAUTH",
+      "egoTaskSpaceId": 9,
+      "note": "Page opened in EGO Browser TaskSpace 9 and handed off via task.handOff(); user needs to click Sign In with Google and approve GSC import."
+    }
+  },
+  "item2_mergedCandidateAndCtrOptimization": {
+    "branch": "candidate/20261208-exposure-ctr-plan-b",
+    "commit": "30b06c5",
+    "pushedToOrigin": true,
+    "mainUntouchedOnV122": true,
+    "mergedSources": [
+      "candidate/20261207-commercial-validation (461eebd)",
+      "candidate/20261206-redesign-and-hospital-previews (2a4a3a3)"
+    ],
+    "keyDeliverables": [
+      "1 free full sample hospital (/hospitals/pumch) + 29 zero-leakage SEO hospital preview pages (39-URL sitemap + IndexNow sync)",
+      "D1 0008 daily visitor dedup + cv_vid same-origin cookie fix + guide_open event tracking + LIVE order/entitlement operations report",
+      "Plan B conversion redesign + 12-07 direct appointment/fee guide links + expandable bilingual desk questions + hospital registration desk card",
+      "CTR-focused <title> and <meta description> optimization across homepage, all 6 public guides, PUMCH free sample, and all 29 hospital preview pages"
+    ],
+    "automatedTests": {
+      "command": "node scripts/build-worker.mjs && npm test",
+      "exitCode": 0,
+      "passedScripts": 38,
+      "zeroLeakageCheck": "PASS across all 29 non-sample hospital previews"
+    }
+  },
+  "item3_redditReplies": {
+    "account": "Liyue0228",
+    "totalPosted": 8,
+    "withLiveGuideLinks": 3,
+    "pureValueNoLink": 5,
+    "posts": [
+      {
+        "id": "candidate_1",
+        "subreddit": "r/beijing",
+        "threadUrl": "https://www.reddit.com/r/beijing/comments/1w8wn8a/hospital_advice/",
+        "permalink": "https://old.reddit.com/r/beijing/comments/1w8wn8a/hospital_advice/19tsvr1inab6p/",
+        "hasLink": true,
+        "landingUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/beijing-hospital-appointment-foreign-passport.html?utm_source=reddit&utm_medium=organic_social&utm_campaign=beijing_hospital",
+        "status": "POSTED"
+      },
+      {
+        "id": "candidate_2",
+        "subreddit": "r/chinatravel",
+        "threadUrl": "https://www.reddit.com/r/chinatravel/comments/1y9b6g6/medical_tourism_with_neurology_speciality/",
+        "permalink": "https://old.reddit.com/r/chinatravel/comments/1y9b6g6/medical_tourism_with_neurology_speciality/19tsvocbna25e/",
+        "hasLink": false,
+        "status": "POSTED"
+      },
+      {
+        "id": "candidate_3",
+        "subreddit": "r/beijing",
+        "threadUrl": "https://www.reddit.com/r/beijing/comments/1wm3eu8/recommendations_for_dermatologist/",
+        "permalink": "https://old.reddit.com/r/beijing/comments/1wm3eu8/recommendations_for_dermatologist/19tsvov3ijo9u/",
+        "hasLink": true,
+        "landingUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html?utm_source=reddit&utm_medium=organic_social&utm_campaign=beijing_dermatology",
+        "status": "POSTED"
+      },
+      {
+        "id": "candidate_4",
+        "subreddit": "r/chinatravel",
+        "threadUrl": "https://www.reddit.com/r/chinatravel/comments/1xz2lmy/everyone_goes_to_thailand_for_treatment_why_not/",
+        "permalink": "https://old.reddit.com/r/chinatravel/comments/1xz2lmy/everyone_goes_to_thailand_for_treatment_why_not/19tsvpegtga10/",
+        "hasLink": false,
+        "status": "POSTED"
+      },
+      {
+        "id": "candidate_5",
+        "subreddit": "r/beijing",
+        "threadUrl": "https://www.reddit.com/r/beijing/comments/1vh467v/smile_eye_surgery_in_beijing_euroeyes_tongren/",
+        "permalink": "https://old.reddit.com/r/beijing/comments/1vh467v/smile_eye_surgery_in_beijing_euroeyes_tongren/19tsvpxp5t6lg/",
+        "hasLink": true,
+        "landingUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/beijing-hospital-appointment-foreign-passport.html?utm_source=reddit&utm_medium=organic_social&utm_campaign=beijing_smile",
+        "status": "POSTED"
+      },
+      {
+        "id": "candidate_6",
+        "subreddit": "r/China",
+        "threadUrl": "https://www.reddit.com/r/China/comments/1xn7q9t/looking_for_recommendations_for_mole_removal_in/",
+        "permalink": "https://old.reddit.com/r/China/comments/1xn7q9t/looking_for_recommendations_for_mole_removal_in/19tsvrl1czejk/",
+        "hasLink": false,
+        "status": "POSTED"
+      },
+      {
+        "id": "candidate_7",
+        "subreddit": "r/chinatravel",
+        "threadUrl": "https://www.reddit.com/r/chinatravel/comments/1xz99kw/would_you_get_a_checkup_on_a_trip_to_chengdu/",
+        "permalink": "https://old.reddit.com/r/chinatravel/comments/1xz99kw/would_you_get_a_checkup_on_a_trip_to_chengdu/19tsvs3vowrpe/",
+        "hasLink": false,
+        "status": "POSTED"
+      },
+      {
+        "id": "candidate_8",
+        "subreddit": "r/China",
+        "threadUrl": "https://www.reddit.com/r/China/comments/1xgu7bn/how_can_we_deal_with_the_hospital_system_in/",
+        "permalink": "https://old.reddit.com/r/China/comments/1xgu7bn/how_can_we_deal_with_the_hospital_system_in_china/19tsvsnwc3pgg/",
+        "hasLink": false,
+        "status": "POSTED"
+      }
+    ]
+  }
+}
