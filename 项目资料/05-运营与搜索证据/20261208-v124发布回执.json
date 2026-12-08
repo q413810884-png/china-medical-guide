@@ -1,0 +1,24 @@
+{
+  "version": 124,
+  "deployment_id": "appgdep_6b17cb50850481918d507745ee68a4ff",
+  "source_sha": "ca1b049d406ed8711b7b8fcf6adb5cf0f4e1f4e8",
+  "candidate_sha": "30b06c5043826341d035f92f7c4cf3f9af4837c3",
+  "deployment_status": "succeeded",
+  "env_revision": 13,
+  "changed_files": 16,
+  "npm_test": "PASS",
+  "build_worker": "PASS",
+  "production_migration_or_env_mutations": false,
+  "authenticated_operations_visitors": {
+    "status": 200,
+    "available": true,
+    "days": 30
+  },
+  "authenticated_operations_report": {
+    "status": 200,
+    "available": true,
+    "commerce_available": true
+  },
+  "anonymous_live_acceptance": "INCONCLUSIVE: Cloudflare HTTP 403 at sitemap before application checks",
+  "local_anonymous_boundary_tests": "PASS"
+}

@@ -139,5 +139,41 @@
         "status": "POSTED"
       }
     ]
+  },
+  "item4_v124ProductionVerificationAnd39UrlIndexing": {
+    "verifiedAt": "2026-12-08T17:26:00+08:00",
+    "deploymentId": "appgdep_6b17cb50850481918d507745ee68a4ff",
+    "sitesSourceSha": "ca1b049d406ed8711b7b8fcf6adb5cf0f4e1f4e8",
+    "candidateCommit": "30b06c5043826341d035f92f7c4cf3f9af4837c3",
+    "egoBrowserLiveVerification": {
+      "sitemapCount": 39,
+      "homeTitle": "China Hospital Guide for Foreigners: Booking, Fees & 30 Hospitals",
+      "homeH1": "Navigate China’s top hospitals without the guesswork.",
+      "hasSamplePreview": true,
+      "pumchFreeFullSample": {
+        "status": "PASS",
+        "hasFreeBanner": true,
+        "hasPhone69156699": true
+      },
+      "zeroLeakagePreviews": {
+        "pkuih": { "isPreview": true, "leakedEmail": false, "leakedTel": false, "leakedMailto": false },
+        "huashan": { "isPreview": true, "leakedTel": false, "leakedMailto": false }
+      },
+      "anonymousPaywall": {
+        "appJs": 401,
+        "apiAccessInformation": 401,
+        "nonexistentHospital": 404
+      }
+    },
+    "indexNow39Urls": {
+      "mode": "LIVE_PUBLIC_URL_NOTIFICATION",
+      "httpStatus": 200,
+      "publicURLs": 39,
+      "received": true,
+      "pendingVerification": false,
+      "indexingProven": false
+    },
+    "gscSitemapResubmit": "SUBMITTED_2026-12-08",
+    "bingSitemapResubmit": "SUBMITTED_2026-12-08_PROCESSING"
   }
 }
