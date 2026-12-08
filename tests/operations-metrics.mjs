@@ -14,7 +14,28 @@ try{
  db.exec('BEGIN');assert.throws(()=>db.exec(proposal+'; BAD SQL'));db.exec('ROLLBACK');assert.deepEqual(db.prepare("SELECT name,sql FROM sqlite_master ORDER BY name").all(),before);
  db.exec(proposal);assert.deepEqual(db.prepare('SELECT * FROM deleted_test_requests').all(),old);
  for(const row of before)assert.deepEqual(db.prepare('SELECT name,sql FROM sqlite_master WHERE name=?').get(row.name),row);
- const DB={prepare(sql){return {bind(...args){return {async run(){return db.prepare(sql).run(...args);},async all(){return {results:db.prepare(sql).all(...args)};}};}};}};
+ const DB={
+  prepare(sql){
+   return {bind(...args){
+    const stmt=db.prepare(sql);
+    return {
+     run:()=>stmt.run(...args),
+     all:()=>({results:stmt.all(...args)})
+    };
+   }};
+  },
+  async batch(statements){
+   db.exec('BEGIN');
+   try{
+    const results=statements.map(statement=>statement.run());
+    db.exec('COMMIT');
+    return results;
+   }catch(error){
+    db.exec('ROLLBACK');
+    throw error;
+   }
+  }
+ };
  const env={DB,OPERATIONS_METRICS_ENABLED:'true',OPERATIONS_OWNER_EMAIL:'owner@example.invalid'};
  const route=createOperationsMetrics({now:()=>new Date('2026-11-24T16:00:00Z')});
  const payload={event:'coverage_check',page:'discovery',channel:'youtube'};
@@ -43,13 +64,13 @@ try{
  // Exercise the shipped browser script with synthetic DOM and real JS execution.
  // This verifies data minimisation, not hosted browser identity or traffic.
  const browserCode=fs.readFileSync('public/operations.js','utf8');
- async function browser({enabled=true,privacy=false,doNotTrack='0',path='/',source='youtube',referrer='',coverageLinks=[],urlAPI=URL,beforeConfig}={}){
+ async function browser({enabled=true,privacy=false,doNotTrack='0',path='/',source='youtube',referrer='',coverageLinks=[],urlAPI=URL,beforeConfig,guidePage=false}={}){
   const requests=[],listeners={};const url=new URL(path,'https://example.invalid');
   url.searchParams.set('condition','PRIVATE_CONDITION');
   if(source!==null)url.searchParams.set('utm_source',source);
   const href=url.href;
   const signIn={href:'/signin-with-chatgpt?return_to=%2Faccess.html'};
-  const document={referrer,querySelectorAll:()=>coverageLinks,getElementById(id){
+  const document={referrer,currentScript:{hasAttribute:name=>guidePage&&name==='data-operations-guide'},querySelectorAll:()=>coverageLinks,getElementById(id){
    if(id==='accessSignIn')return signIn;
    return {addEventListener:(event,fn)=>{listeners[id]=fn;}};
   }};
@@ -65,7 +86,7 @@ try{
  }
  const off=await browser({enabled:false});await off.listeners.discoveryCheck();assert.equal(off.requests.length,1);
  const privacy=await browser({privacy:true});assert.equal(privacy.requests.length,0);
- const discovery=await browser();discovery.listeners.discoveryCheck();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(JSON.parse(discovery.requests[1].options.body),payload);assert.equal(discovery.requests[1].options.credentials,'omit');assert(!JSON.stringify(discovery.requests).includes('PRIVATE_CONDITION'));
+ const discovery=await browser();discovery.listeners.discoveryCheck();await new Promise(resolve=>setImmediate(resolve));assert.deepEqual(JSON.parse(discovery.requests[1].options.body),payload);assert.equal(discovery.requests[0].options.credentials,'omit');assert.equal(discovery.requests[1].options.credentials,'same-origin');assert(!JSON.stringify(discovery.requests).includes('PRIVATE_CONDITION'));
  const access=await browser({path:'/access.html',source:'arbitrary-private-value'});assert.deepEqual(JSON.parse(access.requests[1].options.body),{event:'access_open',page:'access',channel:'other'});await access.listeners.purchaseBegin();assert.equal(JSON.parse(access.requests[2].options.body).event,'checkout_prepare');
  const accessURL=href=>new URL(href,'https://example.invalid');
  const signInReturn=href=>accessURL(href).searchParams.get('return_to');
@@ -82,8 +103,9 @@ try{
  assert.equal((await browser({path:'/hospitals/private-id'})).requests.length,0);
  const coverageURL='https://example.invalid/#check-coverage';
  const guidePath='/planning-medical-care-china.html';
- const guide=await browser({path:guidePath,coverageLinks:[{href:coverageURL},{href:coverageURL}]});
- assert.equal(guide.requests.length,0);
+ const guide=await browser({path:guidePath,guidePage:true,coverageLinks:[{href:coverageURL},{href:coverageURL}]});
+ assert.deepEqual(JSON.parse(guide.requests[1].options.body),{event:'guide_open',page:'guide',channel:'youtube'});
+ assert.doesNotMatch(JSON.stringify(guide.requests),/PRIVATE_CONDITION|planning-medical-care/);
  assert.deepEqual(guide.coverageLinks.map(link=>link.href),Array(2).fill('https://example.invalid/?utm_source=youtube#check-coverage'));
  for(const options of [{privacy:true},{source:'PRIVATE_VALUE'}]){
   const unchanged=await browser({path:guidePath,coverageLinks:[{href:coverageURL}],...options});
@@ -138,6 +160,104 @@ try{
  const built=(await import('../dist/server/index.js?operations-test')).default;
  assert.deepEqual(await (await built.fetch(new Request('https://example.invalid/api/operations/config'),{})).json(),{enabled:false});
  assert.equal((await built.fetch(request(),{})).status,503);
+ const privacyBody=await (await built.fetch(new Request('https://example.invalid/privacy.html'),{})).text();
+ assert.match(privacyBody,/daily pseudonymous signature/);
+ assert.doesNotMatch(privacyBody,/uses no tracking cookies/);
  const builtReport=await built.fetch(report(ownerHeaders),env);assert.equal(builtReport.status,200);
- console.log('PASS LOCAL ONLY: additive migration/rollback and preservation, real SQLite aggregation, input privacy rejection, same-origin boundary, default closed, GPC/DNT, owner report, missing-table errors and caps. Hosted identity trust and production collection NOT_RUN.');
+
+ // Verify 0008 additive migration, daily cv_vid cookie dedup, cross-day rotation & classification.
+ const before0008=db.prepare("SELECT name,sql FROM sqlite_master ORDER BY name").all();
+ const metricsBefore0008=db.prepare('SELECT * FROM information_daily_metrics').all();
+ const migration0008=fs.readFileSync('drizzle/0008_overjoyed_chimera.sql','utf8');
+ assert.doesNotMatch(migration0008,/\b(?:DROP|ALTER|DELETE|UPDATE|INSERT|REPLACE)\s+(?:TABLE|FROM|INTO)?\s*(?:information_|demo_|deleted_)/i);
+ db.exec('BEGIN');assert.throws(()=>db.exec(migration0008+'; BAD SQL'));db.exec('ROLLBACK');
+ assert.deepEqual(db.prepare("SELECT name,sql FROM sqlite_master ORDER BY name").all(),before0008);
+ db.exec(migration0008);
+ assert.deepEqual(db.prepare('SELECT * FROM information_daily_metrics').all(),metricsBefore0008);
+
+ let currentTime=new Date('2026-12-06T01:00:00Z'); // 09:00 Asia/Shanghai on 2026-12-06
+ const secretRoute=createOperationsMetrics({now:()=>currentTime});
+ const secretEnv={...env,OPERATIONS_VISITOR_SECRET:'test-visitor-secret-32-chars-minimum!'};
+ const uaBrowser='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36';
+ const postDay1=(body,extraHeaders={})=>secretRoute.fetch(request(body,{'User-Agent':uaBrowser,...extraHeaders}),secretEnv);
+
+ // First visit without cookie mints HttpOnly SameSite=Lax cv_vid cookie and writes human event.
+ const firstHit=await postDay1({event:'coverage_check',page:'discovery',channel:'youtube'});
+ assert.equal(firstHit.status,200);
+ const setCookie=firstHit.headers.get('Set-Cookie')||'';
+ assert.match(setCookie,/^cv_vid=[0-9a-f]{32}\.[0-9a-f]{64}; Path=\/; Max-Age=\d+; HttpOnly; SameSite=Lax; Secure$/);
+ const cookiePair=setCookie.split(';')[0];
+
+ // Second and third visits same day with the same cv_vid cookie reuse the signature (deduped to 1 visitor).
+ const secondHit=await postDay1({event:'access_open',page:'access',channel:'youtube'},{Cookie:cookiePair});
+ assert.equal(secondHit.headers.get('Set-Cookie'),null);
+ const thirdHit=await postDay1({event:'checkout_prepare',page:'access',channel:'direct'},{Cookie:cookiePair});
+ assert.equal(thirdHit.headers.get('Set-Cookie'),null);
+ const guidePayload={event:'guide_open',page:'guide',channel:'youtube'};
+ assert.equal((await (await send(guidePayload,{})).json()).accepted,false);
+ assert.equal((await postDay1({...guidePayload,page:'access'})).status,400);
+ assert.equal((await postDay1(guidePayload,{Cookie:cookiePair})).status,200);
+
+ // Forged cookie is ignored and a fresh identity + Set-Cookie is minted.
+ const forgedHit=await postDay1({event:'coverage_check',page:'discovery',channel:'google'},{Cookie:'cv_vid=00000000000000000000000000000000.deadbeef'});
+ assert.match(forgedHit.headers.get('Set-Cookie')||'',/^cv_vid=/);
+ assert.notEqual((forgedHit.headers.get('Set-Cookie')||'').split(';')[0],cookiePair);
+
+ // Bot and owner self visits are excluded from human visitors.
+ await postDay1({event:'coverage_check',page:'discovery',channel:'direct'},{'User-Agent':'curl/8.4.0'});
+ await postDay1({event:'access_open',page:'access',channel:'direct'},ownerHeaders);
+
+ // Yesterday's cookie does not validate on the next Shanghai day -> fresh identity & rotated signature.
+ currentTime=new Date('2026-12-06T16:30:00Z'); // 00:30 Asia/Shanghai on 2026-12-07
+ const nextDayHit=await postDay1({event:'coverage_check',page:'discovery',channel:'youtube'},{Cookie:cookiePair});
+ const nextCookie=(nextDayHit.headers.get('Set-Cookie')||'').split(';')[0];
+ assert.match(nextCookie,/^cv_vid=/);
+ assert.notEqual(nextCookie,cookiePair);
+
+ for(const path of ['/api/operations/visitors','/api/operations/visitor-log']){
+  const url='https://example.invalid'+path;
+  assert.equal((await secretRoute.fetch(new Request(url),secretEnv)).status,401);
+  assert.equal((await secretRoute.fetch(new Request(url,{headers:{...ownerHeaders,'oai-authenticated-user-email':'other@example.invalid'}}),secretEnv)).status,403);
+  assert.equal((await secretRoute.fetch(new Request(url,{headers:ownerHeaders}),env)).status,503);
+ }
+ const visitorsResp=await secretRoute.fetch(new Request('https://example.invalid/api/operations/visitors',{headers:ownerHeaders}),secretEnv);
+ assert.equal(visitorsResp.status,200);
+ const visitorsJson=await visitorsResp.json();
+ const day1=visitorsJson.days.find(d=>d.day==='2026-12-06');
+ const day2=visitorsJson.days.find(d=>d.day==='2026-12-07');
+ assert.equal(day1.visitors,2,'3 hits with same cookie + 1 forged cookie => 2 distinct human visitors');
+ assert.equal(day1.human_events,5);
+ assert.deepEqual(day1.stage_browsers,{coverage_check:2,access_open:1,checkout_prepare:1,guide_open:1});
+ assert.equal(day1.bot_events,1);
+ assert.equal(day1.self_events,1);
+ assert.equal(day1.distinct_signatures_sql,2);
+ assert.equal(day2.visitors,1);
+ const sigDay1=db.prepare("SELECT DISTINCT signature FROM information_visitor_events WHERE day='2026-12-06' AND visitor_class='human'").all().map(r=>r.signature);
+ const sigDay2=db.prepare("SELECT DISTINCT signature FROM information_visitor_events WHERE day='2026-12-07' AND visitor_class='human'").all().map(r=>r.signature);
+ assert.ok(!sigDay2.some(s=>sigDay1.includes(s)),'signatures must rotate across Shanghai days');
+
+ const logResp=await secretRoute.fetch(new Request('https://example.invalid/api/operations/visitor-log',{headers:ownerHeaders}),secretEnv);
+ assert.equal(logResp.status,200);
+ const logLines=(await logResp.text()).trim().split('\n').map(line=>JSON.parse(line));
+ assert.equal(logLines.length,8);
+
+ // Commerce reads only bound LIVE ledger rows and emits aggregates.
+ const product='all-information-seven-days';
+ const at='2026-12-06T01:00:00.000Z';
+ const insertOrder=db.prepare('INSERT INTO information_checkout_orders(id,owner,request_key,product,mode,provider_product_id,provider_brand_id,amount_minor,currency,state,checkout_id,checkout_url,payment_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
+ const insertEvent=db.prepare('INSERT INTO information_access_events VALUES(?,?,?,?,?,?,?)');
+ for(const [id,owner,payment] of [['one','BUYER','pay_one'],['two','BUYER','pay_failed'],['operator','OWNER','pay_operator']]){
+  insertOrder.run(id,owner,id,product,'live','pdt_test','brand_test',500,'USD','checkout_ready','cks_'+id,'https://example.invalid',payment,at,at);
+ }
+ for(const [id,payment,owner,status] of [['paid','pay_one','BUYER','paid'],['repeat','pay_one','BUYER','paid'],['refunded','pay_one','BUYER','refunded'],['failed','pay_failed','BUYER','failed'],['operator','pay_operator','OWNER','paid'],['unbound','pay_unbound','BUYER','paid']]){
+  insertEvent.run(id,payment,owner,product,status,at,null);
+ }
+ const commerce=(await (await secretRoute.fetch(report(ownerHeaders),secretEnv)).json()).commerce;
+ assert.deepEqual(commerce,{available:true,checkout_sessions:2,operator_checkout_sessions:1,verified_payments_with_grant:1,operator_payments_with_grant:1,refunded_payments:1,refund_pending_history:0,revocation_history:0});
+ assert.doesNotMatch(JSON.stringify(commerce),/BUYER|pay_one|cks_/);
+
+ // Also verify built Worker serves /api/operations/visitors with 0008 + secret.
+ const builtVisitors=await built.fetch(new Request('https://example.invalid/api/operations/visitors',{headers:ownerHeaders}),secretEnv);
+ assert.equal(builtVisitors.status,200);
+ console.log('PASS LOCAL ONLY: additive migration/rollback and preservation, real SQLite aggregation, cv_vid cookie dedup & daily rotation, input privacy rejection, same-origin boundary, default closed, GPC/DNT, owner report, missing-table errors and caps. Guide open, bound LIVE aggregates, refund/retry deduplication and operator separation verified. Hosted identity trust and production collection NOT_RUN.');
 }finally{db.close();}

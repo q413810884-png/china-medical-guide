@@ -15,10 +15,10 @@ const env={INFORMATION_PAYWALL:'enabled'};
 const call=path=>handler.fetch(new Request(base+path),env);
 const sitemap=await(await call('/sitemap.xml')).text();
 const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
-assert.deepEqual(paths,['/','/conditions.html','/language.html',...content.guides.map(guide=>guide.path)]);
+assert.deepEqual(paths,['/','/conditions.html','/language.html',...content.guides.map(guide=>guide.path),...hospitals.map(h=>'/hospitals/'+h.id)]);
 assert.equal(new Set(paths).size,paths.length);
 const datedPaths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([,url,date])=>[new URL(url).pathname,date]);
-assert.equal(content.homeLastModified,'2026-12-04');
+assert.equal(content.homeLastModified,'2026-12-08');
 assert.deepEqual(datedPaths,[['/',content.homeLastModified],...content.guides.map(guide=>[guide.path,guide.lastModified])]);
 const datedPaidPath='/hospitals/pkuih';
 const sampleMap='<urlset><url><loc>'+base+'/</loc></url><url><loc>'+base+datedPaidPath+'</loc><lastmod>2026-12-03</lastmod></url></urlset>';
@@ -48,6 +48,7 @@ for(const guide of content.guides){
   assert(body.includes(url.replaceAll('&','&amp;')));
   assert(body.includes(`Webpage checked ${checked} (UTC); recheck by ${due.toISOString().slice(0,10)}.`));
  }
+ if(guide.deskQuestion){assert(body.includes('<details class="desk-question">'));assert(body.includes(guide.deskQuestion.zh));}
  if(guide.path==='/china-hospital-appointments.html'){
   assert.match(body,/outpatient hall for in-person registration/);
   assert.match(body,/Beijing 114/);
@@ -81,8 +82,42 @@ for(const path of ['/','/conditions.html','/language.html']){
  }
  assert.match(body,/property="og:title"/);assert.match(body,/name="twitter:card"/);
 }
-for(const path of ['/app.js','/demo.js','/hospitals/pkuih','/api/access/information'])assert.equal((await call(path)).status,401);
-const args={offer,hospitals,now:new Date(`${content.reviewed}T12:00:00Z`)};
+for(const path of ['/app.js','/demo.js','/api/access/information'])assert.equal((await call(path)).status,401);
+assert.equal((await call('/hospitals/nonexistent-check')).status,404);
+const freeSampleResp=await call('/hospitals/pumch');
+assert.equal(freeSampleResp.status,200);
+assert.equal(freeSampleResp.headers.get('X-Robots-Tag'),'index, follow');
+const freeSampleBody=await freeSampleResp.text();
+assert(freeSampleBody.includes('FREE FULL SAMPLE RECORD'));
+assert(freeSampleBody.includes('69156699'));
+for(const hospital of hospitals.filter(h=>h.id!=='pumch')){
+ const previewResp=await call('/hospitals/'+hospital.id);
+ assert.equal(previewResp.status,200,`Expected 200 preview for ${hospital.id}`);
+ assert.equal(previewResp.headers.get('X-Robots-Tag'),'index, follow');
+ const previewBody=await previewResp.text();
+ assert(previewBody.includes('rel="canonical" href="'+base+'/hospitals/'+hospital.id+'"'));
+ assert(previewBody.includes('/access.html'));
+ assert(previewBody.includes('/hospitals/pumch'));
+ assert(!previewBody.includes('tel:'),`Preview leaked tel: for ${hospital.id}`);
+ assert(!previewBody.includes('mailto:'),`Preview leaked mailto: for ${hospital.id}`);
+ assert(!previewBody.includes(hospital.source),`Preview leaked source URL for ${hospital.id}`);
+ if(hospital.extraSource)assert(!previewBody.includes(hospital.extraSource),`Preview leaked extraSource for ${hospital.id}`);
+ if(hospital.price)assert(!previewBody.includes(hospital.price),`Preview leaked price for ${hospital.id}`);
+ if(hospital.note)assert(!previewBody.includes(hospital.note),`Preview leaked note for ${hospital.id}`);
+ if(hospital.scope)assert(!previewBody.includes(hospital.scope),`Preview leaked scope for ${hospital.id}`);
+ for(const ch of hospital.contactInfo?.channels||[])assert(!previewBody.includes(ch.value),`Preview leaked contact value for ${hospital.id}`);
+ if(hospital.contactInfo?.text)assert(!previewBody.includes(hospital.contactInfo.text),`Preview leaked contact text for ${hospital.id}`);
+ if(hospital.bookingInfo?.instructions)assert(!previewBody.includes(hospital.bookingInfo.instructions),`Preview leaked booking instructions for ${hospital.id}`);
+ if(hospital.bookingInfo?.source)assert(!previewBody.includes(hospital.bookingInfo.source),`Preview leaked booking source for ${hospital.id}`);
+ for(const fee of hospital.feeItems||[])assert(!previewBody.includes(fee.value),`Preview leaked fee value for ${hospital.id}`);
+ for(const ref of hospital.informationReferences||[])assert(!previewBody.includes(ref.text),`Preview leaked ref text for ${hospital.id}`);
+}
+const activeBuyerResp=await handler.fetch(new Request(base+'/hospitals/pkuih',{headers:{'oai-authenticated-user-id':'paid-buyer'}}),{...env,ACCESS_STORE:{forOwner:async()=>[{owner:'paid-buyer',paymentId:'SYNTHETIC_BUYER_CHECK',product:'all-information-seven-days',status:'paid',paidAt:new Date().toISOString()}]}});
+assert.equal(activeBuyerResp.status,200);
+assert.equal(activeBuyerResp.headers.get('X-Robots-Tag'),'noindex, nofollow');
+const activeBuyerBody=await activeBuyerResp.text();
+assert(activeBuyerBody.includes('pub-gjyygjylzx-gw@pkucare.com'));
+const args={offer,hospitals,now:new Date(`${content.homeLastModified}T12:00:00Z`)};
 const future=new Date(args.now);future.setUTCDate(future.getUTCDate()+1);
 for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked=future.toISOString().slice(0,10),c=>c.guides[1].path=c.guides[0].path,c=>c.guides[0].lastModified=future.toISOString().slice(0,10),c=>c.homeLastModified=future.toISOString().slice(0,10)]){
  const invalid=structuredClone(content);mutate(invalid);assert.throws(()=>renderAcquisitionPages(invalid,args));
