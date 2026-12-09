@@ -1,0 +1,69 @@
+{
+  "executedAt": "2026-12-09T09:41:00+08:00",
+  "item1_youtubeShorts": {
+    "channelHandle": "@yueliyue-f7s",
+    "channelId": "UCRIfDK0eAn5hTGYJ7zmpDiA",
+    "publishedShorts": [
+      {
+        "slot": "Short 3",
+        "videoId": "tSn87iL_dgY",
+        "shortsUrl": "https://www.youtube.com/shorts/tSn87iL_dgY",
+        "title": "No +86 Phone? How Foreigners Book a Hospital in China",
+        "durationSeconds": 32.1,
+        "localFile": "项目资料/02-获客推广素材/零预算获客-20261209/CareAtlas-Short3-No-Chinese-Phone-Passport-Booking.mp4",
+        "visibility": "PUBLIC",
+        "ctaCommentPosted": true
+      },
+      {
+        "slot": "Short 4",
+        "videoId": "Pl7vJ0nc3E4",
+        "shortsUrl": "https://www.youtube.com/shorts/Pl7vJ0nc3E4",
+        "title": "Beijing Hospital Fees for Foreigners? Free PUMCH Sample",
+        "durationSeconds": 29.0,
+        "localFile": "项目资料/02-获客推广素材/零预算获客-20261209/CareAtlas-Short4-Free-PUMCH-Beijing-Sample.mp4",
+        "visibility": "PUBLIC",
+        "ctaCommentPosted": true
+      }
+    ]
+  },
+  "item2_redditLowFrequencyCheck": {
+    "previousBatch1208Survival": {
+      "survived": 6,
+      "removedByReddit": 2,
+      "removedPermalinks": [
+        "https://old.reddit.com/r/beijing/comments/1w8wn8a/hospital_advice/19tsvr1inab6p/",
+        "https://old.reddit.com/r/beijing/comments/1vh467v/smile_eye_surgery_in_beijing_euroeyes_tongren/19tsvpxp5t6lg/"
+      ]
+    },
+    "today1209Attempt": {
+      "targetThread": "https://old.reddit.com/r/beijing/comments/1yfpyca/recommendations_for_a_pediatric_epilepsy/",
+      "landingUrl": "https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/pumch?utm_source=reddit&utm_medium=organic_social&utm_campaign=pumch_sample",
+      "status": "NOT_VISIBLE_AFTER_SUBMIT",
+      "note": "Submitted cleanly without client error but did not render publicly in thread/profile; likely silently filtered/held by Reddit on .chatgpt.site link. Stopped without retrying to avoid spam penalties."
+    }
+  },
+  "item3_searchAndOperationsCheck1209": {
+    "bingWebmasterTools": {
+      "sitemapStatus": "SUCCESS",
+      "discoveredUrls": 39,
+      "errors": 0,
+      "warnings": 0
+    },
+    "googleSearchConsole": {
+      "sitemapStatus": "SUCCESS_2026-12-08",
+      "discoveredUrls": 9,
+      "urlInspectionQuota": "QUOTA_EXCEEDED_ON_FIRST_URL (/hospitals/pumch)",
+      "note": "Confirmed Google enforces strict/shared URL inspection quota on *.chatgpt.site; rely on automatic sitemap recrawl instead of manual retries."
+    },
+    "operationsReport": {
+      "period": "2026-11-10 to 2026-12-09",
+      "liveCheckouts30d": 0,
+      "livePaidEntitlements30d": 0,
+      "today1209Events": 0
+    },
+    "nextCheckMilestones": [
+      { "date": "2026-12-10", "goal": "48h post-v124 check: GSC 39-URL sitemap discovery, Bing indexed count, YouTube Short 3 & 4 views, /operations.html dedup visitors" },
+      { "date": "2026-12-15", "goal": "7-day commercial validation window vs baseline (5 impressions / 0 clicks / 0% CTR)" }
+    ]
+  }
+}
