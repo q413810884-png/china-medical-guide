@@ -15,7 +15,7 @@ accessSearch.setAttribute('aria-label','Search hospitals, cities or departments'
 const accessCount=document.createElement('p');accessCount.setAttribute('role','status');
 accessInformation.before(accessSearch,accessCount);accessSearch.hidden=true;
 const guideNavigation=document.createElement('nav');guideNavigation.setAttribute('aria-label','Information guides');guideNavigation.hidden=true;guideNavigation.className='access-guide-navigation';
-for(const [label,url] of [['Appointment and visa sources','/methodology.html'],['Contact hospitals, travel and follow-up','/journey.html'],['Prepare documents for the hospital','/preparation.html'],['Check your entered budget','/budget.html']]){
+for(const [label,url] of [['Hospital costs by province and condition','/budget.html#hospital-costs'],['Compare cancer hospitals, timing and costs','/preparation.html#before-flying'],['Appointment and visa sources','/methodology.html'],['Contact hospitals, travel and follow-up','/journey.html'],['Prepare documents for the hospital','/preparation.html'],['Check your entered budget','/budget.html']]){
  const a=document.createElement('a');a.href=url;a.textContent=label;guideNavigation.append(a,document.createElement('br'));
 }
 accessInformation.before(guideNavigation);
