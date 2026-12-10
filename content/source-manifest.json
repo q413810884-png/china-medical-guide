@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUTC": "2026-12-10T05:23:54.964Z",
+  "generatedAtUTC": "2026-12-10T05:38:06.342Z",
   "scope": "Hospital records and editorial guide provenance; fingerprints do not hash external webpages.",
   "limitations": "Computed review queue, not a live fetch, hospital confirmation, source authenticity proof or human approval. Recompute before source review.",
   "errors": [],
@@ -8,7 +8,7 @@
     {
       "id": "pumch",
       "name": "Peking Union Medical College Hospital",
-      "sha256": "caf6b7e90c311fe60783d78fd5ce077142bbc351ab3970699f1489847a0a82e3",
+      "sha256": "690d32e1afb41658a30fdaa8a188ec5d8a14466435438a33bc4fed984ae254d2",
       "source": "https://www.pumch.cn/department_ims/dsearchs/dockerinfo/%E8%83%B0%E8%85%BA/__keshiname__/__title__/1/2.html",
       "reviewedUTC": "2026-11-15",
       "retrievalStatus": "retrieved",
@@ -81,7 +81,7 @@
     {
       "id": "huashan",
       "name": "Huashan Hospital",
-      "sha256": "f41141087c7a6e76ed5f979877ce542bfb4221b18cfd9fb1c11d5a0ca1e44c93",
+      "sha256": "21461cc6880dda1f0106151350f4a6ca585fcc9c4f378118e5c8c80af1fb1c38",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -131,7 +131,7 @@
     {
       "id": "zhongshan",
       "name": "Zhongshan Hospital",
-      "sha256": "ec36effc146e889c48f475073addba70b91db1e5f69bcbc5f44464bb969e61d3",
+      "sha256": "3c780b61bfac31b8805300b6e816204ac1b81f0998e10402f986876d042c4458",
       "source": "https://www.zs-hospital.sh.cn/guoji/channel/5327.html",
       "reviewedUTC": "2026-11-20",
       "retrievalStatus": "retrieved",
@@ -181,7 +181,7 @@
     {
       "id": "ruijin",
       "name": "Ruijin Hospital",
-      "sha256": "cd44895a184e03e5b08e70381c369e212b2a6917b72634c586460c54ba1db5bf",
+      "sha256": "153fed873f3a04ab0646edf62618eaa1675149d7153a7b4262e017674789aedf",
       "source": "https://english.shanghai.gov.cn/en-IntlMedicalServices/",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -223,7 +223,7 @@
     {
       "id": "sysucc",
       "name": "Sun Yat-sen University Cancer Center",
-      "sha256": "3584186d7ee809b8f883de037353537236b29580b755b0ffeb3a410133e9c448",
+      "sha256": "73467260cdde26e19035f21671052073f4b329aadb2aa26a3097f6e2740d5b11",
       "source": "https://english.sysucc.org.cn/index_24.aspx",
       "reviewedUTC": "2026-11-24",
       "retrievalStatus": "retrieved",
@@ -370,7 +370,7 @@
     {
       "id": "hku",
       "name": "The University of Hong Kong–Shenzhen Hospital",
-      "sha256": "96bb609d4f251ddd6739137f7491a55044b6dcfe78ec5c3bbc2f36fba29ee862",
+      "sha256": "f57d11b2a7d0e3b9d46ef6300402ff184e37dbd322fb3bf078848d1a58e374be",
       "source": "https://www.hku-szh.org/xgdxszyy/jyzn/ybwj/sfbz/",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -640,7 +640,7 @@
     {
       "id": "pkuph",
       "name": "Peking University People's Hospital",
-      "sha256": "51ad4afc187502b022e8b7cb73035135e73563d769a0b3f7e0835372ad6d10bc",
+      "sha256": "7f2d88ab053c29be543a31f0c95f596e23c1e8188e630161154242477f6dfb61",
       "source": "https://english.pkuph.cn/care/overview_g7yU_57.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -710,7 +710,7 @@
     {
       "id": "friendship",
       "name": "Beijing Friendship Hospital — International Medical Center",
-      "sha256": "d043029a302dd6476e4c8a28fdc356efef2ca5fe0d8b0691a4d7818813375c00",
+      "sha256": "d4d4c2a8d77c00eae293d04dd0452bd8933a38ce55e23c8ba44d27b26f05414a",
       "source": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/202312/t20231220_3505720.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -765,7 +765,7 @@
     {
       "id": "shufh",
       "name": "Shanghai United Family Hospital",
-      "sha256": "cbe5292620a5c71addf049252b69ab3af93ad8d44fe843b91792eb3ef8a933e9",
+      "sha256": "403ff9bd95cc1207012a32d857dac638f8059894e4eae67f4190cf7ca16190f0",
       "source": "https://psh.ufh.com.cn/en/dental/",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -862,7 +862,7 @@
     {
       "id": "qhtk",
       "name": "Shenzhen Qianhai Taikang Hospital — International Medical Center",
-      "sha256": "38433013b008cb5a6acbf8e3a914ce867baec2b8bf45d7cd27a83fe0c79d3ae3",
+      "sha256": "00db15848573f2624fc024bfd4cbb1d44f88a61c22f42e967e3d150729e728f6",
       "source": "https://www.szqhtkyy.com/szqh/gjylb73/fwlcjlxfs/index.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -929,7 +929,7 @@
     {
       "id": "gzufh",
       "name": "Guangzhou United Family Hospital",
-      "sha256": "56c3bbc69f866e7a1cccca0743b06f7bbd7ef0e04e98309d6e4f5bba6c49bee4",
+      "sha256": "334baa5ea8a64afe1ef06ebb43ff0011d47a1dcb2721d036875ed5f758587106",
       "source": "https://guangzhou.ufh.com.cn/department_city/健康体检中心",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -980,7 +980,7 @@
     {
       "id": "pkuih",
       "name": "Peking University International Hospital",
-      "sha256": "004241c886b7dec1aa9ea7c987d951d48df0b71f66eeddcd102aa9b98498bb94",
+      "sha256": "b4808acb4324182a0002d7a4522962abb04719b964b6cd309b2fcf75ed75077c",
       "source": "https://www.pkuih.edu.cn/en/care/appointments.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1055,7 +1055,7 @@
     {
       "id": "tiantan",
       "name": "Beijing Tiantan Hospital",
-      "sha256": "200f7db1dfbfeaf8b5d9c7298586eefecccef25444328f28346cd3aa8c33777e",
+      "sha256": "e20cdfc988fd370c40f1939453d22816cf8e3e64e4738530feedd299684bd867",
       "source": "https://www.bjtth.cn/Html/News/Articles/210480.html",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1104,7 +1104,7 @@
     {
       "id": "eent",
       "name": "Eye & ENT Hospital of Fudan University",
-      "sha256": "ac49a4658427507420baeb860fc6347206be09ed85b8ca09b77170488f8b78de",
+      "sha256": "115609bc205d8c2d8efbcd4a589a23303d54646052bd7dff40b5c82258717643",
       "source": "https://english.shanghai.gov.cn/en-FindaHospital/20261116/4f5ea57c696046eca791b8186a189128.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1152,7 +1152,7 @@
     {
       "id": "zoc",
       "name": "Zhongshan Ophthalmic Center, Sun Yat-sen University",
-      "sha256": "9c3c10a4e85a524bfff29e9bb425a2fc8a19a062f510166adc7936c814f6bfb1",
+      "sha256": "7447f7aff1354750b2f653baa4e44e7919d595afcd43ec19c2fd5a49b897bc0c",
       "source": "https://www.gzzoc.org.cn/gjylmz",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1209,7 +1209,7 @@
     {
       "id": "szthird",
       "name": "Shenzhen Third People's Hospital",
-      "sha256": "d0a62be11e9d79762c994bfb518e4eadc7d28e5a681094fe02c9f3f1e88f9c44",
+      "sha256": "febd95f37dc6a89a3b97dd9ddcce3b1a7050dbd99ed09576882e7c999e9f23ef",
       "source": "https://www.szsdsrmyy.com/xxgk/xwzx/xwdt/content/post_1668321.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1256,7 +1256,7 @@
     {
       "id": "bch",
       "name": "Beijing Children's Hospital",
-      "sha256": "c64c02056874ff3a55fcd0c174c31f8d1bdff00b766f015ff568e20aa7933ab6",
+      "sha256": "793a9ad729b30afbd1b8470639b4958475c2c8db724f9d36dae2443ff9a49ad9",
       "source": "https://www.bch.com.cn/Html/Hospitals/Departments/Index56.html",
       "reviewedUTC": "2026-11-20",
       "retrievalStatus": "retrieved",
@@ -1314,7 +1314,7 @@
     {
       "id": "chfu",
       "name": "Children’s Hospital of Fudan University",
-      "sha256": "db2982584cd51c432c609ff1573e27bf72ffcf870a801479151d333fa388b48e",
+      "sha256": "535eedef2a5924ce74b1c754c213ebb9f6b8325cc4c63439bd0e9be3959b55a2",
       "source": "https://ch.shmu.edu.cn/English/news/info/id/808.shtml",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1371,7 +1371,7 @@
     {
       "id": "gzwch",
       "name": "Guangzhou Women and Children’s Medical Center",
-      "sha256": "e9a1fb6d01f4947db3243ec512639ff76f760e243ba76fbc6d4559ef5d87b128",
+      "sha256": "18026eecce568a66eed7adca30219b1ac71bd8081dd11338f0d269a6b589811b",
       "source": "https://ihis.gzfezx.com/fyfwh-web/public/category_7.html",
       "reviewedUTC": "2026-11-16",
       "retrievalStatus": "retrieved",
@@ -1418,7 +1418,7 @@
     {
       "id": "szch",
       "name": "Shenzhen Children’s Hospital",
-      "sha256": "0e7331dc8c2e57a744f4911b0bee109b26f22b7947a6e71c4c9fff6cb9273bd7",
+      "sha256": "4fd7c856bf5d956f5fab134cfe1d898a40c8ff93b6ccaae28bf016c4276476df",
       "source": "https://www.sz.gov.cn/hospital/ssyy/szetyy/content/post_9384153.html",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1465,7 +1465,7 @@
     {
       "id": "shchildren",
       "name": "Shanghai Children’s Hospital",
-      "sha256": "1182e811b5aa8c50918e4b01c1cb34126abd2be8f92683f6d0364079271b60e6",
+      "sha256": "4caaf1567468d7292e9bf26e521df983bf5c06ac95704376529a212c7bc966ae",
       "source": "https://www.shchildren.com.cn/contents/94/4224.html",
       "reviewedUTC": "2026-11-23",
       "retrievalStatus": "retrieved",
@@ -1686,7 +1686,7 @@
     {
       "id": "westchina",
       "name": "West China Hospital, Sichuan University",
-      "sha256": "f3df9305bdb55311cab069c729d54167c79a84fc53e2ad3038ea2c6f8cc99398",
+      "sha256": "3774cd7b95c79e34abbc948577220f301fb87115a39d5a03df36c84b7ea1f20f",
       "source": "https://www.wchscu.cn/en/interna_heal.html",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1741,7 +1741,7 @@
     {
       "id": "jiahui",
       "name": "Shanghai Jiahui International Hospital",
-      "sha256": "7f5b4a3cc0dc43d750842e24a3e1bc9f5ba68c6675d3ee4eb3543fd7e16e0dc7",
+      "sha256": "f6d20f24a04892023e1c6cb1693a22cdf6d003fb4f11a449f61d64c770117345",
       "source": "https://www.jiahui.com/en/service/36",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1852,7 +1852,7 @@
     {
       "id": "whtongji",
       "name": "Tongji Hospital, Tongji Medical College, HUST — Wuhan",
-      "sha256": "521d396b584d56d7d7410339d7a92043cff4c6700f77d60cc041d980641ca749",
+      "sha256": "95ebbe8cd764f9ee9b5bed8df52f1467180b0e26dfeb135bf23417d557412155",
       "source": "https://www.tjh.com.cn/contents/1423/50696.html",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1908,7 +1908,7 @@
     {
       "id": "tjmuch",
       "name": "Tianjin Medical University Cancer Institute and Hospital",
-      "sha256": "da57b2dbd111a44f3e31e3650b0f8c7e198c917ba2cae4e329cabfce451a143a",
+      "sha256": "ed66400efa355898ca2b5753358f6beeea64e433eaab1bb85971f71410bf4d16",
       "source": "https://www.tjmuch.com/gjylb/index.shtml",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -1971,7 +1971,7 @@
     {
       "id": "xiangya",
       "name": "Xiangya Hospital, Central South University",
-      "sha256": "a8583d6eaf630cf24a0c7d420cbe1d8e40679af277075a424303bb2370016048",
+      "sha256": "d94ad8b6085287270e7f0071914fcf06e02624d9085fc36952f2c111e49d3bf6",
       "source": "https://www.wheto.gov.hk/filemanager/content/pdf/practical_guide_changsha_sc.pdf",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -2017,7 +2017,7 @@
     {
       "id": "cqmu-jinshan",
       "name": "First Affiliated Hospital of Chongqing Medical University — Jinshan Campus",
-      "sha256": "ae8ce7c80541cf5082ec7f73801002b5627d726a0ea3fba36dba03d38f798f20",
+      "sha256": "91a64d9b4c007546c611a697ba595162e4717ec4fe921656daa06646e420e746",
       "source": "https://www.fahcqmu.cn/js/yygk/ksjj1/nkxt1/gjylb.htm",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -2062,7 +2062,7 @@
     {
       "id": "njgulou",
       "name": "Nanjing Drum Tower Hospital",
-      "sha256": "7d388d167bcc831c1314887532cf7563e35d616e21b1e89afa1f22f115480faa",
+      "sha256": "0ab4c450c9871ec9b199a162e142dacaa4c56ab8db54ca31a6c15b02d234d4ba",
       "source": "https://www.njglyy.com/yygh/yygh.aspx",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -2109,7 +2109,7 @@
     {
       "id": "nantong-ahnmc",
       "name": "Affiliated Hospital of Nantong University",
-      "sha256": "adc31334361d20e3af9a2fb0c850ea499172407fe883394bf0d07508e5f88cd3",
+      "sha256": "48533827ae75cca5b164fab4cec132a1b58de6d8d6df36d55e82735ddc784df7",
       "source": "https://www.ahnmc.com/shownews.asp?id=21859",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",
@@ -2229,7 +2229,7 @@
     {
       "id": "xian-gaoxin",
       "name": "Xi'an Gaoxin Hospital",
-      "sha256": "4a1e365c3b316d5c33a9b20e2cf14008c981fc4cf304f1690476d07799759c5c",
+      "sha256": "d96be7b7f5951b9615b1db13dbeed5e0d3d65295cf02471ca29b145f627411e1",
       "source": "https://www.gxyy.cn/single-150.aspx",
       "reviewedUTC": "2026-11-19",
       "retrievalStatus": "retrieved",

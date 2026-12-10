@@ -18,7 +18,7 @@ const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).p
 assert.deepEqual(paths,['/','/conditions.html','/language.html',...content.guides.map(guide=>guide.path),...hospitals.map(h=>'/hospitals/'+h.id)]);
 assert.equal(new Set(paths).size,paths.length);
 const datedPaths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([,url,date])=>[new URL(url).pathname,date]);
-assert.equal(content.homeLastModified,'2026-12-08');
+assert.equal(content.homeLastModified,'2026-12-10');
 assert.deepEqual(datedPaths,[['/',content.homeLastModified],...content.guides.map(guide=>[guide.path,guide.lastModified])]);
 const datedPaidPath='/hospitals/pkuih';
 const sampleMap='<urlset><url><loc>'+base+'/</loc></url><url><loc>'+base+datedPaidPath+'</loc><lastmod>2026-12-03</lastmod></url></urlset>';

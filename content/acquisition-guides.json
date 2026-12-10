@@ -1,5 +1,5 @@
 {
-  "homeLastModified": "2026-12-08",
+  "homeLastModified": "2026-12-10",
   "reviewed": "2026-12-04",
   "reviewWindowDays": 7,
   "sources": {
@@ -47,7 +47,7 @@
     },
     "hefeiOutpatient": {
       "label": "Hefei · official outpatient appointment contacts",
-      "url": "https://www.ayfy.com/fuwu/mzyy.htm",
+      "url": "https://www.ayfy.com/cydh.htm",
       "checked": "2026-12-10",
       "scope": "Outpatient enquiries. Language support and availability require confirmation."
     }
@@ -425,6 +425,52 @@
         "title": "Book in Shanghai with a foreign passport",
         "description": "Use Suishenban or find the hospital registration desk when phone verification fails."
       }
+    },
+    {
+      "path": "/thyroid-surgery-cost-hefei-china.html",
+      "lastModified": "2026-12-10",
+      "title": "Thyroid surgery costs in Hefei, China",
+      "description": "Compare published inpatient averages for thyroid nodules and thyroid cancer in Hefei, then ask the hospital about a self-pay estimate, dates and follow-up.",
+      "keywords": [
+        "thyroid surgery cost China",
+        "thyroid nodule surgery Hefei"
+      ],
+      "intro": "If you are comparing thyroid surgery costs from abroad, first check which diagnosis the hospital counted. The First Affiliated Hospital of Anhui Medical University publishes separate figures for thyroid nodules and thyroid cancer.",
+      "sections": [
+        {
+          "heading": "What did an admission cost?",
+          "paragraphs": [
+            "In January–March 2025 the hospital reported CNY 13,989.66 per admission for surgical treatment of thyroid nodules and CNY 16,274.09 for surgical treatment of thyroid cancer. These are historical averages across patients in each category. The report gives no separate international self-pay rate or itemized bill."
+          ]
+        },
+        {
+          "heading": "Which department can give me a current estimate?",
+          "paragraphs": [
+            "Call the hospital’s Jixi Road campus customer service desk at +86 551 62922800. Ask how an overseas patient can reach the thyroid surgery clinic and which campus accepts a foreign passport. The official phone directory is linked below. English service and international call completion have not been confirmed."
+          ]
+        },
+        {
+          "heading": "When could I start, and how long should I stay?",
+          "paragraphs": [
+            "The cost disclosure gives no surgery date or thyroid-specific length of stay. Ask separately for the first assessment date, earliest possible admission, expected inpatient stay and follow-up requirements. Ask which of these the hospital can confirm before you arrange travel. Check entry requirements with the Chinese consular authority for your passport and proposed stay."
+          ]
+        }
+      ],
+      "sources": [
+        "hefeiInpatient",
+        "hefeiOutpatient"
+      ],
+      "card": {
+        "label": "Thyroid surgery",
+        "title": "Thyroid surgery costs in Hefei",
+        "description": "Compare two inpatient averages and contact the hospital."
+      },
+      "deskQuestion": {
+        "label": "Ask the hospital in English or Chinese",
+        "en": "I would travel from abroad and pay myself. Which clinic should review my reports? Could you send an itemized estimate and advise when I could attend the first visit and follow-up?",
+        "zh": "我是准备从境外来就诊的自费患者。请问应由哪个门诊评估我的报告？能否提供分项费用预估，并告知最早可初诊的日期及复诊安排？"
+      },
+      "reviewed": "2026-12-10"
     }
   ]
 }

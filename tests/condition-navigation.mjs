@@ -62,6 +62,6 @@ assert.match(purchaseAction(503,{code:'sales_closed'}).message,/Sales are not op
 // A paid deployment must not submit inaccessible content to crawlers.
 const paidMap=await(await built.fetch(new Request('https://careatlas.example/sitemap.xml'),gated)).text();
 const paidPaths=[...paidMap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(m=>m[1]);
-assert.deepEqual(paidPaths,['/','/conditions.html','/language.html','/china-hospital-appointments.html','/china-medical-costs.html','/planning-medical-care-china.html','/english-speaking-hospital-services-china.html','/beijing-hospital-appointment-foreign-passport.html','/shanghai-hospital-appointment-foreign-passport.html',...hospitals.map(h=>'/hospitals/'+h.id)]);
+assert.deepEqual(paidPaths,['/','/conditions.html','/language.html','/china-hospital-appointments.html','/china-medical-costs.html','/planning-medical-care-china.html','/english-speaking-hospital-services-china.html','/beijing-hospital-appointment-foreign-passport.html','/shanghai-hospital-appointment-foreign-passport.html','/thyroid-surgery-cost-hefei-china.html',...hospitals.map(h=>'/hospitals/'+h.id)]);
 for(const path of paidPaths){const r=await built.fetch(new Request('https://careatlas.example'+path),gated);assert.equal(r.status,200);assert.equal(r.headers.get('X-Robots-Tag'),'index, follow');}
 assert(!paidMap.includes('/budget.html'));assert(!paidMap.includes('/methodology.html'));
