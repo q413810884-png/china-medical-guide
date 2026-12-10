@@ -1,0 +1,37 @@
+{
+  "status": "PARTIAL",
+  "reviewDate": "2026-12-10",
+  "scheduledAt": "2026-12-10T20:00:19+08:00",
+  "timezone": "Asia/Shanghai",
+  "baseline": {"release": "v124", "main": "0194763", "sitemapUrls": 39},
+  "observedMain": {"commit": "ff0c293", "releaseInCommitMessage": "v131"},
+  "liveSitemap": {"urlCount": 41, "source": "线上 /sitemap.xml 的 url > loc"},
+  "googleSearchConsole": {
+    "sitemap": {"discoveredPages": 41, "previousDiscoveredPages": 9, "lastRead": "2026-12-10", "status": "成功"},
+    "sitemapIndexReport": {"asOf": "2026-12-07", "indexed": 1, "notIndexed": 6, "discoveredNotIndexed": 4, "crawledNotIndexed": 2},
+    "webSearch": {"from": "2026-12-01", "through": "2026-12-07", "dateBasis": "GSC 报表日期", "countryFilter": "无", "impressions": 0, "clicks": 0, "ctrDisplayedPercent": 0, "topQueries": [], "overseasOnlyMetrics": null},
+    "comparisonBaseline": {"from": "2026-11-28", "through": "2026-12-04", "impressions": 5, "clicks": 0, "ctrPercent": 0, "comparisonLimit": "日期窗口重叠且国家口径未证实一致"}
+  },
+  "bingWebmasterTools": {"submittedBaseline": 39, "indexed": null, "impressions": null, "clicks": null, "reason": "后台页未渲染出报表，历史发现数不能作为收录数"},
+  "youtubeStudio": {
+    "reason": "Studio 频道框架可达，单条分析页报错或未渲染",
+    "videos": [
+      {"id": "jAOEY0Zvocs", "views": null, "shortsFeed": null, "audienceComments": null},
+      {"id": "OTy9xPmoMHI", "views": null, "shortsFeed": null, "audienceComments": null},
+      {"id": "tSn87iL_dgY", "views": null, "shortsFeed": null, "audienceComments": null},
+      {"id": "Pl7vJ0nc3E4", "views": null, "shortsFeed": null, "audienceComments": null}
+    ]
+  },
+  "operations": {
+    "sources": ["/operations.html", "/api/operations/visitors", "/api/operations/report"],
+    "visitorDefinition": "站内按日签名去重且分类为 human 的浏览器，剔除已识别机器人及自测。跨日可能重复，未独立确认为自然人",
+    "days": [
+      {"date": "2026-12-08", "eligibleBrowsers": 0, "channels": {"google": 0, "bing": 0, "youtube": 0, "reddit": 0, "direct": 0, "other": 0}, "guide_open": 0, "coverage_check": 0, "access_open": 0, "checkout_prepare": 0, "botEvents": 7, "selfEvents": 0},
+      {"date": "2026-12-09", "eligibleBrowsers": 3, "channels": {"google": 0, "bing": 0, "youtube": 3, "reddit": 0, "direct": 0, "other": 0}, "guide_open": 3, "coverage_check": 0, "access_open": 0, "checkout_prepare": 0, "botEvents": 8, "selfEvents": 2},
+      {"date": "2026-12-10", "partialDay": true, "eligibleBrowsers": 3, "channels": {"google": 0, "bing": 0, "youtube": 3, "reddit": 0, "direct": 0, "other": 0}, "guide_open": 3, "coverage_check": 0, "access_open": 0, "checkout_prepare": 0, "botEvents": 45, "selfEvents": 0}
+    ],
+    "siteCommerceAggregate": {"reportFrom": "2026-11-11", "reportThrough": "2026-12-10", "checkoutSessions": 0, "verifiedPaymentsWithGrant": 0},
+    "directD1Check": {"status": "NOT_PROVEN", "reason": "Cloudflare 后台停留在加载状态"},
+    "dodoLive": {"status": "NOT_PROVEN", "liveCheckouts": null, "successfulPayments": null, "amountByCurrency": null, "reason": "后台导航连接被关闭，未完成交叉对账"}
+  }
+}
