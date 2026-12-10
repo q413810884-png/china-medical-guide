@@ -29,6 +29,7 @@ assets['/demo.js'].body=assets['/demo.js'].body.replace(optionsMarker,()=>JSON.s
 assets['/hainan.js']={body:fs.readFileSync('public/hainan.js','utf8'),type:'text/javascript;charset=utf-8'};
 assets['/records-outline.txt']={body:fs.readFileSync('public/records-outline.txt','utf8'),type:'text/plain;charset=utf-8'};
 assets['/budget-outline.txt']={body:fs.readFileSync('public/budget-outline.txt','utf8'),type:'text/plain;charset=utf-8'};
+assets['/llms.txt']={body:fs.readFileSync('public/llms.txt','utf8'),type:'text/plain;charset=utf-8'};
 assets['/hainan.html']={body:fs.readFileSync('public/hainan.html','utf8').replace('</main>','<section id="hainan-purpose"><!--GUIDE:hainan-purpose--></section><section id="hainan-expansion"><!--GUIDE:hainan-expansion--></section></main>'),type:'text/html;charset=utf-8'};
 assets['/preparation.html']={body:fs.readFileSync('public/preparation.html','utf8').replace('</main>','<section id="records-preparation"><!--GUIDE:records-preparation--></section></main>'),type:'text/html;charset=utf-8'};
 const guides = JSON.parse(fs.readFileSync(new URL("../content/guides.json", import.meta.url), "utf8"));

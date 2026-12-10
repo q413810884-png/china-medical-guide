@@ -1,5 +1,5 @@
 {
-  "homeLastModified": "2026-12-08",
+  "homeLastModified": "2026-12-10",
   "reviewed": "2026-12-04",
   "reviewWindowDays": 7,
   "sources": {
@@ -38,6 +38,24 @@
       "url": "https://english.shanghai.gov.cn/en-ServiceGuide/20250819/582682e5d2c6473cb88ecad51a48dab4.html",
       "checked": "2026-12-04",
       "scope": "Describes public hospital patient-service desks and usual channels. Clinic availability, language and appointment requirements depend on the hospital and campus."
+    },
+    "hefeiInpatient": {
+      "label": "First Affiliated Hospital of Anhui Medical University · inpatient cost disclosure",
+      "url": "https://www.ayfy.com/info/1576/26634.htm",
+      "checked": "2026-12-10",
+      "scope": "Historical Q1 2025 hospital averages."
+    },
+    "hefeiOutpatient": {
+      "label": "Hefei · official outpatient appointment contacts",
+      "url": "https://www.ayfy.com/cydh.htm",
+      "checked": "2026-12-10",
+      "scope": "Outpatient enquiries. Language support and availability require confirmation."
+    },
+    "xuanchengCataract": {
+      "label": "Xuanzhou District Health Commission · Xuancheng Central Hospital inpatient costs",
+      "url": "https://www.xuanzhou.gov.cn/OpennessContent/show/3762033.html",
+      "checked": "2026-12-10",
+      "scope": "January–March 2026, mean per admitted patient grouped by diagnosis."
     }
   },
   "guides": [
@@ -116,7 +134,7 @@
     },
     {
       "path": "/china-medical-costs.html",
-      "lastModified": "2026-12-08",
+      "lastModified": "2026-12-10",
       "title": "China Hospital Fees & Deposits: What Foreign Patients Pay (Checklist)",
       "description": "Separate ordinary vs. International Department fees, tests, inpatient deposits & direct billing in China. Includes bilingual desk card to request an itemized estimate.",
       "keywords": [
@@ -130,6 +148,15 @@
       ],
       "intro": "A consultation fee cannot answer how much a medical trip will cost. Before comparing China with another destination, separate published hospital charges, an individual estimate and travel spending. This free guide explains the questions; it does not supply a disease-specific treatment quote.",
       "sections": [
+        {
+          "heading": "How much did thyroid nodule surgery cost in Hefei?",
+          "paragraphs": [
+            "The First Affiliated Hospital of Anhui Medical University reported a mean inpatient cost of CNY 13,989.66 for surgical treatment of thyroid nodules in January–March 2025. The figure covers one admission in that category. An overseas self-paying patient needs a current estimate for the intended department."
+          ],
+          "bullets": [
+            "Call the outpatient desk at +86 551 62922800. Ask which campus sees patients with your diagnosis, whether it accepts passport registration, and how to request an itemized estimate before booking travel."
+          ]
+        },
         {
           "heading": "Compare the same service",
           "paragraphs": [
@@ -174,7 +201,9 @@
         }
       ],
       "sources": [
-        "beijing"
+        "beijing",
+        "hefeiInpatient",
+        "hefeiOutpatient"
       ],
       "card": {
         "label": "Costs",
@@ -401,6 +430,101 @@
         "label": "Shanghai",
         "title": "Book in Shanghai with a foreign passport",
         "description": "Use Suishenban or find the hospital registration desk when phone verification fails."
+      }
+    },
+    {
+      "path": "/thyroid-surgery-cost-hefei-china.html",
+      "lastModified": "2026-12-10",
+      "title": "Thyroid surgery costs in Hefei, China",
+      "description": "Compare published inpatient averages for thyroid nodules and thyroid cancer in Hefei, then ask the hospital about a self-pay estimate, dates and follow-up.",
+      "keywords": [
+        "thyroid surgery cost China",
+        "thyroid nodule surgery Hefei"
+      ],
+      "intro": "If you are comparing thyroid surgery costs from abroad, first check which diagnosis the hospital counted. The First Affiliated Hospital of Anhui Medical University publishes separate figures for thyroid nodules and thyroid cancer.",
+      "sections": [
+        {
+          "heading": "What did an admission cost?",
+          "paragraphs": [
+            "In January–March 2025 the hospital reported CNY 13,989.66 per admission for surgical treatment of thyroid nodules and CNY 16,274.09 for surgical treatment of thyroid cancer. These are historical averages across patients in each category. The report gives no separate international self-pay rate or itemized bill."
+          ]
+        },
+        {
+          "heading": "Which department can give me a current estimate?",
+          "paragraphs": [
+            "Call the hospital’s Jixi Road campus customer service desk at +86 551 62922800. Ask how an overseas patient can reach the thyroid surgery clinic and which campus accepts a foreign passport. The official phone directory is linked below. English service and international call completion have not been confirmed."
+          ]
+        },
+        {
+          "heading": "When could I start, and how long should I stay?",
+          "paragraphs": [
+            "The cost disclosure gives no surgery date or thyroid-specific length of stay. Ask separately for the first assessment date, earliest possible admission, expected inpatient stay and follow-up requirements. Ask which of these the hospital can confirm before you arrange travel. Check entry requirements with the Chinese consular authority for your passport and proposed stay."
+          ]
+        }
+      ],
+      "sources": [
+        "hefeiInpatient",
+        "hefeiOutpatient"
+      ],
+      "card": {
+        "label": "Thyroid surgery",
+        "title": "Thyroid surgery costs in Hefei",
+        "description": "Compare two inpatient averages and contact the hospital."
+      },
+      "deskQuestion": {
+        "label": "Ask the hospital in English or Chinese",
+        "en": "I would travel from abroad and pay myself. Which clinic should review my reports? Could you send an itemized estimate and advise when I could attend the first visit and follow-up?",
+        "zh": "我是准备从境外来就诊的自费患者。请问应由哪个门诊评估我的报告？能否提供分项费用预估，并告知最早可初诊的日期及复诊安排？"
+      },
+      "reviewed": "2026-12-10"
+    },
+    {
+      "path": "/cataract-surgery-cost-china.html",
+      "lastModified": "2026-12-10",
+      "reviewed": "2026-12-10",
+      "title": "Cataract surgery costs in China: two hospital figures explained",
+      "description": "Compare cataract cost disclosures from Hefei and Xuancheng, see what each amount covers, and use a bilingual request for a per-eye self-pay estimate.",
+      "keywords": [
+        "cataract surgery cost China",
+        "cataract lens implant cost Hefei"
+      ],
+      "intro": "How much should you budget for one eye? Two public hospital reports from Anhui help frame that question. Only one identifies lens implantation. Neither gives a per-eye international self-pay package.",
+      "sections": [
+        {
+          "heading": "Hefei: CNY 6,643.95 for the cataract and lens implant category",
+          "paragraphs": [
+            "The First Affiliated Hospital of Anhui Medical University reported this mean inpatient cost for cataract with artificial lens implantation in January–March 2025. The table does not specify the lens model, number of eyes treated or international-clinic price. Contact the Jixi Road customer service desk at +86 551 62922800 and ask which ophthalmology clinic can review your records."
+          ]
+        },
+        {
+          "heading": "Xuancheng: CNY 3,435.71 per age-related cataract admission",
+          "paragraphs": [
+            "Xuancheng Central Hospital reported this average for January–March 2026. Its diagnosis table leaves the procedure field blank. It does not establish whether a particular operation or implant was included. The different time periods and categories prevent a like-for-like price comparison."
+          ]
+        },
+        {
+          "heading": "What should a written estimate include?",
+          "bullets": [
+            "Ask for the price for one eye, the proposed lens model, and which charges cover the lens, surgery, assessment, medicines and follow-up.",
+            "Ask which campus accepts your passport, whether the estimate applies to overseas self-paying patients and whether payment is due before admission.",
+            "Ask for the earliest assessment date, when a procedure date can be confirmed and which follow-up visits require staying in China. The disclosures provide no patient-specific dates."
+          ]
+        }
+      ],
+      "sources": [
+        "hefeiInpatient",
+        "hefeiOutpatient",
+        "xuanchengCataract"
+      ],
+      "card": {
+        "label": "Cataract costs",
+        "title": "Cataract surgery and lens costs in China",
+        "description": "Compare Hefei and Xuancheng hospital disclosures."
+      },
+      "deskQuestion": {
+        "label": "Request a per-eye estimate in English or Chinese",
+        "en": "I am an overseas self-paying patient. Could you send a written estimate for one eye, with the lens model, tests, procedure and follow-up listed separately? Which dates can you confirm before I travel?",
+        "zh": "我是境外自费患者。能否提供单眼费用书面预估，分别列出晶体型号、检查、手术和复诊费用？出发前能确认哪些就诊日期？"
       }
     }
   ]

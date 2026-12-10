@@ -192,6 +192,13 @@ data.find(h=>h.id==="shchildren").informationReferences=[{"kind": "booking-entry
  h.note='The official English directory and French directory disagree on inpatient floors. The French page lists English, French, Japanese, Korean and Nepali, but also displays an update date in November 2027, later than our 24 November 2026 review. Treat its dating as unresolved; do not use it to confirm current ward directions, language availability, treatment access or prices. Use the published hospital contact directly. No treatment total verified.';
  h.extraSourceName='Shanghai Government French directory: conflicting ward directions and future update date; reviewed 2026-11-24';
 }
+// Numbers and email addresses cross-checked against each record’s cited source.
+const contactChannelReviewDecember10 = new Set(["pumch", "huashan", "zhongshan", "ruijin", "sysucc", "hku", "pkuph", "friendship", "shufh", "qhtk", "gzufh", "pkuih", "tiantan", "eent", "zoc", "szthird", "bch", "chfu", "gzwch", "szch", "shchildren", "westchina", "jiahui", "whtongji", "tjmuch", "xiangya", "cqmu-jinshan", "njgulou", "nantong-ahnmc", "xian-gaoxin"]);
+for (const hospital of data) {
+ if (contactChannelReviewDecember10.has(hospital.id)) {
+  hospital.contactInfo.text += " Phone and email listings checked against the cited source on 10 December 2026. Calling from overseas, replies and appointment availability are untested.";
+ }
+}
 function chinaDay(now=new Date()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(now)}
 function feeStatus(h,day=chinaDay()){if(h.validOn)return day>h.validOn?`Historical example (${h.validOn}) — not a current quote`:`Dated example (${h.validOn}) — reconfirm availability`;return h.priceLabel||'Treatment total not verified'}
 function feeValue(h,day=chinaDay()){return h.validOn&&day>h.validOn?`Historical: ${h.price}`:h.price||(h.feeItems?.length?'Selected fee items available; request total estimate':'Request hospital estimate')}

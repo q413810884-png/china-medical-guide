@@ -97,7 +97,7 @@ export function createHandler(assets,hospitals,renderInfoPage,accessPolicy,acces
    return new Response(body,{headers:{...security,'Content-Type':asset.type,'Cache-Control':'no-store'}});
   }
   if(path==='/robots.txt')return new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml\n',{headers:{...security,'Content-Type':'text/plain'}});
-  const publicPage=publicDiscoveryPaths.includes(path)||['/conditions.html','/language.html','/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
+  const publicPage=publicDiscoveryPaths.includes(path)||['/conditions.html','/language.html','/','/index.html','/journey.html','/budget.html','/methodology.html','/preparation.html','/hainan.html','/sitemap.xml','/llms.txt'].includes(path)||hospitals.some(h=>path==='/hospitals/'+h.id);
   const pageSecurity={...security,'X-Robots-Tag':publicPage&&!gatedInformation?'index, follow':'noindex, nofollow',...(gatedInformation?{'Cache-Control':'no-store'}:{})};
   if(path.startsWith('/hospitals/')&&renderInfoPage){
    const h=known(path.slice('/hospitals/'.length));

@@ -18,7 +18,7 @@ const paths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).p
 assert.deepEqual(paths,['/','/conditions.html','/language.html',...content.guides.map(guide=>guide.path),...hospitals.map(h=>'/hospitals/'+h.id)]);
 assert.equal(new Set(paths).size,paths.length);
 const datedPaths=[...sitemap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([,url,date])=>[new URL(url).pathname,date]);
-assert.equal(content.homeLastModified,'2026-12-08');
+assert.equal(content.homeLastModified,'2026-12-10');
 assert.deepEqual(datedPaths,[['/',content.homeLastModified],...content.guides.map(guide=>[guide.path,guide.lastModified])]);
 const datedPaidPath='/hospitals/pkuih';
 const sampleMap='<urlset><url><loc>'+base+'/</loc></url><url><loc>'+base+datedPaidPath+'</loc><lastmod>2026-12-03</lastmod></url></urlset>';
@@ -117,7 +117,8 @@ assert.equal(activeBuyerResp.status,200);
 assert.equal(activeBuyerResp.headers.get('X-Robots-Tag'),'noindex, nofollow');
 const activeBuyerBody=await activeBuyerResp.text();
 assert(activeBuyerBody.includes('pub-gjyygjylzx-gw@pkucare.com'));
-const args={offer,hospitals,now:new Date(`${content.homeLastModified}T12:00:00Z`)};
+const newestDate=[content.homeLastModified,content.reviewed,...content.guides.map(g=>g.lastModified),...Object.values(content.sources).map(s=>s.checked)].filter(Boolean).sort().at(-1);
+const args={offer,hospitals,now:new Date(`${newestDate}T12:00:00Z`)};
 const future=new Date(args.now);future.setUTCDate(future.getUTCDate()+1);
 for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked=future.toISOString().slice(0,10),c=>c.guides[1].path=c.guides[0].path,c=>c.guides[0].lastModified=future.toISOString().slice(0,10),c=>c.homeLastModified=future.toISOString().slice(0,10)]){
  const invalid=structuredClone(content);mutate(invalid);assert.throws(()=>renderAcquisitionPages(invalid,args));

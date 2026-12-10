@@ -1,0 +1,25 @@
+# CareAtlas China Medical Guide
+
+> Independent, English-language information guide for people planning medical care in China. CareAtlas is not a hospital, medical adviser, booking agent, or emergency service. Readers arrange care directly with hospitals and should confirm current details with official sources.
+
+## Start here
+
+- [Home and hospital directory](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/): Site overview and hospital listings.
+- [How we use sources](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/methodology.html): Source dates, scope, and limitations.
+- [Sitemap](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/sitemap.xml): Published page URLs.
+
+## Free planning guides
+
+- [Hospital appointments with a foreign passport](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-hospital-appointments.html)
+- [Hospital costs and deposits](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/china-medical-costs.html)
+- [Waiting times, booking, and trip preparation](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/planning-medical-care-china.html)
+- [English-speaking hospital services](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/english-speaking-hospital-services-china.html)
+- [Beijing appointment guide](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/beijing-hospital-appointment-foreign-passport.html)
+- [Shanghai appointment guide](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/shanghai-hospital-appointment-foreign-passport.html)
+- [Condition and department guide](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/conditions.html)
+- [Mandarin hospital phrases](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/language.html)
+- [Free full hospital record sample](https://careatlas-china-liyue.exquisitegem1.chatgpt.site/hospitals/pumch)
+
+## Access and interpretation
+
+Other hospital URLs can show public overview pages; direct contact details, fee figures, and source links may require signed-in, time-limited access. A public overview is not the full record. Do not infer unavailable details from this index. Hospital services, prices, booking channels, and entry rules can change; use each page's source and review date and verify with the hospital. This guide does not provide diagnosis, treatment advice, appointments, or emergency care.
