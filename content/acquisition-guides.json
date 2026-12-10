@@ -50,6 +50,12 @@
       "url": "https://www.ayfy.com/cydh.htm",
       "checked": "2026-12-10",
       "scope": "Outpatient enquiries. Language support and availability require confirmation."
+    },
+    "xuanchengCataract": {
+      "label": "Xuanzhou District Health Commission · Xuancheng Central Hospital inpatient costs",
+      "url": "https://www.xuanzhou.gov.cn/OpennessContent/show/3762033.html",
+      "checked": "2026-12-10",
+      "scope": "January–March 2026, mean per admitted patient grouped by diagnosis."
     }
   },
   "guides": [
@@ -471,6 +477,55 @@
         "zh": "我是准备从境外来就诊的自费患者。请问应由哪个门诊评估我的报告？能否提供分项费用预估，并告知最早可初诊的日期及复诊安排？"
       },
       "reviewed": "2026-12-10"
+    },
+    {
+      "path": "/cataract-surgery-cost-china.html",
+      "lastModified": "2026-12-10",
+      "reviewed": "2026-12-10",
+      "title": "Cataract surgery costs in China: two hospital figures explained",
+      "description": "Compare cataract cost disclosures from Hefei and Xuancheng, see what each amount covers, and use a bilingual request for a per-eye self-pay estimate.",
+      "keywords": [
+        "cataract surgery cost China",
+        "cataract lens implant cost Hefei"
+      ],
+      "intro": "How much should you budget for one eye? Two public hospital reports from Anhui help frame that question. Only one identifies lens implantation. Neither gives a per-eye international self-pay package.",
+      "sections": [
+        {
+          "heading": "Hefei: CNY 6,643.95 for the cataract and lens implant category",
+          "paragraphs": [
+            "The First Affiliated Hospital of Anhui Medical University reported this mean inpatient cost for cataract with artificial lens implantation in January–March 2025. The table does not specify the lens model, number of eyes treated or international-clinic price. Contact the Jixi Road customer service desk at +86 551 62922800 and ask which ophthalmology clinic can review your records."
+          ]
+        },
+        {
+          "heading": "Xuancheng: CNY 3,435.71 per age-related cataract admission",
+          "paragraphs": [
+            "Xuancheng Central Hospital reported this average for January–March 2026. Its diagnosis table leaves the procedure field blank. It does not establish whether a particular operation or implant was included. The different time periods and categories prevent a like-for-like price comparison."
+          ]
+        },
+        {
+          "heading": "What should a written estimate include?",
+          "bullets": [
+            "Ask for the price for one eye, the proposed lens model, and which charges cover the lens, surgery, assessment, medicines and follow-up.",
+            "Ask which campus accepts your passport, whether the estimate applies to overseas self-paying patients and whether payment is due before admission.",
+            "Ask for the earliest assessment date, when a procedure date can be confirmed and which follow-up visits require staying in China. The disclosures provide no patient-specific dates."
+          ]
+        }
+      ],
+      "sources": [
+        "hefeiInpatient",
+        "hefeiOutpatient",
+        "xuanchengCataract"
+      ],
+      "card": {
+        "label": "Cataract costs",
+        "title": "Cataract surgery and lens costs in China",
+        "description": "Compare Hefei and Xuancheng hospital disclosures."
+      },
+      "deskQuestion": {
+        "label": "Request a per-eye estimate in English or Chinese",
+        "en": "I am an overseas self-paying patient. Could you send a written estimate for one eye, with the lens model, tests, procedure and follow-up listed separately? Which dates can you confirm before I travel?",
+        "zh": "我是境外自费患者。能否提供单眼费用书面预估，分别列出晶体型号、检查、手术和复诊费用？出发前能确认哪些就诊日期？"
+      }
     }
   ]
 }
