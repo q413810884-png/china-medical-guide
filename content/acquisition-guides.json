@@ -38,6 +38,18 @@
       "url": "https://english.shanghai.gov.cn/en-ServiceGuide/20250819/582682e5d2c6473cb88ecad51a48dab4.html",
       "checked": "2026-12-04",
       "scope": "Describes public hospital patient-service desks and usual channels. Clinic availability, language and appointment requirements depend on the hospital and campus."
+    },
+    "hefeiInpatient": {
+      "label": "First Affiliated Hospital of Anhui Medical University · inpatient cost disclosure",
+      "url": "https://www.ayfy.com/info/1576/26634.htm",
+      "checked": "2026-12-10",
+      "scope": "Historical Q1 2025 hospital averages."
+    },
+    "hefeiOutpatient": {
+      "label": "Hefei · official outpatient appointment contacts",
+      "url": "https://www.ayfy.com/fuwu/mzyy.htm",
+      "checked": "2026-12-10",
+      "scope": "Outpatient enquiries. Language support and availability require confirmation."
     }
   },
   "guides": [
@@ -116,7 +128,7 @@
     },
     {
       "path": "/china-medical-costs.html",
-      "lastModified": "2026-12-08",
+      "lastModified": "2026-12-10",
       "title": "China Hospital Fees & Deposits: What Foreign Patients Pay (Checklist)",
       "description": "Separate ordinary vs. International Department fees, tests, inpatient deposits & direct billing in China. Includes bilingual desk card to request an itemized estimate.",
       "keywords": [
@@ -130,6 +142,15 @@
       ],
       "intro": "A consultation fee cannot answer how much a medical trip will cost. Before comparing China with another destination, separate published hospital charges, an individual estimate and travel spending. This free guide explains the questions; it does not supply a disease-specific treatment quote.",
       "sections": [
+        {
+          "heading": "How much did thyroid nodule surgery cost in Hefei?",
+          "paragraphs": [
+            "The First Affiliated Hospital of Anhui Medical University reported a mean inpatient cost of CNY 13,989.66 for surgical treatment of thyroid nodules in January–March 2025. The figure covers one admission in that category. An overseas self-paying patient needs a current estimate for the intended department."
+          ],
+          "bullets": [
+            "Call the outpatient desk at +86 551 62922800. Ask which campus sees patients with your diagnosis, whether it accepts passport registration, and how to request an itemized estimate before booking travel."
+          ]
+        },
         {
           "heading": "Compare the same service",
           "paragraphs": [
@@ -174,7 +195,9 @@
         }
       ],
       "sources": [
-        "beijing"
+        "beijing",
+        "hefeiInpatient",
+        "hefeiOutpatient"
       ],
       "card": {
         "label": "Costs",

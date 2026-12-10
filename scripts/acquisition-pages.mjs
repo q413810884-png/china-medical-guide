@@ -16,7 +16,7 @@ export function renderAcquisitionPages(content,{offer,hospitals,now=new Date()}=
   paths.add(guide.path);
   const refs=guide.sources.map(id=>{
    const source=content.sources[id];let url;try{url=new URL(source?.url);}catch{throw Error('Official editorial source required');}
-   if(url.protocol!=='https:'||url.username||url.password||url.port||!['english.beijing.gov.cn','english.shanghai.gov.cn'].includes(url.hostname)||!source.scope||!validDate(source.checked))throw Error('Invalid official editorial source or date');
+   if(url.protocol!=='https:'||url.username||url.password||url.port||!['english.beijing.gov.cn','english.shanghai.gov.cn','www.ayfy.com'].includes(url.hostname)||!source.scope||!validDate(source.checked))throw Error('Invalid official editorial source or date');
    const due=new Date(Date.parse(source.checked+'T00:00:00Z')+7*86400000).toISOString().slice(0,10);
    return `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a><p>${escape(source.scope)} Webpage checked ${escape(source.checked)} (UTC); recheck by ${due}. This review does not confirm individual acceptance, a current price or availability.</p></li>`;
   }).join('');

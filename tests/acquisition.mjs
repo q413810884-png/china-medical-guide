@@ -117,7 +117,8 @@ assert.equal(activeBuyerResp.status,200);
 assert.equal(activeBuyerResp.headers.get('X-Robots-Tag'),'noindex, nofollow');
 const activeBuyerBody=await activeBuyerResp.text();
 assert(activeBuyerBody.includes('pub-gjyygjylzx-gw@pkucare.com'));
-const args={offer,hospitals,now:new Date(`${content.homeLastModified}T12:00:00Z`)};
+const newestDate=[content.homeLastModified,content.reviewed,...content.guides.map(g=>g.lastModified),...Object.values(content.sources).map(s=>s.checked)].filter(Boolean).sort().at(-1);
+const args={offer,hospitals,now:new Date(`${newestDate}T12:00:00Z`)};
 const future=new Date(args.now);future.setUTCDate(future.getUTCDate()+1);
 for(const mutate of [c=>c.sources.beijing.url='javascript:alert(1)',c=>c.sources.beijing.url='https://english.beijing.gov.cn.evil.invalid/',c=>c.sources.beijing.checked=future.toISOString().slice(0,10),c=>c.guides[1].path=c.guides[0].path,c=>c.guides[0].lastModified=future.toISOString().slice(0,10),c=>c.homeLastModified=future.toISOString().slice(0,10)]){
  const invalid=structuredClone(content);mutate(invalid);assert.throws(()=>renderAcquisitionPages(invalid,args));
