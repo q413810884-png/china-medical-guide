@@ -1,6 +1,6 @@
 {
   "homeLastModified": "2026-12-10",
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-15",
   "reviewWindowDays": 7,
   "sources": {
     "beijing": {
@@ -526,6 +526,196 @@
         "en": "I am an overseas self-paying patient. Could you send a written estimate for one eye, with the lens model, tests, procedure and follow-up listed separately? Which dates can you confirm before I travel?",
         "zh": "我是境外自费患者。能否提供单眼费用书面预估，分别列出晶体型号、检查、手术和复诊费用？出发前能确认哪些就诊日期？"
       }
+    },
+    {
+      "path": "/beijing-hospital-foreign-passport-registration-guide.html",
+      "lastModified": "2026-12-15",
+      "title": "How Foreigners Register at a Beijing Hospital With a Passport",
+      "description": "Step-by-step Beijing hospital registration for foreign-passport holders: staffed windows, document checklist, payment and insurance constraints, and what to confirm before you travel.",
+      "keywords": [
+        "Beijing hospital registration foreigners",
+        "foreign passport hospital China",
+        "Beijing international medical center"
+      ],
+      "intro": "This editorial checklist walks through the practical steps a foreign-passport holder should verify with a Beijing hospital before any appointment is treated as confirmed. It does not register you, hold a slot, or replace the hospital own staffed desk.",
+      "sources": [
+        "beijing",
+        "jingtong"
+      ],
+      "card": {
+        "label": "Beijing registration",
+        "title": "Register at a Beijing hospital with a foreign passport",
+        "description": "Check the staffed window route, required documents and the questions to ask before booking travel."
+      },
+      "sections": [
+        {
+          "heading": "Before you travel: confirm the registration channel",
+          "paragraphs": [
+            "Start by asking the hospital whether its appointment channel accepts a foreign passport and an overseas phone number. Municipal guidance describes the general route but cannot confirm that a specific campus, department or clinician will accept your documents.",
+            "Ask about the staffed window hours, the earliest appointment date each department releases, and how long a confirmation message takes to arrive. Record the answer in writing before you book flights or leave home."
+          ],
+          "bullets": [
+            "Ask whether registration counters open at a set time each day and whether same-day slots exist.",
+            "Confirm which documents the counter requires: passport original, entry record, insurance card or a referral letter.",
+            "Ask whether an overseas mobile number can receive the confirmation code, or whether a Chinese-speaking companion must relay it."
+          ]
+        },
+        {
+          "heading": "On arrival: what actually happens at the registration desk",
+          "paragraphs": [
+            "Bring the passport original and every supporting document you were told about. Hospitals in Beijing generally verify identity in person at a staffed window rather than online, so arriving early matters more than arriving confident.",
+            "Expect the staff to separate first-time registration from follow-up visits. If you cannot read the signage, ask a companion or the hospital information desk to walk you to the correct counter before queuing."
+          ],
+          "bullets": [
+            "Confirm the department name in Chinese and English before you join the line.",
+            "Ask how many consultation rounds remain for the day and whether tests can be booked the same visit.",
+            "Request the itemised receipt before you pay, and keep it for insurance reimbursement later."
+          ]
+        },
+        {
+          "heading": "Payment, insurance and reimbursement constraints",
+          "paragraphs": [
+            "Foreign patients usually pay up front and claim reimbursement later through an overseas insurer. Ask the hospital whether it bills insurers directly or only issues documents you forward yourself. Direct billing is not universal and depends on the policy and the department."
+          ],
+          "bullets": [
+            "Ask whether the hospital accepts your insurer directly, or only issues an itemised bill for you to submit abroad.",
+            "Confirm the currency, the deposit amount and whether a refund is possible if a test is cancelled.",
+            "Keep every receipt, scan report and prescription, because an overseas insurer may reject a claim without them."
+          ]
+        },
+        {
+          "heading": "What this guide cannot tell you",
+          "paragraphs": [
+            "No page can guarantee that a named clinician is available on the day you want, or that a specific treatment price is current. Those answers come only from the hospital. Use this checklist to prepare the right questions, then ask the hospital directly before you commit to travel."
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/shanghai-hospital-international-department-cost-guide.html",
+      "lastModified": "2026-12-15",
+      "title": "Shanghai International Department Costs and Insurance Guide for Foreigners",
+      "description": "How Shanghai hospital international departments charge, what insurance and direct billing cover, and the exact questions to ask before you book a consultation for a foreign passport holder.",
+      "keywords": [
+        "Shanghai hospital costs foreigners",
+        "international department Shanghai",
+        "hospital insurance direct billing China"
+      ],
+      "intro": "Costs at a Shanghai hospital depend on the department, the campus and the type of care you need. This guide lists the questions to ask so you can compare options before you pay, and it does not quote a current price on behalf of any hospital.",
+      "sources": [
+        "shanghai",
+        "shanghaiDirectory",
+        "shanghaiPublicDesk"
+      ],
+      "card": {
+        "label": "Shanghai costs",
+        "title": "Compare Shanghai hospital costs and insurance before you book",
+        "description": "Understand deposits, direct billing and the documents an overseas insurer will ask for."
+      },
+      "sections": [
+        {
+          "heading": "How Shanghai hospitals structure fees for foreign patients",
+          "paragraphs": [
+            "Public hospitals in Shanghai usually publish a fee schedule for consultation, tests, procedures and inpatient care. The published figure is a reference, not a personal quote. Your actual bill depends on the department, the severity of your condition and any additional tests the clinician orders.",
+            "Ask for the written breakdown before you agree to treatment. A clear itemised list is also what an overseas insurer needs to assess a claim later."
+          ],
+          "bullets": [
+            "Ask whether the department charges a separate international or special-needs consultation fee on top of the standard rate.",
+            "Confirm whether tests such as ultrasound, CT or MRI are billed per study or bundled into the visit.",
+            "Request the deposit amount in writing if you need inpatient care, and ask whether it is refundable."
+          ]
+        },
+        {
+          "heading": "Insurance, direct billing and reimbursement",
+          "paragraphs": [
+            "Most foreign-insured patients in Shanghai pay up front and claim reimbursement afterward. Direct billing between a hospital and an overseas insurer is not standard and must be confirmed in advance. Never assume a hospital will accept your policy without asking.",
+            "Keep the itemised bill, the diagnosis, the prescription and every scan report. An insurer comparing a claim across borders will ask for all of them."
+          ],
+          "bullets": [
+            "Ask the hospital whether it has ever billed your specific insurer directly, and get the answer in writing.",
+            "Confirm the currency of settlement and whether a bank transfer or card fee applies.",
+            "Ask how long the hospital keeps your records if you need a duplicate copy after you return home."
+          ]
+        },
+        {
+          "heading": "Questions to ask before you commit to a date",
+          "paragraphs": [
+            "A cost guide is only useful if the answers apply to your case. Write down the hospital contact details, the department you need and the questions above, then call or message the hospital before you book travel. Confirm again the day before your appointment."
+          ],
+          "bullets": [
+            "Ask whether the clinician you want speaks English or whether an interpreter is provided.",
+            "Confirm the earliest appointment date and how long a confirmation takes to arrive.",
+            "Ask what happens if you cancel or reschedule, and whether the deposit is refunded."
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/china-emergency-translation-and-interpreter-guide.html",
+      "lastModified": "2026-12-15",
+      "title": "Emergency Care and Interpreter Support for Foreigners in China",
+      "description": "What to do in a medical emergency in China: when to call 120, how hospitals handle language, and how to arrange an interpreter for the visit and the paperwork that follows.",
+      "keywords": [
+        "emergency hospital China foreigners",
+        "interpreter hospital China",
+        "call 120 China ambulance"
+      ],
+      "intro": "In an emergency, act first and ask questions later. This guide explains the general route a foreigner in China should follow, the role of an interpreter, and the limits of what any written guide can confirm on your behalf.",
+      "sources": [
+        "beijing",
+        "shanghai"
+      ],
+      "card": {
+        "label": "Emergencies",
+        "title": "Get emergency care and an interpreter in China",
+        "description": "Know when to call 120, how language support works and what to confirm before treatment."
+      },
+      "sections": [
+        {
+          "heading": "In an emergency: call 120 first",
+          "paragraphs": [
+            "China emergency medical services are reached by dialling 120. Tell the dispatcher your location, your condition and the language you speak. Ask whether an ambulance will come and where to meet it. Keep your passport and any insurance documents with you."
+          ],
+          "bullets": [
+            "Say clearly whether the patient is conscious, breathing and bleeding, because dispatchers triage by phone.",
+            "Ask the dispatcher to repeat the address back before you hang up.",
+            "If you cannot speak Chinese, ask a bystander to help you call, or wave down a taxi and explain where you need to go."
+          ]
+        },
+        {
+          "heading": "At the hospital: identity, consent and language",
+          "paragraphs": [
+            "Hospitals in larger cities usually have staffed windows that can verify a foreign passport in person. Bring the passport original. In an emergency, treatment comes before paperwork, but the hospital will still ask for identification and a way to reach you or a companion."
+          ],
+          "bullets": [
+            "Ask whether an English-speaking staff member is available, or whether a telephonic interpreter service is used.",
+            "Request a written translation of any form you must sign, or ask for a bilingual staff member to witness it.",
+            "Confirm who can authorize treatment if the patient is unable to decide, especially for a child or a dependent."
+          ]
+        },
+        {
+          "heading": "Arranging an interpreter for follow-up care",
+          "paragraphs": [
+            "For non-emergency appointments, ask the hospital ahead of time whether it provides an interpreter. Some larger hospitals do; smaller clinics may not. If not, request a qualified medical interpreter rather than relying on a companion, because medication names and dosage instructions are easy to mishear."
+          ],
+          "bullets": [
+            "Ask the hospital which languages it can support on the day of your visit.",
+            "Confirm in advance whether the interpreter is provided free or charged, and how the fee is billed.",
+            "Write down the medication name, the dosage and the follow-up date in both languages before you leave."
+          ]
+        },
+        {
+          "heading": "After the visit: records and next steps",
+          "paragraphs": [
+            "Before you leave, ask for the diagnosis, the prescription and the follow-up appointment in writing, in both languages if possible. Keep every receipt. If you need to claim reimbursement later, these documents are what your insurer will ask for."
+          ],
+          "bullets": [
+            "Ask how to obtain a duplicate bill or scan report if you lose them.",
+            "Confirm the clinic open days and the latest time you can return for a complication.",
+            "Keep the hospital main line and the department number written down, in case you need to rebook after you go home."
+          ]
+        }
+      ]
     }
   ]
 }

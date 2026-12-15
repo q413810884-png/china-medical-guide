@@ -58,7 +58,7 @@ const accessHTML=await(await worker.fetch(new Request('https://careatlas.example
 
 const sitemap=await (await worker.fetch(new Request('https://careatlas.example/sitemap.xml'),{})).text();
 const publicPaths=[...sitemap.matchAll(/<loc>https:\/\/[^/]+([^<]*)<\/loc>/g)].map(m=>m[1]);
-assert.equal(publicPaths.length,46);
+assert.equal(publicPaths.length,49);
 assert(publicPaths.includes('/beijing-hospital-appointment-foreign-passport.html'));
 assert(publicPaths.includes('/shanghai-hospital-appointment-foreign-passport.html'));
 for(const path of publicPaths){
