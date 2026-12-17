@@ -112,8 +112,12 @@ for (const route of navPaths) {
 
 // 6. Add service navigation, rewrite legacy origins, and rewrite root-absolute paths for GitHub Pages subpath
 const assetVersion = file => createHash('sha256').update(assets[`/${file}`].body).digest('hex').slice(0, 10);
+const GSC_META = '<meta name="google-site-verification" content="2n7fE546G0ui8nlaw9mjWZC673gw1ZZryUgspEimliU" />';
 const rewriteForBasePath = html => {
   let out = withServiceNavigationHTML(html);
+  if (!out.includes('google-site-verification')) {
+    out = out.replace(/<head>/i, `<head>${GSC_META}`);
+  }
   out = out.replace(LEGACY_ORIGIN_RE, SITE_ORIGIN);
   out = out.replace(/href="\/hospitals\/([a-z0-9_-]+)"/g, 'href="/hospitals/$1/"');
   out = out.replace(
